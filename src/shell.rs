@@ -5,7 +5,7 @@
 use crate::analyst::{feedback_text, spec_text};
 use crate::harness::{
     article_claims, control_indices, freeze, gens_from_json, manifest_from_json, manifest_text,
-    metrics_from_probe_stdout, regrade_with_speed, ItemSet, Report,
+    metrics_from_probe_stdout, regrade_with_speed, verify_claims, ItemSet, Report,
 };
 use crate::json::Json;
 use crate::state::{Effect, Workflow};
@@ -330,8 +330,17 @@ pub fn run(args: &[String]) -> Result<(), String> {
             Ok(())
         }
         Some("article") => {
-            let usage = "anvil article --log runs/measurements.jsonl [--out runs/claims.md]";
+            let usage = "anvil article --log <f> [--out <f> | --claims <f> --adr <f>]";
             let log = read_text(require(args, "--log", usage)?)?;
+            if let Some(claims_path) = flag(args, "--claims") {
+                let claims = read_text(claims_path)?;
+                let adr_path = flag(args, "--adr").unwrap_or(".aikit/decisions.md");
+                let adr = read_text(adr_path)?;
+                let audit = verify_claims(&claims, &log, &adr)?;
+                println!("claim audit: {} row(s) verified against {adr_path}", audit.rows);
+                for digest in &audit.digests { println!("  ok {digest}"); }
+                return Ok(());
+            }
             let claims = article_claims(&log)?;
             let out = flag(args, "--out").unwrap_or("runs/claims.md");
             perform(Effect::WriteArticle { path: out.to_string(), text: claims });

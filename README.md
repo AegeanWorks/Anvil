@@ -24,7 +24,7 @@ Fast AI-guided manual weight editing in Rust: propose exact tensor edits, apply 
 - **Analyst gate (G-002)**: `anvil propose --signals examples/signals.json` always dry-prints; writing or applying needs `ANVIL_APPROVER=human` (e.g. `apply-proposal --signals examples/signals-small.json --gguf model.gguf --tensor <name> --out edited.gguf`).
 - **Bounded probes**: `full` accepts `--timeout-ms <n>` (default 30000); the shell kills a late probe. A probe that prints `{"passed":N,"total":N,"median_tok_s":F}` feeds `full` and `harness score-probe --probe-out <file>` directly.
 - **F16 weights**: `edit` accepts F32 (dtype 0) and F16 (dtype 1) 2-D tensors; the core is byte-in/byte-out and preserves the header.
-- **Evidence loop**: `feedback --signals <f> --log runs/measurements.jsonl` reweights signals from verdicts; `article --log runs/measurements.jsonl --out runs/claims.md` produces a citable claim table.
+- **Evidence loop**: `feedback --signals <f> --log runs/measurements.jsonl` reweights signals from verdicts; `article --log runs/measurements.jsonl --out runs/claims.md` produces a citable claim table; `article --log ... --claims runs/claims.md --adr .aikit/decisions.md` rejects any digest or ADR that does not resolve.
 
 ### 🛠️ AIKit Commands (run from the AIKit folder)
 | Role | Command |

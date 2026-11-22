@@ -75,10 +75,11 @@ and `run` is the same pure walk with edge-provided metrics.
   the header bytes stay identical.
 - `tests/core.rs` (4) + `tests/architecture.rs` (5) + `tests/gguf.rs` (3) + `tests/harness.rs` (4)
   + `tests/analyst.rs` (3) + `tests/probe.rs` (2) + `tests/f16.rs` (2) + `tests/feedback.rs` (3)
-  = 26 tests, all written before the code they pin, all passing in 0.0s.
+  + `tests/evidence.rs` (4) = 30 tests, all written before the code they pin, all passing in 0.0s.
 
 Now implemented: pure GGUF F32+F16 subset parse/edit (`src/gguf.rs`), measurement-log feedback and
-article claims (`src/analyst.rs`, `src/harness.rs`), pure frozen harness (`src/harness.rs`),
+article claims (`src/analyst.rs`, `src/harness.rs`), the pure claim-evidence gate
+(`verify_claims`), pure frozen harness (`src/harness.rs`),
 `Effect::WriteGguf`, `Effect::RunProbe` (timeout carried as a value), `Effect::WriteReport`, shell
 mmap, the pure analyst adapter (`src/analyst.rs`), pure probe-stdout metrics parsing, and the `edit`
 / `full` / `harness` / `propose` / `apply-proposal` CLI commands. The `full` command walks
@@ -96,8 +97,8 @@ articles can cite reproducible evidence. The shell writes that line when it perf
    byte-in/byte-out core API.
 2. Multi-family confirmation: a frozen wall that rejects claims from a single item family, using
    the harness's exact-coverage guard and random controls.
-3. Gate the article table: a test that every cited digest still resolves to a measurement line and
-   an ADR, so a claim cannot outlive its evidence.
+3. Enforce the evidence gate as a delivery check for published articles, so a claim cannot outlive
+   its measurement line or ADR.
 
 Host note: this box has no MSVC linker; use `cargo +stable-x86_64-pc-windows-gnu test` (recorded as
 the project test command).

@@ -252,6 +252,59 @@ pub fn article_claims(log_text: &str) -> Result<String, String> {
     ))
 }
 
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ClaimAudit {
+    pub rows: usize,
+    pub digests: Vec<String>,
+}
+
+/// Pure evidence gate. Every claim row must name a digest that exists on the
+/// cited line of the measurement log, and its ADR must exist in the register.
+pub fn verify_claims(markdown: &str, log_text: &str, adr_text: &str) -> Result<ClaimAudit, String> {
+    let mut log_entries: Vec<(usize, String)> = Vec::new();
+    for (index, line) in log_text.lines().enumerate() {
+        if line.trim().is_empty() { continue; }
+        let root = Json::parse(line)?;
+        if let Some(digest) = root.get("spec_digest").and_then(|v| v.as_str()) {
+            log_entries.push((index + 1, digest.to_string()));
+        }
+    }
+    let mut digests = Vec::new();
+    for line in markdown.lines() {
+        let trimmed = line.trim();
+        if !trimmed.starts_with('|') { continue; }
+        let cells: Vec<&str> = trimmed.trim_matches('|').split('|').map(str::trim).collect();
+        if cells.len() < 5 { continue; }
+        if cells[0] == "Spec digest" || cells[0].starts_with("---") { continue; }
+        let digest = cells[0].to_string();
+        let evidence = cells[4];
+        let line_no = evidence.find("line ").and_then(|at| {
+            let rest = &evidence[at + 5..];
+            let end = rest.find(|c: char| !c.is_ascii_digit()).unwrap_or(rest.len());
+            rest[..end].parse::<usize>().ok()
+        }).ok_or_else(|| format!("Why: claim for {digest} has no measurement line number."))?;
+        let adr = evidence.find("ADR-").map(|at| {
+            let rest = &evidence[at + 4..]; // skip the "ADR-" prefix itself
+            let end = rest.find(|c: char| !c.is_ascii_digit()).unwrap_or(rest.len());
+            format!("ADR-{}", &rest[..end])
+        }).ok_or_else(|| format!("Why: claim for {digest} has no ADR citation."))?;
+        if adr == "ADR-" {
+            return Err(format!("Why: claim for {digest} has an empty ADR citation."));
+        }
+        if !adr_text.contains(&adr) {
+            return Err(format!("Why: claim cites {adr}, which is absent from the ADR register. Fix: add the ADR or correct the citation."));
+        }
+        if !log_entries.iter().any(|(n, d)| *n == line_no && *d == digest) {
+            return Err(format!("Why: claim digest {digest} is missing from runs/measurements.jsonl line {line_no}. Fix: regrade and cite a measured line."));
+        }
+        digests.push(digest);
+    }
+    if digests.is_empty() {
+        return Err("Why: no claim rows were found. Fix: generate a table with `anvil article` first.".into());
+    }
+    Ok(ClaimAudit { rows: digests.len(), digests })
+}
+
 pub fn report_text(report: &Report) -> String {
     format!(
         "{{\n  \"manifest_hash\": {},\n  \"passed\": {},\n  \"total\": {},\n  \"median_tok_s\": {:.3},\n  \"qualityPerSec\": {:.3},\n  \"verdict\": \"{:?}\"\n}}\n",
