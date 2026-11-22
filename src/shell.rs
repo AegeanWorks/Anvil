@@ -6,7 +6,8 @@ use crate::analyst::{
     feedback_from_delta, feedback_text, feedback_text_with_wall, retirement_text, spec_text,
 };
 use crate::bench::{
-    aggregate_probe, arm_text, compare_arms, delta_json, delta_text, parse_delta, Arm, FrozenExam,
+    aggregate_probe, aggregate_timings, arm_text, compare_arms, delta_json, delta_text, parse_delta,
+    Arm, FrozenExam,
 };
 use crate::itemgen::generate;
 use crate::harness::{
@@ -227,7 +228,7 @@ fn perform_with_family(effect: Effect, family: Option<&str>) {
                 let _ = fs::create_dir_all(parent);
             }
             match fs::write(&path, text) {
-                Ok(()) => println!("Wrote approved proposal: {path}"),
+                Ok(()) => println!("Wrote: {path}"),
                 Err(e) => eprintln!("Why: cannot write {path:?}: {e}. Fix: check the output path."),
             }
         }
@@ -370,9 +371,12 @@ pub fn run(args: &[String]) -> Result<(), String> {
             let timeout_ms = flag(args, "--timeout-ms").and_then(|v| v.parse::<u64>().ok()).unwrap_or(10_000);
             let limit = flag(args, "--limit").and_then(|v| v.parse::<usize>().ok()).unwrap_or(exam.items.len());
             let mut results = Vec::new();
+            let mut durations_ms = Vec::new();
             let mut per_category: std::collections::HashMap<&str, (usize, usize)> = std::collections::HashMap::new();
             for item in exam.items.iter().take(limit) {
+                let started = Instant::now();
                 let stdout = run_probe_with_prompt(&probe, timeout_ms, Some(&item.prompt))?;
+                durations_ms.push(started.elapsed().as_secs_f64() * 1000.0);
                 let (answer, speed) = parse_probe_output(&stdout)?;
                 let checks = evaluate_checks(&item.checks, &answer);
                 let entry = per_category.entry(&item.category).or_insert((0, 0));
@@ -381,15 +385,16 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 results.push((checks.0, checks.1, speed));
             }
             let (passed, total, median_tok_s) = aggregate_probe(&results);
+            let (median_item_ms, items_per_sec) = aggregate_timings(&durations_ms);
             let rate = if total == 0 { 0.0 } else { passed as f64 / total as f64 };
             let mut categories: Vec<String> = per_category.iter()
                 .map(|(name, (p, t))| format!("{{\"category\":\"{name}\",\"passed\":{p},\"total\":{t}}}"))
                 .collect();
             categories.sort();
             let text = format!(
-                "{{\"exam\":\"{}\",\"exam_hash\":{},\"items\":{},\"passed\":{},\"total\":{},\"median_tok_s\":{:.3},\"qualityPerSec\":{:.3},\"categories\":[{}]}}\n",
+                "{{\"exam\":\"{}\",\"exam_hash\":{},\"items\":{},\"checks_passed\":{},\"checks_total\":{},\"median_tok_s\":{:.3},\"median_item_ms\":{:.3},\"items_per_sec\":{:.3},\"qualityPerSec\":{:.3},\"categories\":[{}]}}\n",
                 exam.name, exam.hash(), results.len(), passed, total, median_tok_s,
-                rate * median_tok_s, categories.join(",")
+                median_item_ms, items_per_sec, rate * median_tok_s, categories.join(",")
             );
             perform(Effect::WriteSpec { path: out, text: text.clone() });
             println!("{text}");

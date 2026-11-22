@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-real-probe",
+    "task_id": "anvil-probe-timing",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795382152.4601383,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795382637.7259495,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795389352.4601383,
+    "lease_until": 1795389837.7259495,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,57 +15,9 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795382266.904008,
-    "completed_head": "8bb70ab6ab51859a85518d7fcc62e40772785afc",
-    "completed_tree": "397463358ea92395de4962a759e3ab2eecdf7b26"
+    ]
   },
   "checkpoints": [
-    {
-      "task_id": "anvil-bench-harness",
-      "phase": "phase 2",
-      "phase_num": 2,
-      "description": "[1/5] Add pure before/after benchmark core and shell harness driven by a frozen coding/comprehension/recall exam from ModelDuck",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795375294.7278256,
-      "timestamp_str": "2026-11-22 22:21:34",
-      "agent": "opencode:hy4-flash-free",
-      "impact_assessment": {
-        "why": "No live speedlab harness exists; anvil needs repeatable timing with a pinned exam to compare edit strategies",
-        "benefits": "Deterministic, citable before/after numbers with the same frozen exam",
-        "risks": "contract: exam/arm JSON schemas additive; dependency: std-only; concurrency: shell spawns probe with timeout; state: bench.rs, shell.rs, exam data",
-        "mitigation": "failing-first tests for exam parsing and arm comparison, shell owns timing and I/O, strict gate before commit"
-      },
-      "plan_digest": "024bcd646c77c5e08344d726cb02ac49807bbb840bda211916a9aed6a893cae4",
-      "handoff": {
-        "state": "anvil clean at c2421f3",
-        "next": "write tests/bench.rs first, implement src/bench.rs and bench CLI, add frozen exam data, cargo test and strict gate"
-      },
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "task_id": "anvil-bench-harness",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "[4/5] Pure before/after bench harness; 49/49 tests; quality-first priority and speed logging; ADR-015 + G-003",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795376222.0092983,
-      "timestamp_str": "2026-11-22 22:37:02",
-      "agent": "opencode",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "task_id": "anvil-bench-harness",
       "phase": "phase 4",
@@ -420,6 +372,52 @@
         ],
         "forced": false
       }
+    },
+    {
+      "task_id": "anvil-probe-timing",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/5] Add pure timing aggregation and make probe-exam record shell-measured median item time and items/sec alongside probe-reported tok_s",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795382283.8062541,
+      "timestamp_str": "2026-11-23 00:18:03",
+      "agent": "opencode:hy4-flash-free",
+      "impact_assessment": {
+        "why": "A probe's self-reported tok_s is unverifiable; project evidence must include an independent shell-measured speed signal",
+        "benefits": "Before/after comparisons can cite wall-clock speed the probe cannot fabricate, with fail-closed zeros on missing data",
+        "risks": "contract: probe-exam report JSON gains two fields; dependency: std-only core; concurrency: none; state: bench.rs, shell.rs, tests",
+        "mitigation": "failing-first test for empty and non-finite inputs, shell owns Instant and passes durations as values, strict gate before commit"
+      },
+      "plan_digest": "c342c87e59fe6af7c8686e219f489704d4b6c49ea0cd981d53052379b49148d3",
+      "handoff": {
+        "state": "anvil clean at 13f053a",
+        "next": "write failing test, implement aggregate_timings, wire shell Instant around each probe, cargo test and strict gate"
+      },
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "task_id": "anvil-probe-timing",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "description": "Phase 4: 59/59 tests; probe-exam reports shell-measured median_item_ms/items_per_sec and checks_passed/checks_total; ADR-019",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795382637.7259495,
+      "timestamp_str": "2026-11-23 00:23:57",
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }

@@ -137,3 +137,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Bench smoke used a fixed command that always printed 13/20 at 10 tok/s, so it proved the comparison code but could never measure a candidate.
 - **Decision**: Add pure `harness::evaluate_checks` / `parse_probe_output` and `bench::aggregate_probe`, plus the edge-only `anvil probe-exam`. Each frozen item is passed to a bounded user command via `ANVIL_PROMPT`; the child's JSON text is checked against that item's checks and real passed/total and median tok/s are written to `runs/real-probe.json`.
 - **Consequences**: `tests/real_probe.rs` was written first (3 tests) and caught a real bug: `last_number` returned the first number in a reply rather than the last. Fixed. A deterministic smoke probe ran all 282 items in 13.6 s with per-category counts; that validates the harness, not model quality, which needs a real local model command. 58 tests pass.
+
+### ADR-019: Independent shell-measured speed in probe-exam reports
+- **Date**: 2026-11-23
+- **Status**: Accepted
+- **Context**: `probe-exam` previously reported only the probe's self-reported `tok_s`, so a broken or dishonest probe could fabricate the speed half of a quality-per-second claim. The report also mislabelled `passed`/`total` as item counts when they are check counts, and `Effect::WriteSpec` printed "Wrote approved proposal" for every report.
+- **Decision**: Add pure `bench::aggregate_timings` (discards NAN/negative durations, fails closed to zero). The shell alone reads `Instant`, measures each item, and passes durations as values. Reports now carry `median_item_ms` and `items_per_sec` beside `median_tok_s`, and rename the ambiguous counts to `checks_passed`/`checks_total`. `WriteSpec` now prints the neutral "Wrote: <path>".
+- **Consequences**: `tests/real_probe.rs` was written first (4th test) and pins the empty/non-finite cases. Smoke: 5 items -> `median_item_ms 20.848`, `items_per_sec 47.966`. 59 tests pass. The remaining milestone still needs a real local model command; none is installed here.

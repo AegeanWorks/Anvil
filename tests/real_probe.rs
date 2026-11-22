@@ -1,4 +1,4 @@
-use anvil::bench::aggregate_probe;
+use anvil::bench::{aggregate_probe, aggregate_timings};
 use anvil::harness::{evaluate_checks, parse_probe_output};
 use anvil::json::Json;
 
@@ -34,4 +34,12 @@ fn aggregation_uses_real_counts_and_median_speed() {
     assert_eq!((passed, total), (2, 3));
     assert_eq!(tok_s, 15.0, "median of measured speeds only");
     assert_eq!(aggregate_probe(&[]), (0, 0, 0.0));
+}
+
+#[test]
+fn shell_timings_are_an_independent_speed_signal() {
+    let (median_ms, items_per_sec) = aggregate_timings(&[10.0, 20.0, f64::NAN, -1.0]);
+    assert_eq!(median_ms, 15.0, "NAN and negative durations must be discarded");
+    assert_eq!(items_per_sec, 1000.0 / 15.0);
+    assert_eq!(aggregate_timings(&[]), (0.0, 0.0), "no data must fail closed to zero");
 }

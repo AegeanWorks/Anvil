@@ -76,6 +76,18 @@ pub fn aggregate_probe(results: &[(usize, usize, Option<f64>)]) -> (usize, usize
     (passed, total, median(&speeds))
 }
 
+/// Turn shell-measured item durations into a speed signal the probe cannot
+/// spoof. The core never reads a clock; the shell passes durations as values.
+pub fn aggregate_timings(durations_ms: &[f64]) -> (f64, f64) {
+    let valid: Vec<f64> = durations_ms.iter()
+        .copied()
+        .filter(|v| v.is_finite() && *v > 0.0)
+        .collect();
+    let median_ms = median(&valid);
+    let items_per_sec = if median_ms > 0.0 { 1000.0 / median_ms } else { 0.0 };
+    (median_ms, items_per_sec)
+}
+
 pub fn median(values: &[f64]) -> f64 {
     if values.is_empty() { return 0.0; }
     let mut sorted = values.to_vec();

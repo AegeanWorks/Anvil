@@ -78,7 +78,7 @@ and `run` is the same pure walk with edge-provided metrics.
   + `tests/evidence.rs` (4) + `tests/wall.rs` (2) + `tests/log_data.rs` (2)
   + `tests/wall_feedback.rs` (2) + `tests/bf16.rs` (2) + `tests/quant.rs` (4)
   + `tests/precision.rs` (2) + `tests/trend.rs` (2) + `tests/bench.rs` (5)
-  + `tests/itemgen.rs` (2) + `tests/bench_feedback.rs` (2) + `tests/real_probe.rs` (3) = 58 tests.
+  + `tests/itemgen.rs` (2) + `tests/bench_feedback.rs` (2) + `tests/real_probe.rs` (4) = 59 tests.
   Full inventory: `docs/TESTS.md`.
 
 Now implemented: pure GGUF F32+F16+BF16 (dtype 32) plus Q4_0/Q5_0/Q5_1/Q8_0 subset parse/edit
