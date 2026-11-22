@@ -6,11 +6,12 @@ Fast AI-guided manual weight editing in Rust: propose exact tensor edits, apply 
 
 ## ⚡ 30-Second Cold-Start Quick Reference
 
-- **Runtime Prerequisites**: <FILL: each runtime this project needs and its minimum version>
+- **Runtime Prerequisites**: Rust >= 1.70; on this Windows host use the GNU toolchain (`cargo +stable-x86_64-pc-windows-gnu`) because the MSVC linker is absent. The core has no external crates.
 - **Canonical Regression Shield Gate**:
   ```bash
-  cargo test
+  cargo +stable-x86_64-pc-windows-gnu test
   ```
+- **Design**: [docs/DESIGN.md](docs/DESIGN.md) records the rules carried over from the archived crucible project.
 
 ### 🛠️ AIKit Commands (run from the AIKit folder)
 | Role | Command |
@@ -31,6 +32,11 @@ anvil/
 ├── LICENSES/                 <- REUSE license texts
 ├── REUSE.toml                <- Machine-readable SPDX metadata
 ├── README.md
+├── Cargo.toml                <- dependency-free Rust crate
+├── Cargo.lock                <- pinned dependency graph (currently empty)
+├── src/                      <- lib.rs (edits, tensors, metrics, verdict) + main.rs
+├── tests/                    <- failing-first core tests
+├── docs/                     <- DESIGN.md: crucible ideas carried forward
 └── .aikit/                   <- this project's memory: record, ledger, decisions
 ```
 

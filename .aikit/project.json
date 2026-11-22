@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "anvil",
-  "test_command": "cargo test",
+  "test_command": "cargo +stable-x86_64-pc-windows-gnu test",
   "topics": [
     "aikit",
     "aikit-integrated",
