@@ -74,3 +74,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Crucible showed that a win confined to one skill family does not generalize; anvil needed to reject such claims before hand-off. The user also clarified that articles are written by article-writer, so anvil's responsibility ends at trustworthy logs and data.
 - **Decision**: Add pure `confirm_wall` and `wall_text` to `src/harness.rs`, plus `Workflow::wall` with `Effect::WriteWall`. Measurement log lines gained an optional `family` tag via pure `log_line_with_family`, applied by the shell from `--family`. `anvil delivery-check` combines `article_claims` + `verify_claims` + `confirm_wall` and is registered as an `evidence` gate in `.aikit/project.json`, backed by a tracked `examples/measurements.jsonl`.
 - **Consequences**: The delivery gate now fails when a claim's digest or ADR is missing or when fewer than two clean families confirm it. article-writer consumes anvil's JSONL/claim artifacts; anvil does not author prose. 34 tests cover half conversion, GGUF edits, harness, analyst, probe, evidence, wall and log-data behavior.
+
+### ADR-010: Wall verdicts reweight the next analyst proposal
+- **Date**: 2026-11-22
+- **Status**: Accepted
+- **Context**: A confirmation wall could reject a single-family win, but the next analyst proposal started from the same scores, so the same mistake could be proposed again.
+- **Decision**: `src/analyst.rs::feedback_text_with_wall` multiplies the log-verdict feedback by the wall verdict (Confirm x1.1, Unconfirmed x0.5) before reweighting signals. `anvil feedback --wall <f>` reads the wall file at the edge; the core remains pure. `feedback_text` keeps the log-only path.
+- **Consequences**: `tests/wall_feedback.rs` was written first (2 tests) and now pins both the demotion (0.9 x 1.1 x 0.5 = 0.495) and refusal of a malformed wall. CLI smoke with an Unconfirmed wall showed scores dropping from ~0.99 to ~0.42-0.60. The loop `measure → judge → wall → feedback → propose` is now closed.

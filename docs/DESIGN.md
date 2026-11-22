@@ -75,16 +75,18 @@ and `run` is the same pure walk with edge-provided metrics.
   the header bytes stay identical.
 - `tests/core.rs` (4) + `tests/architecture.rs` (5) + `tests/gguf.rs` (3) + `tests/harness.rs` (4)
   + `tests/analyst.rs` (3) + `tests/probe.rs` (2) + `tests/f16.rs` (2) + `tests/feedback.rs` (3)
-  + `tests/evidence.rs` (4) + `tests/wall.rs` (2) + `tests/log_data.rs` (2) = 34 tests, all written
-  before the code they pin, all passing in 0.0s.
+  + `tests/evidence.rs` (4) + `tests/wall.rs` (2) + `tests/log_data.rs` (2)
+  + `tests/wall_feedback.rs` (2) = 36 tests, all written before the code they pin, all passing in
+  0.0s.
 
 Now implemented: pure GGUF F32+F16 subset parse/edit (`src/gguf.rs`), measurement-log feedback and
 a citable claim table (`src/analyst.rs`, `src/harness.rs`), the pure claim-evidence gate
 (`verify_claims`), a pure multi-family confirmation wall (`confirm_wall`), pure frozen harness
 (`src/harness.rs`), `Effect::WriteGguf`, `Effect::RunProbe` (timeout carried as a value),
 `Effect::WriteReport`, `Effect::WriteWall`, `Effect::WriteArticle`, shell mmap, the pure analyst
-adapter (`src/analyst.rs`), pure probe-stdout metrics parsing, and the `edit` / `full` / `harness` /
-`propose` / `apply-proposal` / `wall` / `delivery-check` CLI commands. The `full` command walks
+adapter (`src/analyst.rs`) including wall-aware feedback reweighting, pure probe-stdout metrics
+parsing, and the `edit` / `full` / `harness` / `propose` / `apply-proposal` / `wall` /
+`delivery-check` CLI commands. The `full` command walks
 `Draft → Parsed → Validated → Edited → Probed → Measured → Judged → Reported → Walled` in one
 process; `plan`, `judge` and `harness regrade` remain model-free fast paths.
 
@@ -102,8 +104,8 @@ so articles can cite reproducible evidence. The shell writes that line when it p
 
 1. Beyond F16: BF16 and quantized tensors, with metadata-preserving writes behind the same
    byte-in/byte-out core API.
-2. Feed the confirmation-wall verdict back into analyst signals as a demotion for single-family
-   wins, so the next proposal is forced to seek independent families.
+2. Trend across runs: track wall verdicts over repeated experiments so a family that is repeatedly
+   unconfirmed is retired from the signal pool rather than merely demoted once.
 
 Host note: this box has no MSVC linker; use `cargo +stable-x86_64-pc-windows-gnu test` (recorded as
 the project test command).

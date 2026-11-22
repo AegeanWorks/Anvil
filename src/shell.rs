@@ -2,7 +2,7 @@
 //! stderr. It translates edge bytes into core values, runs pure transitions, and
 //! performs the effects the core returns.
 
-use crate::analyst::{feedback_text, spec_text};
+use crate::analyst::{feedback_text, feedback_text_with_wall, spec_text};
 use crate::harness::{
     article_claims, confirm_wall, control_indices, freeze, gens_from_json, log_line_with_family,
     manifest_from_json, manifest_text, metrics_from_probe_stdout, regrade_with_speed,
@@ -333,10 +333,13 @@ pub fn run(args: &[String]) -> Result<(), String> {
             Ok(())
         }
         Some("feedback") => {
-            let usage = "anvil feedback --signals <f> --log runs/measurements.jsonl [--out <f>]";
+            let usage = "anvil feedback --signals <f> --log <f> [--wall runs/wall.json] [--out <f>]";
             let signals = read_text(require(args, "--signals", usage)?)?;
             let log = read_text(require(args, "--log", usage)?)?;
-            let adjusted = feedback_text(&signals, &log)?;
+            let adjusted = match flag(args, "--wall") {
+                Some(path) => feedback_text_with_wall(&signals, &log, &read_text(path)?)?,
+                None => feedback_text(&signals, &log)?,
+            };
             if let Some(out) = flag(args, "--out") {
                 let approval = std::env::var("ANVIL_APPROVER").unwrap_or_default();
                 if approval != "human" {

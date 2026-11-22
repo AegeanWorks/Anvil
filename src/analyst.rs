@@ -136,11 +136,30 @@ pub fn feedback_factor(log_text: &str) -> f64 {
     factor
 }
 
-/// Reweight analyst signals by the measurement-log feedback factor and emit a
-/// new signals JSON document. The caller owns the file read/write.
+/// Reweight analyst signals by the measurement-log feedback factor alone.
 pub fn feedback_text(signals_text: &str, log_text: &str) -> Result<String, String> {
+    feedback_impl(signals_text, log_text, 1.0)
+}
+
+/// Reweight signals by both the log verdicts and a confirmation-wall verdict.
+/// An unconfirmed wall demotes the next proposal; a confirmed one reinforces it.
+pub fn feedback_text_with_wall(
+    signals_text: &str, log_text: &str, wall_text: &str,
+) -> Result<String, String> {
+    let wall = Json::parse(wall_text)?;
+    let verdict = wall.get("verdict").and_then(|v| v.as_str())
+        .ok_or_else(|| "Why: wall JSON has no verdict. Fix: run `anvil wall` first.".to_string())?;
+    let multiplier = match verdict {
+        "Confirm" => 1.1,
+        "Unconfirmed" => 0.5,
+        other => return Err(format!("Why: unknown wall verdict {other:?}. Fix: use Confirm or Unconfirmed.")),
+    };
+    feedback_impl(signals_text, log_text, multiplier)
+}
+
+fn feedback_impl(signals_text: &str, log_text: &str, wall_multiplier: f64) -> Result<String, String> {
     let root = Json::parse(signals_text)?;
-    let factor = feedback_factor(log_text);
+    let factor = feedback_factor(log_text) * wall_multiplier;
     let signals = root.get("signals").and_then(|v| v.as_array())
         .ok_or_else(|| "Why: signals input needs a signals array.".to_string())?;
     let max_edits = root.get("constraints").and_then(|c| c.get("max_edits"))
