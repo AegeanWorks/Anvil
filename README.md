@@ -58,6 +58,7 @@ anvil/
 ├── examples/                 <- spec and metrics JSON used by the CLI examples
 ├── exam/                     <- frozen coding/comprehension/recall exam + provenance
 ├── docs/                     <- DESIGN.md: crucible ideas carried forward
+├── probes/                   <- localhost llama.cpp adapter + startup and baseline docs
 └── .aikit/                   <- this project's memory: record, ledger, decisions
 ```
 
@@ -65,7 +66,7 @@ anvil/
 [probes/README.md](probes/README.md) has the full setup: start the local llama.cpp server, capture a 30-item arm with `probe-exam --generate --probe "python probes/llama_cpp_probe.py"`, and confirm changes with `stats compare`. Baselines for all 11 categories are recorded there. The probe is localhost-only; no API keys or network calls.
 
 ## 🧪 Tests
-Full inventory and architecture invariants: [docs/TESTS.md](docs/TESTS.md). Run `cargo +stable-x86_64-pc-windows-gnu test` (53 tests).
+Full inventory and architecture invariants: [docs/TESTS.md](docs/TESTS.md). Run `cargo +stable-x86_64-pc-windows-gnu test` (70 tests).
 
 ## 📜 License
 
