@@ -79,7 +79,7 @@ and `run` is the same pure walk with edge-provided metrics.
   + `tests/wall_feedback.rs` (2) + `tests/bf16.rs` (2) + `tests/quant.rs` (4)
   + `tests/precision.rs` (2) + `tests/trend.rs` (2) + `tests/bench.rs` (5)
   + `tests/itemgen.rs` (2) + `tests/bench_feedback.rs` (2) + `tests/real_probe.rs` (4)
-  + `tests/stats.rs` (8) = 67 tests.
+  + `tests/stats.rs` (8) + `tests/probe_adapter.rs` (3) = 70 tests.
   Full inventory: `docs/TESTS.md`.
 
 Now implemented: pure GGUF F32+F16+BF16 (dtype 32) plus Q4_0/Q5_0/Q5_1/Q8_0 subset parse/edit
@@ -112,8 +112,10 @@ so articles can cite reproducible evidence. The shell writes that line when it p
 
 ## Next milestones
 
-1. Point `probe-exam --probe` at a real local model command that honours `%ANVIL_PROMPT%` and emits
-   `{"text":...,"tok_s":...}`; the harness is now complete but the smoke probe was deterministic.
+1. Apply a real GGUF edit and confirm it with `stats compare` using a **new human-chosen seed**
+   (G-004) against `runs/baseline-<category>.json`. The harness is no longer the blocker: a
+   local llama.cpp server and the shipped `probes/llama_cpp_probe.py` drive real inference, and
+   11 per-category baselines were measured on 2026-11-23 (`probes/README.md`).
 
 Host note: this box has no MSVC linker; use `cargo +stable-x86_64-pc-windows-gnu test` (recorded as
 the project test command).

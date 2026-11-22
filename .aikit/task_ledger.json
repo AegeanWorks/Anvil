@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-statistics",
+    "task_id": "anvil-live-probe",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795383250.057811,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795384237.8895106,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795390450.057811,
+    "lease_until": 1795391437.8895106,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,22 +15,9 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795383264.7037141,
-    "completed_head": "e9eac1d7a374d7dd21b65afae0b32584c5a32dcb",
-    "completed_tree": "11d29a5fecffddbcc6441164b2622b7bf12e84df"
+    ]
   },
   "checkpoints": [
-    {
-      "task_id": "anvil-full-exam",
-      "phase": "superseded",
-      "phase_num": 2,
-      "description": "Superseded by 'anvil-exam-categories' without --complete or --reset",
-      "status": "superseded",
-      "timestamp": 1795377496.9161158,
-      "timestamp_str": "2026-11-22 22:58:16",
-      "agent": "opencode:hy4-flash-free"
-    },
     {
       "task_id": "anvil-exam-power",
       "phase": "phase 2",
@@ -410,6 +397,24 @@
         ],
         "forced": false
       }
+    },
+    {
+      "task_id": "anvil-live-probe",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "description": "Phase 4: 70/70 tests; real model baselines for 11 categories, 170-236 tok/s; probes README and ADR-021",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795384237.8895106,
+      "timestamp_str": "2026-11-23 00:50:37",
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }
