@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-real-gguf-fix",
+    "task_id": "anvil-edit-waves",
     "last_phase": "phase 4",
     "active_phase": 4,
     "status": "in_progress",
-    "updated_at": 1795385603.6080139,
+    "updated_at": 1795388673.7040958,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795392803.6080139,
+    "lease_until": 1795395873.7040958,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -18,58 +18,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "task_id": "anvil-fresh-items",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "[4/5] Fresh seeded items for all 11 categories, G-004, TESTS.md inventory; 53/53 tests",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795379472.9853,
-      "timestamp_str": "2026-11-22 23:31:12",
-      "agent": "opencode",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "task_id": "anvil-fresh-items",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "Phase 4 passed: 53/53 tests, 5/5 strict gates",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795379599.4242287,
-      "timestamp_str": "2026-11-22 23:33:19",
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "task_id": "anvil-fresh-items",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'anvil-fresh-items' completed successfully.",
-      "status": "completed",
-      "timestamp": 1795379600.1065454,
-      "timestamp_str": "2026-11-22 23:33:20",
-      "agent": "opencode:hy4-flash-free",
-      "head": "9af4cecd80b257faa6f3e969a82b40d91e97369e",
-      "delivery": {
-        "roots": [
-          "."
-        ],
-        "forced": false
-      }
-    },
     {
       "task_id": "anvil-bench-feedback",
       "phase": "phase 2",
@@ -422,6 +370,69 @@
       "status": "in_progress",
       "timestamp": 1795385603.6080139,
       "timestamp_str": "2026-11-23 01:13:23",
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "task_id": "anvil-real-gguf-fix",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'anvil-real-gguf-fix' completed successfully.",
+      "status": "completed",
+      "timestamp": 1795385936.0933876,
+      "timestamp_str": "2026-11-23 01:18:56",
+      "agent": "opencode:hy4-flash-free",
+      "head": "2e75190c5688515be491171c0d85432bd5d6f0d4",
+      "delivery": {
+        "roots": [
+          "."
+        ],
+        "forced": false
+      }
+    },
+    {
+      "task_id": "anvil-edit-waves",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/5] Search real GGUF weight edits across waves and adopt the quality-first winner with paired confirmation",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795388673.3789942,
+      "timestamp_str": "2026-11-23 02:04:33",
+      "agent": "opencode:hy4-flash-free",
+      "impact_assessment": {
+        "why": "The project was ready for work but had never actually improved the model; only the harness was proven",
+        "benefits": "A confirmed, adopted edit with +56.7pp on public-code, no regressions in 11 categories, and logged speed",
+        "risks": "contract: no code change, artifacts only; dependency: local GGUF and servers; concurrency: multiple localhost servers; state: runs/ artifacts, ADR, docs",
+        "mitigation": "two tuning seeds, fresh unseen confirmation seeds, significance gate, full 11-category regression sweep, head-to-head speed check"
+      },
+      "plan_digest": "fcf5f57b966d2fc76fb566628a4b46f898e8a286066e71c13cc16993c476dc7c",
+      "handoff": {
+        "state": "adopted rows-48 GGUF in runs/rows-48.gguf",
+        "next": "continue wave 5 or verify adopted model on a stronger exam"
+      },
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "task_id": "anvil-edit-waves",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "description": "Phase 4: four waves, three rejects, one adopted edit; 10/30->27/30 p=0.000221; ADR-023",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795388673.7040958,
+      "timestamp_str": "2026-11-23 02:04:33",
       "agent": "opencode:hy4-flash-free",
       "checklists": "passed",
       "workspaces": [
