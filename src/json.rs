@@ -113,29 +113,29 @@ impl<'a> Parser<'a> {
 
     fn string(&mut self) -> Result<String, String> {
         self.eat(b'"')?;
-        let mut out = String::new();
+        let mut out: Vec<u8> = Vec::new();
         while let Some(b) = self.peek() {
             self.pos += 1;
             match b {
-                b'"' => return Ok(out),
+                b'"' => {
+                    return String::from_utf8(out)
+                        .map_err(|_| "Why: JSON string is not valid UTF-8.".to_string());
+                }
                 b'\\' => {
                     let esc = self.peek().ok_or_else(|| "Why: dangling escape in JSON string.".to_string())?;
                     self.pos += 1;
                     match esc {
-                        b'"' => out.push('"'),
-                        b'\\' => out.push('\\'),
-                        b'/' => out.push('/'),
-                        b'b' => out.push('\u{0008}'),
-                        b'f' => out.push('\u{000C}'),
-                        b'n' => out.push('\n'),
-                        b'r' => out.push('\r'),
-                        b't' => out.push('\t'),
+                        b'"' | b'\\' | b'/' => out.push(esc),
+                        b'b' => out.push(0x08),
+                        b'f' => out.push(0x0c),
+                        b'n' => out.push(b'\n'),
+                        b'r' => out.push(b'\r'),
+                        b't' => out.push(b'\t'),
                         _ => return Err(format!("Why: unsupported JSON escape \\{}. Fix: use a simple escape.", esc as char)),
                     }
                 }
                 b if b < 0x20 => return Err("Why: control byte in JSON string. Fix: escape it.".into()),
-                b if b < 0x80 => out.push(b as char),
-                _ => return Err("Why: non-ASCII JSON byte. Fix: write UTF-8 keys as ASCII here.".into()),
+                other => out.push(other), // UTF-8 bytes are preserved and decoded at close
             }
         }
         Err("Why: unterminated JSON string. Fix: add the closing quote.".into())
