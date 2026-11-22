@@ -118,6 +118,63 @@ fn value_json(value: Value) -> String {
     }
 }
 
+/// Aggregate multiplier from a measurement log. Adopt reinforces a feature
+/// family, Tradeoff discounts it, Reject demotes it. Pure: no file I/O.
+pub fn feedback_factor(log_text: &str) -> f64 {
+    let mut factor = 1.0;
+    for line in log_text.lines().map(str::trim).filter(|l| !l.is_empty()) {
+        if let Ok(root) = Json::parse(line) {
+            let verdict = root.get("verdict").and_then(|v| v.as_str()).unwrap_or("");
+            factor *= match verdict {
+                "Adopt" => 1.1,
+                "Tradeoff" => 0.8,
+                "Reject" => 0.5,
+                _ => 1.0,
+            };
+        }
+    }
+    factor
+}
+
+/// Reweight analyst signals by the measurement-log feedback factor and emit a
+/// new signals JSON document. The caller owns the file read/write.
+pub fn feedback_text(signals_text: &str, log_text: &str) -> Result<String, String> {
+    let root = Json::parse(signals_text)?;
+    let factor = feedback_factor(log_text);
+    let signals = root.get("signals").and_then(|v| v.as_array())
+        .ok_or_else(|| "Why: signals input needs a signals array.".to_string())?;
+    let max_edits = root.get("constraints").and_then(|c| c.get("max_edits"))
+        .and_then(|v| v.as_u64()).unwrap_or(MAX_EDITS as u64);
+    let allowed = root.get("constraints").and_then(|c| c.get("allowed_layers"))
+        .and_then(|v| v.as_array()).map(|arr| {
+            arr.iter().map(|v| v.as_u64().map(|n| n.to_string())
+                .ok_or_else(|| "Why: allowed layer is not an integer.".to_string()))
+                .collect::<Result<Vec<_>, _>>()
+        }).transpose()?;
+    let allowed_json = match allowed {
+        Some(v) => format!("[{}]", v.join(",")),
+        None => "[]".to_string(),
+    };
+    let mut out = Vec::new();
+    for entry in signals {
+        let layer = entry.get("layer").and_then(|v| v.as_u64()).unwrap_or(0);
+        let matrix = entry.get("matrix").and_then(|v| v.as_str()).unwrap_or("down_proj");
+        let axis = entry.get("axis").and_then(|v| v.as_str()).unwrap_or("row");
+        let unit = entry.get("unit").and_then(|v| v.as_u64()).unwrap_or(0);
+        let direction = entry.get("direction").and_then(|v| v.as_str()).unwrap_or("zero");
+        let score = entry.get("score").and_then(|v| v.as_f64()).unwrap_or(0.0) * factor;
+        let score = score.clamp(0.0, 1.0);
+        let holdout = entry.get("holdout").and_then(|v| v.as_bool()).unwrap_or(false);
+        out.push(format!(
+            "{{\"layer\":{layer},\"matrix\":\"{matrix}\",\"axis\":\"{axis}\",\"unit\":{unit},\"score\":{score:.6},\"direction\":\"{direction}\",\"holdout\":{holdout}}}"
+        ));
+    }
+    Ok(format!(
+        "{{\"constraints\":{{\"max_edits\":{max_edits},\"allowed_layers\":{allowed_json}}},\"signals\":[{}]}}\n",
+        out.join(",")
+    ))
+}
+
 pub fn spec_text(spec: &EditSpec) -> String {
     let entries = spec.iter().map(|e| {
         let matrix = match e.matrix() {

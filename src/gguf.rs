@@ -108,30 +108,86 @@ pub fn parse(bytes: &[u8]) -> Result<Gguf, String> {
     Ok(Gguf { version, tensors })
 }
 
-/// Apply validated down_proj edits to one f32 tensor and return the whole GGUF
-/// file with only those weight bytes changed. Header and padding are preserved.
+/// IEEE-754 half to f32, as a pure bit operation.
+pub fn f16_to_f32(h: u16) -> f32 {
+    let sign = ((h as u32 & 0x8000) << 16) as u32;
+    let exp = ((h >> 10) & 0x1f) as i32;
+    let mant = (h & 0x03ff) as u32;
+    let bits = if exp == 0 {
+        if mant == 0 {
+            sign
+        } else {
+            let mut m = mant;
+            let mut e = exp;
+            while m & 0x0400 == 0 { m <<= 1; e -= 1; }
+            sign | (((e + 127) as u32) << 23) | ((m & 0x03ff) << 13)
+        }
+    } else if exp == 31 {
+        sign | 0x7f80_0000 | (mant << 13)
+    } else {
+        sign | (((exp - 15 + 127) as u32) << 23) | (mant << 13)
+    };
+    f32::from_bits(bits)
+}
+
+/// f32 to IEEE-754 half, round-to-nearest with overflow to infinity.
+pub fn f32_to_f16(value: f32) -> u16 {
+    let bits = value.to_bits();
+    let sign = ((bits >> 16) & 0x8000) as u16;
+    let exp = ((bits >> 23) & 0xff) as i32 - 127;
+    let mant = bits & 0x007f_ffff;
+    if exp == 128 {
+        return sign | 0x7e00; // NaN
+    }
+    if exp > 15 {
+        return sign | 0x7c00; // infinity
+    }
+    if exp < -14 {
+        if exp < -24 { return sign; }
+        let shift = 14 - exp;
+        let rounded = ((mant | 0x0080_0000) + (1u32 << (shift - 1))) >> shift;
+        return sign | rounded as u16;
+    }
+    let rounded = (mant + 0x1000) >> 13;
+    if rounded == 0x0800 {
+        let exp = exp + 1;
+        if exp > 15 { return sign | 0x7c00; }
+        return sign | (((exp + 15) as u16) << 10);
+    }
+    sign | (((exp + 15) as u16) << 10) | rounded as u16
+}
+
+/// Apply validated down_proj edits to one F32 (dtype 0) or F16 (dtype 1) 2-D
+/// tensor and return the whole GGUF with only those weight bytes changed.
 pub fn edit_tensor(bytes: &[u8], name: &str, spec: &EditSpec) -> Result<Vec<u8>, String> {
     let gguf = parse(bytes)?;
     let info = gguf.tensor(name).ok_or_else(|| {
         format!("Why: GGUF has no tensor {name:?}. Fix: check the tensor name.")
     })?;
-    if info.dtype != 0 {
-        return Err(format!("Why: tensor {name:?} is not F32. Fix: convert it first (only F32 edits are supported)."));
-    }
+    let width = match info.dtype {
+        0 => 4,
+        1 => 2,
+        other => return Err(format!("Why: tensor {name:?} has unsupported dtype {other}. Fix: use F32 or F16 weights.")),
+    };
     if info.dims.len() != 2 {
         return Err(format!("Why: tensor {name:?} is not 2-D. Fix: select a matrix weight."));
     }
     let rows = info.dims[0];
     let cols = info.dims[1];
     let count = rows.checked_mul(cols).ok_or_else(|| "Why: tensor size overflow.".to_string())?;
-    let end = info.offset.checked_add(count * 4).ok_or_else(|| "Why: tensor offset overflow.".to_string())?;
+    let end = info.offset.checked_add(count * width).ok_or_else(|| "Why: tensor offset overflow.".to_string())?;
     if end > bytes.len() {
         return Err(format!("Why: tensor {name:?} data runs past the file. Fix: use a complete GGUF."));
     }
     let mut weights = Vec::with_capacity(count);
     for i in 0..count {
-        let s = info.offset + i * 4;
-        weights.push(f32::from_le_bytes([bytes[s], bytes[s + 1], bytes[s + 2], bytes[s + 3]]));
+        let s = info.offset + i * width;
+        let value = if width == 4 {
+            f32::from_le_bytes([bytes[s], bytes[s + 1], bytes[s + 2], bytes[s + 3]])
+        } else {
+            f16_to_f32(u16::from_le_bytes([bytes[s], bytes[s + 1]]))
+        };
+        weights.push(value);
     }
     let mut tensor = Tensor::new(rows, cols, weights)?;
     let mut applied = 0;
@@ -144,8 +200,13 @@ pub fn edit_tensor(bytes: &[u8], name: &str, spec: &EditSpec) -> Result<Vec<u8>,
     }
     let mut out = bytes.to_vec();
     for (i, value) in tensor.data().iter().enumerate() {
-        let s = info.offset + i * 4;
-        out[s..s + 4].copy_from_slice(&value.to_le_bytes());
+        let s = info.offset + i * width;
+        let encoded = if width == 4 {
+            value.to_le_bytes().to_vec()
+        } else {
+            f32_to_f16(*value).to_le_bytes().to_vec()
+        };
+        out[s..s + width].copy_from_slice(&encoded);
     }
     Ok(out)
 }

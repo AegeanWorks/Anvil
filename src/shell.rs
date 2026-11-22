@@ -2,9 +2,9 @@
 //! stderr. It translates edge bytes into core values, runs pure transitions, and
 //! performs the effects the core returns.
 
-use crate::analyst::spec_text;
+use crate::analyst::{feedback_text, spec_text};
 use crate::harness::{
-    control_indices, freeze, gens_from_json, manifest_from_json, manifest_text,
+    article_claims, control_indices, freeze, gens_from_json, manifest_from_json, manifest_text,
     metrics_from_probe_stdout, regrade_with_speed, ItemSet, Report,
 };
 use crate::json::Json;
@@ -178,6 +178,15 @@ fn perform(effect: Effect) {
                 println!("Wrote edited GGUF: {path}");
             }
         }
+        Effect::WriteArticle { path, text } => {
+            if let Some(parent) = std::path::Path::new(&path).parent() {
+                let _ = fs::create_dir_all(parent);
+            }
+            match fs::write(&path, text) {
+                Ok(()) => println!("Wrote article claims: {path}"),
+                Err(e) => eprintln!("Why: cannot write {path:?}: {e}. Fix: check the output path."),
+            }
+        }
         Effect::WriteSpec { path, text } => {
             if let Some(parent) = std::path::Path::new(&path).parent() {
                 let _ = fs::create_dir_all(parent);
@@ -303,6 +312,29 @@ pub fn run(args: &[String]) -> Result<(), String> {
             })?;
             perform(effect);
             println!("state: {}", flow.state_name());
+            Ok(())
+        }
+        Some("feedback") => {
+            let usage = "anvil feedback --signals <f> --log runs/measurements.jsonl [--out <f>]";
+            let signals = read_text(require(args, "--signals", usage)?)?;
+            let log = read_text(require(args, "--log", usage)?)?;
+            let adjusted = feedback_text(&signals, &log)?;
+            if let Some(out) = flag(args, "--out") {
+                let approval = std::env::var("ANVIL_APPROVER").unwrap_or_default();
+                if approval != "human" {
+                    return Err("Why: writing feedback signals needs ANVIL_APPROVER=human. Fix: export it for this one run; the dry print above is always allowed.".into());
+                }
+                perform(Effect::WriteSpec { path: out.to_string(), text: adjusted.clone() });
+            }
+            println!("{adjusted}");
+            Ok(())
+        }
+        Some("article") => {
+            let usage = "anvil article --log runs/measurements.jsonl [--out runs/claims.md]";
+            let log = read_text(require(args, "--log", usage)?)?;
+            let claims = article_claims(&log)?;
+            let out = flag(args, "--out").unwrap_or("runs/claims.md");
+            perform(Effect::WriteArticle { path: out.to_string(), text: claims });
             Ok(())
         }
         Some("propose") => {

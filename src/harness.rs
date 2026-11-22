@@ -227,6 +227,31 @@ pub fn metrics_from_probe_stdout(text: &str) -> Result<Metrics, String> {
     Err("Why: probe stdout holds no metrics JSON object. Fix: print {\"passed\":N,\"total\":N,\"median_tok_s\":F}.".into())
 }
 
+/// Turn measurement-log lines into a citable claim table. Pure; the shell owns
+/// the file at both ends.
+pub fn article_claims(log_text: &str) -> Result<String, String> {
+    let mut rows = Vec::new();
+    for (index, line) in log_text.lines().map(str::trim).enumerate().filter(|(_, l)| !l.is_empty()) {
+        let root = Json::parse(line)?;
+        let digest = root.get("spec_digest").and_then(|v| v.as_str()).unwrap_or("unknown");
+        let passed = root.get("passed").and_then(|v| v.as_u64()).unwrap_or(0);
+        let total = root.get("total").and_then(|v| v.as_u64()).unwrap_or(0);
+        let qps = root.get("qualityPerSec").and_then(|v| v.as_f64()).unwrap_or(0.0);
+        let verdict = root.get("verdict").and_then(|v| v.as_str()).unwrap_or("unknown");
+        rows.push(format!(
+            "| {digest} | {passed}/{total} | {qps:.3} | {verdict} | `runs/measurements.jsonl` line {} (ADR-004) |",
+            index + 1
+        ));
+    }
+    if rows.is_empty() {
+        return Err("Why: measurement log has no claims. Fix: run a judged cycle first.".into());
+    }
+    Ok(format!(
+        "# Anvil measurement claims\n\n| Spec digest | Passed | qualityPerSec | Verdict | Evidence |\n|---|---|---|---|---|\n{}\n",
+        rows.join("\n")
+    ))
+}
+
 pub fn report_text(report: &Report) -> String {
     format!(
         "{{\n  \"manifest_hash\": {},\n  \"passed\": {},\n  \"total\": {},\n  \"median_tok_s\": {:.3},\n  \"qualityPerSec\": {:.3},\n  \"verdict\": \"{:?}\"\n}}\n",

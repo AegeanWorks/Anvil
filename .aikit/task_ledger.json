@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-probe-boundary",
+    "task_id": "anvil-f16-feedback-articles",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795365342.2057345,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795366132.5910325,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795372542.2057345,
+    "lease_until": 1795373332.5910325,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,10 +15,7 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795365379.670851,
-    "completed_head": "a3881255b2425d24e886db5f6300c0db43777003",
-    "completed_tree": "45292d1d09ab189972105c0a510ad85f446d3cc4"
+    ]
   },
   "checkpoints": [
     {
@@ -404,6 +401,52 @@
         ],
         "forced": false
       }
+    },
+    {
+      "task_id": "anvil-f16-feedback-articles",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/5] Add F16 GGUF editing, analyst feedback from measurement logs, and article claim pipeline as pure core with edge effects",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795365485.415374,
+      "timestamp_str": "2026-11-22 19:38:05",
+      "agent": "opencode:hy4-flash-free",
+      "impact_assessment": {
+        "why": "DESIGN.md still lists these milestones; the goal requires the full edit-test-evidence loop",
+        "benefits": "Both F16 and F32 weights become editable; judgments feed the next proposal; measurement logs produce citable claims",
+        "risks": "contract: half conversion and new JSON outputs are additive; dependency: std-only; concurrency: none; state: new core functions and CLI effects",
+        "mitigation": "failing-first tests for half round-trip, F16 row edit, feedback reweighting and claim table; gates before commit"
+      },
+      "plan_digest": "1f269cecc94b0c37889d1fa4958ebd8db8770474c002bad3eb30a05f761b2a97",
+      "handoff": {
+        "state": "anvil clean at cdc128e",
+        "next": "write tests/f16.rs and tests/feedback.rs first, implement core, wire shell, then cargo test and strict gate"
+      },
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "task_id": "anvil-f16-feedback-articles",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "description": "[4/5] F32+F16 GGUF edits, log feedback, article claims; 26/26 tests; CLI smoke verified; ADR-007",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795366132.5910325,
+      "timestamp_str": "2026-11-22 19:48:52",
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }

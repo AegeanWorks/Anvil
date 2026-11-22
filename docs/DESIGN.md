@@ -74,10 +74,11 @@ and `run` is the same pure walk with edge-provided metrics.
   builds a real 120-byte GGUF and verifies that a row edit changes only that row's 3 floats while
   the header bytes stay identical.
 - `tests/core.rs` (4) + `tests/architecture.rs` (5) + `tests/gguf.rs` (3) + `tests/harness.rs` (4)
-  + `tests/analyst.rs` (3) + `tests/probe.rs` (2) = 21 tests, all written before the code they pin,
-  all passing in 0.0s.
+  + `tests/analyst.rs` (3) + `tests/probe.rs` (2) + `tests/f16.rs` (2) + `tests/feedback.rs` (3)
+  = 26 tests, all written before the code they pin, all passing in 0.0s.
 
-Now implemented: pure GGUF subset parse/edit (`src/gguf.rs`), pure frozen harness (`src/harness.rs`),
+Now implemented: pure GGUF F32+F16 subset parse/edit (`src/gguf.rs`), measurement-log feedback and
+article claims (`src/analyst.rs`, `src/harness.rs`), pure frozen harness (`src/harness.rs`),
 `Effect::WriteGguf`, `Effect::RunProbe` (timeout carried as a value), `Effect::WriteReport`, shell
 mmap, the pure analyst adapter (`src/analyst.rs`), pure probe-stdout metrics parsing, and the `edit`
 / `full` / `harness` / `propose` / `apply-proposal` CLI commands. The `full` command walks
@@ -91,12 +92,12 @@ articles can cite reproducible evidence. The shell writes that line when it perf
 
 ## Next milestones
 
-1. Broader GGUF support (F16 dequantize/requantize and metadata-preserving writes) behind a new
-   core function, still byte-in/byte-out.
-2. Analyst feedback loop: feed judged measurement logs back as weighted signals for the next
-   proposal, with a regression guard so a rejected proposal's features are demoted.
-3. Article pipeline: turn `runs/measurements.jsonl` into a claim table with an ADR citation for
-   each number, gated by a test that all cited hashes still resolve.
+1. Beyond F16: BF16 and quantized tensors, with metadata-preserving writes behind the same
+   byte-in/byte-out core API.
+2. Multi-family confirmation: a frozen wall that rejects claims from a single item family, using
+   the harness's exact-coverage guard and random controls.
+3. Gate the article table: a test that every cited digest still resolves to a measurement line and
+   an ADR, so a claim cannot outlive its evidence.
 
 Host note: this box has no MSVC linker; use `cargo +stable-x86_64-pc-windows-gnu test` (recorded as
 the project test command).

@@ -19,6 +19,7 @@ pub enum Workflow {
     Measured { spec: EditSpec, digest: u64, candidate: Metrics, controls: Vec<Metrics> },
     Judged { spec: EditSpec, digest: u64, metrics: Metrics, verdict: Verdict },
     Reported { spec: EditSpec, digest: u64, verdict: Verdict },
+    Published { spec: EditSpec, digest: u64 },
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -28,6 +29,7 @@ pub enum Effect {
     RunProbe { command: String, timeout_ms: u64 },
     WriteReport { path: String, text: String, log_line: String },
     WriteSpec { path: String, text: String },
+    WriteArticle { path: String, text: String },
 }
 
 impl Workflow {
@@ -61,7 +63,7 @@ impl Workflow {
             | Self::Validated { spec } | Self::Applied { spec, .. }
             | Self::Edited { spec, .. } | Self::Probed { spec, .. }
             | Self::Measured { spec, .. } | Self::Judged { spec, .. }
-            | Self::Reported { spec, .. } => Some(spec),
+            | Self::Reported { spec, .. } | Self::Published { spec, .. } => Some(spec),
             Self::Draft { .. } => None,
         }
     }
@@ -79,6 +81,7 @@ impl Workflow {
             Self::Measured { .. } => "Measured",
             Self::Judged { .. } => "Judged",
             Self::Reported { .. } => "Reported",
+            Self::Published { .. } => "Published",
         }
     }
 
@@ -129,6 +132,21 @@ impl Workflow {
                 Ok((Self::Edited { spec, digest, gguf_digest }, effect))
             }
             other => Err(format!("Why: cannot edit from {}. Fix: validate first.", other.state_name())),
+        }
+    }
+
+    /// Publish a claim table built from measurement logs. The core only checks
+    /// the transition; the shell owns the article file.
+    pub fn articles(self, markdown: String) -> Result<(Self, Effect), String> {
+        match self {
+            Self::Reported { spec, digest, .. } => {
+                let effect = Effect::WriteArticle {
+                    path: "runs/claims.md".to_string(),
+                    text: markdown,
+                };
+                Ok((Self::Published { spec, digest }, effect))
+            }
+            other => Err(format!("Why: cannot publish from {}. Fix: report first.", other.state_name())),
         }
     }
 
