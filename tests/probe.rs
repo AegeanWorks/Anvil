@@ -18,7 +18,7 @@ fn gguf() -> Vec<u8> {
     v.extend_from_slice(&0u32.to_le_bytes());
     let header = v.len() + 8;
     let off = ((header + 31) / 32) * 32;
-    v.extend_from_slice(&(off as u64).to_le_bytes());
+    v.extend_from_slice(&0u64.to_le_bytes()); // relative to data section
     v.resize(off, 0);
     for x in [1.0f32, 2.0, 3.0, 4.0, 5.0, 6.0] { v.extend_from_slice(&x.to_le_bytes()); }
     v

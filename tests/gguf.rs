@@ -22,7 +22,7 @@ fn gguf_f32() -> Vec<u8> {
     v.extend_from_slice(&0u32.to_le_bytes()); // F32
     let header_with_offset = v.len() + 8;
     let data_off = ((header_with_offset + 31) / 32) * 32;
-    v.extend_from_slice(&(data_off as u64).to_le_bytes());
+    v.extend_from_slice(&0u64.to_le_bytes()); // real GGUF offsets are relative to the data section
     while v.len() < data_off { v.push(0); }
     for x in [1.0f32, 2.0, 3.0, 4.0, 5.0, 6.0] {
         v.extend_from_slice(&x.to_le_bytes());
@@ -50,14 +50,16 @@ fn row_edit_changes_only_the_selected_weight_row() {
     let spec = anvil::spec_from_json(&root).expect("spec");
     let edited = edit_tensor(&bytes, "w", &spec).expect("edit");
     assert_eq!(edited.len(), bytes.len());
-    let t = parse(&edited).unwrap().tensor("w").unwrap().clone();
+    let gguf = parse(&edited).unwrap();
+    let t = gguf.tensor("w").unwrap();
+    let start = gguf.data_offset + t.offset;
     let mut floats = Vec::new();
-    for chunk in edited[t.offset..t.offset + 24].chunks_exact(4) {
+    for chunk in edited[start..start + 24].chunks_exact(4) {
         floats.push(f32::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3]]));
     }
     assert_eq!(floats, vec![1.0, 2.0, 3.0, 0.0, 0.0, 0.0]);
     // Header bytes are untouched.
-    assert_eq!(&edited[..t.offset], &bytes[..t.offset]);
+    assert_eq!(&edited[..start], &bytes[..start]);
 }
 
 #[test]

@@ -1,5 +1,11 @@
 //! Pure GGML quantized-block codec. Byte-in/byte-out: no file, clock or model IO.
-//! Supports Q4_0 (2), Q5_0 (4), Q5_1 (5) and Q8_0 (6).
+//! Type numbers are the real GGUF/GGML enum, so blocks read from a standard
+//! model file can be edited and written back unchanged.
+//!
+//! Q4_0 (2)  = f16 d + 16 nibbles              -> 18 bytes
+//! Q5_0 (6)  = f16 d + 16 low nibbles + 4 high -> 22 bytes
+//! Q5_1 (7)  = f16 d + f16 m + nibbles + high  -> 24 bytes
+//! Q8_0 (8)  = f16 d + 32 int8 weights         -> 34 bytes
 
 use crate::gguf::{f16_to_f32, f32_to_f16};
 
@@ -7,9 +13,10 @@ pub const BLOCK: usize = 32;
 
 pub fn block_bytes(dtype: u32) -> Option<usize> {
     match dtype {
-        2 => Some(18),  // Q4_0: 16 nibble bytes + f16 scale
-        4 | 5 => Some(24), // Q5_0/Q5_1: f16 scale + f16 min + 16 nibble bytes + 4 high-bit bytes
-        6 => Some(34),  // Q8_0: f16 scale + 32 int8 weights
+        2 => Some(18),  // Q4_0
+        6 => Some(22),  // Q5_0: scale only
+        7 => Some(24),  // Q5_1: scale + minimum
+        8 => Some(34),  // Q8_0
         _ => None,
     }
 }
@@ -31,21 +38,24 @@ pub fn dequantize_block(dtype: u32, bytes: &[u8]) -> Result<Vec<f32>, String> {
             for j in 0..16 { out.push(((bytes[2 + j] & 0x0f) as i32 - 8) as f32 * d); }
             for j in 0..16 { out.push(((bytes[2 + j] >> 4) as i32 - 8) as f32 * d); }
         }
-        4 | 5 => {
+        6 | 7 => {
             let d = half(bytes, 0);
-            let m = half(bytes, 2);
-            let qh = [bytes[20], bytes[21], bytes[22], bytes[23]];
+            let m = if dtype == 7 { half(bytes, 2) } else { 0.0 };
+            let center = if dtype == 6 { 16.0 } else { 0.0 };
+            let qs_at = if dtype == 7 { 4 } else { 2 };
+            let qh_at = qs_at + 16;
             for j in 0..16 {
-                let q = (bytes[4 + j] & 0x0f) as u32 | ((((qh[j / 8] >> (j % 8)) & 1) as u32) << 4);
-                out.push(q as f32 * d + m);
+                let q = (bytes[qs_at + j] & 0x0f) as u32
+                    | ((((bytes[qh_at + j / 8] >> (j % 8)) & 1) as u32) << 4);
+                out.push((q as f32 - center) * d + m);
             }
             for j in 0..16 {
-                let q = ((bytes[4 + j] >> 4) & 0x0f) as u32
-                    | ((((qh[(j + 16) / 8] >> ((j + 16) % 8)) & 1) as u32) << 4);
-                out.push(q as f32 * d + m);
+                let q = ((bytes[qs_at + j] >> 4) & 0x0f) as u32
+                    | ((((bytes[qh_at + (j + 16) / 8] >> ((j + 16) % 8)) & 1) as u32) << 4);
+                out.push((q as f32 - center) * d + m);
             }
         }
-        6 => {
+        8 => {
             let d = half(bytes, 0);
             for i in 0..BLOCK {
                 out.push((bytes[2 + i] as i8) as f32 * d);
@@ -79,18 +89,20 @@ pub fn quantize_block(dtype: u32, values: &[f32]) -> Result<Vec<u8>, String> {
             }
             out.extend_from_slice(&qs);
         }
-        4 | 5 => {
+        6 | 7 => {
             let min = values.iter().copied().fold(f32::INFINITY, f32::min);
             let max = values.iter().copied().fold(f32::NEG_INFINITY, f32::max);
-            let d = if min == max { 0.0 } else { (max - min) / 31.0 };
-            let m = if min == max { min } else { min };
+            let m = if dtype == 7 { min } else { 0.0 };
+            let top = if dtype == 7 { (max - m) / 31.0 } else { max.abs() / 15.0 };
+            let d = if top.is_finite() && top > 0.0 { top } else { 0.0 };
+            let center = if dtype == 6 { 16.0 } else { 0.0 };
             out.extend_from_slice(&f32_to_f16(d).to_le_bytes());
-            out.extend_from_slice(&f32_to_f16(m).to_le_bytes());
+            if dtype == 7 { out.extend_from_slice(&f32_to_f16(m).to_le_bytes()); }
             let mut qs = [0u8; 16];
             let mut qh = [0u8; 4];
             for j in 0..16 {
-                let lo = clamp_u32(if d == 0.0 { 0.0 } else { (values[j] - m) / d }, 31);
-                let hi = clamp_u32(if d == 0.0 { 0.0 } else { (values[j + 16] - m) / d }, 31);
+                let lo = clamp_u32(if d == 0.0 { center } else { (values[j] - m) / d + center }, 31);
+                let hi = clamp_u32(if d == 0.0 { center } else { (values[j + 16] - m) / d + center }, 31);
                 qs[j] = (lo as u8 & 0x0f) | ((hi as u8 & 0x0f) << 4);
                 qh[j / 8] |= ((lo >> 4) as u8) << (j % 8);
                 qh[(j + 16) / 8] |= ((hi >> 4) as u8) << ((j + 16) % 8);
@@ -98,7 +110,7 @@ pub fn quantize_block(dtype: u32, values: &[f32]) -> Result<Vec<u8>, String> {
             out.extend_from_slice(&qs);
             out.extend_from_slice(&qh);
         }
-        6 => {
+        8 => {
             let max_abs = values.iter().map(|v| v.abs()).fold(0.0f32, f32::max);
             let d = if max_abs == 0.0 { 0.0 } else { max_abs / 127.0 };
             out.extend_from_slice(&f32_to_f16(d).to_le_bytes());

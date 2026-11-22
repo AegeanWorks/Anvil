@@ -15,6 +15,9 @@ pub struct TensorInfo {
 #[derive(Clone, Debug)]
 pub struct Gguf {
     pub version: u32,
+    /// Absolute byte position where tensor data begins. In a real GGUF every
+    /// TensorInfo.offset is relative to this base, not to the file start.
+    pub data_offset: usize,
     pub tensors: Vec<TensorInfo>,
 }
 
@@ -106,7 +109,10 @@ pub fn parse(bytes: &[u8]) -> Result<Gguf, String> {
         let offset = c.u64()? as usize;
         tensors.push(TensorInfo { name, dims, dtype, offset });
     }
-    Ok(Gguf { version, tensors })
+    // GGUF tensor offsets are relative to the data section, which begins at
+    // the header end rounded up to the file alignment (32 by default).
+    let data_offset = (c.pos + 31) & !31;
+    Ok(Gguf { version, data_offset, tensors })
 }
 
 /// IEEE-754 half to f32, as a pure bit operation.
@@ -178,7 +184,7 @@ pub struct PrecisionReport {
 }
 
 fn edit_quantized_report(
-    bytes: &[u8], info: &TensorInfo, spec: &EditSpec,
+    bytes: &[u8], info: &TensorInfo, spec: &EditSpec, data_offset: usize,
 ) -> Result<(Vec<u8>, PrecisionReport), String> {
     let size = block_bytes(info.dtype).ok_or_else(|| "Why: unsupported quantized dtype.".to_string())?;
     if info.dims.len() != 2 {
@@ -191,14 +197,15 @@ fn edit_quantized_report(
         return Err(format!("Why: {total} values are not a multiple of the {BLOCK}-value quant block."));
     }
     let blocks = total / BLOCK;
-    let end = info.offset.checked_add(blocks * size).ok_or_else(|| "Why: quant offset overflow.".to_string())?;
+    let start = data_offset.checked_add(info.offset).ok_or_else(|| "Why: tensor offset overflow.".to_string())?;
+    let end = start.checked_add(blocks * size).ok_or_else(|| "Why: quant offset overflow.".to_string())?;
     if end > bytes.len() {
         return Err("Why: quantized tensor data runs past the file. Fix: use a complete GGUF.".into());
     }
     let mut weights = Vec::with_capacity(total);
     for i in 0..blocks {
-        let start = info.offset + i * size;
-        weights.extend(dequantize_block(info.dtype, &bytes[start..start + size])?);
+        let at = start + i * size;
+        weights.extend(dequantize_block(info.dtype, &bytes[at..at + size])?);
     }
     let mut tensor = Tensor::new(rows, cols, weights)?;
     let mut applied = 0;
@@ -212,13 +219,13 @@ fn edit_quantized_report(
     let mut out = bytes.to_vec();
     let mut max_abs_error = 0.0f32;
     for i in 0..blocks {
-        let start = info.offset + i * size;
+        let at = start + i * size;
         let chunk = &tensor.data()[i * BLOCK..(i + 1) * BLOCK];
         let block = quantize_block(info.dtype, chunk)?;
         for (before, after) in chunk.iter().zip(dequantize_block(info.dtype, &block)?.iter()) {
             max_abs_error = max_abs_error.max((before - after).abs());
         }
-        out[start..start + size].copy_from_slice(&block);
+        out[at..at + size].copy_from_slice(&block);
     }
     Ok((out, PrecisionReport { dtype: info.dtype, max_abs_error }))
 }
@@ -237,8 +244,8 @@ pub fn edit_tensor_report(
     let info = gguf.tensor(name).ok_or_else(|| {
         format!("Why: GGUF has no tensor {name:?}. Fix: check the tensor name.")
     })?;
-    if matches!(info.dtype, 2 | 4 | 5 | 6) {
-        return edit_quantized_report(bytes, info, spec);
+    if matches!(info.dtype, 2 | 6 | 7 | 8) {
+        return edit_quantized_report(bytes, info, spec, gguf.data_offset);
     }
     let width = match info.dtype {
         0 => 4,
@@ -251,13 +258,14 @@ pub fn edit_tensor_report(
     let rows = info.dims[0];
     let cols = info.dims[1];
     let count = rows.checked_mul(cols).ok_or_else(|| "Why: tensor size overflow.".to_string())?;
-    let end = info.offset.checked_add(count * width).ok_or_else(|| "Why: tensor offset overflow.".to_string())?;
+    let start = gguf.data_offset.checked_add(info.offset).ok_or_else(|| "Why: tensor offset overflow.".to_string())?;
+    let end = start.checked_add(count * width).ok_or_else(|| "Why: tensor offset overflow.".to_string())?;
     if end > bytes.len() {
         return Err(format!("Why: tensor {name:?} data runs past the file. Fix: use a complete GGUF."));
     }
     let mut weights = Vec::with_capacity(count);
     for i in 0..count {
-        let s = info.offset + i * width;
+        let s = start + i * width;
         let value = if width == 4 {
             f32::from_le_bytes([bytes[s], bytes[s + 1], bytes[s + 2], bytes[s + 3]])
         } else {
@@ -277,7 +285,7 @@ pub fn edit_tensor_report(
     }
     let mut out = bytes.to_vec();
     for (i, value) in tensor.data().iter().enumerate() {
-        let s = info.offset + i * width;
+        let s = start + i * width;
         let encoded = if width == 4 {
             value.to_le_bytes().to_vec()
         } else {

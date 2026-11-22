@@ -32,7 +32,7 @@ fn fixture(dtype: u32) -> Vec<u8> {
     v.extend_from_slice(&32u64.to_le_bytes());
     v.extend_from_slice(&dtype.to_le_bytes());
     let off = ((v.len() + 8 + 31) / 32) * 32;
-    v.extend_from_slice(&(off as u64).to_le_bytes());
+    v.extend_from_slice(&0u64.to_le_bytes()); // relative to data section
     v.resize(off, 0);
     v.extend_from_slice(&b0);
     v.extend_from_slice(&b1);
@@ -41,11 +41,11 @@ fn fixture(dtype: u32) -> Vec<u8> {
 
 #[test]
 fn quantized_edit_reports_requantization_error() {
-    let (edited, report) = edit_tensor_report(&fixture(6), "w", &spec()).expect("Q8 report");
-    assert_eq!(report.dtype, 6);
+    let (edited, report) = edit_tensor_report(&fixture(8), "w", &spec()).expect("Q8 report");
+    assert_eq!(report.dtype, 8);
     assert!(report.max_abs_error >= 0.0);
     assert!(report.max_abs_error < 0.25, "Q8 error should be small: {}", report.max_abs_error);
-    assert_eq!(edited.len(), fixture(6).len());
+    assert_eq!(edited.len(), fixture(8).len());
 }
 
 #[test]

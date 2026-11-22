@@ -2,10 +2,23 @@ use anvil::gguf::edit_tensor;
 use anvil::quant::{block_bytes, dequantize_block, quantize_block};
 
 const SPEC: &str = r#"{"edits":[{"layer":0,"matrix":"down_proj","axis":"row","indices":[1],"value":"zero"}]}"#;
+// Real GGUF/GGML type numbers, as written in the model file header.
 const Q4_0: u32 = 2;
-const Q5_0: u32 = 4;
-const Q5_1: u32 = 5;
-const Q8_0: u32 = 6;
+const Q5_0: u32 = 6;
+const Q5_1: u32 = 7;
+const Q8_0: u32 = 8;
+
+#[test]
+fn real_gguf_dtype_numbers_are_supported() {
+    assert_eq!(block_bytes(Q4_0), Some(18));
+    assert_eq!(block_bytes(Q5_0), Some(22), "Q5_0 has no minimum: d + qs16 + qh4");
+    assert_eq!(block_bytes(Q5_1), Some(24), "Q5_1 adds a minimum: d + m + qs16 + qh4");
+    assert_eq!(block_bytes(Q8_0), Some(34));
+    // These numbers are other GGML types, not the quantizers anvil implements.
+    assert!(block_bytes(4).is_none(), "4 is GGUF Q4_2, not Q5_0");
+    assert!(block_bytes(5).is_none(), "5 is GGUF Q4_3, not Q5_1");
+    assert!(block_bytes(6).is_some() && block_bytes(8).is_some());
+}
 
 #[test]
 fn hand_built_q8_block_dequantizes_exactly() {
@@ -59,7 +72,7 @@ fn gguf_quantized(dtype: u32) -> Vec<u8> {
     v.extend_from_slice(&32u64.to_le_bytes());
     v.extend_from_slice(&dtype.to_le_bytes());
     let off = ((v.len() + 8 + 31) / 32) * 32;
-    v.extend_from_slice(&(off as u64).to_le_bytes());
+    v.extend_from_slice(&0u64.to_le_bytes()); // relative to data section
     v.resize(off, 0);
     for block in blocks { v.extend_from_slice(&block); }
     v
