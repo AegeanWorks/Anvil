@@ -112,11 +112,9 @@ so articles can cite reproducible evidence. The shell writes that line when it p
 
 ## Next milestones
 
-1. Search a wider edit surface (more layers and tensor types) for a quality gain that also
-   improves speed, then confirm with two fresh seeds and an 11-category regression sweep. The
-   current adopted edit (`runs/rows-48.gguf`) improves public-code by +56.7pp with no regressions;
-   its per-item speed is ~13% lower, so a better quality-per-second candidate is still worth
-   finding (ADR-023, `probes/README.md`).
+1. Verify the adopted edit (`runs/range-48.gguf`, +66.7pp on public-code with improved throughput)
+   on the frozen 282-item exam, and look for quality gains in the categories still at zero
+   (reasoning, recall, context, bugfix) without disturbing the ones at ceiling (ADR-024).
 
 Host note: this box has no MSVC linker; use `cargo +stable-x86_64-pc-windows-gnu test` (recorded as
 the project test command).

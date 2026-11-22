@@ -65,8 +65,9 @@ model, not evidence for any edit. Reports live in `runs/baseline-<category>.json
 
 ## Adopted edit (waves 2-4, 2026-11-23)
 
-`runs/rows-48.gguf` zeroes rows 0-47 of `blk.0.ffn_down.weight` in three 16-row edits. Confirmed on
-two fresh seeds: public-code `10/30 -> 27/30` (+56.7pp, McNemar p=0.000221), no quality change in
-the other 10 categories. `bench compare` logged qualityPerSec `73.1 -> 188.5`, verdict **Adopt**
-(the per-item slowdown is accepted because quality improved). Wave 3, which also zeroed `ffn_up`,
-was rejected for a coding floor break; ADR-023 records every wave.
+Current adopted model: `runs/range-48.gguf` — zeroes rows 48-95 of `blk.0.ffn_down.weight` in three
+16-row edits. Confirmed on two fresh seeds: public-code `10/30 -> 30/30` (+66.7pp, McNemar
+p=0.000002), no quality change in the other 10 categories, and throughput improved
+(tok/s `209.8 -> 213.7`). `bench compare` logged qualityPerSec `69.9 -> 213.7`, verdict **Adopt**.
+Earlier waves are recorded in ADR-023/024: wave 3 (also zeroing `ffn_up`) was rejected for a
+coding floor break, and the earlier rows 0-47 edit was superseded because it was slower.
