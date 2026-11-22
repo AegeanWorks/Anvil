@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "anvil-evidence-gate",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795366867.077589,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795374067.077589,
@@ -15,38 +15,12 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ]
+    ],
+    "completed_at": 1795366923.221534,
+    "completed_head": "e0fd63429d9a6770370daa69130ef32a632e0e11",
+    "completed_tree": "ad4c64192e1e5f60ccd01d988371f864b061b2e7"
   },
   "checkpoints": [
-    {
-      "task_id": "anvil-architecture",
-      "phase": "phase 2",
-      "phase_num": 2,
-      "description": "[1/5] Audit anvil against functional core / imperative shell / I/O-at-edges / explicit state machines; add pure JSON spec parser and workflow state machine, then wire a fast programmer CLI",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795360207.3457959,
-      "timestamp_str": "2026-11-22 18:10:07",
-      "agent": "opencode:hy4-flash-free",
-      "impact_assessment": {
-        "why": "The objective requires these three patterns as architectural constraints and a unique, programmer-focused, fast tool; the current scaffold has pure functions but no explicit state machine or structured spec input",
-        "benefits": "Deterministic fast CLI with typed errors, testable core with zero I/O, explicit workflow states, and documented AIKit gaps",
-        "risks": "contract: new spec JSON schema and state names are additive; dependency: std-only Rust, no crates; concurrency: none; state: only projects/anvil sources plus reports/ files",
-        "mitigation": "failing-first tests for parser and transitions, keep core free of fs/env/time, all I/O in shell, run aikit check --strict before commit"
-      },
-      "plan_digest": "eba809f3d20e778affe3a6d0d020d83640bf3c18f12d28eb78b2e34cc90880c4",
-      "handoff": {
-        "state": "anvil clean at b913ef4",
-        "next": "write architecture audit report, update DESIGN.md, add failing tests for JSON parser and state machine, implement core then shell",
-        "evidence": "reports/AIKIT-REFORGE-GAPS-2026-11-22.md"
-      },
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "task_id": "anvil-architecture",
       "phase": "phase 4",
@@ -446,6 +420,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "task_id": "anvil-evidence-gate",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'anvil-evidence-gate' completed successfully.",
+      "status": "completed",
+      "timestamp": 1795366923.2962396,
+      "timestamp_str": "2026-11-22 20:02:03",
+      "agent": "opencode:hy4-flash-free",
+      "head": "e0fd63429d9a6770370daa69130ef32a632e0e11",
+      "delivery": {
+        "roots": [
+          "."
+        ],
+        "forced": false
+      }
     }
   ]
 }
