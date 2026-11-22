@@ -5,6 +5,7 @@
 pub mod analyst;
 pub mod bench;
 pub mod gguf;
+pub mod itemgen;
 pub mod quant;
 pub mod harness;
 pub mod json;

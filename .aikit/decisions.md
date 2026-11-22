@@ -116,3 +116,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: AIKit's speedlab CLI was retired and no live TestSpeedLab suite exists. The user clarified that ModelDuck's coding / comprehension / recall item suites are quality exams, not a timing harness, and set the priority: quality first, then speed, with speed changes logged.
 - **Decision**: Add pure `src/bench.rs` (frozen exam, arms, median, comparison) and an edge-only `anvil bench run|compare`. `run` times a probe over a pinned exam (`exam/frozen-v1.json`, derived from ModelDuck suite items) with a shell-owned timeout and repeats; `compare` applies the quality-first rule (quality regression rejects, quality gain adopts even if slower, speed decides only at equal quality) and appends before/after `median_ms`, `tok/s` and `speed_ratio` to the measurement log. Guideline G-003 records the priority.
 - **Consequences**: `tests/bench.rs` was written first (3 tests) and now pins the three families, outlier-robust median and the quality-first verdict. CLI smoke compared two timed arms and logged `speed_ratio 0.740` with a `Tradeoff` verdict. 49 tests pass.
+
+### ADR-016: Fresh seeded items for confirmation, with an explicit test inventory
+- **Date**: 2026-11-22
+- **Status**: Accepted
+- **Context**: The user pointed out that a fixed exam — even with a holdout split — cannot prove general improvement because results can be overfit to those items.
+- **Decision**: Add pure `src/itemgen.rs`, which generates 30 deterministic items per category from a human-chosen seed unknown to the analyst (G-004). `anvil bench run --generate --category <c> --seed <n>` uses them for confirmation. The fixed 282-item exam remains the tuning pool only. `docs/TESTS.md` records the full 53-test inventory and the architecture invariants.
+- **Consequences**: Generated items are seed-reproducible for audit but unseen during tuning; categories cover reasoning, recall, context, comprehension and the six code/bug families. A fixed hash can no longer be quoted as unbiased evidence. 53 tests pass.

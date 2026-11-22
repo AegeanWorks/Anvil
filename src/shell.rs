@@ -4,6 +4,7 @@
 
 use crate::analyst::{feedback_text, feedback_text_with_wall, retirement_text, spec_text};
 use crate::bench::{arm_text, compare_arms, delta_text, Arm, FrozenExam};
+use crate::itemgen::generate;
 use crate::harness::{
     article_claims, confirm_wall, control_indices, freeze, gens_from_json, log_line_with_family,
     manifest_from_json, manifest_text, metrics_from_probe_stdout, regrade_with_speed,
@@ -342,8 +343,20 @@ pub fn run(args: &[String]) -> Result<(), String> {
             let usage = "anvil bench run --exam exam/frozen-v1.json --probe '<cmd>' --tag before | compare --before <f> --after <f>";
             match args.get(1).map(String::as_str) {
                 Some("run") => {
-                    let exam_path = require(args, "--exam", usage)?;
-                    let exam = FrozenExam::from_json(&read_text(exam_path)?)?;
+                    let exam = if flag(args, "--generate").is_some() {
+                        let category = require(args, "--category", usage)?;
+                        let seed = require(args, "--seed", usage)?.parse::<u64>()
+                            .map_err(|_| "Why: --seed must be a non-negative integer.".to_string())?;
+                        let count = flag(args, "--count").and_then(|v| v.parse::<usize>().ok()).unwrap_or(30);
+                        let items = generate(category, seed, count);
+                        if items.is_empty() {
+                            return Err(format!("Why: no generator for category {category:?}. Fix: use a listed category."));
+                        }
+                        FrozenExam { name: format!("fresh-{category}-{seed}"), items }
+                    } else {
+                        let exam_path = require(args, "--exam", usage)?;
+                        FrozenExam::from_json(&read_text(exam_path)?)?
+                    };
                     let probe = require(args, "--probe", usage)?.to_string();
                     let tag = require(args, "--tag", usage)?.to_string();
                     let repeats = flag(args, "--repeats").and_then(|v| v.parse::<usize>().ok()).unwrap_or(3);

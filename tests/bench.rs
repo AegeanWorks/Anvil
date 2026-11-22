@@ -10,6 +10,32 @@ const EXAM: &str = r#"{
 }"#;
 
 #[test]
+fn full_modelduck_exam_is_pinned() {
+    let text = include_str!("../exam/frozen-full-v1.json");
+    let exam = FrozenExam::from_json(text).expect("full exam");
+    assert_eq!(exam.items.len(), 282);
+    assert_eq!(exam.families(), vec!["coding", "comprehension", "reasoning", "recall"]);
+    for category in ["context", "code-long", "bugfix-long", "bugfix-repo", "public-code", "reasoning"] {
+        assert!(exam.items.iter().any(|i| i.category == category), "missing category {category}");
+    }
+    assert_eq!(exam.hash(), 0x6304c69e67aa2727, "full exam identity changed; re-pin deliberately");
+    assert!(FrozenExam::from_json(
+        r#"{"items":[{"id":"u","family":"coding","prompt":"café","checks":[]}]}"#
+    ).is_ok(), "UTF-8 prompts must parse");
+}
+
+#[test]
+fn fresh_categories_have_enough_items_for_statistics() {
+    // A fixed exam can be overfit; the statistical floor applies to freshly
+    // generated confirmation items selected by a human-chosen seed (G-004).
+    for category in ["reasoning", "recall", "context", "comprehension", "coding",
+        "code-long", "bugfix", "bugfix-long", "bugfix-repo", "public-code", "code-repo"] {
+        let items = anvil::itemgen::generate(category, 7, 30);
+        assert_eq!(items.len(), 30, "category {category} has too few fresh items");
+    }
+}
+
+#[test]
 fn frozen_exam_has_the_three_families_and_a_stable_hash() {
     let exam = FrozenExam::from_json(EXAM).unwrap();
     assert_eq!(exam.items.len(), 3);

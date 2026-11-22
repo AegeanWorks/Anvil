@@ -26,7 +26,7 @@ Fast AI-guided manual weight editing in Rust: propose exact tensor edits, apply 
 - **Weight formats**: `edit` accepts F32 (0), F16 (1), BF16 (32) and quantized Q4_0 (2), Q5_0 (4), Q5_1 (5), Q8_0 (6) 2-D tensors; the core is byte-in/byte-out and preserves the header.
 - **Evidence loop**: `feedback --signals <f> --log runs/measurements.jsonl [--wall runs/wall.json]` reweights signals from verdicts (and the wall: Unconfirmed ×0.5, Confirm ×1.1); `retire --log runs/measurements.jsonl --threshold 3` lists families with repeated rejects and no adopts; `article --log runs/measurements.jsonl --out runs/claims.md` produces a citable claim table; `article --log ... --claims runs/claims.md --adr .aikit/decisions.md` rejects any digest or ADR that does not resolve.
 - **Precision**: quantized edits print `precision loss: dtype N max_abs_error F` and the judged measurement log carries `precision_max_abs_error` for article-writer to cite.
-- **Before/after benchmark (G-003)**: `bench run --exam exam/frozen-v1.json --probe '<cmd>' --tag before|after --repeats 3` then `bench compare --before ... --after ...`. Quality decides first; speed is logged (before/after `median_ms`, `tok/s`, `speed_ratio`) and only decides when quality is equal. ModelDuck's coding/comprehension/recall suites are the frozen exam.
+- **Before/after benchmark (G-003)**: `bench run --exam exam/frozen-v1.json --probe '<cmd>' --tag before|after --repeats 3` then `bench compare --before ... --after ...`. Quality decides first; speed is logged (before/after `median_ms`, `tok/s`, `speed_ratio`) and only decides when quality is equal. `exam/frozen-full-v1.json` is the 282-item frozen exam (coding, comprehension, recall, reasoning; hash `6304c69e67aa2727`) derived from ModelDuck's suites.
 - **Confirmation + delivery**: `wall --log runs/measurements.jsonl --min-families 2` requires clean independent families; `delivery-check --log <f> --adr <f> --min-families 2` runs the evidence gate and wall. It is registered as an `aikit check` gate.
 - **Article-writer boundary**: anvil only produces logs/data (`runs/measurements.jsonl`, `runs/claims.md`, wall verdict). The article itself is written by the article-writer project.
 
@@ -58,6 +58,9 @@ anvil/
 ├── docs/                     <- DESIGN.md: crucible ideas carried forward
 └── .aikit/                   <- this project's memory: record, ledger, decisions
 ```
+
+## 🧪 Tests
+Full inventory and architecture invariants: [docs/TESTS.md](docs/TESTS.md). Run `cargo +stable-x86_64-pc-windows-gnu test` (53 tests).
 
 ## 📜 License
 

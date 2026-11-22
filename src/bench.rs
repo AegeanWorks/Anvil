@@ -7,6 +7,7 @@ use crate::json::Json;
 pub struct ExamItem {
     pub id: String,
     pub family: String,
+    pub category: String,
     pub prompt: String,
     pub checks: Vec<Json>,
 }
@@ -29,12 +30,13 @@ impl FrozenExam {
                 .ok_or_else(|| format!("Why: exam item {i} has no id."))?.to_string();
             let family = entry.get("family").and_then(|v| v.as_str())
                 .ok_or_else(|| format!("Why: exam item {id} has no family."))?.to_string();
-            if !matches!(family.as_str(), "coding" | "comprehension" | "recall") {
-                return Err(format!("Why: item {id} has unknown family {family:?}. Fix: use coding, comprehension or recall."));
+            if !matches!(family.as_str(), "coding" | "comprehension" | "recall" | "reasoning") {
+                return Err(format!("Why: item {id} has unknown family {family:?}. Fix: use coding, comprehension, recall or reasoning."));
             }
+            let category = entry.get("category").and_then(|v| v.as_str()).unwrap_or(&family).to_string();
             let prompt = entry.get("prompt").and_then(|v| v.as_str()).unwrap_or("").to_string();
             let checks = entry.get("checks").and_then(|v| v.as_array()).unwrap_or(&[]).to_vec();
-            items.push(ExamItem { id, family, prompt, checks });
+            items.push(ExamItem { id, family, category, prompt, checks });
         }
         Ok(Self { name, items })
     }
@@ -53,7 +55,7 @@ impl FrozenExam {
     pub fn hash(&self) -> u64 {
         let mut canonical = self.name.clone();
         for i in &self.items {
-            canonical.push_str(&format!("\u{1f}{}\u{1e}{}\u{1e}{}\u{1e}{:?}", i.id, i.family, i.prompt, i.checks));
+            canonical.push_str(&format!("\u{1f}{}\u{1e}{}\u{1e}{}\u{1e}{}\u{1e}{:?}", i.id, i.family, i.category, i.prompt, i.checks));
         }
         let mut h = 0xcbf29ce484222325u64;
         for b in canonical.as_bytes() {
