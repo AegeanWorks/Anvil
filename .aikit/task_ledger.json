@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-edit-waves",
+    "task_id": "anvil-edit-wave6",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795388673.7040958,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795390218.7735314,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795395873.7040958,
+    "lease_until": 1795397418.7735314,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,47 +15,9 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795388737.4832191,
-    "completed_head": "91c8db2b04fd4a41f5f3bd91878c63d1963ff50a",
-    "completed_tree": "98ea4b6c8ef0e9ca73f64ee2a1d54acfbaac1e16"
+    ]
   },
   "checkpoints": [
-    {
-      "task_id": "anvil-bench-feedback",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "Phase 4: 55/55 tests, bench->feedback CLI verified, ADR-017",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795380550.138576,
-      "timestamp_str": "2026-11-22 23:49:10",
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "task_id": "anvil-bench-feedback",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'anvil-bench-feedback' completed successfully.",
-      "status": "completed",
-      "timestamp": 1795380610.3156466,
-      "timestamp_str": "2026-11-22 23:50:10",
-      "agent": "opencode:hy4-flash-free",
-      "head": "a65a479ac77a94706ef9abf8696578009f6d71df",
-      "delivery": {
-        "roots": [
-          "."
-        ],
-        "forced": false
-      }
-    },
     {
       "task_id": "anvil-real-probe",
       "phase": "phase 2",
@@ -433,6 +395,52 @@
         ],
         "forced": false
       }
+    },
+    {
+      "task_id": "anvil-edit-wave6",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/5] Search layers and row ranges for a candidate that improves both quality and speed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795390218.3935394,
+      "timestamp_str": "2026-11-23 02:30:18",
+      "agent": "opencode:hy4-flash-free",
+      "impact_assessment": {
+        "why": "The previous adopted edit improved quality but was slower per item; the milestone asked for a candidate that improves both",
+        "benefits": "Rows 48-95 of layer 0 give +66.7pp on public-code with higher tok/s",
+        "risks": "contract: no code change, artifacts only; dependency: local servers; concurrency: several localhost servers; state: runs/ artifacts, ADR, docs",
+        "mitigation": "two tuning seeds, two fresh confirmation seeds, 11-category regression sweep, bench compare speed log"
+      },
+      "plan_digest": "80aaedc616a03d25859c563a57103bf960154b0d677722073b8cc56a8d43c552",
+      "handoff": {
+        "state": "adopted runs/range-48.gguf",
+        "next": "continue wave 7 or verify on the frozen 282-item exam"
+      },
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "task_id": "anvil-edit-wave6",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "description": "Phase 4: rows 48-95 adopted, 10/30->30/30 p=0.000002, qualityPerSec 70->214, ADR-024",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795390218.7735314,
+      "timestamp_str": "2026-11-23 02:30:18",
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }
