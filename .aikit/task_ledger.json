@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "anvil-trend-retire",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795375119.5828254,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795382319.5828254,
@@ -15,27 +15,12 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ]
+    ],
+    "completed_at": 1795375172.4045854,
+    "completed_head": "108ec8b9159b4b96c47cfcee0a70e2513c7ad6c8",
+    "completed_tree": "ab5d5c3123d8bf11bb7f8f392404bfe999ce43ed"
   },
   "checkpoints": [
-    {
-      "task_id": "anvil-wall-delivery",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "[4/5] Multi-family wall + family-tagged logs + delivery-check gate; 34/34 tests; evidence gate registered in project.json; ADR-009",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795368720.7667267,
-      "timestamp_str": "2026-11-22 20:32:00",
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "task_id": "anvil-wall-delivery",
       "phase": "completed",
@@ -422,6 +407,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "task_id": "anvil-trend-retire",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'anvil-trend-retire' completed successfully.",
+      "status": "completed",
+      "timestamp": 1795375172.896407,
+      "timestamp_str": "2026-11-22 22:19:32",
+      "agent": "opencode:hy4-flash-free",
+      "head": "108ec8b9159b4b96c47cfcee0a70e2513c7ad6c8",
+      "delivery": {
+        "roots": [
+          "."
+        ],
+        "forced": false
+      }
     }
   ]
 }
