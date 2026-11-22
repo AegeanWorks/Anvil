@@ -102,3 +102,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Quantized edits change weights by dequantize → edit → requantize. The resulting precision loss was invisible, so an article could claim a speed/quality change without disclosing the format error it introduced.
 - **Decision**: `gguf::edit_tensor_report` returns a pure `PrecisionReport { dtype, max_abs_error }`; `edit_tensor` keeps the old signature. `Workflow::edit` carries the report in `Effect::WriteGguf` (shell prints it), and `Report::with_precision` attaches `precision_max_abs_error` to the judged measurement-log line. Floating dtypes report zero.
 - **Consequences**: `tests/precision.rs` was written first (2 tests) and pins Q8 error bounds and F32 zero error. A first compile failure exposed an `Eq` derive on a float-containing type; fixed by dropping `Eq` from `Effect` and `PrecisionReport`. 44 tests pass.
+
+### ADR-014: Repeated rejects retire a family from future signals
+- **Date**: 2026-11-22
+- **Status**: Accepted
+- **Context**: A single unconfirmed wall only demotes signals once; a family that fails repeatedly would keep re-entering proposals.
+- **Decision**: Add pure `retire_unconfirmed(log, threshold)` / `retirement_text` to `src/analyst.rs`. A family is retired when it has at least `threshold` Reject/Tradeoff verdicts and zero Adopts in the tagged measurement log. `anvil retire --log <f> --threshold <n> [--out <f>]` prints the retirement JSON; writing it requires the G-002 human gate.
+- **Consequences**: `tests/trend.rs` was written first (2 tests) and now pins the threshold, the adopt rescue, mandatory family tags and JSON shape. CLI smoke: threshold 2 retired `skill`, threshold 4 retired nothing. 46 tests pass.

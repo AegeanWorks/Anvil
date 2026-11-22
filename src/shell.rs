@@ -2,7 +2,7 @@
 //! stderr. It translates edge bytes into core values, runs pure transitions, and
 //! performs the effects the core returns.
 
-use crate::analyst::{feedback_text, feedback_text_with_wall, spec_text};
+use crate::analyst::{feedback_text, feedback_text_with_wall, retirement_text, spec_text};
 use crate::harness::{
     article_claims, confirm_wall, control_indices, freeze, gens_from_json, log_line_with_family,
     manifest_from_json, manifest_text, metrics_from_probe_stdout, regrade_with_speed,
@@ -335,6 +335,22 @@ pub fn run(args: &[String]) -> Result<(), String> {
             let (flow, effect) = flow.report(report)?;
             perform_with_family(effect, flag(args, "--family"));
             println!("state: {}", flow.state_name());
+            Ok(())
+        }
+        Some("retire") => {
+            let usage = "anvil retire --log runs/measurements.jsonl --threshold 3 [--out runs/retired.json]";
+            let log = read_text(require(args, "--log", usage)?)?;
+            let threshold = require(args, "--threshold", usage)?.parse::<usize>()
+                .map_err(|_| "Why: --threshold must be a non-negative integer.".to_string())?;
+            let text = retirement_text(&log, threshold)?;
+            if let Some(out) = flag(args, "--out") {
+                let approval = std::env::var("ANVIL_APPROVER").unwrap_or_default();
+                if approval != "human" {
+                    return Err("Why: writing a retirement list needs ANVIL_APPROVER=human. Fix: export it for this one run; the dry print above is always allowed.".into());
+                }
+                perform(Effect::WriteSpec { path: out.to_string(), text: text.clone() });
+            }
+            println!("{text}");
             Ok(())
         }
         Some("feedback") => {

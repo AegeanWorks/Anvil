@@ -136,6 +136,35 @@ pub fn feedback_factor(log_text: &str) -> f64 {
     factor
 }
 
+/// Families with at least `threshold` rejects and no adopts across the logged
+/// runs are retired from future signal pools. Pure; the shell owns the log file.
+pub fn retire_unconfirmed(log_text: &str, threshold: usize) -> Result<Vec<String>, String> {
+    let mut counts: std::collections::HashMap<String, (usize, usize)> = std::collections::HashMap::new();
+    for line in log_text.lines().map(str::trim).filter(|l| !l.is_empty()) {
+        let root = Json::parse(line)?;
+        let family = root.get("family").and_then(|v| v.as_str())
+            .ok_or_else(|| "Why: a measurement line has no 'family' tag. Fix: tag every arm.".to_string())?;
+        let entry = counts.entry(family.to_string()).or_insert((0, 0));
+        match root.get("verdict").and_then(|v| v.as_str()).unwrap_or("") {
+            "Adopt" => entry.0 += 1,
+            "Reject" | "Tradeoff" => entry.1 += 1,
+            _ => {}
+        }
+    }
+    let mut retired: Vec<String> = counts.into_iter()
+        .filter(|(_, (adopts, rejects))| *adopts == 0 && *rejects >= threshold)
+        .map(|(family, _)| family)
+        .collect();
+    retired.sort();
+    Ok(retired)
+}
+
+pub fn retirement_text(log_text: &str, threshold: usize) -> Result<String, String> {
+    let retired = retire_unconfirmed(log_text, threshold)?;
+    let list = retired.iter().map(|f| format!("\"{f}\"")).collect::<Vec<_>>().join(",");
+    Ok(format!("{{\"threshold\":{threshold},\"retired\":[{list}]}}\n"))
+}
+
 /// Reweight analyst signals by the measurement-log feedback factor alone.
 pub fn feedback_text(signals_text: &str, log_text: &str) -> Result<String, String> {
     feedback_impl(signals_text, log_text, 1.0)
