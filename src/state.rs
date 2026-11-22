@@ -20,6 +20,7 @@ pub enum Workflow {
     Judged { spec: EditSpec, digest: u64, metrics: Metrics, verdict: Verdict },
     Reported { spec: EditSpec, digest: u64, verdict: Verdict },
     Published { spec: EditSpec, digest: u64 },
+    Walled { spec: EditSpec, digest: u64, verdict: crate::harness::WallVerdict },
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -30,6 +31,7 @@ pub enum Effect {
     WriteReport { path: String, text: String, log_line: String },
     WriteSpec { path: String, text: String },
     WriteArticle { path: String, text: String },
+    WriteWall { path: String, text: String },
 }
 
 impl Workflow {
@@ -63,7 +65,8 @@ impl Workflow {
             | Self::Validated { spec } | Self::Applied { spec, .. }
             | Self::Edited { spec, .. } | Self::Probed { spec, .. }
             | Self::Measured { spec, .. } | Self::Judged { spec, .. }
-            | Self::Reported { spec, .. } | Self::Published { spec, .. } => Some(spec),
+            | Self::Reported { spec, .. } | Self::Published { spec, .. }
+            | Self::Walled { spec, .. } => Some(spec),
             Self::Draft { .. } => None,
         }
     }
@@ -82,6 +85,7 @@ impl Workflow {
             Self::Judged { .. } => "Judged",
             Self::Reported { .. } => "Reported",
             Self::Published { .. } => "Published",
+            Self::Walled { .. } => "Walled",
         }
     }
 
@@ -132,6 +136,21 @@ impl Workflow {
                 Ok((Self::Edited { spec, digest, gguf_digest }, effect))
             }
             other => Err(format!("Why: cannot edit from {}. Fix: validate first.", other.state_name())),
+        }
+    }
+
+    /// Apply the multi-family confirmation wall to a log supplied by the shell.
+    pub fn wall(self, log_text: &str, min_families: usize) -> Result<(Self, Effect), String> {
+        match self {
+            Self::Reported { spec, digest, .. } => {
+                let audit = crate::harness::confirm_wall(log_text, min_families)?;
+                let effect = Effect::WriteWall {
+                    path: "runs/wall.json".to_string(),
+                    text: crate::harness::wall_text(&audit, min_families),
+                };
+                Ok((Self::Walled { spec, digest, verdict: audit.verdict }, effect))
+            }
+            other => Err(format!("Why: cannot apply the wall from {}. Fix: report first.", other.state_name())),
         }
     }
 

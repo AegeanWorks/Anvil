@@ -75,30 +75,35 @@ and `run` is the same pure walk with edge-provided metrics.
   the header bytes stay identical.
 - `tests/core.rs` (4) + `tests/architecture.rs` (5) + `tests/gguf.rs` (3) + `tests/harness.rs` (4)
   + `tests/analyst.rs` (3) + `tests/probe.rs` (2) + `tests/f16.rs` (2) + `tests/feedback.rs` (3)
-  + `tests/evidence.rs` (4) = 30 tests, all written before the code they pin, all passing in 0.0s.
+  + `tests/evidence.rs` (4) + `tests/wall.rs` (2) + `tests/log_data.rs` (2) = 34 tests, all written
+  before the code they pin, all passing in 0.0s.
 
 Now implemented: pure GGUF F32+F16 subset parse/edit (`src/gguf.rs`), measurement-log feedback and
-article claims (`src/analyst.rs`, `src/harness.rs`), the pure claim-evidence gate
-(`verify_claims`), pure frozen harness (`src/harness.rs`),
-`Effect::WriteGguf`, `Effect::RunProbe` (timeout carried as a value), `Effect::WriteReport`, shell
-mmap, the pure analyst adapter (`src/analyst.rs`), pure probe-stdout metrics parsing, and the `edit`
-/ `full` / `harness` / `propose` / `apply-proposal` CLI commands. The `full` command walks
-`Draft → Parsed → Validated → Edited → Probed → Measured → Judged → Reported` in one process;
-`plan`, `judge` and `harness regrade` remain model-free fast paths.
+a citable claim table (`src/analyst.rs`, `src/harness.rs`), the pure claim-evidence gate
+(`verify_claims`), a pure multi-family confirmation wall (`confirm_wall`), pure frozen harness
+(`src/harness.rs`), `Effect::WriteGguf`, `Effect::RunProbe` (timeout carried as a value),
+`Effect::WriteReport`, `Effect::WriteWall`, `Effect::WriteArticle`, shell mmap, the pure analyst
+adapter (`src/analyst.rs`), pure probe-stdout metrics parsing, and the `edit` / `full` / `harness` /
+`propose` / `apply-proposal` / `wall` / `delivery-check` CLI commands. The `full` command walks
+`Draft → Parsed → Validated → Edited → Probed → Measured → Judged → Reported → Walled` in one
+process; `plan`, `judge` and `harness regrade` remain model-free fast paths.
+
+**Boundary with article-writer:** anvil does not write articles. It produces the evidence an article
+must cite — `runs/measurements.jsonl` (now carrying `family` tags), `runs/claims.md`, the
+`delivery-check` result, and a confirmation-wall verdict. article-writer consumes those artifacts.
 
 Project guideline **G-001** requires every cycle to append a measurement log line to
-`runs/measurements.jsonl` (spec digest, manifest hash, metrics, verdict, timestamp, host) so
-articles can cite reproducible evidence. The shell writes that line when it performs
-`Effect::WriteReport`; the core only produces the log content.
+`runs/measurements.jsonl` (spec digest, manifest hash, metrics, verdict, family, timestamp, host)
+so articles can cite reproducible evidence. The shell writes that line when it performs
+`Effect::WriteReport`; the core only produces the log content. `project.json` runs
+`anvil delivery-check` as a gate, so the evidence gate is enforced on every `aikit check`.
 
 ## Next milestones
 
 1. Beyond F16: BF16 and quantized tensors, with metadata-preserving writes behind the same
    byte-in/byte-out core API.
-2. Multi-family confirmation: a frozen wall that rejects claims from a single item family, using
-   the harness's exact-coverage guard and random controls.
-3. Enforce the evidence gate as a delivery check for published articles, so a claim cannot outlive
-   its measurement line or ADR.
+2. Feed the confirmation-wall verdict back into analyst signals as a demotion for single-family
+   wins, so the next proposal is forced to seek independent families.
 
 Host note: this box has no MSVC linker; use `cargo +stable-x86_64-pc-windows-gnu test` (recorded as
 the project test command).

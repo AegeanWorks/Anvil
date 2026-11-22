@@ -13,7 +13,9 @@
     "machine-learning",
     "model-optimization"
   ],
-  "gates": {},
+  "gates": {
+    "evidence": "cargo +stable-x86_64-pc-windows-gnu run --quiet -- delivery-check --log examples/measurements.jsonl --adr .aikit/decisions.md --min-families 2"
+  },
   "ui_required": false,
   "map_coverage": "skip",
   "review_required": false,

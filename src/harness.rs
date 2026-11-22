@@ -252,6 +252,75 @@ pub fn article_claims(log_text: &str) -> Result<String, String> {
     ))
 }
 
+/// Add an item-family tag to a measurement log line. Pure: the caller owns the
+/// file. Existing tags are preserved, and invalid JSON is rejected.
+pub fn log_line_with_family(line: &str, family: &str) -> Result<String, String> {
+    let root = Json::parse(line)?;
+    if !matches!(root, Json::Obj(_)) {
+        return Err("Why: a measurement line must be a JSON object.".into());
+    }
+    if root.get("family").is_some() {
+        return Ok(line.trim().to_string());
+    }
+    let trimmed = line.trim();
+    if !trimmed.ends_with('}') {
+        return Err("Why: measurement line has no closing brace.".into());
+    }
+    let escaped = family.replace('\\', "\\\\").replace('"', "\\\"");
+    Ok(format!("{},\"family\":\"{escaped}\"}}", &trimmed[..trimmed.len() - 1]))
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WallVerdict {
+    Confirm,
+    Unconfirmed,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct WallAudit {
+    pub families: usize,
+    pub adopted: usize,
+    pub rejected: usize,
+    pub verdict: WallVerdict,
+}
+
+/// Multi-family confirmation wall. A result is confirmed only when at least
+/// `min_families` independent, tagged families adopted it and no family
+/// rejected it. Pure: the shell passes the measurement-log text.
+pub fn confirm_wall(log_text: &str, min_families: usize) -> Result<WallAudit, String> {
+    let mut by_family: std::collections::HashMap<String, (usize, usize)> = std::collections::HashMap::new();
+    for line in log_text.lines().map(str::trim).filter(|l| !l.is_empty()) {
+        let root = Json::parse(line)?;
+        let family = root.get("family").and_then(|v| v.as_str())
+            .ok_or_else(|| "Why: a measurement line has no 'family' tag. Fix: tag every arm with its item family.".to_string())?;
+        let entry = by_family.entry(family.to_string()).or_insert((0, 0));
+        match root.get("verdict").and_then(|v| v.as_str()).unwrap_or("") {
+            "Adopt" => entry.0 += 1,
+            "Reject" | "Tradeoff" => entry.1 += 1,
+            _ => {}
+        }
+    }
+    if by_family.is_empty() {
+        return Err("Why: no tagged measurements. Fix: run judged cycles with a family tag first.".into());
+    }
+    let adopted: usize = by_family.values().map(|(a, _)| *a).sum();
+    let rejected: usize = by_family.values().map(|(_, r)| *r).sum();
+    let clean = by_family.values().filter(|(a, r)| *a > 0 && *r == 0).count();
+    let verdict = if clean >= min_families && rejected == 0 {
+        WallVerdict::Confirm
+    } else {
+        WallVerdict::Unconfirmed
+    };
+    Ok(WallAudit { families: by_family.len(), adopted, rejected, verdict })
+}
+
+pub fn wall_text(audit: &WallAudit, min_families: usize) -> String {
+    format!(
+        "{{\"families\":{},\"adopted\":{},\"rejected\":{},\"min_families\":{},\"verdict\":\"{:?}\"}}\n",
+        audit.families, audit.adopted, audit.rejected, min_families, audit.verdict
+    )
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ClaimAudit {
     pub rows: usize,

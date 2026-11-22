@@ -4,8 +4,9 @@
 
 use crate::analyst::{feedback_text, spec_text};
 use crate::harness::{
-    article_claims, control_indices, freeze, gens_from_json, manifest_from_json, manifest_text,
-    metrics_from_probe_stdout, regrade_with_speed, verify_claims, ItemSet, Report,
+    article_claims, confirm_wall, control_indices, freeze, gens_from_json, log_line_with_family,
+    manifest_from_json, manifest_text, metrics_from_probe_stdout, regrade_with_speed,
+    verify_claims, wall_text, ItemSet, Report,
 };
 use crate::json::Json;
 use crate::state::{Effect, Workflow};
@@ -108,7 +109,7 @@ fn many<'a>(args: &'a [String], name: &str) -> Vec<&'a str> {
     out
 }
 
-fn append_measurement(log_line: &str) {
+fn append_measurement(log_line: &str, family: Option<&str>) {
     let path = "runs/measurements.jsonl";
     if let Some(parent) = std::path::Path::new(path).parent() {
         let _ = fs::create_dir_all(parent);
@@ -116,7 +117,11 @@ fn append_measurement(log_line: &str) {
     let ts = SystemTime::now().duration_since(UNIX_EPOCH)
         .map(|d| d.as_secs()).unwrap_or(0);
     let host = std::env::consts::OS;
-    let mut line = String::from(log_line);
+    let tagged = match family {
+        Some(f) => log_line_with_family(log_line, f).unwrap_or_else(|_| log_line.to_string()),
+        None => log_line.to_string(),
+    };
+    let mut line = tagged;
     line.pop(); // remove closing '}'
     line.push_str(&format!(",\"ts\":{ts},\"host\":\"{host}\"}}\n"));
     use std::io::Write;
@@ -169,6 +174,10 @@ fn run_probe(command: &str, timeout_ms: u64) -> Result<String, String> {
 }
 
 fn perform(effect: Effect) {
+    perform_with_family(effect, None);
+}
+
+fn perform_with_family(effect: Effect, family: Option<&str>) {
     match effect {
         Effect::Print(text) => println!("{text}"),
         Effect::WriteGguf { path, bytes } => {
@@ -176,6 +185,15 @@ fn perform(effect: Effect) {
                 eprintln!("Why: cannot write {path:?}: {e}. Fix: check the output directory.");
             } else {
                 println!("Wrote edited GGUF: {path}");
+            }
+        }
+        Effect::WriteWall { path, text } => {
+            if let Some(parent) = std::path::Path::new(&path).parent() {
+                let _ = fs::create_dir_all(parent);
+            }
+            match fs::write(&path, text) {
+                Ok(()) => println!("Wrote wall verdict: {path}"),
+                Err(e) => eprintln!("Why: cannot write {path:?}: {e}. Fix: check the output path."),
             }
         }
         Effect::WriteArticle { path, text } => {
@@ -205,7 +223,7 @@ fn perform(effect: Effect) {
             } else {
                 println!("Wrote report: {path}");
             }
-            append_measurement(&log_line);
+            append_measurement(&log_line, family);
         }
         Effect::RunProbe { command, timeout_ms } => {
             match run_probe(&command, timeout_ms) {
@@ -310,7 +328,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             let (flow, effect) = flow.report(Report {
                 metrics: candidate, verdict, manifest_hash: 0,
             })?;
-            perform(effect);
+            perform_with_family(effect, flag(args, "--family"));
             println!("state: {}", flow.state_name());
             Ok(())
         }
@@ -327,6 +345,37 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 perform(Effect::WriteSpec { path: out.to_string(), text: adjusted.clone() });
             }
             println!("{adjusted}");
+            Ok(())
+        }
+        Some("wall") => {
+            let usage = "anvil wall --log runs/measurements.jsonl --min-families 2";
+            let log = read_text(require(args, "--log", usage)?)?;
+            let min_families = require(args, "--min-families", usage)?.parse::<usize>()
+                .map_err(|_| "Why: --min-families must be a non-negative integer.".to_string())?;
+            let audit = confirm_wall(&log, min_families)?;
+            perform(Effect::WriteWall {
+                path: "runs/wall.json".into(),
+                text: wall_text(&audit, min_families),
+            });
+            println!("{:?}", audit.verdict);
+            Ok(())
+        }
+        Some("delivery-check") => {
+            let usage = "anvil delivery-check --log runs/measurements.jsonl --adr .aikit/decisions.md [--min-families 2]";
+            let log = read_text(require(args, "--log", usage)?)?;
+            let adr = read_text(require(args, "--adr", usage)?)?;
+            let claims = article_claims(&log)?;
+            let audit = verify_claims(&claims, &log, &adr)?;
+            println!("evidence gate: {} claim row(s) verified", audit.rows);
+            if let Some(value) = flag(args, "--min-families") {
+                let min = value.parse::<usize>()
+                    .map_err(|_| "Why: --min-families must be an integer.".to_string())?;
+                let wall = confirm_wall(&log, min)?;
+                println!("confirmation wall: {:?} ({} families)", wall.verdict, wall.families);
+                if wall.verdict != crate::harness::WallVerdict::Confirm {
+                    return Err("Why: delivery needs confirmation across independent families. Fix: add confirmed families or lower --min-families deliberately.".into());
+                }
+            }
             Ok(())
         }
         Some("article") => {
@@ -413,7 +462,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                         .into_iter().map(metrics).collect::<Result<_, _>>()?;
                     let verdict = judge(base, candidate, &controls, 0.0);
                     let report = Report { metrics: candidate, verdict, manifest_hash: 0 };
-                    perform(Effect::WriteReport {
+                    perform_with_family(Effect::WriteReport {
                         path: "runs/report.json".into(),
                         text: crate::harness::report_text(&report),
                         log_line: format!(
@@ -421,7 +470,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                             0, candidate.passed, candidate.total, candidate.median_tok_s,
                             candidate.quality_per_sec(), verdict
                         ),
-                    });
+                    }, flag(args, "--family"));
                     Ok(())
                 }
                 Some("control") => {
@@ -451,7 +500,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                     }
                     let verdict = judge(base, candidate, &[], 0.0);
                     let report = Report { metrics: candidate, verdict, manifest_hash: man.hash };
-                    perform(Effect::WriteReport {
+                    perform_with_family(Effect::WriteReport {
                         path: "runs/report.json".into(),
                         text: crate::harness::report_text(&report),
                         log_line: format!(
@@ -459,7 +508,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                             0, man.hash, candidate.passed, candidate.total,
                             candidate.median_tok_s, candidate.quality_per_sec(), verdict
                         ),
-                    });
+                    }, flag(args, "--family"));
                     Ok(())
                 }
                 _ => Err(format!("Why: unknown harness action. Fix: {usage}")),

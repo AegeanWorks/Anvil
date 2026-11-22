@@ -1,0 +1,2 @@
+{"spec_digest":"aaaa1111aaaa1111","passed":13,"total":20,"median_tok_s":10.0,"qualityPerSec":6.5,"verdict":"Adopt","family":"skill","ts":1795360000,"host":"windows"}
+{"spec_digest":"bbbb2222bbbb2222","passed":12,"total":20,"median_tok_s":10.0,"qualityPerSec":6.0,"verdict":"Adopt","family":"retention","ts":1795360001,"host":"windows"}
