@@ -157,7 +157,20 @@ pub fn f32_to_f16(value: f32) -> u16 {
     sign | (((exp + 15) as u16) << 10) | rounded as u16
 }
 
-/// Apply validated down_proj edits to one F32 (dtype 0) or F16 (dtype 1) 2-D
+/// GGML_TYPE_BF16 (dtype 32) to f32: the 16 high bits of an f32, zero-extended.
+pub fn bf16_to_f32(b: u16) -> f32 {
+    f32::from_bits((b as u32) << 16)
+}
+
+/// f32 to GGML_TYPE_BF16 with round-to-nearest-even on the discarded mantissa.
+pub fn f32_to_bf16(value: f32) -> u16 {
+    let mut bits = value.to_bits();
+    let lsb = (bits >> 16) & 1;
+    bits = bits.wrapping_add(0x7fff + lsb);
+    (bits >> 16) as u16
+}
+
+/// Apply validated down_proj edits to one F32 (0), F16 (1) or BF16 (32) 2-D
 /// tensor and return the whole GGUF with only those weight bytes changed.
 pub fn edit_tensor(bytes: &[u8], name: &str, spec: &EditSpec) -> Result<Vec<u8>, String> {
     let gguf = parse(bytes)?;
@@ -166,8 +179,8 @@ pub fn edit_tensor(bytes: &[u8], name: &str, spec: &EditSpec) -> Result<Vec<u8>,
     })?;
     let width = match info.dtype {
         0 => 4,
-        1 => 2,
-        other => return Err(format!("Why: tensor {name:?} has unsupported dtype {other}. Fix: use F32 or F16 weights.")),
+        1 | 32 => 2,
+        other => return Err(format!("Why: tensor {name:?} has unsupported dtype {other}. Fix: use F32, F16 or BF16 weights.")),
     };
     if info.dims.len() != 2 {
         return Err(format!("Why: tensor {name:?} is not 2-D. Fix: select a matrix weight."));
@@ -185,7 +198,8 @@ pub fn edit_tensor(bytes: &[u8], name: &str, spec: &EditSpec) -> Result<Vec<u8>,
         let value = if width == 4 {
             f32::from_le_bytes([bytes[s], bytes[s + 1], bytes[s + 2], bytes[s + 3]])
         } else {
-            f16_to_f32(u16::from_le_bytes([bytes[s], bytes[s + 1]]))
+            let half = u16::from_le_bytes([bytes[s], bytes[s + 1]]);
+            if info.dtype == 32 { bf16_to_f32(half) } else { f16_to_f32(half) }
         };
         weights.push(value);
     }
@@ -204,7 +218,8 @@ pub fn edit_tensor(bytes: &[u8], name: &str, spec: &EditSpec) -> Result<Vec<u8>,
         let encoded = if width == 4 {
             value.to_le_bytes().to_vec()
         } else {
-            f32_to_f16(*value).to_le_bytes().to_vec()
+            let half = if info.dtype == 32 { f32_to_bf16(*value) } else { f32_to_f16(*value) };
+            half.to_le_bytes().to_vec()
         };
         out[s..s + width].copy_from_slice(&encoded);
     }

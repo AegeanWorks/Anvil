@@ -81,3 +81,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: A confirmation wall could reject a single-family win, but the next analyst proposal started from the same scores, so the same mistake could be proposed again.
 - **Decision**: `src/analyst.rs::feedback_text_with_wall` multiplies the log-verdict feedback by the wall verdict (Confirm x1.1, Unconfirmed x0.5) before reweighting signals. `anvil feedback --wall <f>` reads the wall file at the edge; the core remains pure. `feedback_text` keeps the log-only path.
 - **Consequences**: `tests/wall_feedback.rs` was written first (2 tests) and now pins both the demotion (0.9 x 1.1 x 0.5 = 0.495) and refusal of a malformed wall. CLI smoke with an Unconfirmed wall showed scores dropping from ~0.99 to ~0.42-0.60. The loop `measure → judge → wall → feedback → propose` is now closed.
+
+### ADR-011: BF16 is a first-class edit format
+- **Date**: 2026-11-22
+- **Status**: Accepted
+- **Context**: GGUF models increasingly store weights as GGML_TYPE_BF16 (dtype 32). Anvil previously accepted only F32 and F16, so those files could not be edited at all.
+- **Decision**: Add pure `bf16_to_f32` / `f32_to_bf16` (round-to-nearest-even) to `src/gguf.rs` and treat dtype 32 as a 2-byte float alongside dtype 1. `edit_tensor` keeps one byte-in/byte-out API; the existing shell `edit` / `apply-proposal` / `full` effects need no change.
+- **Consequences**: `tests/bf16.rs` was written first (2 tests) and now pins representable-value round-trips and a BF16 row edit that leaves the header and other rows byte-identical. CLI smoke on a dtype-32 fixture produced `[1,2,3,0,0,0]` with the same command used for F32/F16.

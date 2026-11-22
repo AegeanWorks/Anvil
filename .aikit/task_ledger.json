@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-wall-feedback",
+    "task_id": "anvil-bf16",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795370378.234203,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795370837.5578952,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795377578.234203,
+    "lease_until": 1795378037.5578952,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,47 +15,9 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795370398.1397371,
-    "completed_head": "439b5c15fa3faca302c477f6b6f6852a418c2fe0",
-    "completed_tree": "f36b388676d2e6bfa5370299fae3d6688800d939"
+    ]
   },
   "checkpoints": [
-    {
-      "task_id": "anvil-frozen-harness",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "[4/5] Pure frozen harness + exact-coverage regrade + deterministic controls + q/s report; mandatory measurement log G-001; 16/16 tests; CLI smoke verified; ADR-004",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795363399.2647853,
-      "timestamp_str": "2026-11-22 19:03:19",
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "task_id": "anvil-frozen-harness",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'anvil-frozen-harness' completed successfully.",
-      "status": "completed",
-      "timestamp": 1795363447.6914566,
-      "timestamp_str": "2026-11-22 19:04:07",
-      "agent": "opencode:hy4-flash-free",
-      "head": "df6bb25c2194f3e9b5ee1b4e7ed6b9eac59e215e",
-      "delivery": {
-        "roots": [
-          "."
-        ],
-        "forced": false
-      }
-    },
     {
       "task_id": "anvil-analyst-adapter",
       "phase": "phase 2",
@@ -435,6 +397,52 @@
         ],
         "forced": false
       }
+    },
+    {
+      "task_id": "anvil-bf16",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/5] Add pure BF16 (GGML dtype 32) tensor conversion and editing through the existing byte-in/byte-out edit_tensor API",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795370444.2499602,
+      "timestamp_str": "2026-11-22 21:00:44",
+      "agent": "opencode:hy4-flash-free",
+      "impact_assessment": {
+        "why": "GGUF files increasingly use BF16 weights; anvil currently refuses any dtype outside F32/F16",
+        "benefits": "The same validated edit specs can modify BF16 tensors without loading a model or adding a crate",
+        "risks": "contract: BF16 conversion additive; dependency: std-only; concurrency: none; state: gguf.rs and tests only",
+        "mitigation": "failing-first tests for conversion and BF16 row edits, shell edit effect unchanged, strict gate before commit"
+      },
+      "plan_digest": "44bd78131a1759e49d6612ca37af52307189724d03da853503ee8b10f6af9c9f",
+      "handoff": {
+        "state": "anvil clean at eb8d8fe",
+        "next": "write tests/bf16.rs first, implement bf16 conversions and dtype 32 branch in gguf.rs, smoke via CLI, then cargo test and strict gate"
+      },
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "task_id": "anvil-bf16",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "description": "[4/5] Pure BF16 conversion and dtype 32 edits; 38/38 tests; CLI smoke verified; ADR-011",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795370837.5578952,
+      "timestamp_str": "2026-11-22 21:07:17",
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }

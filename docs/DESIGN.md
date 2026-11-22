@@ -76,10 +76,10 @@ and `run` is the same pure walk with edge-provided metrics.
 - `tests/core.rs` (4) + `tests/architecture.rs` (5) + `tests/gguf.rs` (3) + `tests/harness.rs` (4)
   + `tests/analyst.rs` (3) + `tests/probe.rs` (2) + `tests/f16.rs` (2) + `tests/feedback.rs` (3)
   + `tests/evidence.rs` (4) + `tests/wall.rs` (2) + `tests/log_data.rs` (2)
-  + `tests/wall_feedback.rs` (2) = 36 tests, all written before the code they pin, all passing in
-  0.0s.
+  + `tests/wall_feedback.rs` (2) + `tests/bf16.rs` (2) = 38 tests, all written before the code they
+  pin, all passing in 0.0s.
 
-Now implemented: pure GGUF F32+F16 subset parse/edit (`src/gguf.rs`), measurement-log feedback and
+Now implemented: pure GGUF F32+F16+BF16 (dtype 32) subset parse/edit (`src/gguf.rs`), measurement-log feedback and
 a citable claim table (`src/analyst.rs`, `src/harness.rs`), the pure claim-evidence gate
 (`verify_claims`), a pure multi-family confirmation wall (`confirm_wall`), pure frozen harness
 (`src/harness.rs`), `Effect::WriteGguf`, `Effect::RunProbe` (timeout carried as a value),
@@ -102,8 +102,8 @@ so articles can cite reproducible evidence. The shell writes that line when it p
 
 ## Next milestones
 
-1. Beyond F16: BF16 and quantized tensors, with metadata-preserving writes behind the same
-   byte-in/byte-out core API.
+1. Quantized tensors (Q4/Q5/Q8 families) behind the same byte-in/byte-out core API, with a
+   dequantize→edit→requantize path and a precision-loss report.
 2. Trend across runs: track wall verdicts over repeated experiments so a family that is repeatedly
    unconfirmed is retired from the signal pool rather than merely demoted once.
 
