@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "anvil-architecture",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795361204.4903588,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795368404.4903588,
@@ -15,7 +15,10 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ]
+    ],
+    "completed_at": 1795361263.9502907,
+    "completed_head": "473ea6355c4c6c6ecfb5ab77ffac9cad543b54f3",
+    "completed_tree": "05ffbdfdc9250b36b253cc619f477e5699f14be7"
   },
   "checkpoints": [
     {
@@ -128,6 +131,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "task_id": "anvil-architecture",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'anvil-architecture' completed successfully.",
+      "status": "completed",
+      "timestamp": 1795361264.1582217,
+      "timestamp_str": "2026-11-22 18:27:44",
+      "agent": "opencode:hy4-flash-free",
+      "head": "473ea6355c4c6c6ecfb5ab77ffac9cad543b54f3",
+      "delivery": {
+        "roots": [
+          "."
+        ],
+        "forced": false
+      }
     }
   ]
 }
