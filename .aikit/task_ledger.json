@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "anvil-real-probe",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795382152.4601383,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795389352.4601383,
@@ -15,26 +15,12 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ]
+    ],
+    "completed_at": 1795382266.904008,
+    "completed_head": "8bb70ab6ab51859a85518d7fcc62e40772785afc",
+    "completed_tree": "397463358ea92395de4962a759e3ab2eecdf7b26"
   },
   "checkpoints": [
-    {
-      "task_id": "anvil-trend-retire",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'anvil-trend-retire' completed successfully.",
-      "status": "completed",
-      "timestamp": 1795375172.896407,
-      "timestamp_str": "2026-11-22 22:19:32",
-      "agent": "opencode:hy4-flash-free",
-      "head": "108ec8b9159b4b96c47cfcee0a70e2513c7ad6c8",
-      "delivery": {
-        "roots": [
-          "."
-        ],
-        "forced": false
-      }
-    },
     {
       "task_id": "anvil-bench-harness",
       "phase": "phase 2",
@@ -417,6 +403,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "task_id": "anvil-real-probe",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'anvil-real-probe' completed successfully.",
+      "status": "completed",
+      "timestamp": 1795382268.160576,
+      "timestamp_str": "2026-11-23 00:17:48",
+      "agent": "opencode:hy4-flash-free",
+      "head": "8bb70ab6ab51859a85518d7fcc62e40772785afc",
+      "delivery": {
+        "roots": [
+          "."
+        ],
+        "forced": false
+      }
     }
   ]
 }
