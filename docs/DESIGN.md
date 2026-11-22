@@ -78,7 +78,8 @@ and `run` is the same pure walk with edge-provided metrics.
   + `tests/evidence.rs` (4) + `tests/wall.rs` (2) + `tests/log_data.rs` (2)
   + `tests/wall_feedback.rs` (2) + `tests/bf16.rs` (2) + `tests/quant.rs` (4)
   + `tests/precision.rs` (2) + `tests/trend.rs` (2) + `tests/bench.rs` (5)
-  + `tests/itemgen.rs` (2) + `tests/bench_feedback.rs` (2) + `tests/real_probe.rs` (4) = 59 tests.
+  + `tests/itemgen.rs` (2) + `tests/bench_feedback.rs` (2) + `tests/real_probe.rs` (4)
+  + `tests/stats.rs` (8) = 67 tests.
   Full inventory: `docs/TESTS.md`.
 
 Now implemented: pure GGUF F32+F16+BF16 (dtype 32) plus Q4_0/Q5_0/Q5_1/Q8_0 subset parse/edit
@@ -92,7 +93,10 @@ parsing, and the `edit` / `full` / `harness` / `propose` / `apply-proposal` / `w
 `delivery-check` CLI commands. A repeatable before/after harness (`src/bench.rs`, `anvil bench
 run|compare`) times a probe against a 282-item frozen exam (`exam/frozen-full-v1.json`) spanning
 coding, comprehension, recall and reasoning categories from ModelDuck, and logs both quality and
-speed deltas. The `full` command walks
+speed deltas. `src/stats.rs` adds pure 95% Wilson intervals, two-sided exact McNemar and Holm
+correction with a hard 30-paired-items-per-category floor; `anvil stats compare` pairs two
+`probe-exam` reports by item id and refuses a verdict on underpowered or mismatched runs.
+The `full` command walks
 `Draft → Parsed → Validated → Edited → Probed → Measured → Judged → Reported → Walled` in one
 process; `plan`, `judge` and `harness regrade` remain model-free fast paths.
 

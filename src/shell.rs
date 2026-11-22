@@ -16,6 +16,7 @@ use crate::harness::{
     parse_probe_output, regrade_with_speed, verify_claims, wall_text, ItemSet, Report,
 };
 use crate::json::Json;
+use crate::stats::{analyze, outcomes_from_json};
 use crate::state::{Effect, Workflow};
 use crate::{metrics_from_json, judge, Metrics, Verdict};
 use std::fs;
@@ -100,6 +101,24 @@ pub fn read_text(path: &str) -> Result<String, String> {
 
 fn json_from_path(path: &str) -> Result<Json, String> {
     Json::parse(&read_text(path)?)
+}
+
+fn json_str(text: &str) -> String {
+    let mut out = String::with_capacity(text.len() + 2);
+    out.push('"');
+    for c in text.chars() {
+        match c {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            c if (c as u32) < 0x20 => out.push_str(&format!("\\u{:04x}", c as u32)),
+            c => out.push(c),
+        }
+    }
+    out.push('"');
+    out
 }
 
 fn flag<'a>(args: &'a [String], name: &str) -> Option<&'a str> {
@@ -284,6 +303,10 @@ pub fn run(args: &[String]) -> Result<(), String> {
             println!("  full  ... --probe '<cmd>' --base <f> --candidate <f>  edit, probe, judge in one state walk");
             println!("  judge --base <f> --candidate <f> [--control <f>]  print a verdict from saved metrics");
             println!("  run   --spec <f> --base <f> --candidate <f>       walk the saved-metrics state machine");
+            println!("  probe-exam --exam <f> --probe '<cmd>' --out <f>   run every exam item through a bounded probe");
+            println!("  stats compare --before <f> --after <f>           Wilson CIs, exact McNemar, Holm, pass gate");
+            println!("  bench run|compare                                before/after quality-per-second deltas");
+            println!("  feedback --signals <f> --bench <f>               reweight signals from a bench verdict");
             Ok(())
         }
         Some("plan") => {
@@ -371,6 +394,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             let timeout_ms = flag(args, "--timeout-ms").and_then(|v| v.parse::<u64>().ok()).unwrap_or(10_000);
             let limit = flag(args, "--limit").and_then(|v| v.parse::<usize>().ok()).unwrap_or(exam.items.len());
             let mut results = Vec::new();
+            let mut outcomes = Vec::new();
             let mut durations_ms = Vec::new();
             let mut per_category: std::collections::HashMap<&str, (usize, usize)> = std::collections::HashMap::new();
             for item in exam.items.iter().take(limit) {
@@ -382,6 +406,11 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 let entry = per_category.entry(&item.category).or_insert((0, 0));
                 entry.0 += checks.0;
                 entry.1 += checks.1;
+                let passed = checks.1 > 0 && checks.0 == checks.1;
+                outcomes.push(format!(
+                    "{{\"id\":{},\"category\":{},\"passed\":{}}}",
+                    json_str(&item.id), json_str(&item.category), passed
+                ));
                 results.push((checks.0, checks.1, speed));
             }
             let (passed, total, median_tok_s) = aggregate_probe(&results);
@@ -392,13 +421,42 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 .collect();
             categories.sort();
             let text = format!(
-                "{{\"exam\":\"{}\",\"exam_hash\":{},\"items\":{},\"checks_passed\":{},\"checks_total\":{},\"median_tok_s\":{:.3},\"median_item_ms\":{:.3},\"items_per_sec\":{:.3},\"qualityPerSec\":{:.3},\"categories\":[{}]}}\n",
+                "{{\"exam\":\"{}\",\"exam_hash\":{},\"items\":{},\"checks_passed\":{},\"checks_total\":{},\"median_tok_s\":{:.3},\"median_item_ms\":{:.3},\"items_per_sec\":{:.3},\"qualityPerSec\":{:.3},\"outcomes\":[{}],\"categories\":[{}]}}\n",
                 exam.name, exam.hash(), results.len(), passed, total, median_tok_s,
-                median_item_ms, items_per_sec, rate * median_tok_s, categories.join(",")
+                median_item_ms, items_per_sec, rate * median_tok_s, outcomes.join(","), categories.join(",")
             );
             perform(Effect::WriteSpec { path: out, text: text.clone() });
             println!("{text}");
             Ok(())
+        }
+        Some("stats") => {
+            let usage = "anvil stats compare --before runs/before.json --after runs/after.json [--out <f>]";
+            match args.get(1).map(String::as_str) {
+                Some("compare") => {
+                    let before = outcomes_from_json(&read_text(require(args, "--before", usage)?)?)?;
+                    let after = outcomes_from_json(&read_text(require(args, "--after", usage)?)?)?;
+                    let analysis = analyze(&before, &after)?;
+                    let mut rows = Vec::new();
+                    for row in &analysis.categories {
+                        rows.push(format!(
+                            "{{\"category\":{},\"n\":{},\"before_pass\":{},\"after_pass\":{},\"delta_pp\":{:.3},\"before_ci\":[{:.4},{:.4}],\"after_ci\":[{:.4},{:.4}],\"mcnemar_p\":{:.6},\"holm_p\":{:.6}}}",
+                            json_str(&row.category), row.n, row.before_pass, row.after_pass,
+                            row.delta_pp, row.before_ci.0, row.before_ci.1,
+                            row.after_ci.0, row.after_ci.1, row.mcnemar_p, row.holm_p
+                        ));
+                    }
+                    let text = format!(
+                        "{{\"pass_gate\":{},\"floor_ok\":{},\"significant_decline\":{},\"categories\":[{}]}}\n",
+                        analysis.pass_gate, analysis.floor_ok, analysis.significant_decline, rows.join(",")
+                    );
+                    if let Some(out) = flag(args, "--out") {
+                        perform(Effect::WriteSpec { path: out.to_string(), text: text.clone() });
+                    }
+                    println!("{text}");
+                    Ok(())
+                }
+                _ => Err(format!("Why: unknown stats action. Fix: {usage}")),
+            }
         }
         Some("bench") => {
             let usage = "anvil bench run --exam exam/frozen-v1.json --probe '<cmd>' --tag before | compare --before <f> --after <f>";

@@ -4,7 +4,7 @@ Run everything with:
 ```bash
 cargo +stable-x86_64-pc-windows-gnu test
 ```
-Current result: **59 tests, 0 failed** (15 integration binaries). Every test was written
+Current result: **67 tests, 0 failed** (16 integration binaries). Every test was written
 before the production code it pins.
 
 ## Pure core tests
@@ -30,6 +30,7 @@ before the production code it pins.
 | `tests/itemgen.rs` | 2 | fresh items are seed-deterministic, all categories generate 30, unknown category is empty |
 | `tests/bench_feedback.rs` | 2 | ArmDelta JSON round-trip and verdict-driven signal reweighting (Adopt ×1.1, Tradeoff ×0.9, Reject ×0.5) |
 | `tests/real_probe.rs` | 4 | JSON check evaluation from actual text, probe stdout parsing, per-item aggregation, and shell timings that discard NAN/negative values and fail closed to zero |
+| `tests/stats.rs` | 8 | Wilson intervals, exact McNemar symmetry, Holm monotonicity, fail-closed outcome parsing, exact-coverage and duplicate guards, 30-item power floor, paired gain and significant-decline gates |
 | `tests/trend.rs` | 2 | repeated rejects retire a family, adopts rescue it, missing family tag refused |
 
 ## Fixed exam vs fresh confirmation items
@@ -40,13 +41,15 @@ before the production code it pins.
   from a human-chosen seed. Guideline **G-004** requires that this seed be unknown to the
   analyst; these items are the confirmation set.
 - Every category generates **30 fresh items**, enough for Wilson intervals and exact McNemar
-  rather than anecdotes. Categories: `reasoning`, `recall`, `context`, `comprehension`,
+  rather than anecdotes. `anvil stats compare` refuses any category with fewer than 30 paired
+  items, so a small smoke run can never be quoted as a significant result. Categories: `reasoning`, `recall`, `context`, `comprehension`,
   `coding`, `code-long`, `bugfix`, `bugfix-long`, `bugfix-repo`, `public-code`, `code-repo`.
 
 ## Architecture invariants under test
 
 - Functional core: no `std::fs`, `std::env`, `std::process`, `std::time`, `std::net` in
-  `lib.rs`, `json.rs`, `state.rs`, `gguf.rs`, `harness.rs`, `analyst.rs`, `bench.rs`, `itemgen.rs`.
+  `lib.rs`, `json.rs`, `state.rs`, `gguf.rs`, `quant.rs`, `harness.rs`, `analyst.rs`, `bench.rs`,
+  `itemgen.rs`, `stats.rs`.
 - Imperative shell: all process spawning, mmap, file writes and clock reads live in `shell.rs`.
 - State machine: `Draft → Parsed → Validated → … → Reported → Walled/Published`; illegal
   transitions are typed errors and are tested.

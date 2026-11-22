@@ -10,6 +10,7 @@ pub mod quant;
 pub mod harness;
 pub mod json;
 pub mod shell;
+pub mod stats;
 pub mod state;
 
 pub const MAX_EDITS: usize = 16;
