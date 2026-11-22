@@ -1,5 +1,10 @@
-//! Anvil core: validated direct weight edits and the fast verdict they must pass.
-//! No external crates: `cargo test` is the sub-second inner loop.
+//! Anvil functional core: validated direct weight edits and the fast verdict they must pass.
+//! No external crates, no I/O: `cargo test` is the sub-second inner loop.
+//! All I/O belongs to the imperative shell in `src/shell.rs`.
+
+pub mod json;
+pub mod shell;
+pub mod state;
 
 pub const MAX_EDITS: usize = 16;
 
@@ -212,4 +217,60 @@ pub fn judge(base: Metrics, candidate: Metrics, controls: &[Metrics], sanity_dro
         return Verdict::Tradeoff;
     }
     Verdict::Adopt
+}
+
+/// Pure translation from a parsed JSON value into the validated edit contract.
+pub fn spec_from_json(root: &json::Json) -> Result<EditSpec, String> {
+    let entries = root
+        .get("edits")
+        .and_then(|v| v.as_array())
+        .ok_or_else(|| "Why: spec needs an 'edits' array. Fix: see docs/DESIGN.md.".to_string())?;
+    let mut edits = Vec::new();
+    for (i, item) in entries.iter().enumerate() {
+        let layer = item.get("layer").and_then(|v| v.as_u64())
+            .ok_or_else(|| format!("Why: edits[{i}] needs an integer layer. Fix: add \"layer\": 12."))? as usize;
+        let matrix = match item.get("matrix").and_then(|v| v.as_str()).unwrap_or("down_proj") {
+            "down_proj" => Matrix::DownProj,
+            "gate_proj" => Matrix::GateProj,
+            "up_proj" => Matrix::UpProj,
+            "o_proj" => Matrix::OProj,
+            other => return Err(format!("Why: edits[{i}] names unknown matrix {other:?}. Fix: use down_proj|gate_proj|up_proj|o_proj.")),
+        };
+        let axis = match item.get("axis").and_then(|v| v.as_str()).unwrap_or("col") {
+            "row" => Axis::Row,
+            "col" => Axis::Col,
+            other => return Err(format!("Why: edits[{i}] names unknown axis {other:?}. Fix: use row or col.")),
+        };
+        let values = item.get("indices").and_then(|v| v.as_array())
+            .ok_or_else(|| format!("Why: edits[{i}] needs an indices array. Fix: add \"indices\": [7, 9]."))?;
+        let indices: Vec<usize> = values.iter().map(|v| v.as_u64().map(|n| n as usize)
+            .ok_or_else(|| format!("Why: edits[{i}] has a non-integer index. Fix: use whole numbers.")))
+            .collect::<Result<_, _>>()?;
+        let value = match item.get("value") {
+            None => Value::Zero,
+            Some(json::Json::Str(s)) => match s.as_str() {
+                "zero" => Value::Zero,
+                "mean" => Value::Mean,
+                other => return Err(format!("Why: edits[{i}] has unknown value {other:?}. Fix: use zero, mean, or {{\"scale\": f}}.")),
+            },
+            Some(obj) => {
+                let f = obj.get("scale").and_then(|v| v.as_f64())
+                    .ok_or_else(|| format!("Why: edits[{i}] value object needs 'scale'. Fix: use {{\"scale\": 2.0}}."))?;
+                Value::Scale(f as f32)
+            }
+        };
+        edits.push(Edit::new(layer, matrix, axis, &indices, value));
+    }
+    Ok(EditSpec::new(edits))
+}
+
+/// Pure metrics translation for shell-provided JSON at the edge.
+pub fn metrics_from_json(root: &json::Json) -> Result<Metrics, String> {
+    let passed = root.get("passed").and_then(|v| v.as_u64())
+        .ok_or_else(|| "Why: metrics needs integer 'passed'.".to_string())? as usize;
+    let total = root.get("total").and_then(|v| v.as_u64())
+        .ok_or_else(|| "Why: metrics needs integer 'total'.".to_string())? as usize;
+    let median_tok_s = root.get("median_tok_s").and_then(|v| v.as_f64())
+        .ok_or_else(|| "Why: metrics needs numeric 'median_tok_s'.".to_string())?;
+    Ok(Metrics { passed, total, median_tok_s })
 }

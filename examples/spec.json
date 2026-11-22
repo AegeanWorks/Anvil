@@ -1,0 +1,6 @@
+{
+  "edits": [
+    {"layer": 12, "matrix": "down_proj", "axis": "row", "indices": [7, 9], "value": "zero"},
+    {"layer": 14, "matrix": "down_proj", "axis": "col", "indices": [3], "value": {"scale": 2.0}}
+  ]
+}

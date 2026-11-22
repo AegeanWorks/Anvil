@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-core",
+    "task_id": "anvil-architecture",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795359913.4514265,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795361204.4903588,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795367113.4514265,
+    "lease_until": 1795368404.4903588,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,10 +15,7 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795360072.4018185,
-    "completed_head": "795875f6a7f5504618b9ce6dbb99dfdc62cae9e7",
-    "completed_tree": "a556928ed4ad0b363060e6a131ba23940f344e6b"
+    ]
   },
   "checkpoints": [
     {
@@ -84,6 +81,53 @@
         ],
         "forced": false
       }
+    },
+    {
+      "task_id": "anvil-architecture",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/5] Audit anvil against functional core / imperative shell / I/O-at-edges / explicit state machines; add pure JSON spec parser and workflow state machine, then wire a fast programmer CLI",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795360207.3457959,
+      "timestamp_str": "2026-11-22 18:10:07",
+      "agent": "opencode:hy4-flash-free",
+      "impact_assessment": {
+        "why": "The objective requires these three patterns as architectural constraints and a unique, programmer-focused, fast tool; the current scaffold has pure functions but no explicit state machine or structured spec input",
+        "benefits": "Deterministic fast CLI with typed errors, testable core with zero I/O, explicit workflow states, and documented AIKit gaps",
+        "risks": "contract: new spec JSON schema and state names are additive; dependency: std-only Rust, no crates; concurrency: none; state: only projects/anvil sources plus reports/ files",
+        "mitigation": "failing-first tests for parser and transitions, keep core free of fs/env/time, all I/O in shell, run aikit check --strict before commit"
+      },
+      "plan_digest": "eba809f3d20e778affe3a6d0d020d83640bf3c18f12d28eb78b2e34cc90880c4",
+      "handoff": {
+        "state": "anvil clean at b913ef4",
+        "next": "write architecture audit report, update DESIGN.md, add failing tests for JSON parser and state machine, implement core then shell",
+        "evidence": "reports/AIKIT-REFORGE-GAPS-2026-11-22.md"
+      },
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "task_id": "anvil-architecture",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "description": "[4/5] Pure JSON parser + workflow state machine + edge-only shell; 9/9 tests green; CLI plan/judge/run exercised; ADR-002; architecture audit report written",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795361204.4903588,
+      "timestamp_str": "2026-11-22 18:26:44",
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }

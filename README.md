@@ -12,6 +12,11 @@ Fast AI-guided manual weight editing in Rust: propose exact tensor edits, apply 
   cargo +stable-x86_64-pc-windows-gnu test
   ```
 - **Design**: [docs/DESIGN.md](docs/DESIGN.md) records the rules carried over from the archived crucible project.
+- **Try the shell** (core never reads a file; the shell does):
+  ```bash
+  cargo +stable-x86_64-pc-windows-gnu run -- plan --spec examples/spec.json
+  cargo +stable-x86_64-pc-windows-gnu run -- judge --base examples/metrics_base.json --candidate examples/metrics_win.json --control examples/metrics_control.json
+  ```
 
 ### 🛠️ AIKit Commands (run from the AIKit folder)
 | Role | Command |
@@ -36,6 +41,7 @@ anvil/
 ├── Cargo.lock                <- pinned dependency graph (currently empty)
 ├── src/                      <- lib.rs (edits, tensors, metrics, verdict) + main.rs
 ├── tests/                    <- failing-first core tests
+├── examples/                 <- spec and metrics JSON used by the CLI examples
 ├── docs/                     <- DESIGN.md: crucible ideas carried forward
 └── .aikit/                   <- this project's memory: record, ledger, decisions
 ```
