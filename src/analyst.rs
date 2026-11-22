@@ -2,6 +2,7 @@
 //! It never calls a model or reads a file — an external analyst supplies the
 //! structured signals, and this module is the auditable, testable boundary.
 
+use crate::bench::{ArmDelta, Verdict as BenchVerdict};
 use crate::json::Json;
 use crate::{Axis, Edit, EditSpec, Matrix, Value, MAX_EDITS};
 
@@ -163,6 +164,17 @@ pub fn retirement_text(log_text: &str, threshold: usize) -> Result<String, Strin
     let retired = retire_unconfirmed(log_text, threshold)?;
     let list = retired.iter().map(|f| format!("\"{f}\"")).collect::<Vec<_>>().join(",");
     Ok(format!("{{\"threshold\":{threshold},\"retired\":[{list}]}}\n"))
+}
+
+/// Reweight signals directly from a before/after bench verdict. This is the
+/// pure bridge from measured results to the next proposal; no file I/O here.
+pub fn feedback_from_delta(signals_text: &str, delta: &ArmDelta) -> Result<String, String> {
+    let multiplier = match delta.verdict {
+        BenchVerdict::Adopt => 1.1,
+        BenchVerdict::Tradeoff => 0.9,
+        BenchVerdict::Reject => 0.5,
+    };
+    feedback_impl(signals_text, "", multiplier)
 }
 
 /// Reweight analyst signals by the measurement-log feedback factor alone.

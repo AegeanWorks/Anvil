@@ -2,8 +2,10 @@
 //! stderr. It translates edge bytes into core values, runs pure transitions, and
 //! performs the effects the core returns.
 
-use crate::analyst::{feedback_text, feedback_text_with_wall, retirement_text, spec_text};
-use crate::bench::{arm_text, compare_arms, delta_text, Arm, FrozenExam};
+use crate::analyst::{
+    feedback_from_delta, feedback_text, feedback_text_with_wall, retirement_text, spec_text,
+};
+use crate::bench::{arm_text, compare_arms, delta_json, delta_text, parse_delta, Arm, FrozenExam};
 use crate::itemgen::generate;
 use crate::harness::{
     article_claims, confirm_wall, control_indices, freeze, gens_from_json, log_line_with_family,
@@ -394,6 +396,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
                         delta.speed_ratio, delta.quality_before, delta.quality_after, delta.verdict
                     );
                     append_measurement(&log_line, flag(args, "--family"));
+                    let delta_out = flag(args, "--delta-out").unwrap_or("runs/bench-delta.json");
+                    perform(Effect::WriteSpec { path: delta_out.to_string(), text: delta_json(&delta) });
                     println!("{}", delta_text(&delta));
                     Ok(())
                 }
@@ -417,12 +421,17 @@ pub fn run(args: &[String]) -> Result<(), String> {
             Ok(())
         }
         Some("feedback") => {
-            let usage = "anvil feedback --signals <f> --log <f> [--wall runs/wall.json] [--out <f>]";
+            let usage = "anvil feedback --signals <f> (--log <f> | --bench runs/bench-delta.json) [--wall <f>] [--out <f>]";
             let signals = read_text(require(args, "--signals", usage)?)?;
-            let log = read_text(require(args, "--log", usage)?)?;
-            let adjusted = match flag(args, "--wall") {
-                Some(path) => feedback_text_with_wall(&signals, &log, &read_text(path)?)?,
-                None => feedback_text(&signals, &log)?,
+            let adjusted = if let Some(delta_path) = flag(args, "--bench") {
+                let delta = parse_delta(&read_text(delta_path)?)?;
+                feedback_from_delta(&signals, &delta)?
+            } else {
+                let log = read_text(require(args, "--log", usage)?)?;
+                match flag(args, "--wall") {
+                    Some(path) => feedback_text_with_wall(&signals, &log, &read_text(path)?)?,
+                    None => feedback_text(&signals, &log)?,
+                }
             };
             if let Some(out) = flag(args, "--out") {
                 let approval = std::env::var("ANVIL_APPROVER").unwrap_or_default();

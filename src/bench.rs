@@ -157,6 +157,38 @@ pub fn compare_arms(before: &Arm, after: &Arm) -> ArmDelta {
     }
 }
 
+pub fn delta_json(delta: &ArmDelta) -> String {
+    format!(
+        "{{\"item_delta_pp\":{:.6},\"speed_ratio\":{:.6},\"before_ms\":{:.6},\"after_ms\":{:.6},\"before_tok_s\":{:.6},\"after_tok_s\":{:.6},\"quality_before\":{:.6},\"quality_after\":{:.6},\"verdict\":\"{:?}\"}}\n",
+        delta.item_delta_pp, delta.speed_ratio, delta.before_ms, delta.after_ms,
+        delta.before_tok_s, delta.after_tok_s, delta.quality_before, delta.quality_after,
+        delta.verdict
+    )
+}
+
+pub fn parse_delta(text: &str) -> Result<ArmDelta, String> {
+    let root = Json::parse(text)?;
+    let num = |key: &str| root.get(key).and_then(|v| v.as_f64())
+        .ok_or_else(|| format!("Why: delta has no numeric '{key}'."));
+    let verdict = match root.get("verdict").and_then(|v| v.as_str()) {
+        Some("Adopt") => Verdict::Adopt,
+        Some("Tradeoff") => Verdict::Tradeoff,
+        Some("Reject") => Verdict::Reject,
+        _ => return Err("Why: delta verdict must be Adopt, Tradeoff or Reject.".into()),
+    };
+    Ok(ArmDelta {
+        item_delta_pp: num("item_delta_pp")?,
+        speed_ratio: num("speed_ratio")?,
+        before_ms: num("before_ms")?,
+        after_ms: num("after_ms")?,
+        before_tok_s: num("before_tok_s")?,
+        after_tok_s: num("after_tok_s")?,
+        quality_before: num("quality_before")?,
+        quality_after: num("quality_after")?,
+        verdict,
+    })
+}
+
 pub fn delta_text(delta: &ArmDelta) -> String {
     format!(
         "item_delta_pp {:.2}; median_ms {:.3} -> {:.3}; tok/s {:.3} -> {:.3}; speed_ratio {:.3}; qualityPerSec {:.3} -> {:.3}; {:?}\n",

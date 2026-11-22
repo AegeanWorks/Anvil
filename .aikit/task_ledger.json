@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-fresh-items",
+    "task_id": "anvil-bench-feedback",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795379599.4242287,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795380550.138576,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795386799.4242287,
+    "lease_until": 1795387750.138576,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,54 +15,9 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795379599.9098837,
-    "completed_head": "9af4cecd80b257faa6f3e969a82b40d91e97369e",
-    "completed_tree": "f65f346a568f1355b255909eafc8770240372100"
+    ]
   },
   "checkpoints": [
-    {
-      "task_id": "anvil-precision-land",
-      "phase": "phase 2",
-      "phase_num": 2,
-      "description": "[1/2] Land pure requantization precision report and log field",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795374399.2292037,
-      "timestamp_str": "2026-11-22 22:06:39",
-      "agent": "opencode:hy4-flash-free",
-      "impact_assessment": {
-        "why": "Quantized edits hid precision loss; article-writer needs the number in logs",
-        "benefits": "Measurable, citable format error for every quantized edit",
-        "risks": "contract: additive field; dependency: std-only; concurrency: none; state: gguf/harness/state/shell and tests",
-        "mitigation": "failing-first tests, 44/44 green, strict gate"
-      },
-      "plan_digest": "4348863da0c4a14f654a019206cecbb4159b55df8d9537723436b8687e6dca93",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "task_id": "anvil-precision-land",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "[2/2] Precision report implemented; 44/44 tests; ADR-013",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795374399.853846,
-      "timestamp_str": "2026-11-22 22:06:39",
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "task_id": "anvil-precision-land",
       "phase": "completed",
@@ -416,6 +371,52 @@
         ],
         "forced": false
       }
+    },
+    {
+      "task_id": "anvil-bench-feedback",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/5] Add pure conversion of bench ArmDelta into analyst signal feedback and wire it into anvil feedback",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795379699.616024,
+      "timestamp_str": "2026-11-22 23:34:59",
+      "agent": "opencode:hy4-flash-free",
+      "impact_assessment": {
+        "why": "Bench verdicts currently only reach the measurement log; the next proposal should be reweighted directly by the measured quality/speed outcome",
+        "benefits": "Quality-first verdicts immediately shape the next edit proposal without re-parsing prose logs",
+        "risks": "contract: delta JSON and feedback flag additive; dependency: std-only; concurrency: none; state: bench.rs, analyst.rs, shell.rs, tests",
+        "mitigation": "failing-first tests for delta roundtrip and verdict factors, strict gate before commit"
+      },
+      "plan_digest": "50b9962bf2b83a5b7ae5673f8bc509f4e8f56814631b01da712e683f926ccd38",
+      "handoff": {
+        "state": "anvil clean at eeec92e",
+        "next": "write failing test, implement pure functions and CLI flag, cargo test and strict gate"
+      },
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "task_id": "anvil-bench-feedback",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "description": "Phase 4: 55/55 tests, bench->feedback CLI verified, ADR-017",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795380550.138576,
+      "timestamp_str": "2026-11-22 23:49:10",
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }

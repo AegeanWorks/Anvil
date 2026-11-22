@@ -123,3 +123,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The user pointed out that a fixed exam — even with a holdout split — cannot prove general improvement because results can be overfit to those items.
 - **Decision**: Add pure `src/itemgen.rs`, which generates 30 deterministic items per category from a human-chosen seed unknown to the analyst (G-004). `anvil bench run --generate --category <c> --seed <n>` uses them for confirmation. The fixed 282-item exam remains the tuning pool only. `docs/TESTS.md` records the full 53-test inventory and the architecture invariants.
 - **Consequences**: Generated items are seed-reproducible for audit but unseen during tuning; categories cover reasoning, recall, context, comprehension and the six code/bug families. A fixed hash can no longer be quoted as unbiased evidence. 53 tests pass.
+
+### ADR-017: Bench verdicts feed analyst signals directly
+- **Date**: 2026-11-22
+- **Status**: Accepted
+- **Context**: Bench results previously reached the analyst only through the measurement log, requiring prose re-parsing and allowing a verdict to be ignored when the next proposal was made.
+- **Decision**: Add pure `bench::delta_json` / `parse_delta` and `analyst::feedback_from_delta`. `anvil bench compare` writes `runs/bench-delta.json`; `anvil feedback --bench <f>` reweights signals by verdict (Adopt x1.1, Tradeoff x0.9, Reject x0.5). The log path remains for human review.
+- **Consequences**: `tests/bench_feedback.rs` was written first (2 tests) and now pins the codec and the three factors. CLI smoke: a Tradeoff comparison demoted signal scores from ~0.9 to 0.81. 55 tests pass.
