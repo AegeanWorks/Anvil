@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "anvil-wall-feedback",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795370378.234203,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795377578.234203,
@@ -15,38 +15,12 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ]
+    ],
+    "completed_at": 1795370398.1397371,
+    "completed_head": "439b5c15fa3faca302c477f6b6f6852a418c2fe0",
+    "completed_tree": "f36b388676d2e6bfa5370299fae3d6688800d939"
   },
   "checkpoints": [
-    {
-      "task_id": "anvil-frozen-harness",
-      "phase": "phase 2",
-      "phase_num": 2,
-      "description": "[1/5] Add pure frozen item harness: pinned hashes, exact-coverage regrade, deterministic random controls, qualityPerSec report, exposed as shell effects",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795362263.717458,
-      "timestamp_str": "2026-11-22 18:44:23",
-      "agent": "opencode:hy4-flash-free",
-      "impact_assessment": {
-        "why": "The saved-metrics path still depends on hand-written metrics; the actual fast test loop needs pinned items and regraded generations",
-        "benefits": "Programmers can freeze items once, regrade saved texts without decoding, and get deterministic controls plus a q/s report",
-        "risks": "contract: item/check JSON schema is additive; dependency: std-only; concurrency: none; state: new harness module and CLI only",
-        "mitigation": "failing-first tests for hash stability, exact coverage, control determinism and report effect; core stays I/O-free; run 12+ tests and strict gate"
-      },
-      "plan_digest": "03de460ec55ef9d3909598a7deee9b9178a4cef3b24bfbf2442c7ea451836d05",
-      "handoff": {
-        "state": "anvil clean at d591641",
-        "next": "write tests/harness.rs first, then pure harness.rs, report effect and CLI",
-        "evidence": "docs/DESIGN.md remaining milestones"
-      },
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "task_id": "anvil-frozen-harness",
       "phase": "phase 4",
@@ -444,6 +418,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "task_id": "anvil-wall-feedback",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'anvil-wall-feedback' completed successfully.",
+      "status": "completed",
+      "timestamp": 1795370398.7564828,
+      "timestamp_str": "2026-11-22 20:59:58",
+      "agent": "opencode:hy4-flash-free",
+      "head": "439b5c15fa3faca302c477f6b6f6852a418c2fe0",
+      "delivery": {
+        "roots": [
+          "."
+        ],
+        "forced": false
+      }
     }
   ]
 }
