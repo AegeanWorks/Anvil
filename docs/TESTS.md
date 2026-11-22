@@ -4,7 +4,7 @@ Run everything with:
 ```bash
 cargo +stable-x86_64-pc-windows-gnu test
 ```
-Current result: **55 tests, 0 failed** (14 integration binaries). Every test was written
+Current result: **58 tests, 0 failed** (15 integration binaries). Every test was written
 before the production code it pins.
 
 ## Pure core tests
@@ -29,6 +29,7 @@ before the production code it pins.
 | `tests/bench.rs` | 5 | frozen exam families/hash, UTF-8 prompts, robust median, before/after comparison, **30 fresh items per category** |
 | `tests/itemgen.rs` | 2 | fresh items are seed-deterministic, all categories generate 30, unknown category is empty |
 | `tests/bench_feedback.rs` | 2 | ArmDelta JSON round-trip and verdict-driven signal reweighting (Adopt ×1.1, Tradeoff ×0.9, Reject ×0.5) |
+| `tests/real_probe.rs` | 3 | JSON check evaluation from actual text, probe stdout parsing, per-item aggregation with median tok/s |
 | `tests/trend.rs` | 2 | repeated rejects retire a family, adopts rescue it, missing family tag refused |
 
 ## Fixed exam vs fresh confirmation items

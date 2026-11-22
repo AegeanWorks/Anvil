@@ -127,16 +127,60 @@ fn last_number(text: &str) -> Option<f64> {
     let cleaned = text.replace(',', "");
     let bytes = cleaned.as_bytes();
     let mut start = None;
+    let mut last = None;
     for (i, b) in bytes.iter().enumerate() {
         if b.is_ascii_digit() || *b == b'-' || *b == b'.' {
             if start.is_none() { start = Some(i); }
         } else if let Some(s) = start.take() {
-            if let Ok(n) = cleaned[s..i].parse::<f64>() { return Some(n); }
+            if let Ok(n) = cleaned[s..i].parse::<f64>() { last = Some(n); }
         }
     }
-    match start {
-        Some(s) => cleaned[s..].parse::<f64>().ok(),
-        None => None,
+    if let Some(s) = start {
+        if let Ok(n) = cleaned[s..].parse::<f64>() { last = Some(n); }
+    }
+    last
+}
+
+/// Evaluate arbitrary JSON checks against one probe answer. Used by the real
+/// per-item probe path where exam checks are Json values from the frozen file.
+pub fn evaluate_checks(checks: &[Json], text: &str) -> (usize, usize) {
+    let mut passed = 0;
+    for check in checks {
+        let ok = match check {
+            Json::Obj(_) => {
+                if let Some(expected) = check.get("exact").and_then(|v| v.as_str()) {
+                    text.trim() == expected.trim()
+                } else if let Some(needle) = check.get("contains").and_then(|v| v.as_str()) {
+                    text.contains(needle)
+                } else if let Some(expected) = check.get("number").and_then(|v| v.as_f64()) {
+                    let tol = check.get("tol").and_then(|v| v.as_f64()).unwrap_or(0.0);
+                    last_number(text).map(|n| (n - expected).abs() <= tol).unwrap_or(false)
+                } else if let Some(expected) = check.get("choice").and_then(|v| v.as_str()) {
+                    text.trim() == expected || text.split_whitespace().last() == Some(expected)
+                } else {
+                    false
+                }
+            }
+            _ => false,
+        };
+        if ok { passed += 1; }
+    }
+    (passed, checks.len())
+}
+
+/// A probe may print plain text or one JSON object with `text` and optional
+/// `tok_s`. Pure: the shell owns the process and the bytes.
+pub fn parse_probe_output(text: &str) -> Result<(String, Option<f64>), String> {
+    let trimmed = text.trim();
+    match Json::parse(trimmed) {
+        Ok(root) => {
+            let answer = root.get("text").and_then(|v| v.as_str())
+                .ok_or_else(|| "Why: probe JSON has no 'text'. Fix: print {\"text\":\"...\"}.".to_string())?;
+            let speed = root.get("tok_s").and_then(|v| v.as_f64())
+                .or_else(|| root.get("median_tok_s").and_then(|v| v.as_f64()));
+            Ok((answer.to_string(), speed))
+        }
+        Err(_) => Ok((trimmed.to_string(), None)),
     }
 }
 

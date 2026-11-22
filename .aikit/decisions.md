@@ -130,3 +130,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Bench results previously reached the analyst only through the measurement log, requiring prose re-parsing and allowing a verdict to be ignored when the next proposal was made.
 - **Decision**: Add pure `bench::delta_json` / `parse_delta` and `analyst::feedback_from_delta`. `anvil bench compare` writes `runs/bench-delta.json`; `anvil feedback --bench <f>` reweights signals by verdict (Adopt x1.1, Tradeoff x0.9, Reject x0.5). The log path remains for human review.
 - **Consequences**: `tests/bench_feedback.rs` was written first (2 tests) and now pins the codec and the three factors. CLI smoke: a Tradeoff comparison demoted signal scores from ~0.9 to 0.81. 55 tests pass.
+
+### ADR-018: Real per-item exam probe replaces the smoke stdout fixture
+- **Date**: 2026-11-23
+- **Status**: Accepted
+- **Context**: Bench smoke used a fixed command that always printed 13/20 at 10 tok/s, so it proved the comparison code but could never measure a candidate.
+- **Decision**: Add pure `harness::evaluate_checks` / `parse_probe_output` and `bench::aggregate_probe`, plus the edge-only `anvil probe-exam`. Each frozen item is passed to a bounded user command via `ANVIL_PROMPT`; the child's JSON text is checked against that item's checks and real passed/total and median tok/s are written to `runs/real-probe.json`.
+- **Consequences**: `tests/real_probe.rs` was written first (3 tests) and caught a real bug: `last_number` returned the first number in a reply rather than the last. Fixed. A deterministic smoke probe ran all 282 items in 13.6 s with per-category counts; that validates the harness, not model quality, which needs a real local model command. 58 tests pass.

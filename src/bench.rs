@@ -66,6 +66,16 @@ impl FrozenExam {
     }
 }
 
+pub fn aggregate_probe(results: &[(usize, usize, Option<f64>)]) -> (usize, usize, f64) {
+    let passed: usize = results.iter().map(|r| r.0).sum();
+    let total: usize = results.iter().map(|r| r.1).sum();
+    let speeds: Vec<f64> = results.iter()
+        .filter_map(|r| r.2)
+        .filter(|v| v.is_finite() && *v > 0.0)
+        .collect();
+    (passed, total, median(&speeds))
+}
+
 pub fn median(values: &[f64]) -> f64 {
     if values.is_empty() { return 0.0; }
     let mut sorted = values.to_vec();

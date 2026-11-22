@@ -5,12 +5,14 @@
 use crate::analyst::{
     feedback_from_delta, feedback_text, feedback_text_with_wall, retirement_text, spec_text,
 };
-use crate::bench::{arm_text, compare_arms, delta_json, delta_text, parse_delta, Arm, FrozenExam};
+use crate::bench::{
+    aggregate_probe, arm_text, compare_arms, delta_json, delta_text, parse_delta, Arm, FrozenExam,
+};
 use crate::itemgen::generate;
 use crate::harness::{
-    article_claims, confirm_wall, control_indices, freeze, gens_from_json, log_line_with_family,
-    manifest_from_json, manifest_text, metrics_from_probe_stdout, regrade_with_speed,
-    verify_claims, wall_text, ItemSet, Report,
+    article_claims, confirm_wall, control_indices, evaluate_checks, freeze, gens_from_json,
+    log_line_with_family, manifest_from_json, manifest_text, metrics_from_probe_stdout,
+    parse_probe_output, regrade_with_speed, verify_claims, wall_text, ItemSet, Report,
 };
 use crate::json::Json;
 use crate::state::{Effect, Workflow};
@@ -144,13 +146,23 @@ fn append_measurement(log_line: &str, family: Option<&str>) {
 /// Shell-owned process supervision: spawn, poll, kill on timeout, return stdout.
 /// The core only supplies the command string and the bound; it never spawns.
 fn run_probe(command: &str, timeout_ms: u64) -> Result<String, String> {
-    let mut child = if cfg!(windows) {
-        Command::new("cmd").args(["/C", command])
-            .stdout(Stdio::piped()).stderr(Stdio::piped()).spawn()
+    run_probe_with_prompt(command, timeout_ms, None)
+}
+
+fn run_probe_with_prompt(command: &str, timeout_ms: u64, prompt: Option<&str>) -> Result<String, String> {
+    let mut process = if cfg!(windows) {
+        let mut p = Command::new("cmd");
+        p.args(["/C", command]);
+        p
     } else {
-        Command::new("sh").args(["-c", command])
-            .stdout(Stdio::piped()).stderr(Stdio::piped()).spawn()
-    }.map_err(|e| format!("Why: probe could not start: {e}. Fix: check the command."))?;
+        let mut p = Command::new("sh");
+        p.args(["-c", command]);
+        p
+    };
+    process.stdout(Stdio::piped()).stderr(Stdio::piped());
+    if let Some(text) = prompt { process.env("ANVIL_PROMPT", text); }
+    let mut child = process.spawn()
+        .map_err(|e| format!("Why: probe could not start: {e}. Fix: check the command."))?;
     let started = Instant::now();
     let budget = Duration::from_millis(timeout_ms);
     loop {
@@ -339,6 +351,48 @@ pub fn run(args: &[String]) -> Result<(), String> {
             let (flow, effect) = flow.report(report)?;
             perform_with_family(effect, flag(args, "--family"));
             println!("state: {}", flow.state_name());
+            Ok(())
+        }
+        Some("probe-exam") => {
+            let usage = "anvil probe-exam --exam exam/frozen-full-v1.json --probe '<cmd>' --out <f> [--limit N] [--timeout-ms N]";
+            let exam = if flag(args, "--generate").is_some() {
+                let category = require(args, "--category", usage)?;
+                let seed = require(args, "--seed", usage)?.parse::<u64>()
+                    .map_err(|_| "Why: --seed must be an integer.".to_string())?;
+                let count = flag(args, "--count").and_then(|v| v.parse::<usize>().ok()).unwrap_or(30);
+                FrozenExam { name: format!("fresh-{category}-{seed}"), items: generate(category, seed, count) }
+            } else {
+                let path = require(args, "--exam", usage)?;
+                FrozenExam::from_json(&read_text(path)?)?
+            };
+            let probe = require(args, "--probe", usage)?.to_string();
+            let out = flag(args, "--out").unwrap_or("runs/real-probe.json").to_string();
+            let timeout_ms = flag(args, "--timeout-ms").and_then(|v| v.parse::<u64>().ok()).unwrap_or(10_000);
+            let limit = flag(args, "--limit").and_then(|v| v.parse::<usize>().ok()).unwrap_or(exam.items.len());
+            let mut results = Vec::new();
+            let mut per_category: std::collections::HashMap<&str, (usize, usize)> = std::collections::HashMap::new();
+            for item in exam.items.iter().take(limit) {
+                let stdout = run_probe_with_prompt(&probe, timeout_ms, Some(&item.prompt))?;
+                let (answer, speed) = parse_probe_output(&stdout)?;
+                let checks = evaluate_checks(&item.checks, &answer);
+                let entry = per_category.entry(&item.category).or_insert((0, 0));
+                entry.0 += checks.0;
+                entry.1 += checks.1;
+                results.push((checks.0, checks.1, speed));
+            }
+            let (passed, total, median_tok_s) = aggregate_probe(&results);
+            let rate = if total == 0 { 0.0 } else { passed as f64 / total as f64 };
+            let mut categories: Vec<String> = per_category.iter()
+                .map(|(name, (p, t))| format!("{{\"category\":\"{name}\",\"passed\":{p},\"total\":{t}}}"))
+                .collect();
+            categories.sort();
+            let text = format!(
+                "{{\"exam\":\"{}\",\"exam_hash\":{},\"items\":{},\"passed\":{},\"total\":{},\"median_tok_s\":{:.3},\"qualityPerSec\":{:.3},\"categories\":[{}]}}\n",
+                exam.name, exam.hash(), results.len(), passed, total, median_tok_s,
+                rate * median_tok_s, categories.join(",")
+            );
+            perform(Effect::WriteSpec { path: out, text: text.clone() });
+            println!("{text}");
             Ok(())
         }
         Some("bench") => {
