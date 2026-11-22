@@ -1,0 +1,27 @@
+{
+  "name": "anvil-frozen-v1",
+  "source": "derived from projects/modelduck/benchmarks/suite.mjs (coding, comprehension, recall items)",
+  "items": [
+    {
+      "id": "code-repair",
+      "family": "coding",
+      "prompt": "This JavaScript function is wrong: function add(a, b) { return a - b; }\nFix it so it returns the sum. Reply with code only, keeping the same function name.",
+      "checks": [
+        {"contains": "function add"},
+        {"contains": "a + b"}
+      ]
+    },
+    {
+      "id": "squad",
+      "family": "comprehension",
+      "prompt": "Passage: The duck returned to the pond at dusk, after a long day of chasing dragonflies.\nQuestion: When did the duck return to the pond? Reply with only the time of day.",
+      "checks": [{"contains": "dusk"}]
+    },
+    {
+      "id": "factual",
+      "family": "recall",
+      "prompt": "What is the capital of France? Reply with only the city name.",
+      "checks": [{"exact": "paris"}]
+    }
+  ]
+}

@@ -3,6 +3,7 @@
 //! performs the effects the core returns.
 
 use crate::analyst::{feedback_text, feedback_text_with_wall, retirement_text, spec_text};
+use crate::bench::{arm_text, compare_arms, delta_text, Arm, FrozenExam};
 use crate::harness::{
     article_claims, confirm_wall, control_indices, freeze, gens_from_json, log_line_with_family,
     manifest_from_json, manifest_text, metrics_from_probe_stdout, regrade_with_speed,
@@ -336,6 +337,55 @@ pub fn run(args: &[String]) -> Result<(), String> {
             perform_with_family(effect, flag(args, "--family"));
             println!("state: {}", flow.state_name());
             Ok(())
+        }
+        Some("bench") => {
+            let usage = "anvil bench run --exam exam/frozen-v1.json --probe '<cmd>' --tag before | compare --before <f> --after <f>";
+            match args.get(1).map(String::as_str) {
+                Some("run") => {
+                    let exam_path = require(args, "--exam", usage)?;
+                    let exam = FrozenExam::from_json(&read_text(exam_path)?)?;
+                    let probe = require(args, "--probe", usage)?.to_string();
+                    let tag = require(args, "--tag", usage)?.to_string();
+                    let repeats = flag(args, "--repeats").and_then(|v| v.parse::<usize>().ok()).unwrap_or(3);
+                    if repeats == 0 { return Err("Why: --repeats must be >= 1. Fix: use 3.".into()); }
+                    let timeout_ms = flag(args, "--timeout-ms")
+                        .and_then(|v| v.parse::<u64>().ok()).unwrap_or(30_000);
+                    let mut durations = Vec::new();
+                    let mut last_stdout = String::new();
+                    for _ in 0..repeats {
+                        let started = Instant::now();
+                        last_stdout = run_probe(&probe, timeout_ms)?;
+                        durations.push(started.elapsed().as_secs_f64() * 1000.0);
+                    }
+                    let metrics = crate::harness::metrics_from_probe_stdout(&last_stdout)?;
+                    let arm = Arm::new(tag.clone(), metrics.passed, metrics.total,
+                        crate::bench::median(&durations), metrics.median_tok_s);
+                    let out = flag(args, "--out").unwrap_or_else(|| {
+                        // Safe: the path is used only after this call; caller owns the string.
+                        "runs/bench-arm.json"
+                    }).to_string();
+                    let text = arm_text(&arm, exam.hash());
+                    perform(Effect::WriteSpec { path: out, text: text.clone() });
+                    println!("exam {} families {:?} hash {:016x}", exam.name, exam.families(), exam.hash());
+                    println!("{text}");
+                    Ok(())
+                }
+                Some("compare") => {
+                    let before = Arm::from_json(&read_text(require(args, "--before", usage)?)?)?;
+                    let after = Arm::from_json(&read_text(require(args, "--after", usage)?)?)?;
+                    let delta = compare_arms(&before, &after);
+                    let log_line = format!(
+                        "{{\"kind\":\"bench\",\"before\":\"{}\",\"after\":\"{}\",\"item_delta_pp\":{:.3},\"before_ms\":{:.3},\"after_ms\":{:.3},\"before_tok_s\":{:.3},\"after_tok_s\":{:.3},\"speed_ratio\":{:.3},\"quality_before\":{:.3},\"quality_after\":{:.3},\"verdict\":\"{:?}\"}}",
+                        before.name, after.name, delta.item_delta_pp, delta.before_ms,
+                        delta.after_ms, delta.before_tok_s, delta.after_tok_s,
+                        delta.speed_ratio, delta.quality_before, delta.quality_after, delta.verdict
+                    );
+                    append_measurement(&log_line, flag(args, "--family"));
+                    println!("{}", delta_text(&delta));
+                    Ok(())
+                }
+                _ => Err(format!("Why: unknown bench action. Fix: {usage}")),
+            }
         }
         Some("retire") => {
             let usage = "anvil retire --log runs/measurements.jsonl --threshold 3 [--out runs/retired.json]";

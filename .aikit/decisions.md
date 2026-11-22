@@ -109,3 +109,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: A single unconfirmed wall only demotes signals once; a family that fails repeatedly would keep re-entering proposals.
 - **Decision**: Add pure `retire_unconfirmed(log, threshold)` / `retirement_text` to `src/analyst.rs`. A family is retired when it has at least `threshold` Reject/Tradeoff verdicts and zero Adopts in the tagged measurement log. `anvil retire --log <f> --threshold <n> [--out <f>]` prints the retirement JSON; writing it requires the G-002 human gate.
 - **Consequences**: `tests/trend.rs` was written first (2 tests) and now pins the threshold, the adopt rescue, mandatory family tags and JSON shape. CLI smoke: threshold 2 retired `skill`, threshold 4 retired nothing. 46 tests pass.
+
+### ADR-015: Repeatable before/after benchmark with quality-first priority
+- **Date**: 2026-11-22
+- **Status**: Accepted
+- **Context**: AIKit's speedlab CLI was retired and no live TestSpeedLab suite exists. The user clarified that ModelDuck's coding / comprehension / recall item suites are quality exams, not a timing harness, and set the priority: quality first, then speed, with speed changes logged.
+- **Decision**: Add pure `src/bench.rs` (frozen exam, arms, median, comparison) and an edge-only `anvil bench run|compare`. `run` times a probe over a pinned exam (`exam/frozen-v1.json`, derived from ModelDuck suite items) with a shell-owned timeout and repeats; `compare` applies the quality-first rule (quality regression rejects, quality gain adopts even if slower, speed decides only at equal quality) and appends before/after `median_ms`, `tok/s` and `speed_ratio` to the measurement log. Guideline G-003 records the priority.
+- **Consequences**: `tests/bench.rs` was written first (3 tests) and now pins the three families, outlier-robust median and the quality-first verdict. CLI smoke compared two timed arms and logged `speed_ratio 0.740` with a `Tradeoff` verdict. 49 tests pass.

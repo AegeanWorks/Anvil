@@ -77,8 +77,8 @@ and `run` is the same pure walk with edge-provided metrics.
   + `tests/analyst.rs` (3) + `tests/probe.rs` (2) + `tests/f16.rs` (2) + `tests/feedback.rs` (3)
   + `tests/evidence.rs` (4) + `tests/wall.rs` (2) + `tests/log_data.rs` (2)
   + `tests/wall_feedback.rs` (2) + `tests/bf16.rs` (2) + `tests/quant.rs` (4)
-  + `tests/precision.rs` (2) + `tests/trend.rs` (2) = 46 tests, all written before the code they pin,
-  all passing in 0.0s.
+  + `tests/precision.rs` (2) + `tests/trend.rs` (2) + `tests/bench.rs` (3) = 49 tests, all written
+  before the code they pin, all passing in 0.0s.
 
 Now implemented: pure GGUF F32+F16+BF16 (dtype 32) plus Q4_0/Q5_0/Q5_1/Q8_0 subset parse/edit
 (`src/gguf.rs`, `src/quant.rs`), measurement-log feedback and
@@ -88,7 +88,9 @@ a citable claim table (`src/analyst.rs`, `src/harness.rs`), the pure claim-evide
 `Effect::WriteReport`, `Effect::WriteWall`, `Effect::WriteArticle`, shell mmap, the pure analyst
 adapter (`src/analyst.rs`) including wall-aware feedback reweighting, pure probe-stdout metrics
 parsing, and the `edit` / `full` / `harness` / `propose` / `apply-proposal` / `wall` /
-`delivery-check` CLI commands. The `full` command walks
+`delivery-check` CLI commands. A repeatable before/after harness (`src/bench.rs`, `anvil bench
+run|compare`) times a probe against a frozen coding/comprehension/recall exam derived from
+ModelDuck's item suites and logs both quality and speed deltas. The `full` command walks
 `Draft → Parsed → Validated → Edited → Probed → Measured → Judged → Reported → Walled` in one
 process; `plan`, `judge` and `harness regrade` remain model-free fast paths.
 
@@ -104,9 +106,9 @@ so articles can cite reproducible evidence. The shell writes that line when it p
 
 ## Next milestones
 
-1. Before/after benchmark tests: the AIKit speedlab CLI was retired, so anvil needs its own
-   repeatable timing harness with a recorded before and after for each edit strategy. ModelDuck's
-   coding/comprehension/recall item suites are the exam, not the speed harness.
+1. Expand the frozen exam from three representative items to the full ModelDuck coding /
+   comprehension / recall suite, keeping the hash as the pin.
+2. Attach bench arms to the analyst feedback loop directly, not only to the measurement log.
 
 Host note: this box has no MSVC linker; use `cargo +stable-x86_64-pc-windows-gnu test` (recorded as
 the project test command).
