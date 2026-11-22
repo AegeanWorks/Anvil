@@ -40,13 +40,15 @@ is measured in milliseconds, not minutes.
 
 ## Architecture contract (hard constraints)
 
-- **Functional core** (`src/lib.rs`, `src/json.rs`, `src/state.rs`): pure data and pure
-  transitions. No `std::fs`, `std::env`, `std::process`, `std::time` or network. A test
+- **Functional core** (`src/lib.rs`, `src/json.rs`, `src/state.rs`, `src/gguf.rs`): pure data and
+  pure transitions. No `std::fs`, `std::env`, `std::process`, `std::time` or network. A test
   (`tests/architecture.rs::core_modules_import_no_io`) fails if that changes.
 - **Imperative shell** (`src/shell.rs`): the only module that reads args/files and writes stdout or
   stderr. It parses edge bytes into core values, calls transitions, and performs `Effect`s.
 - **I/O at the edges**: JSON specs and metrics enter as text at the CLI boundary; the core sees
-  only parsed `EditSpec`/`Metrics`. No model IO exists yet; when added it will be a shell effect.
+  only parsed `EditSpec`/`Metrics`. GGUF bytes enter through a shell-owned memory map (Win32
+  `CreateFileMapping`/`MapViewOfFile`, Unix fallback) and the core edits a byte slice. Probe
+  commands are spawned only by the shell when it performs `Effect::RunProbe`.
 - **Explicit state machine**: `Workflow` is `Draft → Parsed → Validated → Applied → Measured →
   Judged`. Every illegal transition is a typed `Err` with Why/Fix, and both legal walks and
   refusals are tested. Transitions return `Effect::Print` for the shell to execute.
@@ -64,18 +66,27 @@ and `run` is the same pure walk with edge-provided metrics.
 - `src/state.rs`: the `Workflow` state machine and `Effect` type.
 - `src/shell.rs` + `src/main.rs`: `anvil plan|judge|run`, all I/O at the edge.
 - `examples/spec.json` and `examples/metrics_*.json`: copy-pasteable inputs.
-- `tests/core.rs` (4 tests) and `tests/architecture.rs` (5 tests) — all written before the code
-  they pin, all passing in 0.0s.
+- `src/gguf.rs`: pure GGUF header/tensor reader and f32 row/col editor; `tests/gguf.rs` (3 tests)
+  builds a real 120-byte GGUF and verifies that a row edit changes only that row's 3 floats while
+  the header bytes stay identical.
+- `tests/core.rs` (4) + `tests/architecture.rs` (5) + `tests/gguf.rs` (3) = 12 tests, all written
+  before the code they pin, all passing in 0.0s.
+
+Now implemented: pure GGUF subset parse/edit (`src/gguf.rs`), `Effect::WriteGguf` and
+`Effect::RunProbe`, shell mmap, and the `edit` / `full` CLI commands. The `full` command walks
+`Draft → Parsed → Validated → Edited → Probed → Measured → Judged` in one process; `plan` and
+`judge` remain model-free fast paths.
 
 ## Next milestones
 
-1. GGUF tensor reader/writer with memory mapping; row/col edit application on real weights.
-2. One-process fast test harness: frozen item set, pinned hashes, random-patch control,
-   saved-generation regrade, `qualityPerSec` report.
+1. Frozen item harness: pinned item hashes, random-patch control, saved-generation regrade and a
+   `qualityPerSec` report driven by probe output instead of hand-written metrics files.
+2. Broader GGUF support (F16 dequantize/requantize and metadata-preserving writes) behind a new
+   core function, still byte-in/byte-out.
 3. Analyst adapter: propose edits from a structured diff/prompt, constrained to the validated spec;
    human gate before any edit touches a sealed artifact.
-4. Effect expansion: add `Effect::WriteModel` and `Effect::RunProbe` so the shell can execute the
-   real edit→test cycle while the core stays pure.
+4. Robust probe execution: bounded timeout and structured JSON metrics from the probe process, with
+   the timeout owned by the shell effect and the core unchanged.
 
 Host note: this box has no MSVC linker; use `cargo +stable-x86_64-pc-windows-gnu test` (recorded as
 the project test command).

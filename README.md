@@ -16,6 +16,7 @@ Fast AI-guided manual weight editing in Rust: propose exact tensor edits, apply 
   ```bash
   cargo +stable-x86_64-pc-windows-gnu run -- plan --spec examples/spec.json
   cargo +stable-x86_64-pc-windows-gnu run -- judge --base examples/metrics_base.json --candidate examples/metrics_win.json --control examples/metrics_control.json
+  cargo +stable-x86_64-pc-windows-gnu run -- full --spec examples/spec-small.json --gguf model.gguf --tensor <name> --out edited.gguf --probe '<your test command>' --base examples/metrics_base.json --candidate examples/metrics_win.json
   ```
 
 ### 🛠️ AIKit Commands (run from the AIKit folder)

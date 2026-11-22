@@ -2,6 +2,7 @@
 //! No external crates, no I/O: `cargo test` is the sub-second inner loop.
 //! All I/O belongs to the imperative shell in `src/shell.rs`.
 
+pub mod gguf;
 pub mod json;
 pub mod shell;
 pub mod state;

@@ -1,7 +1,9 @@
 //! Explicit workflow state machine. Pure: transitions consume state and return
 //! effects for the imperative shell to perform. No I/O, clock or environment.
 
-use crate::{judge, json::Json, spec_from_json, EditSpec, Metrics, Verdict};
+use crate::{
+    gguf::edit_tensor, judge, json::Json, spec_from_json, EditSpec, Metrics, Verdict,
+};
 
 #[derive(Clone, Debug)]
 pub enum Workflow {
@@ -9,6 +11,8 @@ pub enum Workflow {
     Parsed { spec: EditSpec },
     Validated { spec: EditSpec },
     Applied { spec: EditSpec, digest: u64 },
+    Edited { spec: EditSpec, digest: u64, gguf_digest: u64 },
+    Probed { spec: EditSpec, digest: u64, gguf_digest: u64 },
     Measured { spec: EditSpec, digest: u64, candidate: Metrics, controls: Vec<Metrics> },
     Judged { spec: EditSpec, digest: u64, metrics: Metrics, verdict: Verdict },
 }
@@ -16,6 +20,8 @@ pub enum Workflow {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Effect {
     Print(String),
+    WriteGguf { path: String, bytes: Vec<u8> },
+    RunProbe { command: String },
 }
 
 impl Workflow {
@@ -27,6 +33,8 @@ impl Workflow {
             Self::Parsed { .. } => "Parsed",
             Self::Validated { .. } => "Validated",
             Self::Applied { .. } => "Applied",
+            Self::Edited { .. } => "Edited",
+            Self::Probed { .. } => "Probed",
             Self::Measured { .. } => "Measured",
             Self::Judged { .. } => "Judged",
         }
@@ -67,9 +75,35 @@ impl Workflow {
         }
     }
 
+    /// Edit a real f32 tensor in the provided GGUF bytes. The shell owns the
+    /// file and the mmap; the core only transforms bytes and requests a write.
+    pub fn edit(self, bytes: &[u8], tensor: &str, out_path: String) -> Result<(Self, Effect), String> {
+        match self {
+            Self::Validated { spec } => {
+                let edited = edit_tensor(bytes, tensor, &spec)?;
+                let gguf_digest = digest_bytes(&edited);
+                let digest = digest_of(&spec);
+                let effect = Effect::WriteGguf { path: out_path, bytes: edited };
+                Ok((Self::Edited { spec, digest, gguf_digest }, effect))
+            }
+            other => Err(format!("Why: cannot edit from {}. Fix: validate first.", other.state_name())),
+        }
+    }
+
+    /// Ask the shell to run a probe command. The core never spawns a process.
+    pub fn probe(self, command: String) -> Result<(Self, Effect), String> {
+        match self {
+            Self::Edited { spec, digest, gguf_digest } => {
+                let effect = Effect::RunProbe { command };
+                Ok((Self::Probed { spec, digest, gguf_digest }, effect))
+            }
+            other => Err(format!("Why: cannot probe from {}. Fix: edit first.", other.state_name())),
+        }
+    }
+
     pub fn measure(self, candidate: Metrics, controls: Vec<Metrics>) -> Result<Self, String> {
         match self {
-            Self::Applied { spec, digest } => {
+            Self::Applied { spec, digest } | Self::Probed { spec, digest, .. } => {
                 if candidate.total == 0 || !candidate.median_tok_s.is_finite() {
                     return Err("Why: measured candidate has no items or an invalid speed.".into());
                 }
@@ -91,11 +125,15 @@ impl Workflow {
     }
 }
 
-fn digest_of(spec: &EditSpec) -> u64 {
+fn digest_bytes(bytes: &[u8]) -> u64 {
     let mut hash: u64 = 0xcbf29ce484222325;
-    for byte in format!("{spec:?}").as_bytes() {
+    for byte in bytes {
         hash ^= *byte as u64;
         hash = hash.wrapping_mul(0x100000001b3);
     }
     hash
+}
+
+fn digest_of(spec: &EditSpec) -> u64 {
+    digest_bytes(format!("{spec:?}").as_bytes())
 }
