@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-frozen-harness",
+    "task_id": "anvil-analyst-adapter",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795363399.2647853,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795364520.221505,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795370599.2647853,
+    "lease_until": 1795371720.221505,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,10 +15,7 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795363447.598991,
-    "completed_head": "df6bb25c2194f3e9b5ee1b4e7ed6b9eac59e215e",
-    "completed_tree": "02f0de561b9c6811ef4ee0249abf6f55244b5fb3"
+    ]
   },
   "checkpoints": [
     {
@@ -276,6 +273,53 @@
         ],
         "forced": false
       }
+    },
+    {
+      "task_id": "anvil-analyst-adapter",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/5] Add pure analyst adapter: rank structured signals into a bounded EditSpec, require explicit human approval state, wire propose/apply-proposal shell commands",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795363557.2584093,
+      "timestamp_str": "2026-11-22 19:05:57",
+      "agent": "opencode:hy4-flash-free",
+      "impact_assessment": {
+        "why": "The objective requires AI-driven edit proposals; the core must map analyst evidence to valid specs without doing I/O or calling a model itself",
+        "benefits": "Programmers get auditable, capped proposals from structured signals with a fail-closed human gate",
+        "risks": "contract: analyst JSON schema is additive; dependency: std-only; concurrency: none; state: new analyst module and two CLI commands",
+        "mitigation": "failing-first tests for ranking, cap, holdout exclusion and approval; shell reads approval env at the edge; full gates before commit"
+      },
+      "plan_digest": "78920ff345eb6cde2da339921ce926137ece3a765776596a154577a04847332c",
+      "handoff": {
+        "state": "anvil clean at 1a2fa37",
+        "next": "write tests/analyst.rs first, then src/analyst.rs, approval states and shell commands",
+        "evidence": "docs/DESIGN.md remaining milestones"
+      },
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "task_id": "anvil-analyst-adapter",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "description": "[4/5] Pure analyst adapter with ranking/cap/holdout filter, Proposed->Approved human gate, propose/apply-proposal CLI; 19/19 tests; ADR-005 + G-002",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795364520.221505,
+      "timestamp_str": "2026-11-22 19:22:00",
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }

@@ -59,7 +59,7 @@ fn workflow_refuses_illegal_transitions() {
 #[test]
 fn core_modules_import_no_io() {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
-    for name in ["src/lib.rs", "src/json.rs", "src/state.rs", "src/gguf.rs", "src/harness.rs"] {
+    for name in ["src/lib.rs", "src/json.rs", "src/state.rs", "src/gguf.rs", "src/harness.rs", "src/analyst.rs"] {
         let src = std::fs::read_to_string(root.join(name)).expect("core source");
         for banned in ["std::fs", "std::env", "std::process", "std::time", "std::net"] {
             assert!(!src.contains(banned), "{name} must not import {banned} (I/O belongs in the shell)");

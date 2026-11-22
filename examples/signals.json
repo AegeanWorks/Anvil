@@ -1,0 +1,9 @@
+{
+  "constraints": {"max_edits": 3, "allowed_layers": [1, 2]},
+  "signals": [
+    {"layer": 1, "matrix": "down_proj", "axis": "row", "unit": 7, "score": 0.9, "direction": "zero"},
+    {"layer": 1, "matrix": "down_proj", "axis": "row", "unit": 9, "score": 0.8, "direction": "zero"},
+    {"layer": 2, "matrix": "down_proj", "axis": "row", "unit": 3, "score": 0.7, "direction": "scale:0.5"},
+    {"layer": 3, "matrix": "down_proj", "axis": "row", "unit": 4, "score": 0.99, "direction": "zero", "holdout": true}
+  ]
+}

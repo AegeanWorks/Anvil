@@ -21,6 +21,7 @@ Fast AI-guided manual weight editing in Rust: propose exact tensor edits, apply 
   cargo +stable-x86_64-pc-windows-gnu run -- harness regrade --items examples/items.json --manifest runs/manifest.json --gens examples/gens.json --speed 10
   ```
 - **Measurement log (G-001)**: every judged cycle appends to `runs/measurements.jsonl`; article claims cite those lines.
+- **Analyst gate (G-002)**: `anvil propose --signals examples/signals.json` always dry-prints; writing or applying needs `ANVIL_APPROVER=human` (e.g. `apply-proposal --signals examples/signals-small.json --gguf model.gguf --tensor <name> --out edited.gguf`).
 
 ### 🛠️ AIKit Commands (run from the AIKit folder)
 | Role | Command |

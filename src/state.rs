@@ -2,13 +2,15 @@
 //! effects for the imperative shell to perform. No I/O, clock or environment.
 
 use crate::{
-    gguf::edit_tensor, harness::Report, judge, json::Json, spec_from_json, EditSpec, Metrics,
-    Verdict,
+    analyst::propose, gguf::edit_tensor, harness::Report, judge, json::Json, spec_from_json,
+    EditSpec, Metrics, Verdict,
 };
 
 #[derive(Clone, Debug)]
 pub enum Workflow {
     Draft { text: String },
+    Proposed { spec: EditSpec },
+    Approved { spec: EditSpec },
     Parsed { spec: EditSpec },
     Validated { spec: EditSpec },
     Applied { spec: EditSpec, digest: u64 },
@@ -25,14 +27,50 @@ pub enum Effect {
     WriteGguf { path: String, bytes: Vec<u8> },
     RunProbe { command: String },
     WriteReport { path: String, text: String, log_line: String },
+    WriteSpec { path: String, text: String },
 }
 
 impl Workflow {
     pub fn start(text: String) -> Self { Self::Draft { text } }
 
+    /// Enter the workflow from an analyst signal file. The proposal is capped
+    /// and deduplicated by the pure adapter; it is not yet approved.
+    pub fn from_analyst(text: String) -> Result<Self, String> {
+        let root = Json::parse(&text)?;
+        let spec = propose(&root)?;
+        Ok(Self::Proposed { spec })
+    }
+
+    /// Human gate: only the literal "human" approval from the shell may unlock
+    /// a proposal. The core never reads an environment variable itself.
+    pub fn approve(self, approver: &str) -> Result<Self, String> {
+        match self {
+            Self::Proposed { spec } => {
+                if approver != "human" {
+                    return Err("Why: analyst proposals need human approval. Fix: set ANVIL_APPROVER=human for this run.".into());
+                }
+                Ok(Self::Approved { spec })
+            }
+            other => Err(format!("Why: cannot approve from {}. Fix: start from an analyst proposal.", other.state_name())),
+        }
+    }
+
+    pub fn spec(&self) -> Option<&EditSpec> {
+        match self {
+            Self::Proposed { spec } | Self::Approved { spec } | Self::Parsed { spec }
+            | Self::Validated { spec } | Self::Applied { spec, .. }
+            | Self::Edited { spec, .. } | Self::Probed { spec, .. }
+            | Self::Measured { spec, .. } | Self::Judged { spec, .. }
+            | Self::Reported { spec, .. } => Some(spec),
+            Self::Draft { .. } => None,
+        }
+    }
+
     pub fn state_name(&self) -> &'static str {
         match self {
             Self::Draft { .. } => "Draft",
+            Self::Proposed { .. } => "Proposed",
+            Self::Approved { .. } => "Approved",
             Self::Parsed { .. } => "Parsed",
             Self::Validated { .. } => "Validated",
             Self::Applied { .. } => "Applied",
@@ -57,7 +95,7 @@ impl Workflow {
 
     pub fn validate(self, n_layers: usize) -> Result<Self, String> {
         match self {
-            Self::Parsed { spec } => {
+            Self::Parsed { spec } | Self::Approved { spec } => {
                 spec.validate(n_layers)?;
                 Ok(Self::Validated { spec })
             }

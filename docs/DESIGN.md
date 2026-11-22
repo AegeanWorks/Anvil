@@ -40,8 +40,8 @@ is measured in milliseconds, not minutes.
 
 ## Architecture contract (hard constraints)
 
-- **Functional core** (`src/lib.rs`, `src/json.rs`, `src/state.rs`, `src/gguf.rs`): pure data and
-  pure transitions. No `std::fs`, `std::env`, `std::process`, `std::time` or network. A test
+- **Functional core** (`src/lib.rs`, `src/json.rs`, `src/state.rs`, `src/gguf.rs`, `src/harness.rs`,
+  `src/analyst.rs`): pure data and pure transitions. No `std::fs`, `std::env`, `std::process`, `std::time` or network. A test
   (`tests/architecture.rs::core_modules_import_no_io`) fails if that changes.
 - **Imperative shell** (`src/shell.rs`): the only module that reads args/files and writes stdout or
   stderr. It parses edge bytes into core values, calls transitions, and performs `Effect`s.
@@ -49,9 +49,13 @@ is measured in milliseconds, not minutes.
   only parsed `EditSpec`/`Metrics`. GGUF bytes enter through a shell-owned memory map (Win32
   `CreateFileMapping`/`MapViewOfFile`, Unix fallback) and the core edits a byte slice. Probe
   commands are spawned only by the shell when it performs `Effect::RunProbe`.
-- **Explicit state machine**: `Workflow` is `Draft → Parsed → Validated → Applied → Measured →
-  Judged`. Every illegal transition is a typed `Err` with Why/Fix, and both legal walks and
-  refusals are tested. Transitions return `Effect::Print` for the shell to execute.
+- **Explicit state machine**: `Workflow` is `Draft → Parsed → Validated → Applied → Edited →
+  Probed → Measured → Judged → Reported`, with the analyst branch
+  `Proposed → Approved → Validated → …`. Every illegal transition is a typed `Err` with Why/Fix,
+  and both legal walks and refusals are tested. The core compares an approval string passed by the
+  shell; it never reads an environment variable itself.
+- **Human gate (G-002)**: analyst signals can always be dry-printed, but writing or applying a
+  proposal requires `ANVIL_APPROVER=human`, read at the edge and passed into `approve()`.
 
 This makes the programmer loop deterministic: `plan` never loads a model, `judge` never decodes,
 and `run` is the same pure walk with edge-provided metrics.
@@ -70,11 +74,11 @@ and `run` is the same pure walk with edge-provided metrics.
   builds a real 120-byte GGUF and verifies that a row edit changes only that row's 3 floats while
   the header bytes stay identical.
 - `tests/core.rs` (4) + `tests/architecture.rs` (5) + `tests/gguf.rs` (3) + `tests/harness.rs` (4)
-  = 16 tests, all written before the code they pin, all passing in 0.0s.
+  + `tests/analyst.rs` (3) = 19 tests, all written before the code they pin, all passing in 0.0s.
 
 Now implemented: pure GGUF subset parse/edit (`src/gguf.rs`), pure frozen harness (`src/harness.rs`),
-`Effect::WriteGguf`, `Effect::RunProbe`, `Effect::WriteReport`, shell mmap, and the `edit` / `full` /
-`harness` CLI commands. The `full` command walks
+`Effect::WriteGguf`, `Effect::RunProbe`, `Effect::WriteReport`, shell mmap, the pure analyst adapter (`src/analyst.rs`), and the `edit` /
+`full` / `harness` / `propose` / `apply-proposal` CLI commands. The `full` command walks
 `Draft → Parsed → Validated → Edited → Probed → Measured → Judged → Reported` in one process;
 `plan`, `judge` and `harness regrade` remain model-free fast paths.
 
@@ -89,8 +93,8 @@ articles can cite reproducible evidence. The shell writes that line when it perf
    `harness regrade` consumes probe output directly instead of hand-written metrics files.
 2. Broader GGUF support (F16 dequantize/requantize and metadata-preserving writes) behind a new
    core function, still byte-in/byte-out.
-3. Analyst adapter: propose edits from a structured diff/prompt, constrained to the validated spec;
-   human gate before any edit touches a sealed artifact.
+3. Analyst feedback loop: feed judged measurement logs back as weighted signals for the next
+   proposal, with a regression guard so a rejected proposal's features are demoted.
 4. Article pipeline: turn `runs/measurements.jsonl` into a claim table with an ADR citation for
    each number, gated by a test that all cited hashes still resolve.
 

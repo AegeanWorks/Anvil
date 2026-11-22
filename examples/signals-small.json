@@ -1,0 +1,6 @@
+{
+  "constraints": {"max_edits": 1, "allowed_layers": [0]},
+  "signals": [
+    {"layer": 0, "matrix": "down_proj", "axis": "row", "unit": 1, "score": 0.9, "direction": "zero"}
+  ]
+}

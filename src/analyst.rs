@@ -1,0 +1,135 @@
+//! Pure analyst adapter: rank structured evidence into a bounded EditSpec.
+//! It never calls a model or reads a file — an external analyst supplies the
+//! structured signals, and this module is the auditable, testable boundary.
+
+use crate::json::Json;
+use crate::{Axis, Edit, EditSpec, Matrix, Value, MAX_EDITS};
+
+struct Constraints {
+    max_edits: usize,
+    allowed_layers: Option<Vec<usize>>,
+}
+
+struct Signal {
+    layer: usize,
+    matrix: Matrix,
+    axis: Axis,
+    unit: usize,
+    score: f64,
+    value: Value,
+    holdout: bool,
+}
+
+fn matrix_of(name: &str) -> Result<Matrix, String> {
+    match name {
+        "down_proj" => Ok(Matrix::DownProj),
+        "gate_proj" => Ok(Matrix::GateProj),
+        "up_proj" => Ok(Matrix::UpProj),
+        "o_proj" => Ok(Matrix::OProj),
+        other => Err(format!("Why: unknown analyst matrix {other:?}. Fix: use a supported matrix name.")),
+    }
+}
+
+fn axis_of(name: &str) -> Result<Axis, String> {
+    match name {
+        "row" => Ok(Axis::Row),
+        "col" => Ok(Axis::Col),
+        other => Err(format!("Why: unknown analyst axis {other:?}. Fix: use row or col.")),
+    }
+}
+
+fn value_of(direction: &str) -> Result<Value, String> {
+    match direction {
+        "zero" => Ok(Value::Zero),
+        "mean" => Ok(Value::Mean),
+        other if other.starts_with("scale:") => {
+            let f = other[6..].parse::<f32>().map_err(|_| "Why: scale value is not a number.".to_string())?;
+            if !f.is_finite() || f <= 0.0 {
+                return Err("Why: scale must be finite and positive. Fix: use scale:<f> with f > 0.".into());
+            }
+            Ok(Value::Scale(f))
+        }
+        other => Err(format!("Why: unknown direction {other:?}. Fix: use zero, mean or scale:<f>.")),
+    }
+}
+
+fn parse(root: &Json) -> Result<(Constraints, Vec<Signal>), String> {
+    let constraints = root.get("constraints").ok_or_else(|| "Why: analyst input needs constraints.".to_string())?;
+    let max_edits = constraints.get("max_edits").and_then(|v| v.as_u64())
+        .ok_or_else(|| "Why: constraints needs integer max_edits.".to_string())? as usize;
+    let allowed_layers = constraints.get("allowed_layers").and_then(|v| v.as_array()).map(|arr| {
+        arr.iter().map(|v| v.as_u64().map(|n| n as usize)
+            .ok_or_else(|| "Why: allowed layer is not an integer.".to_string()))
+            .collect::<Result<Vec<_>, _>>()
+    }).transpose()?;
+    let arr = root.get("signals").and_then(|v| v.as_array())
+        .ok_or_else(|| "Why: analyst input needs a signals array.".to_string())?;
+    let mut signals = Vec::new();
+    for (i, entry) in arr.iter().enumerate() {
+        let layer = entry.get("layer").and_then(|v| v.as_u64())
+            .ok_or_else(|| format!("Why: signal {i} needs an integer layer."))? as usize;
+        let matrix = matrix_of(entry.get("matrix").and_then(|v| v.as_str()).unwrap_or("down_proj"))?;
+        let axis = axis_of(entry.get("axis").and_then(|v| v.as_str()).unwrap_or("row"))?;
+        let unit = entry.get("unit").and_then(|v| v.as_u64())
+            .ok_or_else(|| format!("Why: signal {i} needs an integer unit."))? as usize;
+        let score = entry.get("score").and_then(|v| v.as_f64())
+            .ok_or_else(|| format!("Why: signal {i} needs a numeric score."))?;
+        if !score.is_finite() {
+            return Err(format!("Why: signal {i} has a non-finite score."));
+        }
+        let direction = entry.get("direction").and_then(|v| v.as_str()).unwrap_or("zero");
+        let value = value_of(direction)?;
+        let holdout = entry.get("holdout").and_then(|v| v.as_bool()).unwrap_or(false);
+        signals.push(Signal { layer, matrix, axis, unit, score, value, holdout });
+    }
+    Ok((Constraints { max_edits, allowed_layers }, signals))
+}
+
+/// Rank analyst signals into a bounded, deduplicated edit spec. Holdout-tagged
+/// signals and layers outside the allowed set are never proposed.
+pub fn propose(root: &Json) -> Result<EditSpec, String> {
+    let (constraints, mut signals) = parse(root)?;
+    signals.retain(|s| !s.holdout);
+    if let Some(allowed) = &constraints.allowed_layers {
+        signals.retain(|s| allowed.contains(&s.layer));
+    }
+    signals.sort_by(|a, b| b.score.partial_cmp(&a.score).unwrap_or(std::cmp::Ordering::Equal)
+        .then(a.layer.cmp(&b.layer)).then(a.unit.cmp(&b.unit)));
+    let mut seen = std::collections::HashSet::new();
+    let cap = constraints.max_edits.min(MAX_EDITS);
+    let mut edits = Vec::new();
+    for s in signals {
+        if edits.len() >= cap { break; }
+        let key = (s.layer, s.matrix.clone(), s.axis.clone(), s.unit);
+        if !seen.insert(key) { continue; }
+        edits.push(Edit::new(s.layer, s.matrix, s.axis, &[s.unit], s.value));
+    }
+    if edits.is_empty() {
+        return Err("Why: no eligible analyst signals after constraints and holdout filtering. Fix: supply non-holdout signals in allowed layers.".into());
+    }
+    Ok(EditSpec::new(edits))
+}
+
+fn value_json(value: Value) -> String {
+    match value {
+        Value::Zero => "\"zero\"".to_string(),
+        Value::Mean => "\"mean\"".to_string(),
+        Value::Scale(f) => format!("{{\"scale\":{f}}}"),
+    }
+}
+
+pub fn spec_text(spec: &EditSpec) -> String {
+    let entries = spec.iter().map(|e| {
+        let matrix = match e.matrix() {
+            Matrix::DownProj => "down_proj",
+            Matrix::GateProj => "gate_proj",
+            Matrix::UpProj => "up_proj",
+            Matrix::OProj => "o_proj",
+        };
+        let axis = if e.axis() == Axis::Row { "row" } else { "col" };
+        let indices = e.indices().iter().map(|i| i.to_string()).collect::<Vec<_>>().join(",");
+        format!("{{\"layer\":{},\"matrix\":\"{matrix}\",\"axis\":\"{axis}\",\"indices\":[{indices}],\"value\":{}}}",
+            e.layer(), value_json(e.value()))
+    }).collect::<Vec<_>>().join(",");
+    format!("{{\"edits\":[{entries}]}}\n")
+}

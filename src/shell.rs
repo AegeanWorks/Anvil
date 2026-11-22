@@ -2,6 +2,7 @@
 //! stderr. It translates edge bytes into core values, runs pure transitions, and
 //! performs the effects the core returns.
 
+use crate::analyst::spec_text;
 use crate::harness::{
     control_indices, freeze, gens_from_json, manifest_from_json, manifest_text,
     regrade_with_speed, ItemSet, Report,
@@ -140,6 +141,15 @@ fn perform(effect: Effect) {
                 println!("Wrote edited GGUF: {path}");
             }
         }
+        Effect::WriteSpec { path, text } => {
+            if let Some(parent) = std::path::Path::new(&path).parent() {
+                let _ = fs::create_dir_all(parent);
+            }
+            match fs::write(&path, text) {
+                Ok(()) => println!("Wrote approved proposal: {path}"),
+                Err(e) => eprintln!("Why: cannot write {path:?}: {e}. Fix: check the output path."),
+            }
+        }
         Effect::WriteReport { path, text, log_line } => {
             if let Some(parent) = std::path::Path::new(&path).parent() {
                 let _ = fs::create_dir_all(parent);
@@ -196,6 +206,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
         None | Some("help") | Some("--help") | Some("-h") => {
             println!("anvil — fast manual weight editing (functional core, imperative shell)");
             println!("commands:");
+            println!("  propose --signals <f> [--out <f>]               map analyst signals to a bounded spec (dry print)");
+            println!("  apply-proposal --signals <f> --gguf <f> ...     apply an approved proposal (ANVIL_APPROVER=human)");
             println!("  plan  --spec <f>                                validate a spec without model IO");
             println!("  edit  --spec <f> --gguf <f> --tensor <n> --out <f>   apply edits to a real GGUF (mmap at edge)");
             println!("  full  ... --probe '<cmd>' --base <f> --candidate <f>  edit, probe, judge in one state walk");
@@ -251,6 +263,39 @@ pub fn run(args: &[String]) -> Result<(), String> {
             let (flow, effect) = flow.report(Report {
                 metrics: candidate, verdict, manifest_hash: 0,
             })?;
+            perform(effect);
+            println!("state: {}", flow.state_name());
+            Ok(())
+        }
+        Some("propose") => {
+            let usage = "anvil propose --signals signals.json [--out proposal.json]";
+            let text = read_text(require(args, "--signals", usage)?)?;
+            let flow = Workflow::from_analyst(text)?;
+            let proposal = spec_text(flow.spec().ok_or_else(|| "Why: no proposal was produced.".to_string())?);
+            if let Some(out) = flag(args, "--out") {
+                let approval = std::env::var("ANVIL_APPROVER").unwrap_or_default();
+                if approval != "human" {
+                    return Err("Why: writing an analyst proposal needs ANVIL_APPROVER=human. Fix: export it for this one run; the dry print above is always allowed.".into());
+                }
+                perform(Effect::WriteSpec { path: out.to_string(), text: proposal.clone() });
+            }
+            println!("state: {}", flow.state_name());
+            println!("{proposal}");
+            Ok(())
+        }
+        Some("apply-proposal") => {
+            let usage = "ANVIL_APPROVER=human anvil apply-proposal --signals <f> --gguf <f> --tensor <n> --out <f>";
+            let approval = std::env::var("ANVIL_APPROVER").unwrap_or_default();
+            if approval != "human" {
+                return Err("Why: an analyst proposal cannot be applied without human approval. Fix: set ANVIL_APPROVER=human for this one run.".into());
+            }
+            let text = read_text(require(args, "--signals", usage)?)?;
+            let mapped = mmap::Mmap::open(require(args, "--gguf", usage)?)?;
+            let tensor = require(args, "--tensor", usage)?;
+            let out = require(args, "--out", usage)?.to_string();
+            let (flow, effect) = Workflow::from_analyst(text)?
+                .approve(&approval)?.validate(30)?
+                .edit(mapped.as_slice(), tensor, out)?;
             perform(effect);
             println!("state: {}", flow.state_name());
             Ok(())

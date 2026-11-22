@@ -2,6 +2,7 @@
 //! No external crates, no I/O: `cargo test` is the sub-second inner loop.
 //! All I/O belongs to the imperative shell in `src/shell.rs`.
 
+pub mod analyst;
 pub mod gguf;
 pub mod harness;
 pub mod json;
@@ -10,7 +11,7 @@ pub mod state;
 
 pub const MAX_EDITS: usize = 16;
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Matrix {
     DownProj,
     GateProj,
@@ -18,7 +19,7 @@ pub enum Matrix {
     OProj,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Axis {
     /// Output rows of the weight matrix. Residual-stream units from the analyst
     /// address down_proj rows, not columns (the crucible row/column defect).
