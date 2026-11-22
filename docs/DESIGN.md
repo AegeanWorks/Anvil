@@ -112,10 +112,11 @@ so articles can cite reproducible evidence. The shell writes that line when it p
 
 ## Next milestones
 
-1. Apply a real GGUF edit and confirm it with `stats compare` using a **new human-chosen seed**
-   (G-004) against `runs/baseline-<category>.json`. The harness is no longer the blocker: a
-   local llama.cpp server and the shipped `probes/llama_cpp_probe.py` drive real inference, and
-   11 per-category baselines were measured on 2026-11-23 (`probes/README.md`).
+1. Search a wider edit surface (more layers and tensor types) for a quality gain that also
+   improves speed, then confirm with two fresh seeds and an 11-category regression sweep. The
+   current adopted edit (`runs/rows-48.gguf`) improves public-code by +56.7pp with no regressions;
+   its per-item speed is ~13% lower, so a better quality-per-second candidate is still worth
+   finding (ADR-023, `probes/README.md`).
 
 Host note: this box has no MSVC linker; use `cargo +stable-x86_64-pc-windows-gnu test` (recorded as
 the project test command).

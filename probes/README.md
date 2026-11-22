@@ -62,3 +62,11 @@ the shell also records `median_item_ms` and `items_per_sec` independently.
 
 "checks" counts individual checks (coding items carry two). This is a baseline of the unedited
 model, not evidence for any edit. Reports live in `runs/baseline-<category>.json`.
+
+## Adopted edit (waves 2-4, 2026-11-23)
+
+`runs/rows-48.gguf` zeroes rows 0-47 of `blk.0.ffn_down.weight` in three 16-row edits. Confirmed on
+two fresh seeds: public-code `10/30 -> 27/30` (+56.7pp, McNemar p=0.000221), no quality change in
+the other 10 categories. `bench compare` logged qualityPerSec `73.1 -> 188.5`, verdict **Adopt**
+(the per-item slowdown is accepted because quality improved). Wave 3, which also zeroed `ffn_up`,
+was rejected for a coding floor break; ADR-023 records every wave.
