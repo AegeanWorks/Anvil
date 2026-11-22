@@ -69,24 +69,30 @@ and `run` is the same pure walk with edge-provided metrics.
 - `src/gguf.rs`: pure GGUF header/tensor reader and f32 row/col editor; `tests/gguf.rs` (3 tests)
   builds a real 120-byte GGUF and verifies that a row edit changes only that row's 3 floats while
   the header bytes stay identical.
-- `tests/core.rs` (4) + `tests/architecture.rs` (5) + `tests/gguf.rs` (3) = 12 tests, all written
-  before the code they pin, all passing in 0.0s.
+- `tests/core.rs` (4) + `tests/architecture.rs` (5) + `tests/gguf.rs` (3) + `tests/harness.rs` (4)
+  = 16 tests, all written before the code they pin, all passing in 0.0s.
 
-Now implemented: pure GGUF subset parse/edit (`src/gguf.rs`), `Effect::WriteGguf` and
-`Effect::RunProbe`, shell mmap, and the `edit` / `full` CLI commands. The `full` command walks
-`Draft → Parsed → Validated → Edited → Probed → Measured → Judged` in one process; `plan` and
-`judge` remain model-free fast paths.
+Now implemented: pure GGUF subset parse/edit (`src/gguf.rs`), pure frozen harness (`src/harness.rs`),
+`Effect::WriteGguf`, `Effect::RunProbe`, `Effect::WriteReport`, shell mmap, and the `edit` / `full` /
+`harness` CLI commands. The `full` command walks
+`Draft → Parsed → Validated → Edited → Probed → Measured → Judged → Reported` in one process;
+`plan`, `judge` and `harness regrade` remain model-free fast paths.
+
+Project guideline **G-001** requires every cycle to append a measurement log line to
+`runs/measurements.jsonl` (spec digest, manifest hash, metrics, verdict, timestamp, host) so
+articles can cite reproducible evidence. The shell writes that line when it performs
+`Effect::WriteReport`; the core only produces the log content.
 
 ## Next milestones
 
-1. Frozen item harness: pinned item hashes, random-patch control, saved-generation regrade and a
-   `qualityPerSec` report driven by probe output instead of hand-written metrics files.
+1. Robust probe execution: bounded timeout and structured JSON metrics from the probe process, so
+   `harness regrade` consumes probe output directly instead of hand-written metrics files.
 2. Broader GGUF support (F16 dequantize/requantize and metadata-preserving writes) behind a new
    core function, still byte-in/byte-out.
 3. Analyst adapter: propose edits from a structured diff/prompt, constrained to the validated spec;
    human gate before any edit touches a sealed artifact.
-4. Robust probe execution: bounded timeout and structured JSON metrics from the probe process, with
-   the timeout owned by the shell effect and the core unchanged.
+4. Article pipeline: turn `runs/measurements.jsonl` into a claim table with an ADR citation for
+   each number, gated by a test that all cited hashes still resolve.
 
 Host note: this box has no MSVC linker; use `cargo +stable-x86_64-pc-windows-gnu test` (recorded as
 the project test command).

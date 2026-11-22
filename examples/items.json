@@ -1,0 +1,6 @@
+{
+  "items": [
+    {"id": "a", "prompt": "p1", "checks": [{"exact": "yes"}]},
+    {"id": "b", "prompt": "p2", "checks": [{"contains": "42"}, {"number": 42.0, "tol": 0.5}]}
+  ]
+}

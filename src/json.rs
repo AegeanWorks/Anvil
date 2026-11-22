@@ -5,6 +5,8 @@
 pub enum Json {
     Null,
     Bool(bool),
+    /// Integer literals are kept exact: FNV-style hashes exceed f64 precision.
+    Int(i128),
     Num(f64),
     Str(String),
     Arr(Vec<Json>),
@@ -35,11 +37,16 @@ impl Json {
     }
 
     pub fn as_f64(&self) -> Option<f64> {
-        match self { Json::Num(n) => Some(*n), _ => None }
+        match self {
+            Json::Int(n) => Some(*n as f64),
+            Json::Num(n) => Some(*n),
+            _ => None,
+        }
     }
 
     pub fn as_u64(&self) -> Option<u64> {
         match self {
+            Json::Int(n) if *n >= 0 && *n <= u64::MAX as i128 => Some(*n as u64),
             Json::Num(n) if n.is_finite() && n.fract() == 0.0 && *n >= 0.0 => Some(*n as u64),
             _ => None,
         }
@@ -136,6 +143,12 @@ impl<'a> Parser<'a> {
             self.pos += 1;
         }
         let text = std::str::from_utf8(&self.bytes[start..self.pos]).map_err(|_| "Why: invalid number.".to_string())?;
+        let integer = !text.contains(['.', 'e', 'E']);
+        if integer {
+            if let Ok(n) = text.parse::<i128>() {
+                return Ok(Json::Int(n));
+            }
+        }
         text.parse::<f64>().map(Json::Num).map_err(|_| format!("Why: invalid number {text:?}. Fix: use a JSON number."))
     }
 

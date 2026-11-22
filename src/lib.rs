@@ -3,6 +3,7 @@
 //! All I/O belongs to the imperative shell in `src/shell.rs`.
 
 pub mod gguf;
+pub mod harness;
 pub mod json;
 pub mod shell;
 pub mod state;

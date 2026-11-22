@@ -9,3 +9,4 @@ Persisted state carries a format version. A loader refuses a version it does not
 without modifying or quarantining that file; older versions migrate when a migration exists.
 
 ## Rules
+- **G-001** (user): Every edit/probe/judge cycle must append one measurement log line to runs/measurements.jsonl with spec digest, manifest hash, metrics, verdict and host context; article claims must cite those logs.

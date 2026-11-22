@@ -2,11 +2,16 @@
 //! stderr. It translates edge bytes into core values, runs pure transitions, and
 //! performs the effects the core returns.
 
+use crate::harness::{
+    control_indices, freeze, gens_from_json, manifest_from_json, manifest_text,
+    regrade_with_speed, ItemSet, Report,
+};
 use crate::json::Json;
 use crate::state::{Effect, Workflow};
 use crate::{metrics_from_json, judge, Metrics, Verdict};
 use std::fs;
 use std::process::Command;
+use std::time::{SystemTime, UNIX_EPOCH};
 
 #[cfg(windows)]
 mod mmap {
@@ -101,6 +106,30 @@ fn many<'a>(args: &'a [String], name: &str) -> Vec<&'a str> {
     out
 }
 
+fn append_measurement(log_line: &str) {
+    let path = "runs/measurements.jsonl";
+    if let Some(parent) = std::path::Path::new(path).parent() {
+        let _ = fs::create_dir_all(parent);
+    }
+    let ts = SystemTime::now().duration_since(UNIX_EPOCH)
+        .map(|d| d.as_secs()).unwrap_or(0);
+    let host = std::env::consts::OS;
+    let mut line = String::from(log_line);
+    line.pop(); // remove closing '}'
+    line.push_str(&format!(",\"ts\":{ts},\"host\":\"{host}\"}}\n"));
+    use std::io::Write;
+    match fs::OpenOptions::new().create(true).append(true).open(path) {
+        Ok(mut file) => {
+            if let Err(e) = file.write_all(line.as_bytes()) {
+                eprintln!("Why: measurement log write failed: {e}.");
+            } else {
+                println!("Measurement appended: {path}");
+            }
+        }
+        Err(e) => eprintln!("Why: cannot open {path}: {e}."),
+    }
+}
+
 fn perform(effect: Effect) {
     match effect {
         Effect::Print(text) => println!("{text}"),
@@ -110,6 +139,17 @@ fn perform(effect: Effect) {
             } else {
                 println!("Wrote edited GGUF: {path}");
             }
+        }
+        Effect::WriteReport { path, text, log_line } => {
+            if let Some(parent) = std::path::Path::new(&path).parent() {
+                let _ = fs::create_dir_all(parent);
+            }
+            if let Err(e) = fs::write(&path, text) {
+                eprintln!("Why: cannot write {path:?}: {e}. Fix: check the output directory.");
+            } else {
+                println!("Wrote report: {path}");
+            }
+            append_measurement(&log_line);
         }
         Effect::RunProbe { command } => {
             let output = if cfg!(windows) {
@@ -137,6 +177,18 @@ fn require<'a>(args: &'a [String], name: &'a str, usage: &str) -> Result<&'a str
 
 fn metrics(path: &str) -> Result<Metrics, String> {
     metrics_from_json(&json_from_path(path)?)
+}
+
+fn item_set(path: &str) -> Result<ItemSet, String> {
+    ItemSet::from_json(&json_from_path(path)?)
+}
+
+fn generations(path: &str) -> Result<Vec<crate::harness::Generation>, String> {
+    gens_from_json(&json_from_path(path)?)
+}
+
+fn manifest(path: &str) -> Result<crate::harness::Manifest, String> {
+    manifest_from_json(&json_from_path(path)?)
 }
 
 pub fn run(args: &[String]) -> Result<(), String> {
@@ -192,10 +244,82 @@ pub fn run(args: &[String]) -> Result<(), String> {
             perform(effect);
             let (flow, effect) = flow.probe(probe)?;
             perform(effect);
+            let report_controls = controls.clone();
             let (flow, effect) = flow.measure(candidate, controls)?.judge(base, 0.0)?;
+            perform(effect);
+            let verdict = judge(base, candidate, &report_controls, 0.0);
+            let (flow, effect) = flow.report(Report {
+                metrics: candidate, verdict, manifest_hash: 0,
+            })?;
             perform(effect);
             println!("state: {}", flow.state_name());
             Ok(())
+        }
+        Some("harness") => {
+            let usage = "anvil harness freeze|regrade|control|report ...";
+            match args.get(1).map(String::as_str) {
+                Some("freeze") => {
+                    let items = item_set(require(args, "--items", usage)?)?;
+                    let pin = flag(args, "--pin").unwrap_or("anvil-frozen");
+                    let m = freeze(&items, pin);
+                    let out = flag(args, "--out").unwrap_or("runs/manifest.json");
+                    if let Some(parent) = std::path::Path::new(out).parent() {
+                        let _ = fs::create_dir_all(parent);
+                    }
+                    fs::write(out, manifest_text(&m))
+                        .map_err(|e| format!("Why: cannot write {out}: {e}"))?;
+                    println!("Frozen {} items: hash {:016x} -> {out}", m.ids.len(), m.hash);
+                    Ok(())
+                }
+                Some("regrade") => {
+                    let items = item_set(require(args, "--items", usage)?)?;
+                    let man = manifest(require(args, "--manifest", usage)?)?;
+                    let gens = generations(require(args, "--gens", usage)?)?;
+                    let speed = flag(args, "--speed").and_then(|s| s.parse::<f64>().ok()).unwrap_or(0.0);
+                    let m = regrade_with_speed(&items, &man, &gens, speed)?;
+                    println!("Regrade {}/{} qualityPerSec {:.3}", m.passed, m.total, m.quality_per_sec());
+                    Ok(())
+                }
+                Some("control") => {
+                    let usage = "anvil harness control --seed 42 --n 10 --count 3";
+                    let seed = require(args, "--seed", usage)?.parse::<u64>()
+                        .map_err(|_| "Why: --seed must be an integer.".to_string())?;
+                    let n = require(args, "--n", usage)?.parse::<usize>()
+                        .map_err(|_| "Why: --n must be an integer.".to_string())?;
+                    let count = require(args, "--count", usage)?.parse::<usize>()
+                        .map_err(|_| "Why: --count must be an integer.".to_string())?;
+                    println!("{:?}", control_indices(seed, n, count));
+                    Ok(())
+                }
+                Some("report") => {
+                    let usage = "anvil harness report --items <f> --manifest <f> --gens <f> --base <f> --candidate <f>";
+                    let items = item_set(require(args, "--items", usage)?)?;
+                    let man = manifest(require(args, "--manifest", usage)?)?;
+                    let gens = generations(require(args, "--gens", usage)?)?;
+                    let speed = flag(args, "--speed").and_then(|s| s.parse::<f64>().ok()).unwrap_or(0.0);
+                    let mut candidate = regrade_with_speed(&items, &man, &gens, speed)?;
+                    let base = metrics(require(args, "--base", usage)?)?;
+                    for control_path in many(args, "--control") {
+                        let _ = metrics(control_path)?;
+                    }
+                    if let Some(path) = flag(args, "--candidate") {
+                        candidate = metrics(path)?;
+                    }
+                    let verdict = judge(base, candidate, &[], 0.0);
+                    let report = Report { metrics: candidate, verdict, manifest_hash: man.hash };
+                    perform(Effect::WriteReport {
+                        path: "runs/report.json".into(),
+                        text: crate::harness::report_text(&report),
+                        log_line: format!(
+                            "{{\"spec_digest\":\"{:016x}\",\"manifest_hash\":{},\"passed\":{},\"total\":{},\"median_tok_s\":{:.3},\"qualityPerSec\":{:.3},\"verdict\":\"{:?}\"}}",
+                            0, man.hash, candidate.passed, candidate.total,
+                            candidate.median_tok_s, candidate.quality_per_sec(), verdict
+                        ),
+                    });
+                    Ok(())
+                }
+                _ => Err(format!("Why: unknown harness action. Fix: {usage}")),
+            }
         }
         Some("judge") => {
             let usage = "anvil judge --base examples/metrics_base.json --candidate examples/metrics_win.json";

@@ -17,7 +17,10 @@ Fast AI-guided manual weight editing in Rust: propose exact tensor edits, apply 
   cargo +stable-x86_64-pc-windows-gnu run -- plan --spec examples/spec.json
   cargo +stable-x86_64-pc-windows-gnu run -- judge --base examples/metrics_base.json --candidate examples/metrics_win.json --control examples/metrics_control.json
   cargo +stable-x86_64-pc-windows-gnu run -- full --spec examples/spec-small.json --gguf model.gguf --tensor <name> --out edited.gguf --probe '<your test command>' --base examples/metrics_base.json --candidate examples/metrics_win.json
+  cargo +stable-x86_64-pc-windows-gnu run -- harness freeze --items examples/items.json --pin demo --out runs/manifest.json
+  cargo +stable-x86_64-pc-windows-gnu run -- harness regrade --items examples/items.json --manifest runs/manifest.json --gens examples/gens.json --speed 10
   ```
+- **Measurement log (G-001)**: every judged cycle appends to `runs/measurements.jsonl`; article claims cite those lines.
 
 ### 🛠️ AIKit Commands (run from the AIKit folder)
 | Role | Command |

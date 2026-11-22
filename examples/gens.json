@@ -1,0 +1,6 @@
+{
+  "gens": [
+    {"id": "a", "text": "yes"},
+    {"id": "b", "text": "value 42.0 here"}
+  ]
+}

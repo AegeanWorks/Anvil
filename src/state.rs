@@ -2,7 +2,8 @@
 //! effects for the imperative shell to perform. No I/O, clock or environment.
 
 use crate::{
-    gguf::edit_tensor, judge, json::Json, spec_from_json, EditSpec, Metrics, Verdict,
+    gguf::edit_tensor, harness::Report, judge, json::Json, spec_from_json, EditSpec, Metrics,
+    Verdict,
 };
 
 #[derive(Clone, Debug)]
@@ -15,6 +16,7 @@ pub enum Workflow {
     Probed { spec: EditSpec, digest: u64, gguf_digest: u64 },
     Measured { spec: EditSpec, digest: u64, candidate: Metrics, controls: Vec<Metrics> },
     Judged { spec: EditSpec, digest: u64, metrics: Metrics, verdict: Verdict },
+    Reported { spec: EditSpec, digest: u64, verdict: Verdict },
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -22,6 +24,7 @@ pub enum Effect {
     Print(String),
     WriteGguf { path: String, bytes: Vec<u8> },
     RunProbe { command: String },
+    WriteReport { path: String, text: String, log_line: String },
 }
 
 impl Workflow {
@@ -37,6 +40,7 @@ impl Workflow {
             Self::Probed { .. } => "Probed",
             Self::Measured { .. } => "Measured",
             Self::Judged { .. } => "Judged",
+            Self::Reported { .. } => "Reported",
         }
     }
 
@@ -87,6 +91,27 @@ impl Workflow {
                 Ok((Self::Edited { spec, digest, gguf_digest }, effect))
             }
             other => Err(format!("Why: cannot edit from {}. Fix: validate first.", other.state_name())),
+        }
+    }
+
+    /// Turn a judged run into a report effect. The shell writes the report and
+    /// appends the mandatory measurement log (project guideline).
+    pub fn report(self, report: Report) -> Result<(Self, Effect), String> {
+        match self {
+            Self::Judged { spec, digest, .. } => {
+                let log_line = format!(
+                    "{{\"spec_digest\":\"{digest:016x}\",\"manifest_hash\":{},\"passed\":{},\"total\":{},\"median_tok_s\":{:.3},\"qualityPerSec\":{:.3},\"verdict\":\"{:?}\"}}",
+                    report.manifest_hash, report.metrics.passed, report.metrics.total,
+                    report.metrics.median_tok_s, report.metrics.quality_per_sec(), report.verdict
+                );
+                let effect = Effect::WriteReport {
+                    path: "runs/report.json".to_string(),
+                    text: crate::harness::report_text(&report),
+                    log_line,
+                };
+                Ok((Self::Reported { spec, digest, verdict: report.verdict }, effect))
+            }
+            other => Err(format!("Why: cannot report from {}. Fix: judge first.", other.state_name())),
         }
     }
 
