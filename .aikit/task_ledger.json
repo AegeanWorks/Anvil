@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "anvil-probe-boundary",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795365342.2057345,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795372542.2057345,
@@ -15,7 +15,10 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ]
+    ],
+    "completed_at": 1795365379.670851,
+    "completed_head": "a3881255b2425d24e886db5f6300c0db43777003",
+    "completed_tree": "45292d1d09ab189972105c0a510ad85f446d3cc4"
   },
   "checkpoints": [
     {
@@ -384,6 +387,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "task_id": "anvil-probe-boundary",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'anvil-probe-boundary' completed successfully.",
+      "status": "completed",
+      "timestamp": 1795365380.28522,
+      "timestamp_str": "2026-11-22 19:36:20",
+      "agent": "opencode:hy4-flash-free",
+      "head": "a3881255b2425d24e886db5f6300c0db43777003",
+      "delivery": {
+        "roots": [
+          "."
+        ],
+        "forced": false
+      }
     }
   ]
 }
