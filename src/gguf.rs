@@ -171,7 +171,15 @@ pub fn f32_to_bf16(value: f32) -> u16 {
     (bits >> 16) as u16
 }
 
-fn edit_quantized(bytes: &[u8], info: &TensorInfo, spec: &EditSpec) -> Result<Vec<u8>, String> {
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct PrecisionReport {
+    pub dtype: u32,
+    pub max_abs_error: f32,
+}
+
+fn edit_quantized_report(
+    bytes: &[u8], info: &TensorInfo, spec: &EditSpec,
+) -> Result<(Vec<u8>, PrecisionReport), String> {
     let size = block_bytes(info.dtype).ok_or_else(|| "Why: unsupported quantized dtype.".to_string())?;
     if info.dims.len() != 2 {
         return Err("Why: quantized tensor is not 2-D. Fix: select a matrix weight.".into());
@@ -202,24 +210,35 @@ fn edit_quantized(bytes: &[u8], info: &TensorInfo, spec: &EditSpec) -> Result<Ve
         return Err("Why: spec has no down_proj edits for this tensor. Fix: add an edit with matrix down_proj.".into());
     }
     let mut out = bytes.to_vec();
+    let mut max_abs_error = 0.0f32;
     for i in 0..blocks {
         let start = info.offset + i * size;
-        let block = quantize_block(info.dtype, &tensor.data()[i * BLOCK..(i + 1) * BLOCK])?;
+        let chunk = &tensor.data()[i * BLOCK..(i + 1) * BLOCK];
+        let block = quantize_block(info.dtype, chunk)?;
+        for (before, after) in chunk.iter().zip(dequantize_block(info.dtype, &block)?.iter()) {
+            max_abs_error = max_abs_error.max((before - after).abs());
+        }
         out[start..start + size].copy_from_slice(&block);
     }
-    Ok(out)
+    Ok((out, PrecisionReport { dtype: info.dtype, max_abs_error }))
 }
 
-/// Apply validated down_proj edits to one F32 (0), F16 (1), BF16 (32) or
-/// quantized Q4/Q5/Q8 tensor and return the whole GGUF with only those weights changed.
-/// tensor and return the whole GGUF with only those weight bytes changed.
+/// Apply validated down_proj edits and return only the edited GGUF bytes.
 pub fn edit_tensor(bytes: &[u8], name: &str, spec: &EditSpec) -> Result<Vec<u8>, String> {
+    Ok(edit_tensor_report(bytes, name, spec)?.0)
+}
+
+/// Same edit with a pure precision report: max absolute error introduced by
+/// requantization (zero for floating dtypes).
+pub fn edit_tensor_report(
+    bytes: &[u8], name: &str, spec: &EditSpec,
+) -> Result<(Vec<u8>, PrecisionReport), String> {
     let gguf = parse(bytes)?;
     let info = gguf.tensor(name).ok_or_else(|| {
         format!("Why: GGUF has no tensor {name:?}. Fix: check the tensor name.")
     })?;
     if matches!(info.dtype, 2 | 4 | 5 | 6) {
-        return edit_quantized(bytes, info, spec);
+        return edit_quantized_report(bytes, info, spec);
     }
     let width = match info.dtype {
         0 => 4,
@@ -267,5 +286,5 @@ pub fn edit_tensor(bytes: &[u8], name: &str, spec: &EditSpec) -> Result<Vec<u8>,
         };
         out[s..s + width].copy_from_slice(&encoded);
     }
-    Ok(out)
+    Ok((out, PrecisionReport { dtype: info.dtype, max_abs_error: 0.0 }))
 }

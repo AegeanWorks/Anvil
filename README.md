@@ -25,6 +25,7 @@ Fast AI-guided manual weight editing in Rust: propose exact tensor edits, apply 
 - **Bounded probes**: `full` accepts `--timeout-ms <n>` (default 30000); the shell kills a late probe. A probe that prints `{"passed":N,"total":N,"median_tok_s":F}` feeds `full` and `harness score-probe --probe-out <file>` directly.
 - **Weight formats**: `edit` accepts F32 (0), F16 (1), BF16 (32) and quantized Q4_0 (2), Q5_0 (4), Q5_1 (5), Q8_0 (6) 2-D tensors; the core is byte-in/byte-out and preserves the header.
 - **Evidence loop**: `feedback --signals <f> --log runs/measurements.jsonl [--wall runs/wall.json]` reweights signals from verdicts (and the wall: Unconfirmed ×0.5, Confirm ×1.1); `article --log runs/measurements.jsonl --out runs/claims.md` produces a citable claim table; `article --log ... --claims runs/claims.md --adr .aikit/decisions.md` rejects any digest or ADR that does not resolve.
+- **Precision**: quantized edits print `precision loss: dtype N max_abs_error F` and the judged measurement log carries `precision_max_abs_error` for article-writer to cite.
 - **Confirmation + delivery**: `wall --log runs/measurements.jsonl --min-families 2` requires clean independent families; `delivery-check --log <f> --adr <f> --min-families 2` runs the evidence gate and wall. It is registered as an `aikit check` gate.
 - **Article-writer boundary**: anvil only produces logs/data (`runs/measurements.jsonl`, `runs/claims.md`, wall verdict). The article itself is written by the article-writer project.
 

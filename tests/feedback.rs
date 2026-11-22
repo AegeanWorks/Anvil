@@ -37,7 +37,7 @@ const SPEC: &str = r#"{"edits":[{"layer":0,"matrix":"down_proj","axis":"row","in
 
 #[test]
 fn article_publication_is_an_explicit_effect() {
-    let report = Report { metrics: Metrics { passed: 1, total: 1, median_tok_s: 1.0 }, verdict: Verdict::Adopt, manifest_hash: 1 };
+    let report = Report::new(Metrics { passed: 1, total: 1, median_tok_s: 1.0 }, Verdict::Adopt, 1);
     let flow = Workflow::start(SPEC.to_string())
         .parse().unwrap().validate(30).unwrap().apply().unwrap().0
         .measure(Metrics { passed: 1, total: 1, median_tok_s: 1.0 }, vec![])

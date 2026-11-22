@@ -209,6 +209,18 @@ pub struct Report {
     pub metrics: Metrics,
     pub verdict: Verdict,
     pub manifest_hash: u64,
+    pub precision_max_abs_error: Option<f32>,
+}
+
+impl Report {
+    pub fn new(metrics: Metrics, verdict: Verdict, manifest_hash: u64) -> Self {
+        Self { metrics, verdict, manifest_hash, precision_max_abs_error: None }
+    }
+
+    pub fn with_precision(mut self, max_abs_error: f32) -> Self {
+        self.precision_max_abs_error = Some(max_abs_error);
+        self
+    }
 }
 
 /// Extract metrics from a probe's stdout. The shell captures the bytes; this

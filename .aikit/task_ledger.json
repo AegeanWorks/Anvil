@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-quant",
+    "task_id": "anvil-precision-land",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795371449.8449445,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795374399.853846,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795378649.8449445,
+    "lease_until": 1795381599.853846,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,138 +15,9 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795371473.8062263,
-    "completed_head": "441cfd40d7a44d400abfefb33458d0cbd2b4fae1",
-    "completed_tree": "dc0eb2bfc245045108fa53bc672f670bef1a52f9"
+    ]
   },
   "checkpoints": [
-    {
-      "task_id": "anvil-probe-boundary",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "[4/5] Pure probe stdout metrics + shell-owned timeout; full derives metrics from probe; 21/21 tests; ADR-006; CLI smoke verified",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795365342.2057345,
-      "timestamp_str": "2026-11-22 19:35:42",
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "task_id": "anvil-probe-boundary",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'anvil-probe-boundary' completed successfully.",
-      "status": "completed",
-      "timestamp": 1795365380.28522,
-      "timestamp_str": "2026-11-22 19:36:20",
-      "agent": "opencode:hy4-flash-free",
-      "head": "a3881255b2425d24e886db5f6300c0db43777003",
-      "delivery": {
-        "roots": [
-          "."
-        ],
-        "forced": false
-      }
-    },
-    {
-      "task_id": "anvil-f16-feedback-articles",
-      "phase": "phase 2",
-      "phase_num": 2,
-      "description": "[1/5] Add F16 GGUF editing, analyst feedback from measurement logs, and article claim pipeline as pure core with edge effects",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795365485.415374,
-      "timestamp_str": "2026-11-22 19:38:05",
-      "agent": "opencode:hy4-flash-free",
-      "impact_assessment": {
-        "why": "DESIGN.md still lists these milestones; the goal requires the full edit-test-evidence loop",
-        "benefits": "Both F16 and F32 weights become editable; judgments feed the next proposal; measurement logs produce citable claims",
-        "risks": "contract: half conversion and new JSON outputs are additive; dependency: std-only; concurrency: none; state: new core functions and CLI effects",
-        "mitigation": "failing-first tests for half round-trip, F16 row edit, feedback reweighting and claim table; gates before commit"
-      },
-      "plan_digest": "1f269cecc94b0c37889d1fa4958ebd8db8770474c002bad3eb30a05f761b2a97",
-      "handoff": {
-        "state": "anvil clean at cdc128e",
-        "next": "write tests/f16.rs and tests/feedback.rs first, implement core, wire shell, then cargo test and strict gate"
-      },
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "task_id": "anvil-f16-feedback-articles",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "[4/5] F32+F16 GGUF edits, log feedback, article claims; 26/26 tests; CLI smoke verified; ADR-007",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795366132.5910325,
-      "timestamp_str": "2026-11-22 19:48:52",
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "task_id": "anvil-f16-feedback-articles",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'anvil-f16-feedback-articles' completed successfully.",
-      "status": "completed",
-      "timestamp": 1795366172.6885993,
-      "timestamp_str": "2026-11-22 19:49:32",
-      "agent": "opencode:hy4-flash-free",
-      "head": "6cf7b39af295a8d0a9b35a2c42add1ed985bbac1",
-      "delivery": {
-        "roots": [
-          "."
-        ],
-        "forced": false
-      }
-    },
-    {
-      "task_id": "anvil-evidence-gate",
-      "phase": "phase 2",
-      "phase_num": 2,
-      "description": "[1/5] Add pure claim-evidence gate that rejects digests missing from the measurement log and ADRs absent from the register; wire anvil article --verify",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795366251.6200242,
-      "timestamp_str": "2026-11-22 19:50:51",
-      "agent": "opencode:hy4-flash-free",
-      "impact_assessment": {
-        "why": "An article table can cite a digest that was never measured or an ADR that does not exist; that is a claim error the project exists to prevent",
-        "benefits": "Citable claims are mechanically verified against the same log and ADR register that produced them",
-        "risks": "contract: markdown table format is additive; dependency: std-only; concurrency: none; state: harness.rs, shell.rs and tests only",
-        "mitigation": "failing-first tests for missing digest and missing ADR, keep parser pure, shell reads files at the edge, strict gate before commit"
-      },
-      "plan_digest": "12514078705c6475eea82998d384507173b2b304592560fe25c87738d728f45d",
-      "handoff": {
-        "state": "anvil clean at fdfcad5",
-        "next": "write tests/evidence.rs first, implement verify_claims in harness.rs and article --claims/--adr CLI, then cargo test and strict gate"
-      },
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "task_id": "anvil-evidence-gate",
       "phase": "phase 4",
@@ -433,6 +304,124 @@
         ],
         "forced": false
       }
+    },
+    {
+      "task_id": "anvil-precision-report",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/5] Add pure requantization precision-loss report, attach it to measurement logs, then retire repeatedly unconfirmed families",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795371566.5465682,
+      "timestamp_str": "2026-11-22 21:19:26",
+      "agent": "opencode:hy4-flash-free",
+      "impact_assessment": {
+        "why": "Quantized edits lose precision; article-writer needs that number in the log, and repeated wall failures should retire a family",
+        "benefits": "Every quantized edit reports max absolute error; logs carry it; trend-based retirement removes persistently bad families",
+        "risks": "contract: precision field additive; dependency: std-only; concurrency: none; state: gguf/state/shell/tests",
+        "mitigation": "failing-first tests for precision and retirement, pure core, shell effect carries report, strict gate before commit"
+      },
+      "plan_digest": "aa578b4dc18613aa960f437274d6da3d8a5e0a90b4edd17624eacab4f530b6d3",
+      "handoff": {
+        "state": "anvil clean at 79e726f",
+        "next": "write failing tests for edit_tensor_report and retire_unconfirmed, implement, wire shell, cargo test and strict gate"
+      },
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "task_id": "anvil-bench-import",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/5] Import ModelDuck benchmark data locally and add a pure baseline parser with before/after comparison",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795373532.1436574,
+      "timestamp_str": "2026-11-22 21:52:12",
+      "agent": "opencode:hy4-flash-free",
+      "impact_assessment": {
+        "why": "Benchmark baselines were not available in anvil; the user supplied local ModelDuck data to compare edit strategies before/after",
+        "benefits": "Deterministic, citable speed baselines; no API required; article-writer can quote parsed numbers",
+        "risks": "contract: benchmark JSON schema additive; dependency: std-only; concurrency: none; state: copied data plus benchmark.rs",
+        "mitigation": "failing-first tests against inline and real snapshots, pure parser, shell reads files at edge, strict gate before commit"
+      },
+      "plan_digest": "1c74af867eeb129ef1352a0d8181fbba129fa19a8becf3c70274f18f51ec24d7",
+      "handoff": {
+        "state": "anvil data copied at benchmarks/modelduck",
+        "next": "write tests/benchmark.rs first, implement src/benchmark.rs and CLI, cargo test and strict gate"
+      },
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "task_id": "anvil-precision-report",
+      "phase": "superseded",
+      "phase_num": 2,
+      "description": "Superseded by 'anvil-bench-import' without --complete or --reset",
+      "status": "superseded",
+      "timestamp": 1795373532.1436574,
+      "timestamp_str": "2026-11-22 21:52:12",
+      "agent": "opencode:hy4-flash-free"
+    },
+    {
+      "task_id": "anvil-bench-import",
+      "phase": "abandoned",
+      "phase_num": 2,
+      "description": "Task 'anvil-bench-import' abandoned: benchmark-data detour reverted; user clarified they meant quality item suites, not speed data",
+      "status": "abandoned",
+      "timestamp": 1795374378.0326662,
+      "timestamp_str": "2026-11-22 22:06:18",
+      "agent": "opencode:hy4-flash-free"
+    },
+    {
+      "task_id": "anvil-precision-land",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/2] Land pure requantization precision report and log field",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795374399.2292037,
+      "timestamp_str": "2026-11-22 22:06:39",
+      "agent": "opencode:hy4-flash-free",
+      "impact_assessment": {
+        "why": "Quantized edits hid precision loss; article-writer needs the number in logs",
+        "benefits": "Measurable, citable format error for every quantized edit",
+        "risks": "contract: additive field; dependency: std-only; concurrency: none; state: gguf/harness/state/shell and tests",
+        "mitigation": "failing-first tests, 44/44 green, strict gate"
+      },
+      "plan_digest": "4348863da0c4a14f654a019206cecbb4159b55df8d9537723436b8687e6dca93",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "task_id": "anvil-precision-land",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "description": "[2/2] Precision report implemented; 44/44 tests; ADR-013",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795374399.853846,
+      "timestamp_str": "2026-11-22 22:06:39",
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }

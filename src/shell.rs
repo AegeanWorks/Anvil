@@ -180,11 +180,12 @@ fn perform(effect: Effect) {
 fn perform_with_family(effect: Effect, family: Option<&str>) {
     match effect {
         Effect::Print(text) => println!("{text}"),
-        Effect::WriteGguf { path, bytes } => {
+        Effect::WriteGguf { path, bytes, precision } => {
             if let Err(e) = fs::write(&path, bytes) {
                 eprintln!("Why: cannot write {path:?}: {e}. Fix: check the output directory.");
             } else {
                 println!("Wrote edited GGUF: {path}");
+                println!("precision loss: dtype {} max_abs_error {:.6}", precision.dtype, precision.max_abs_error);
             }
         }
         Effect::WriteWall { path, text } => {
@@ -307,6 +308,10 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 .into_iter().map(metrics).collect::<Result<_, _>>()?;
             let (flow, effect) = Workflow::start(spec_text)
                 .parse()?.validate(30)?.edit(mapped.as_slice(), tensor, out)?;
+            let precision = match &effect {
+                Effect::WriteGguf { precision, .. } => Some(*precision),
+                _ => None,
+            };
             perform(effect);
             let (flow, effect) = flow.probe_with_timeout(probe, timeout_ms)?;
             let probe_stdout = match effect {
@@ -325,9 +330,9 @@ pub fn run(args: &[String]) -> Result<(), String> {
             let (flow, effect) = flow.measure(candidate, controls)?.judge(base, 0.0)?;
             perform(effect);
             let verdict = judge(base, candidate, &report_controls, 0.0);
-            let (flow, effect) = flow.report(Report {
-                metrics: candidate, verdict, manifest_hash: 0,
-            })?;
+            let mut report = Report::new(candidate, verdict, 0);
+            if let Some(p) = precision { report = report.with_precision(p.max_abs_error); }
+            let (flow, effect) = flow.report(report)?;
             perform_with_family(effect, flag(args, "--family"));
             println!("state: {}", flow.state_name());
             Ok(())
@@ -464,7 +469,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                     let controls: Vec<Metrics> = many(args, "--control")
                         .into_iter().map(metrics).collect::<Result<_, _>>()?;
                     let verdict = judge(base, candidate, &controls, 0.0);
-                    let report = Report { metrics: candidate, verdict, manifest_hash: 0 };
+                    let report = Report::new(candidate, verdict, 0);
                     perform_with_family(Effect::WriteReport {
                         path: "runs/report.json".into(),
                         text: crate::harness::report_text(&report),
@@ -502,7 +507,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                         candidate = metrics(path)?;
                     }
                     let verdict = judge(base, candidate, &[], 0.0);
-                    let report = Report { metrics: candidate, verdict, manifest_hash: man.hash };
+                    let report = Report::new(candidate, verdict, man.hash);
                     perform_with_family(Effect::WriteReport {
                         path: "runs/report.json".into(),
                         text: crate::harness::report_text(&report),

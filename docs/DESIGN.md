@@ -76,8 +76,8 @@ and `run` is the same pure walk with edge-provided metrics.
 - `tests/core.rs` (4) + `tests/architecture.rs` (5) + `tests/gguf.rs` (3) + `tests/harness.rs` (4)
   + `tests/analyst.rs` (3) + `tests/probe.rs` (2) + `tests/f16.rs` (2) + `tests/feedback.rs` (3)
   + `tests/evidence.rs` (4) + `tests/wall.rs` (2) + `tests/log_data.rs` (2)
-  + `tests/wall_feedback.rs` (2) + `tests/bf16.rs` (2) + `tests/quant.rs` (4) = 42 tests, all written
-  before the code they pin, all passing in 0.0s.
+  + `tests/wall_feedback.rs` (2) + `tests/bf16.rs` (2) + `tests/quant.rs` (4)
+  + `tests/precision.rs` (2) = 44 tests, all written before the code they pin, all passing in 0.0s.
 
 Now implemented: pure GGUF F32+F16+BF16 (dtype 32) plus Q4_0/Q5_0/Q5_1/Q8_0 subset parse/edit
 (`src/gguf.rs`, `src/quant.rs`), measurement-log feedback and
@@ -103,10 +103,10 @@ so articles can cite reproducible evidence. The shell writes that line when it p
 
 ## Next milestones
 
-1. Precision-loss report for quantized edits: return the max absolute error introduced by
-   requantization and attach it to the measurement log so article-writer can cite it.
-2. Trend across runs: track wall verdicts over repeated experiments so a family that is repeatedly
+1. Trend across runs: track wall verdicts over repeated experiments so a family that is repeatedly
    unconfirmed is retired from the signal pool rather than merely demoted once.
+2. Before/after benchmark tests: the AIKit speedlab CLI was retired, so anvil needs its own
+   repeatable timing harness with a recorded before and after for each edit strategy.
 
 Host note: this box has no MSVC linker; use `cargo +stable-x86_64-pc-windows-gnu test` (recorded as
 the project test command).

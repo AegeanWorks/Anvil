@@ -95,3 +95,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Serving GGUFs commonly use Q4_0, Q5_0, Q5_1 and Q8_0. Anvil only accepted floating dtypes, so the most common weights could not be edited.
 - **Decision**: Add pure `src/quant.rs` with block layouts and dequantize/quantize functions for those four formats. `gguf::edit_tensor` routes quantized dtypes into a byte-in/byte-out path: dequantize all 32-value blocks, apply the validated spec to the resulting f32 Tensor, requantize each block, and write only those block bytes. No crate, model load or file I/O in the core.
 - **Consequences**: `tests/quant.rs` was written first (4 tests) and caught a real defect: the Q4/Q5 dequantizer interleaved nibble halves instead of emitting values 0..15 then 16..31. Fixed; round-trips now stay within format precision and a Q8_0 CLI edit preserved block 0 while zeroing block 1. A precision-loss report remains a follow-up.
+
+### ADR-013: Requantization error is a measured, logged quantity
+- **Date**: 2026-11-22
+- **Status**: Accepted
+- **Context**: Quantized edits change weights by dequantize → edit → requantize. The resulting precision loss was invisible, so an article could claim a speed/quality change without disclosing the format error it introduced.
+- **Decision**: `gguf::edit_tensor_report` returns a pure `PrecisionReport { dtype, max_abs_error }`; `edit_tensor` keeps the old signature. `Workflow::edit` carries the report in `Effect::WriteGguf` (shell prints it), and `Report::with_precision` attaches `precision_max_abs_error` to the judged measurement-log line. Floating dtypes report zero.
+- **Consequences**: `tests/precision.rs` was written first (2 tests) and pins Q8 error bounds and F32 zero error. A first compile failure exposed an `Eq` derive on a float-containing type; fixed by dropping `Eq` from `Effect` and `PrecisionReport`. 44 tests pass.

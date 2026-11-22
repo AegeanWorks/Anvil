@@ -2,8 +2,10 @@
 //! effects for the imperative shell to perform. No I/O, clock or environment.
 
 use crate::{
-    analyst::propose, gguf::edit_tensor, harness::Report, judge, json::Json, spec_from_json,
-    EditSpec, Metrics, Verdict,
+    analyst::propose,
+    gguf::{edit_tensor_report, PrecisionReport},
+    harness::Report,
+    judge, json::Json, spec_from_json, EditSpec, Metrics, Verdict,
 };
 
 #[derive(Clone, Debug)]
@@ -23,10 +25,10 @@ pub enum Workflow {
     Walled { spec: EditSpec, digest: u64, verdict: crate::harness::WallVerdict },
 }
 
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub enum Effect {
     Print(String),
-    WriteGguf { path: String, bytes: Vec<u8> },
+    WriteGguf { path: String, bytes: Vec<u8>, precision: PrecisionReport },
     RunProbe { command: String, timeout_ms: u64 },
     WriteReport { path: String, text: String, log_line: String },
     WriteSpec { path: String, text: String },
@@ -129,10 +131,10 @@ impl Workflow {
     pub fn edit(self, bytes: &[u8], tensor: &str, out_path: String) -> Result<(Self, Effect), String> {
         match self {
             Self::Validated { spec } => {
-                let edited = edit_tensor(bytes, tensor, &spec)?;
+                let (edited, precision) = edit_tensor_report(bytes, tensor, &spec)?;
                 let gguf_digest = digest_bytes(&edited);
                 let digest = digest_of(&spec);
-                let effect = Effect::WriteGguf { path: out_path, bytes: edited };
+                let effect = Effect::WriteGguf { path: out_path, bytes: edited, precision };
                 Ok((Self::Edited { spec, digest, gguf_digest }, effect))
             }
             other => Err(format!("Why: cannot edit from {}. Fix: validate first.", other.state_name())),
@@ -174,11 +176,15 @@ impl Workflow {
     pub fn report(self, report: Report) -> Result<(Self, Effect), String> {
         match self {
             Self::Judged { spec, digest, .. } => {
-                let log_line = format!(
-                    "{{\"spec_digest\":\"{digest:016x}\",\"manifest_hash\":{},\"passed\":{},\"total\":{},\"median_tok_s\":{:.3},\"qualityPerSec\":{:.3},\"verdict\":\"{:?}\"}}",
+                let mut log_line = format!(
+                    "{{\"spec_digest\":\"{digest:016x}\",\"manifest_hash\":{},\"passed\":{},\"total\":{},\"median_tok_s\":{:.3},\"qualityPerSec\":{:.3},\"verdict\":\"{:?}\"",
                     report.manifest_hash, report.metrics.passed, report.metrics.total,
                     report.metrics.median_tok_s, report.metrics.quality_per_sec(), report.verdict
                 );
+                if let Some(err) = report.precision_max_abs_error {
+                    log_line.push_str(&format!(",\"precision_max_abs_error\":{err:.6}"));
+                }
+                log_line.push('}');
                 let effect = Effect::WriteReport {
                     path: "runs/report.json".to_string(),
                     text: crate::harness::report_text(&report),

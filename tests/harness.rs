@@ -78,7 +78,7 @@ const WIN: &str = r#"{"passed":2,"total":2,"median_tok_s":5.0}"#;
 fn report_is_an_explicit_state_machine_effect() {
     let (items, manifest, gens) = setup();
     let metrics = regrade(&items, &manifest, &gens).unwrap();
-    let report = Report { metrics, verdict: Verdict::Adopt, manifest_hash: manifest.hash };
+    let report = Report::new(metrics, Verdict::Adopt, manifest.hash);
     assert!(anvil::harness::report_text(&report).contains("qualityPerSec"));
 
     let (flow, _) = Workflow::start(SPEC.to_string())

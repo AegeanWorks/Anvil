@@ -27,7 +27,7 @@ const SPEC: &str = r#"{"edits":[{"layer":0,"matrix":"down_proj","axis":"row","in
 #[test]
 fn wall_publication_is_an_explicit_effect() {
     let metrics = Metrics { passed: 1, total: 1, median_tok_s: 1.0 };
-    let report = Report { metrics, verdict: Verdict::Adopt, manifest_hash: 1 };
+    let report = Report::new(metrics, Verdict::Adopt, 1);
     let flow = Workflow::start(SPEC.to_string())
         .parse().unwrap().validate(30).unwrap().apply().unwrap().0
         .measure(metrics, vec![]).unwrap()
@@ -37,6 +37,6 @@ fn wall_publication_is_an_explicit_effect() {
     let (flow, effect) = flow.wall(LOG, 2).expect("wall effect");
     assert_eq!(flow.state_name(), "Walled");
     assert!(format!("{effect:?}").contains("WriteWall"));
-    let _ = report_text(&Report { metrics, verdict: Verdict::Adopt, manifest_hash: 1 });
+    let _ = report_text(&Report::new(metrics, Verdict::Adopt, 1));
     assert!(flow.wall(LOG, 2).is_err(), "wall twice is illegal");
 }
