@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "anvil-quant",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795371449.8449445,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795378649.8449445,
@@ -15,38 +15,12 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ]
+    ],
+    "completed_at": 1795371473.8062263,
+    "completed_head": "441cfd40d7a44d400abfefb33458d0cbd2b4fae1",
+    "completed_tree": "dc0eb2bfc245045108fa53bc672f670bef1a52f9"
   },
   "checkpoints": [
-    {
-      "task_id": "anvil-probe-boundary",
-      "phase": "phase 2",
-      "phase_num": 2,
-      "description": "[1/5] Add pure probe stdout metrics parser and shell-owned probe timeout; wire derived metrics into full and harness score-probe",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795364688.5246177,
-      "timestamp_str": "2026-11-22 19:24:48",
-      "agent": "opencode:hy4-flash-free",
-      "impact_assessment": {
-        "why": "regrade still uses hand-written metrics and Probe effects have no timeout, so the edit-test loop is not autonomous or bounded",
-        "benefits": "A probe process can emit JSON metrics that are parsed without I/O in the core, and a hung probe is killed by the shell",
-        "risks": "contract: stdout JSON schema additive; dependency: std-only; concurrency: child process supervision in shell only; state: harness/state/shell changes",
-        "mitigation": "failing-first parser tests, default 30s timeout, kill on expiry, core remains I/O-free, full gates before commit"
-      },
-      "plan_digest": "d1dbed149af3a652dfcf894d6495f8da18003e6c5e9c7a0e4b57fccccce12496",
-      "handoff": {
-        "state": "anvil clean at ea4549e",
-        "next": "write tests/probe.rs first, then pure parser, timeout effect, shell runner and CLI",
-        "evidence": "docs/DESIGN.md remaining milestones"
-      },
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "task_id": "anvil-probe-boundary",
       "phase": "phase 4",
@@ -442,6 +416,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "task_id": "anvil-quant",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'anvil-quant' completed successfully.",
+      "status": "completed",
+      "timestamp": 1795371473.8784873,
+      "timestamp_str": "2026-11-22 21:17:53",
+      "agent": "opencode:hy4-flash-free",
+      "head": "441cfd40d7a44d400abfefb33458d0cbd2b4fae1",
+      "delivery": {
+        "roots": [
+          "."
+        ],
+        "forced": false
+      }
     }
   ]
 }
