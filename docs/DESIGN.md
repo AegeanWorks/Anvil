@@ -74,11 +74,13 @@ and `run` is the same pure walk with edge-provided metrics.
   builds a real 120-byte GGUF and verifies that a row edit changes only that row's 3 floats while
   the header bytes stay identical.
 - `tests/core.rs` (4) + `tests/architecture.rs` (5) + `tests/gguf.rs` (3) + `tests/harness.rs` (4)
-  + `tests/analyst.rs` (3) = 19 tests, all written before the code they pin, all passing in 0.0s.
+  + `tests/analyst.rs` (3) + `tests/probe.rs` (2) = 21 tests, all written before the code they pin,
+  all passing in 0.0s.
 
 Now implemented: pure GGUF subset parse/edit (`src/gguf.rs`), pure frozen harness (`src/harness.rs`),
-`Effect::WriteGguf`, `Effect::RunProbe`, `Effect::WriteReport`, shell mmap, the pure analyst adapter (`src/analyst.rs`), and the `edit` /
-`full` / `harness` / `propose` / `apply-proposal` CLI commands. The `full` command walks
+`Effect::WriteGguf`, `Effect::RunProbe` (timeout carried as a value), `Effect::WriteReport`, shell
+mmap, the pure analyst adapter (`src/analyst.rs`), pure probe-stdout metrics parsing, and the `edit`
+/ `full` / `harness` / `propose` / `apply-proposal` CLI commands. The `full` command walks
 `Draft → Parsed → Validated → Edited → Probed → Measured → Judged → Reported` in one process;
 `plan`, `judge` and `harness regrade` remain model-free fast paths.
 
@@ -89,13 +91,11 @@ articles can cite reproducible evidence. The shell writes that line when it perf
 
 ## Next milestones
 
-1. Robust probe execution: bounded timeout and structured JSON metrics from the probe process, so
-   `harness regrade` consumes probe output directly instead of hand-written metrics files.
-2. Broader GGUF support (F16 dequantize/requantize and metadata-preserving writes) behind a new
+1. Broader GGUF support (F16 dequantize/requantize and metadata-preserving writes) behind a new
    core function, still byte-in/byte-out.
-3. Analyst feedback loop: feed judged measurement logs back as weighted signals for the next
+2. Analyst feedback loop: feed judged measurement logs back as weighted signals for the next
    proposal, with a regression guard so a rejected proposal's features are demoted.
-4. Article pipeline: turn `runs/measurements.jsonl` into a claim table with an ADR citation for
+3. Article pipeline: turn `runs/measurements.jsonl` into a claim table with an ADR citation for
    each number, gated by a test that all cited hashes still resolve.
 
 Host note: this box has no MSVC linker; use `cargo +stable-x86_64-pc-windows-gnu test` (recorded as

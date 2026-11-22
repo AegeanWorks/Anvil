@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-analyst-adapter",
+    "task_id": "anvil-probe-boundary",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795364520.221505,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795365342.2057345,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795371720.221505,
+    "lease_until": 1795372542.2057345,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,10 +15,7 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795364568.7109532,
-    "completed_head": "a395d43934c15f89f8c1ce68cc8eb520bf9252f6",
-    "completed_tree": "80005972183e5ffc051834354ea666a3399c6302"
+    ]
   },
   "checkpoints": [
     {
@@ -340,6 +337,53 @@
         ],
         "forced": false
       }
+    },
+    {
+      "task_id": "anvil-probe-boundary",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/5] Add pure probe stdout metrics parser and shell-owned probe timeout; wire derived metrics into full and harness score-probe",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795364688.5246177,
+      "timestamp_str": "2026-11-22 19:24:48",
+      "agent": "opencode:hy4-flash-free",
+      "impact_assessment": {
+        "why": "regrade still uses hand-written metrics and Probe effects have no timeout, so the edit-test loop is not autonomous or bounded",
+        "benefits": "A probe process can emit JSON metrics that are parsed without I/O in the core, and a hung probe is killed by the shell",
+        "risks": "contract: stdout JSON schema additive; dependency: std-only; concurrency: child process supervision in shell only; state: harness/state/shell changes",
+        "mitigation": "failing-first parser tests, default 30s timeout, kill on expiry, core remains I/O-free, full gates before commit"
+      },
+      "plan_digest": "d1dbed149af3a652dfcf894d6495f8da18003e6c5e9c7a0e4b57fccccce12496",
+      "handoff": {
+        "state": "anvil clean at ea4549e",
+        "next": "write tests/probe.rs first, then pure parser, timeout effect, shell runner and CLI",
+        "evidence": "docs/DESIGN.md remaining milestones"
+      },
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "task_id": "anvil-probe-boundary",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "description": "[4/5] Pure probe stdout metrics + shell-owned timeout; full derives metrics from probe; 21/21 tests; ADR-006; CLI smoke verified",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795365342.2057345,
+      "timestamp_str": "2026-11-22 19:35:42",
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }

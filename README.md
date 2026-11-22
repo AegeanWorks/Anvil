@@ -22,6 +22,7 @@ Fast AI-guided manual weight editing in Rust: propose exact tensor edits, apply 
   ```
 - **Measurement log (G-001)**: every judged cycle appends to `runs/measurements.jsonl`; article claims cite those lines.
 - **Analyst gate (G-002)**: `anvil propose --signals examples/signals.json` always dry-prints; writing or applying needs `ANVIL_APPROVER=human` (e.g. `apply-proposal --signals examples/signals-small.json --gguf model.gguf --tensor <name> --out edited.gguf`).
+- **Bounded probes**: `full` accepts `--timeout-ms <n>` (default 30000); the shell kills a late probe. A probe that prints `{"passed":N,"total":N,"median_tok_s":F}` feeds `full` and `harness score-probe --probe-out <file>` directly.
 
 ### 🛠️ AIKit Commands (run from the AIKit folder)
 | Role | Command |

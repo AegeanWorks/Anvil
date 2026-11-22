@@ -211,6 +211,22 @@ pub struct Report {
     pub manifest_hash: u64,
 }
 
+/// Extract metrics from a probe's stdout. The shell captures the bytes; this
+/// function is pure and tolerates log lines around one JSON object.
+pub fn metrics_from_probe_stdout(text: &str) -> Result<Metrics, String> {
+    let trimmed = text.trim();
+    if let Ok(root) = Json::parse(trimmed) {
+        return crate::metrics_from_json(&root);
+    }
+    if let (Some(start), Some(end)) = (text.find('{'), text.rfind('}')) {
+        if end > start {
+            let root = Json::parse(&text[start..=end])?;
+            return crate::metrics_from_json(&root);
+        }
+    }
+    Err("Why: probe stdout holds no metrics JSON object. Fix: print {\"passed\":N,\"total\":N,\"median_tok_s\":F}.".into())
+}
+
 pub fn report_text(report: &Report) -> String {
     format!(
         "{{\n  \"manifest_hash\": {},\n  \"passed\": {},\n  \"total\": {},\n  \"median_tok_s\": {:.3},\n  \"qualityPerSec\": {:.3},\n  \"verdict\": \"{:?}\"\n}}\n",

@@ -25,7 +25,7 @@ pub enum Workflow {
 pub enum Effect {
     Print(String),
     WriteGguf { path: String, bytes: Vec<u8> },
-    RunProbe { command: String },
+    RunProbe { command: String, timeout_ms: u64 },
     WriteReport { path: String, text: String, log_line: String },
     WriteSpec { path: String, text: String },
 }
@@ -153,15 +153,23 @@ impl Workflow {
         }
     }
 
-    /// Ask the shell to run a probe command. The core never spawns a process.
-    pub fn probe(self, command: String) -> Result<(Self, Effect), String> {
+    /// Ask the shell to run a probe command with a bounded timeout. The core
+    /// never spawns a process and never reads a clock.
+    pub fn probe_with_timeout(self, command: String, timeout_ms: u64) -> Result<(Self, Effect), String> {
+        if timeout_ms == 0 {
+            return Err("Why: probe timeout must be positive. Fix: pass --timeout-ms >= 1.".into());
+        }
         match self {
             Self::Edited { spec, digest, gguf_digest } => {
-                let effect = Effect::RunProbe { command };
+                let effect = Effect::RunProbe { command, timeout_ms };
                 Ok((Self::Probed { spec, digest, gguf_digest }, effect))
             }
             other => Err(format!("Why: cannot probe from {}. Fix: edit first.", other.state_name())),
         }
+    }
+
+    pub fn probe(self, command: String) -> Result<(Self, Effect), String> {
+        self.probe_with_timeout(command, 30_000)
     }
 
     pub fn measure(self, candidate: Metrics, controls: Vec<Metrics>) -> Result<Self, String> {

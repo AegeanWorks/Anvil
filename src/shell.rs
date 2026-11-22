@@ -5,14 +5,15 @@
 use crate::analyst::spec_text;
 use crate::harness::{
     control_indices, freeze, gens_from_json, manifest_from_json, manifest_text,
-    regrade_with_speed, ItemSet, Report,
+    metrics_from_probe_stdout, regrade_with_speed, ItemSet, Report,
 };
 use crate::json::Json;
 use crate::state::{Effect, Workflow};
 use crate::{metrics_from_json, judge, Metrics, Verdict};
 use std::fs;
-use std::process::Command;
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::process::{Command, Stdio};
+use std::thread;
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 #[cfg(windows)]
 mod mmap {
@@ -131,6 +132,42 @@ fn append_measurement(log_line: &str) {
     }
 }
 
+/// Shell-owned process supervision: spawn, poll, kill on timeout, return stdout.
+/// The core only supplies the command string and the bound; it never spawns.
+fn run_probe(command: &str, timeout_ms: u64) -> Result<String, String> {
+    let mut child = if cfg!(windows) {
+        Command::new("cmd").args(["/C", command])
+            .stdout(Stdio::piped()).stderr(Stdio::piped()).spawn()
+    } else {
+        Command::new("sh").args(["-c", command])
+            .stdout(Stdio::piped()).stderr(Stdio::piped()).spawn()
+    }.map_err(|e| format!("Why: probe could not start: {e}. Fix: check the command."))?;
+    let started = Instant::now();
+    let budget = Duration::from_millis(timeout_ms);
+    loop {
+        match child.try_wait() {
+            Ok(Some(_)) => break,
+            Ok(None) => {
+                if started.elapsed() >= budget {
+                    let _ = child.kill();
+                    let _ = child.wait();
+                    return Err(format!("Why: probe exceeded the {timeout_ms}ms shell timeout. Fix: raise --timeout-ms or make the probe faster."));
+                }
+                thread::sleep(Duration::from_millis(5));
+            }
+            Err(e) => return Err(format!("Why: probe status failed: {e}. Fix: inspect the command.")),
+        }
+    }
+    let out = child.wait_with_output()
+        .map_err(|e| format!("Why: probe output could not be read: {e}."))?;
+    let mut text = String::from_utf8_lossy(&out.stdout).to_string();
+    if !out.status.success() {
+        text.push_str(&String::from_utf8_lossy(&out.stderr));
+        return Err(format!("Why: probe exited unsuccessfully: {text}. Fix: fix the probe and rerun."));
+    }
+    Ok(text)
+}
+
 fn perform(effect: Effect) {
     match effect {
         Effect::Print(text) => println!("{text}"),
@@ -161,21 +198,10 @@ fn perform(effect: Effect) {
             }
             append_measurement(&log_line);
         }
-        Effect::RunProbe { command } => {
-            let output = if cfg!(windows) {
-                Command::new("cmd").args(["/C", &command]).output()
-            } else {
-                Command::new("sh").args(["-c", &command]).output()
-            };
-            match output {
-                Ok(out) => {
-                    print!("{}", String::from_utf8_lossy(&out.stdout));
-                    if !out.status.success() {
-                        eprint!("{}", String::from_utf8_lossy(&out.stderr));
-                        eprintln!("Why: probe command exited {:?}. Fix: inspect the probe and rerun.", out.status.code());
-                    }
-                }
-                Err(e) => eprintln!("Why: probe could not start: {e}. Fix: check the command."),
+        Effect::RunProbe { command, timeout_ms } => {
+            match run_probe(&command, timeout_ms) {
+                Ok(text) => print!("{text}"),
+                Err(e) => eprintln!("{e}"),
             }
         }
     }
@@ -248,14 +274,26 @@ pub fn run(args: &[String]) -> Result<(), String> {
             let out = require(args, "--out", usage)?.to_string();
             let probe = require(args, "--probe", usage)?.to_string();
             let base = metrics(require(args, "--base", usage)?)?;
-            let candidate = metrics(require(args, "--candidate", usage)?)?;
+            let timeout_ms = flag(args, "--timeout-ms")
+                .and_then(|v| v.parse::<u64>().ok()).unwrap_or(30_000);
             let controls: Vec<Metrics> = many(args, "--control")
                 .into_iter().map(metrics).collect::<Result<_, _>>()?;
             let (flow, effect) = Workflow::start(spec_text)
                 .parse()?.validate(30)?.edit(mapped.as_slice(), tensor, out)?;
             perform(effect);
-            let (flow, effect) = flow.probe(probe)?;
-            perform(effect);
+            let (flow, effect) = flow.probe_with_timeout(probe, timeout_ms)?;
+            let probe_stdout = match effect {
+                Effect::RunProbe { command, timeout_ms } => {
+                    let text = run_probe(&command, timeout_ms)?;
+                    println!("{text}");
+                    text
+                }
+                other => { perform(other); String::new() }
+            };
+            let candidate = match metrics_from_probe_stdout(&probe_stdout) {
+                Ok(m) => m,
+                Err(_) => metrics(require(args, "--candidate", usage)?)?,
+            };
             let report_controls = controls.clone();
             let (flow, effect) = flow.measure(candidate, controls)?.judge(base, 0.0)?;
             perform(effect);
@@ -323,6 +361,26 @@ pub fn run(args: &[String]) -> Result<(), String> {
                     let speed = flag(args, "--speed").and_then(|s| s.parse::<f64>().ok()).unwrap_or(0.0);
                     let m = regrade_with_speed(&items, &man, &gens, speed)?;
                     println!("Regrade {}/{} qualityPerSec {:.3}", m.passed, m.total, m.quality_per_sec());
+                    Ok(())
+                }
+                Some("score-probe") => {
+                    let usage = "anvil harness score-probe --probe-out <f> --base <f>";
+                    let text = read_text(require(args, "--probe-out", usage)?)?;
+                    let candidate = metrics_from_probe_stdout(&text)?;
+                    let base = metrics(require(args, "--base", usage)?)?;
+                    let controls: Vec<Metrics> = many(args, "--control")
+                        .into_iter().map(metrics).collect::<Result<_, _>>()?;
+                    let verdict = judge(base, candidate, &controls, 0.0);
+                    let report = Report { metrics: candidate, verdict, manifest_hash: 0 };
+                    perform(Effect::WriteReport {
+                        path: "runs/report.json".into(),
+                        text: crate::harness::report_text(&report),
+                        log_line: format!(
+                            "{{\"spec_digest\":\"{:016x}\",\"manifest_hash\":0,\"passed\":{},\"total\":{},\"median_tok_s\":{:.3},\"qualityPerSec\":{:.3},\"verdict\":\"{:?}\"}}",
+                            0, candidate.passed, candidate.total, candidate.median_tok_s,
+                            candidate.quality_per_sec(), verdict
+                        ),
+                    });
                     Ok(())
                 }
                 Some("control") => {
