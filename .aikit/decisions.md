@@ -88,3 +88,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: GGUF models increasingly store weights as GGML_TYPE_BF16 (dtype 32). Anvil previously accepted only F32 and F16, so those files could not be edited at all.
 - **Decision**: Add pure `bf16_to_f32` / `f32_to_bf16` (round-to-nearest-even) to `src/gguf.rs` and treat dtype 32 as a 2-byte float alongside dtype 1. `edit_tensor` keeps one byte-in/byte-out API; the existing shell `edit` / `apply-proposal` / `full` effects need no change.
 - **Consequences**: `tests/bf16.rs` was written first (2 tests) and now pins representable-value round-trips and a BF16 row edit that leaves the header and other rows byte-identical. CLI smoke on a dtype-32 fixture produced `[1,2,3,0,0,0]` with the same command used for F32/F16.
+
+### ADR-012: Quantized blocks are dequantized, edited and requantized in the core
+- **Date**: 2026-11-22
+- **Status**: Accepted
+- **Context**: Serving GGUFs commonly use Q4_0, Q5_0, Q5_1 and Q8_0. Anvil only accepted floating dtypes, so the most common weights could not be edited.
+- **Decision**: Add pure `src/quant.rs` with block layouts and dequantize/quantize functions for those four formats. `gguf::edit_tensor` routes quantized dtypes into a byte-in/byte-out path: dequantize all 32-value blocks, apply the validated spec to the resulting f32 Tensor, requantize each block, and write only those block bytes. No crate, model load or file I/O in the core.
+- **Consequences**: `tests/quant.rs` was written first (4 tests) and caught a real defect: the Q4/Q5 dequantizer interleaved nibble halves instead of emitting values 0..15 then 16..31. Fixed; round-trips now stay within format precision and a Q8_0 CLI edit preserved block 0 while zeroing block 1. A precision-loss report remains a follow-up.

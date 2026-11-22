@@ -4,6 +4,7 @@
 
 pub mod analyst;
 pub mod gguf;
+pub mod quant;
 pub mod harness;
 pub mod json;
 pub mod shell;

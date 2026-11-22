@@ -1,6 +1,7 @@
 //! Pure GGUF subset reader and f32 tensor editor. No I/O, no environment:
 //! the shell maps the file and passes a byte slice in.
 
+use crate::quant::{block_bytes, dequantize_block, quantize_block, BLOCK};
 use crate::{EditSpec, Matrix, Tensor};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -170,17 +171,60 @@ pub fn f32_to_bf16(value: f32) -> u16 {
     (bits >> 16) as u16
 }
 
-/// Apply validated down_proj edits to one F32 (0), F16 (1) or BF16 (32) 2-D
+fn edit_quantized(bytes: &[u8], info: &TensorInfo, spec: &EditSpec) -> Result<Vec<u8>, String> {
+    let size = block_bytes(info.dtype).ok_or_else(|| "Why: unsupported quantized dtype.".to_string())?;
+    if info.dims.len() != 2 {
+        return Err("Why: quantized tensor is not 2-D. Fix: select a matrix weight.".into());
+    }
+    let rows = info.dims[0];
+    let cols = info.dims[1];
+    let total = rows.checked_mul(cols).ok_or_else(|| "Why: tensor size overflow.".to_string())?;
+    if total % BLOCK != 0 {
+        return Err(format!("Why: {total} values are not a multiple of the {BLOCK}-value quant block."));
+    }
+    let blocks = total / BLOCK;
+    let end = info.offset.checked_add(blocks * size).ok_or_else(|| "Why: quant offset overflow.".to_string())?;
+    if end > bytes.len() {
+        return Err("Why: quantized tensor data runs past the file. Fix: use a complete GGUF.".into());
+    }
+    let mut weights = Vec::with_capacity(total);
+    for i in 0..blocks {
+        let start = info.offset + i * size;
+        weights.extend(dequantize_block(info.dtype, &bytes[start..start + size])?);
+    }
+    let mut tensor = Tensor::new(rows, cols, weights)?;
+    let mut applied = 0;
+    for edit in spec.iter().filter(|e| e.matrix() == Matrix::DownProj) {
+        tensor.apply(edit.axis(), edit.indices(), edit.value())?;
+        applied += 1;
+    }
+    if applied == 0 {
+        return Err("Why: spec has no down_proj edits for this tensor. Fix: add an edit with matrix down_proj.".into());
+    }
+    let mut out = bytes.to_vec();
+    for i in 0..blocks {
+        let start = info.offset + i * size;
+        let block = quantize_block(info.dtype, &tensor.data()[i * BLOCK..(i + 1) * BLOCK])?;
+        out[start..start + size].copy_from_slice(&block);
+    }
+    Ok(out)
+}
+
+/// Apply validated down_proj edits to one F32 (0), F16 (1), BF16 (32) or
+/// quantized Q4/Q5/Q8 tensor and return the whole GGUF with only those weights changed.
 /// tensor and return the whole GGUF with only those weight bytes changed.
 pub fn edit_tensor(bytes: &[u8], name: &str, spec: &EditSpec) -> Result<Vec<u8>, String> {
     let gguf = parse(bytes)?;
     let info = gguf.tensor(name).ok_or_else(|| {
         format!("Why: GGUF has no tensor {name:?}. Fix: check the tensor name.")
     })?;
+    if matches!(info.dtype, 2 | 4 | 5 | 6) {
+        return edit_quantized(bytes, info, spec);
+    }
     let width = match info.dtype {
         0 => 4,
         1 | 32 => 2,
-        other => return Err(format!("Why: tensor {name:?} has unsupported dtype {other}. Fix: use F32, F16 or BF16 weights.")),
+        other => return Err(format!("Why: tensor {name:?} has unsupported dtype {other}. Fix: use F32, F16, BF16 or Q4/Q5/Q8 weights.")),
     };
     if info.dims.len() != 2 {
         return Err(format!("Why: tensor {name:?} is not 2-D. Fix: select a matrix weight."));

@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-bf16",
+    "task_id": "anvil-quant",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795370837.5578952,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795371449.8449445,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795378037.5578952,
+    "lease_until": 1795378649.8449445,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,47 +15,9 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795370861.7703946,
-    "completed_head": "a895d1767fd3d70b9d8387839574530589a37398",
-    "completed_tree": "6889cd1a526d0b00110a14bbc29271126d25eb10"
+    ]
   },
   "checkpoints": [
-    {
-      "task_id": "anvil-analyst-adapter",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "[4/5] Pure analyst adapter with ranking/cap/holdout filter, Proposed->Approved human gate, propose/apply-proposal CLI; 19/19 tests; ADR-005 + G-002",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795364520.221505,
-      "timestamp_str": "2026-11-22 19:22:00",
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "task_id": "anvil-analyst-adapter",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'anvil-analyst-adapter' completed successfully.",
-      "status": "completed",
-      "timestamp": 1795364568.7782125,
-      "timestamp_str": "2026-11-22 19:22:48",
-      "agent": "opencode:hy4-flash-free",
-      "head": "a395d43934c15f89f8c1ce68cc8eb520bf9252f6",
-      "delivery": {
-        "roots": [
-          "."
-        ],
-        "forced": false
-      }
-    },
     {
       "task_id": "anvil-probe-boundary",
       "phase": "phase 2",
@@ -434,6 +396,52 @@
         ],
         "forced": false
       }
+    },
+    {
+      "task_id": "anvil-quant",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/5] Add pure dequantize/edit/requantize for GGUF Q4_0, Q5_0, Q5_1 and Q8_0 blocks, wired through the existing byte-in/byte-out edit_tensor API",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795370924.602779,
+      "timestamp_str": "2026-11-22 21:08:44",
+      "agent": "opencode:hy4-flash-free",
+      "impact_assessment": {
+        "why": "Quantized GGUFs are the common serving format; anvil currently only handles floating dtypes",
+        "benefits": "Validated edits can be applied to Q4/Q5/Q8 weights without torch or a crate, with a precision-loss number",
+        "risks": "contract: quant block layouts additive; dependency: std-only; concurrency: none; state: quant.rs, gguf.rs, tests",
+        "mitigation": "failing-first tests with hand-built blocks and round-trips, keep core pure, shell edit effect unchanged, strict gate before commit"
+      },
+      "plan_digest": "57b69529c3c46d86087d6c4007b9e4850f4f1377ae1b6415bb479c2e0cbf6076",
+      "handoff": {
+        "state": "anvil clean at bbeb32a",
+        "next": "write tests/quant.rs first, implement src/quant.rs and quantized branch in gguf.rs, CLI smoke, cargo test and strict gate"
+      },
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "task_id": "anvil-quant",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "description": "[4/5] Pure Q4/Q5/Q8 dequantize-edit-requantize; 42/42 tests; Q8 CLI smoke verified; ADR-012",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795371449.8449445,
+      "timestamp_str": "2026-11-22 21:17:29",
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }
