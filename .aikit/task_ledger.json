@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "anvil-precision-land",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795374399.853846,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795381599.853846,
@@ -15,27 +15,12 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ]
+    ],
+    "completed_at": 1795374585.8414614,
+    "completed_head": "53032be2d053ed11d9689519d43d75058489c722",
+    "completed_tree": "ce7f21c5f98bf8114733af796ace42edf5747f8e"
   },
   "checkpoints": [
-    {
-      "task_id": "anvil-evidence-gate",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "[4/5] Pure claim-evidence gate; 30/30 tests; CLI verifies 3 rows and rejects a swapped digest with exit 2; ADR-008",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795366867.077589,
-      "timestamp_str": "2026-11-22 20:01:07",
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "task_id": "anvil-evidence-gate",
       "phase": "completed",
@@ -422,6 +407,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "task_id": "anvil-precision-land",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'anvil-precision-land' completed successfully.",
+      "status": "completed",
+      "timestamp": 1795374586.4083562,
+      "timestamp_str": "2026-11-22 22:09:46",
+      "agent": "opencode:hy4-flash-free",
+      "head": "53032be2d053ed11d9689519d43d75058489c722",
+      "delivery": {
+        "roots": [
+          "."
+        ],
+        "forced": false
+      }
     }
   ]
 }
