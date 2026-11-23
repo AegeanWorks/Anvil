@@ -396,12 +396,24 @@ pub fn run(args: &[String]) -> Result<(), String> {
             let mut results = Vec::new();
             let mut outcomes = Vec::new();
             let mut durations_ms = Vec::new();
+            let mut failed_probes = 0usize;
             let mut per_category: std::collections::HashMap<&str, (usize, usize)> = std::collections::HashMap::new();
             for item in exam.items.iter().take(limit) {
                 let started = Instant::now();
-                let stdout = run_probe_with_prompt(&probe, timeout_ms, Some(&item.prompt))?;
+                let probed = run_probe_with_prompt(&probe, timeout_ms, Some(&item.prompt))
+                    .and_then(|stdout| parse_probe_output(&stdout));
                 durations_ms.push(started.elapsed().as_secs_f64() * 1000.0);
-                let (answer, speed) = parse_probe_output(&stdout)?;
+                let (answer, speed) = match probed {
+                    Ok(value) => value,
+                    Err(why) => {
+                        // One unanswerable item (timeout, context overflow, dead
+                        // probe) must not discard the rest of the exam. It scores
+                        // zero and is counted in the report so it cannot be hidden.
+                        eprintln!("Why: probe failed for item {}: {why}", item.id);
+                        failed_probes += 1;
+                        (String::new(), None)
+                    }
+                };
                 let checks = evaluate_checks(&item.checks, &answer);
                 let entry = per_category.entry(&item.category).or_insert((0, 0));
                 entry.0 += checks.0;
@@ -421,8 +433,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 .collect();
             categories.sort();
             let text = format!(
-                "{{\"exam\":\"{}\",\"exam_hash\":{},\"items\":{},\"checks_passed\":{},\"checks_total\":{},\"median_tok_s\":{:.3},\"median_item_ms\":{:.3},\"items_per_sec\":{:.3},\"qualityPerSec\":{:.3},\"outcomes\":[{}],\"categories\":[{}]}}\n",
-                exam.name, exam.hash(), results.len(), passed, total, median_tok_s,
+                "{{\"exam\":\"{}\",\"exam_hash\":{},\"items\":{},\"failed_probes\":{},\"checks_passed\":{},\"checks_total\":{},\"median_tok_s\":{:.3},\"median_item_ms\":{:.3},\"items_per_sec\":{:.3},\"qualityPerSec\":{:.3},\"outcomes\":[{}],\"categories\":[{}]}}\n",
+                exam.name, exam.hash(), results.len(), failed_probes, passed, total, median_tok_s,
                 median_item_ms, items_per_sec, rate * median_tok_s, outcomes.join(","), categories.join(",")
             );
             perform(Effect::WriteSpec { path: out, text: text.clone() });

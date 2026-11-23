@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-edit-wave6",
+    "task_id": "anvil-probe-resilience",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795390218.7735314,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795392006.964435,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795397418.7735314,
+    "lease_until": 1795399206.964435,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,47 +15,9 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795390253.2482872,
-    "completed_head": "4d7971d3bdaca9d5adbff1c069a8a59b501bd82b",
-    "completed_tree": "a0b237a52f6203d37230634e6ab38edf990047aa"
+    ]
   },
   "checkpoints": [
-    {
-      "task_id": "anvil-real-probe",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "Phase 4: 58/58 tests; full 282-item real probe path ran in 13.6s with per-category counts; ADR-018",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795382152.4601383,
-      "timestamp_str": "2026-11-23 00:15:52",
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "task_id": "anvil-real-probe",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'anvil-real-probe' completed successfully.",
-      "status": "completed",
-      "timestamp": 1795382268.160576,
-      "timestamp_str": "2026-11-23 00:17:48",
-      "agent": "opencode:hy4-flash-free",
-      "head": "8bb70ab6ab51859a85518d7fcc62e40772785afc",
-      "delivery": {
-        "roots": [
-          "."
-        ],
-        "forced": false
-      }
-    },
     {
       "task_id": "anvil-probe-timing",
       "phase": "phase 2",
@@ -433,6 +395,52 @@
         ],
         "forced": false
       }
+    },
+    {
+      "task_id": "anvil-probe-resilience",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/5] Isolate per-item probe failures so one context-overflow item cannot abort an exam",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795392006.4099445,
+      "timestamp_str": "2026-11-23 03:00:06",
+      "agent": "opencode:hy4-flash-free",
+      "impact_assessment": {
+        "why": "Frozen exam verification aborted on a single 9381-token prompt beyond the model's 8192-token context",
+        "benefits": "Complete comparable arms with failed_probes counted explicitly",
+        "risks": "contract: report gains failed_probes field; dependency: std-only core; concurrency: none; state: shell.rs, tests",
+        "mitigation": "failing-first CLI integration test, full frozen exam smoke, strict gate"
+      },
+      "plan_digest": "a864d23893b0c29e4deba0114902adfd16fd119b58784370ff7498801b386472",
+      "handoff": {
+        "state": "both arms completed with failed_probes 2",
+        "next": "commit and continue searching zero families"
+      },
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "task_id": "anvil-probe-resilience",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "description": "Phase 4: 72/72 tests; frozen exam completed both arms; ADR-025",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795392006.964435,
+      "timestamp_str": "2026-11-23 03:00:06",
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }
