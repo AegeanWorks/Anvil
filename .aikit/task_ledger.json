@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "anvil-grader-validation",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795416258.6515794,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795423458.6515794,
@@ -15,37 +15,12 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ]
+    ],
+    "completed_at": 1795416327.1320605,
+    "completed_head": "89eac310c4d3875a2da229f649214ffbba521b8e",
+    "completed_tree": "b4c0165ee9c91917a4b1f12d02eb2b2c15468c0e"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/5] Search real GGUF weight edits across waves and adopt the quality-first winner with paired confirmation",
-      "files_affected": [],
-      "handoff": {
-        "next": "continue wave 5 or verify adopted model on a stronger exam",
-        "state": "adopted rows-48 GGUF in runs/rows-48.gguf"
-      },
-      "impact_assessment": {
-        "benefits": "A confirmed, adopted edit with +56.7pp on public-code, no regressions in 11 categories, and logged speed",
-        "mitigation": "two tuning seeds, fresh unseen confirmation seeds, significance gate, full 11-category regression sweep, head-to-head speed check",
-        "risks": "contract: no code change, artifacts only; dependency: local GGUF and servers; concurrency: multiple localhost servers; state: runs/ artifacts, ADR, docs",
-        "why": "The project was ready for work but had never actually improved the model; only the harness was proven"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "fcf5f57b966d2fc76fb566628a4b46f898e8a286066e71c13cc16993c476dc7c",
-      "status": "in_progress",
-      "task_id": "anvil-edit-waves",
-      "timestamp": 1795388673.3789942,
-      "timestamp_str": "2026-11-23 02:04:33",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "checklists": "passed",
@@ -441,6 +416,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-grader-validation' completed successfully.",
+      "head": "89eac310c4d3875a2da229f649214ffbba521b8e",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-grader-validation",
+      "timestamp": 1795416329.5983984,
+      "timestamp_str": "2026-11-23 09:45:29"
     }
   ]
 }
