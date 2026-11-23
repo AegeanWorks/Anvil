@@ -4,7 +4,7 @@ Run everything with:
 ```bash
 cargo +stable-x86_64-pc-windows-gnu test
 ```
-Current result: **76 tests, 0 failed** (19 integration binaries). Every test was written
+Current result: **79 tests, 0 failed** (20 integration binaries). Every test was written
 before the production code it pins.
 
 ## Pure core tests
@@ -33,6 +33,7 @@ before the production code it pins.
 | `tests/stats.rs` | 8 | Wilson intervals, exact McNemar symmetry, Holm monotonicity, fail-closed outcome parsing, exact-coverage and duplicate guards, 30-item power floor, paired gain and significant-decline gates |
 | `tests/probe_resilience.rs` | 1 | CLI-level: a failing per-item probe scores zero but does not abort the exam; a report is still written with both items |
 | `tests/json_roundtrip.rs` | 1 | pure JSON serializer round-trips through the parser, including escaped strings |
+| `tests/itemgen_calibrated.rs` | 3 | calibrated generator covers the zero families, is seed-deterministic with unique ids, and refuses unknown categories |
 | `tests/probe_adapter.rs` | 6 | adapter is localhost-only, docs exist, output shape is accepted, grader scores jsTests/regex, normalizes exact answers like ModelDuck, and accepts generated items' direct-key check schema |
 | `tests/trend.rs` | 2 | repeated rejects retire a family, adopts rescue it, missing family tag refused |
 

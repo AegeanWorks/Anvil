@@ -9,7 +9,7 @@ use crate::bench::{
     aggregate_probe, aggregate_timings, arm_text, compare_arms, delta_json, delta_text, parse_delta,
     Arm, FrozenExam,
 };
-use crate::itemgen::generate;
+use crate::itemgen::{generate, generate_calibrated};
 use crate::harness::{
     article_claims, confirm_wall, control_indices, evaluate_checks, freeze, gens_from_json,
     log_line_with_family, manifest_from_json, manifest_text, metrics_from_probe_stdout,
@@ -416,13 +416,22 @@ pub fn run(args: &[String]) -> Result<(), String> {
             Ok(())
         }
         Some("probe-exam") => {
-            let usage = "anvil probe-exam --exam <f> --probe '<cmd>' --out <f> [--grader 'node probes/grade_checks.mjs'] [--limit N] [--timeout-ms N]";
+            let usage = "anvil probe-exam --exam <f> --probe '<cmd>' --out <f> [--generate --category <c> --seed <n> [--calibrated]] [--grader 'node probes/grade_checks.mjs'] [--limit N] [--timeout-ms N]";
             let exam = if flag(args, "--generate").is_some() {
                 let category = require(args, "--category", usage)?;
                 let seed = require(args, "--seed", usage)?.parse::<u64>()
                     .map_err(|_| "Why: --seed must be an integer.".to_string())?;
                 let count = flag(args, "--count").and_then(|v| v.parse::<usize>().ok()).unwrap_or(30);
-                FrozenExam { name: format!("fresh-{category}-{seed}"), items: generate(category, seed, count) }
+                let items = if flag(args, "--calibrated").is_some() {
+                    generate_calibrated(category, seed, count)
+                } else {
+                    generate(category, seed, count)
+                };
+                if items.is_empty() {
+                    return Err(format!("Why: no generator for category {category:?}. Fix: use a listed category."));
+                }
+                let profile = if flag(args, "--calibrated").is_some() { "calibrated" } else { "fresh" };
+                FrozenExam { name: format!("{profile}-{category}-{seed}"), items }
             } else {
                 let path = require(args, "--exam", usage)?;
                 FrozenExam::from_json(&read_text(path)?)?

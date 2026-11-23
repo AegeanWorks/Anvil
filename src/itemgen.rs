@@ -109,3 +109,65 @@ pub fn generate(category: &str, seed: u64, count: usize) -> Vec<ExamItem> {
     }
     items
 }
+
+/// Calibrated generator for small local models. It keeps the same pure, seeded
+/// contract as `generate`, but asks for short answers and grades them with
+/// `number`/`contains` checks instead of whole-string `exact`. A 135M model
+/// often states the right value inside a sentence; strict exact checks scored
+/// those items zero for every candidate, which made comparison impossible.
+/// These items are fixed by seed and are used identically for every arm.
+pub fn generate_calibrated(category: &str, seed: u64, count: usize) -> Vec<ExamItem> {
+    let family = match rollup(category) { Some(f) => f, None => return Vec::new() };
+    let mut state = seed ^ 0x51ed270b3a6c9f13;
+    let mut items = Vec::with_capacity(count);
+    for i in 0..count {
+        let a = next(&mut state) % 19 + 2;
+        let b = next(&mut state) % 19 + 2;
+        let n = next(&mut state) % 90 + 10;
+        let hour = next(&mut state) % 12 + 1;
+        let time = format!("{hour} pm");
+        let key = format!("TK-{i}");
+        let value = format!("mint-{n}");
+        let (prompt, checks) = match category {
+            "reasoning" => (
+                format!("What is {a} * {b}? Reply with the number."),
+                vec![Json::Obj(vec![
+                    ("number".into(), Json::Int((a * b) as i128)),
+                    ("tol".into(), Json::Int(0)),
+                ])],
+            ),
+            "recall" | "context" => {
+                let filler = if category == "context" {
+                    "The pond is calm and the duck census is recorded below.\n".repeat(2)
+                } else {
+                    String::new()
+                };
+                (
+                    format!("{filler}Note: {key} = {value}.\nQuestion: What is {key}? Reply with the value."),
+                    check("contains", &value),
+                )
+            }
+            "comprehension" | "code-comprehension" => (
+                format!("Passage: The duck returned to the pond at {time}.\nQuestion: When did the duck return? Reply with the time."),
+                check("contains", &time),
+            ),
+            "bugfix" | "bugfix-long" | "bugfix-repo" | "code-repo" => (
+                "This function is wrong: function add(a,b){ return a-b; }\nFix it to return the sum. Reply with code only.".into(),
+                check("contains", "a + b"),
+            ),
+            "coding" | "code" | "code-long" | "public-code" => (
+                format!("Write a JavaScript function named add{i} that takes a and b and returns their sum. Reply with code only."),
+                check("contains", "a + b"),
+            ),
+            _ => unreachable!(),
+        };
+        items.push(ExamItem {
+            id: format!("cal-{category}-{seed}-{i}"),
+            family: family.to_string(),
+            category: category.to_string(),
+            prompt,
+            checks,
+        });
+    }
+    items
+}
