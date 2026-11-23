@@ -120,7 +120,12 @@ throughput rose from 161.5 to 178.3 tok/s.
 913413) returns `verdict Adopt`, pooled p≈0: public-code +66.7pp (Holm p=0.000006), calibrated
 reasoning +8pp (Holm p=0.043), context -1pp (p=1.0). No category was skipped.
 
-Current adopted model: `runs/adopted-r72-95.gguf` — zeroes rows 72-95 of `blk.0.ffn_down.weight`
+Current adopted model: `runs/adopt-plus-r144.gguf` — the rows 72-95 edit below plus rows 144-159
+of `blk.0.ffn_down.weight`. On three seeds (including a fresh unseen 913650) the full 11-family
+`stats sweep --require-complete` returned Adopt with pooled p=0.0015 / 0.000076 / 0.0034; the gain
+is +9 items each in bugfix-repo and code-repo with no significant decline (ADR-048).
+
+Previous adopted model: `runs/adopted-r72-95.gguf` — zeroes rows 72-95 of `blk.0.ffn_down.weight`
 in two 16-row edits. Confirmed on two fresh seeds across three surfaces: public-code
 `10/30 -> 30/30` (+66.7pp, p=0.000002), calibrated reasoning +8pp and +11pp (both significant),
 calibrated context -1pp and -3pp (not significant; gate passes). An 11-category sweep found no

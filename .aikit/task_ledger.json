@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-wave-s72",
+    "task_id": "anvil-wave-r144",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795452973.7133498,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795454874.7196574,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795460173.7133498,
+    "lease_until": 1795462074.7196574,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,47 +15,9 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795453076.490583,
-    "completed_head": "3a79807a545f61b466dd4a8b07584221a7339888",
-    "completed_tree": "dc4cc595429d180150527e2b78ca5b7cb2558eb7"
+    ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "Phase 4: Q5 bugfix-long 30->0 p=0, rejected; ADR-040",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-q5-reject",
-      "timestamp": 1795446541.7585027,
-      "timestamp_str": "2026-11-23 18:09:01",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'anvil-q5-reject' completed successfully.",
-      "head": "3f3348af2345cf5aa477924e380757fdceaf7a7b",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-q5-reject",
-      "timestamp": 1795446556.918759,
-      "timestamp_str": "2026-11-23 18:09:16"
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "description": "[1/5] Make sweep completeness explicit and enforceable with --require-complete",
@@ -433,6 +395,52 @@
       "task_id": "anvil-wave-s72",
       "timestamp": 1795453076.5714204,
       "timestamp_str": "2026-11-23 19:57:56"
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "description": "[1/5] Stack rows 144-159 zero on the incumbent and confirm with three-seed complete quality-first sweep",
+      "files_affected": [],
+      "handoff": {
+        "next": "keep adopting-plus-r144",
+        "state": "3-seed Adopt, fresh seed p=0.0034"
+      },
+      "impact_assessment": {
+        "benefits": "A replicated gain on two families with a significant pooled result and no regressions",
+        "mitigation": "two tuning seeds plus a fresh unseen seed, validated grader, stats sweep --require-complete",
+        "risks": "contract: no code change; dependency: local GGUF and servers; concurrency: two servers; state: runs/ artifacts and docs",
+        "why": "Rows 144-159 were the last untested range at the productive ffn_down tensor"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "0f6c7ffe027c10bbe70069b8ffccdcd71678ee8a4016097ce2dd733dd0f6487c",
+      "status": "in_progress",
+      "task_id": "anvil-wave-r144",
+      "timestamp": 1795454874.021377,
+      "timestamp_str": "2026-11-23 20:27:54",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "description": "Phase 4: 3 seeds Adopt, fresh seed p=0.0034, ADR-048",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave-r144",
+      "timestamp": 1795454874.7196574,
+      "timestamp_str": "2026-11-23 20:27:54",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }

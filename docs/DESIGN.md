@@ -114,7 +114,8 @@ so articles can cite reproducible evidence. The shell writes that line when it p
 
 ## Next milestones
 
-1. **Every adoption must end with the full 11-family sweep plus `stats sweep`** — a gain on a
+1. **Every adoption must end with the full 11-family sweep plus `stats sweep`** against the
+   incumbent (ADR-048 adopted a stacked row edit that beat the incumbent on a fresh seed). A gain on a
    subset is not sufficient (ADR-040: Q5_K_M looked equal-and-faster on three surfaces but
    collapsed generated bugfix-long by 100 points). Then look for gains in the remaining zero
    families (generated recall/context/bugfix) or for a speed improvement that keeps quality. The adopted edit (`runs/adopted-r72-95.gguf`)
