@@ -116,6 +116,10 @@ throughput rose from 161.5 to 178.3 tok/s.
 
 ## Adopted edit (waves 2-4, 2026-11-23)
 
+`anvil stats sweep` over the adopted model's three-surface confirmation (230 paired items, seed
+913413) returns `verdict Adopt`, pooled p≈0: public-code +66.7pp (Holm p=0.000006), calibrated
+reasoning +8pp (Holm p=0.043), context -1pp (p=1.0). No category was skipped.
+
 Current adopted model: `runs/adopted-r72-95.gguf` — zeroes rows 72-95 of `blk.0.ffn_down.weight`
 in two 16-row edits. Confirmed on two fresh seeds across three surfaces: public-code
 `10/30 -> 30/30` (+66.7pp, p=0.000002), calibrated reasoning +8pp and +11pp (both significant),
