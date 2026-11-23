@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "anvil-random-seed",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795460030.9528422,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795467230.9528422,
@@ -15,37 +15,12 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ]
+    ],
+    "completed_at": 1795460109.1969361,
+    "completed_head": "3034f5f85d37111f01ce3c3788e402ec746a80ba",
+    "completed_tree": "6912e4703a54f62dfb51e3b94d239e0aef6deebb"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/5] Evaluate adopted edit plus ffn_gate row zeros with the quality-first complete gate",
-      "files_affected": [],
-      "handoff": {
-        "next": "focus on ffn_down edits only",
-        "state": "coding -100pp p=0"
-      },
-      "impact_assessment": {
-        "benefits": "A measured boundary on which tensors can be edited safely",
-        "mitigation": "11-family paired probe with validated grader, stats sweep --require-complete --speed-ratio",
-        "risks": "contract: no code change; dependency: local GGUF and servers; concurrency: two servers; state: runs/ artifacts and ADR",
-        "why": "ffn_gate rows 72-95 were the last untested FFN tensor at the successful range"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "b75bae854a62faef9d9b78979674c5709e69fd185c89cf2017aa56191eab7e48",
-      "status": "in_progress",
-      "task_id": "anvil-wave-gate72",
-      "timestamp": 1795450942.284191,
-      "timestamp_str": "2026-11-23 19:22:22",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "checklists": "passed",
@@ -441,6 +416,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-random-seed' completed successfully.",
+      "head": "3034f5f85d37111f01ce3c3788e402ec746a80ba",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-random-seed",
+      "timestamp": 1795460109.2757654,
+      "timestamp_str": "2026-11-23 21:55:09"
     }
   ]
 }
