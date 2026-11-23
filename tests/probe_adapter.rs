@@ -1,4 +1,5 @@
 use anvil::harness::parse_probe_output;
+use std::process::Command;
 
 const ADAPTER: &str = include_str!("../probes/llama_cpp_probe.py");
 const PROBE_DOC: &str = include_str!("../probes/README.md");
@@ -18,6 +19,20 @@ fn documented_startup_and_baseline_commands_exist() {
     assert!(PROBE_DOC.contains("start_llama_server.cmd"), "startup command must be documented");
     assert!(PROBE_DOC.contains("probe-exam"), "baseline command must be documented");
     assert!(PROBE_DOC.contains("stats compare"), "confirmation command must be documented");
+}
+
+#[test]
+fn local_grader_scores_js_and_regex_checks() {
+    let payload = r#"{"answer":"```js\nfunction isEven(n){ return n % 2 === 0; }\n```","checks":[{"type":"jsTests","entry":"isEven","cases":[{"args":[2],"expect":true},{"args":[3],"expect":false}]},{"type":"regex","pattern":"function isEven"},{"type":"exact","value":"nope"}]}"#;
+    let result = Command::new("node")
+        .arg("probes/grade_checks.mjs")
+        .env("ANVIL_GRADE_JSON", payload)
+        .output()
+        .expect("node must be installed");
+    assert!(result.status.success(), "{}", String::from_utf8_lossy(&result.stderr));
+    let text = String::from_utf8_lossy(&result.stdout);
+    assert!(text.contains("\"passed\":2"), "{text}");
+    assert!(text.contains("\"total\":3"), "{text}");
 }
 
 #[test]

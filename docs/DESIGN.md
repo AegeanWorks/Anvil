@@ -79,7 +79,8 @@ and `run` is the same pure walk with edge-provided metrics.
   + `tests/wall_feedback.rs` (2) + `tests/bf16.rs` (2) + `tests/quant.rs` (4)
   + `tests/precision.rs` (2) + `tests/trend.rs` (2) + `tests/bench.rs` (5)
   + `tests/itemgen.rs` (2) + `tests/bench_feedback.rs` (2) + `tests/real_probe.rs` (4)
-  + `tests/stats.rs` (8) + `tests/probe_adapter.rs` (3) = 70 tests.
+  + `tests/stats.rs` (8) + `tests/probe_adapter.rs` (4) + `tests/probe_resilience.rs` (1)
+  + `tests/json_roundtrip.rs` (1) = 74 tests.
   Full inventory: `docs/TESTS.md`.
 
 Now implemented: pure GGUF F32+F16+BF16 (dtype 32) plus Q4_0/Q5_0/Q5_1/Q8_0 subset parse/edit
@@ -112,9 +113,10 @@ so articles can cite reproducible evidence. The shell writes that line when it p
 
 ## Next milestones
 
-1. Verify the adopted edit (`runs/range-48.gguf`, +66.7pp on public-code with improved throughput)
-   on the frozen 282-item exam, and look for quality gains in the categories still at zero
-   (reasoning, recall, context, bugfix) without disturbing the ones at ceiling (ADR-024).
+1. Look for quality gains in the categories still at zero (reasoning, recall, context, bugfix)
+   using a larger local model or an item generator those tasks can actually exercise. The adopted
+   edit is now validated on both surfaces: +66.7pp on generated public-code and a non-significant
+   −0.7pp on the fully graded 282-item exam with +10% throughput (ADR-024, ADR-028).
 
 Host note: this box has no MSVC linker; use `cargo +stable-x86_64-pc-windows-gnu test` (recorded as
 the project test command).

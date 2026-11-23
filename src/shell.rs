@@ -165,6 +165,44 @@ fn append_measurement(log_line: &str, family: Option<&str>) {
 
 /// Shell-owned process supervision: spawn, poll, kill on timeout, return stdout.
 /// The core only supplies the command string and the bound; it never spawns.
+/// Run a shell-owned grader for check types the pure core cannot score.
+/// The answer and checks cross the edge as one JSON value in the environment.
+fn run_grader(command: &str, answer: &str, checks: &[Json]) -> Result<(usize, usize), String> {
+    let payload = format!(
+        "{{\"answer\":{},\"checks\":{}}}",
+        json_str(answer),
+        Json::Arr(checks.to_vec()).to_text()
+    );
+    let mut process = if cfg!(windows) {
+        let mut p = Command::new("cmd");
+        p.args(["/C", command]);
+        p
+    } else {
+        let mut p = Command::new("sh");
+        p.args(["-c", command]);
+        p
+    };
+    let out = process
+        .env("ANVIL_GRADE_JSON", payload)
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .output()
+        .map_err(|e| format!("Why: grader could not start: {e}. Fix: check the command."))?;
+    if !out.status.success() {
+        return Err(format!(
+            "Why: grader failed: {}. Fix: check the grader command.",
+            String::from_utf8_lossy(&out.stderr).trim()
+        ));
+    }
+    let text = String::from_utf8_lossy(&out.stdout);
+    let root = Json::parse(text.trim())?;
+    let passed = root.get("passed").and_then(|v| v.as_u64())
+        .ok_or_else(|| "Why: grader returned no integer 'passed'.".to_string())?;
+    let total = root.get("total").and_then(|v| v.as_u64())
+        .ok_or_else(|| "Why: grader returned no integer 'total'.".to_string())?;
+    Ok((passed as usize, total as usize))
+}
+
 fn run_probe(command: &str, timeout_ms: u64) -> Result<String, String> {
     run_probe_with_prompt(command, timeout_ms, None)
 }
@@ -378,7 +416,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             Ok(())
         }
         Some("probe-exam") => {
-            let usage = "anvil probe-exam --exam exam/frozen-full-v1.json --probe '<cmd>' --out <f> [--limit N] [--timeout-ms N]";
+            let usage = "anvil probe-exam --exam <f> --probe '<cmd>' --out <f> [--grader 'node probes/grade_checks.mjs'] [--limit N] [--timeout-ms N]";
             let exam = if flag(args, "--generate").is_some() {
                 let category = require(args, "--category", usage)?;
                 let seed = require(args, "--seed", usage)?.parse::<u64>()
@@ -390,6 +428,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 FrozenExam::from_json(&read_text(path)?)?
             };
             let probe = require(args, "--probe", usage)?.to_string();
+            let grader = flag(args, "--grader").map(str::to_string);
             let out = flag(args, "--out").unwrap_or("runs/real-probe.json").to_string();
             let timeout_ms = flag(args, "--timeout-ms").and_then(|v| v.parse::<u64>().ok()).unwrap_or(10_000);
             let limit = flag(args, "--limit").and_then(|v| v.parse::<usize>().ok()).unwrap_or(exam.items.len());
@@ -414,7 +453,17 @@ pub fn run(args: &[String]) -> Result<(), String> {
                         (String::new(), None)
                     }
                 };
-                let checks = evaluate_checks(&item.checks, &answer);
+                let checks = match &grader {
+                    Some(command) => match run_grader(command, &answer, &item.checks) {
+                        Ok(counts) => counts,
+                        Err(why) => {
+                            eprintln!("Why: grader failed for item {}: {why}", item.id);
+                            failed_probes += 1;
+                            (0, item.checks.len())
+                        }
+                    },
+                    None => evaluate_checks(&item.checks, &answer),
+                };
                 let entry = per_category.entry(&item.category).or_insert((0, 0));
                 entry.0 += checks.0;
                 entry.1 += checks.1;

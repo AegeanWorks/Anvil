@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-wave10",
+    "task_id": "anvil-frozen-grader",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795406002.0310988,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795411706.330499,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795413202.0310988,
+    "lease_until": 1795418906.330499,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,78 +15,30 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795406021.7216244,
-    "completed_head": "ce391e1d7013568c6fbf252b16904ca747436764",
-    "completed_tree": "26b2582dda3162359d48f4ebcceb569d4a1b2de5"
+    ]
   },
   "checkpoints": [
     {
-      "task_id": "anvil-live-probe",
-      "phase": "phase 2",
-      "phase_num": 2,
-      "description": "[1/5] Ship localhost llama.cpp probe adapter and capture real 11-category baselines on a local GGUF",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795384270.0537295,
-      "timestamp_str": "2026-11-23 00:51:10",
       "agent": "opencode:hy4-flash-free",
-      "impact_assessment": {
-        "why": "The harness was complete but only a deterministic fixture had been measured, so no model-quality work was possible",
-        "benefits": "Real pass counts, tok/s and a recorded baseline of the unedited model across all categories",
-        "risks": "contract: probe adapter and docs additive; dependency: local GGUF and llama.cpp binaries already present; concurrency: persistent localhost server; state: probes/ files, runs/ reports, tests",
-        "mitigation": "failing-first contract test forbids external APIs, localhost-only probe, documented commands, strict gate before commit"
-      },
-      "plan_digest": "82477b36fe5701e3249efda99da64cf5b330f2ccd09ee191d5198b897f704aa8",
-      "handoff": {
-        "state": "baseline seed 424242, 11 reports in runs/",
-        "next": "run a real edit and confirm with stats compare using a new human-chosen seed"
-      },
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "task_id": "anvil-live-probe",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'anvil-live-probe' completed successfully.",
-      "status": "completed",
-      "timestamp": 1795384351.4021535,
-      "timestamp_str": "2026-11-23 00:52:31",
-      "agent": "opencode:hy4-flash-free",
-      "head": "89b5d54b72128f3872ab2e3a49963fe28dcca0f3",
-      "delivery": {
-        "roots": [
-          "."
-        ],
-        "forced": false
-      }
-    },
-    {
-      "task_id": "anvil-real-gguf-fix",
-      "phase": "phase 2",
-      "phase_num": 2,
       "description": "[1/5] Fix GGUF dtype enum and relative tensor offsets so standard Q8_0 models can be edited",
       "files_affected": [],
+      "handoff": {
+        "next": "search candidate edits and confirm with stats compare",
+        "state": "wave1.gguf loads on port 8090"
+      },
+      "impact_assessment": {
+        "benefits": "anvil can edit standard GGUF files; real Q8_0 edit now has zero requantization error and loads in llama.cpp",
+        "mitigation": "failing-first dtype test, real-model edit and llama.cpp load smoke, full tests and strict gate",
+        "risks": "contract: Gguf gains data_offset; dependency: std-only; concurrency: none; state: gguf.rs, quant.rs, six test fixtures",
+        "why": "The first real-model edit corrupted the candidate with f16-infinity precision loss because anvil used wrong dtype numbers and absolute offsets"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "92a68f9a2325298294a2c21489e71607d8eb44110b4c210f5c51c39bc89a7768",
       "status": "in_progress",
+      "task_id": "anvil-real-gguf-fix",
       "timestamp": 1795385603.2347105,
       "timestamp_str": "2026-11-23 01:13:23",
-      "agent": "opencode:hy4-flash-free",
-      "impact_assessment": {
-        "why": "The first real-model edit corrupted the candidate with f16-infinity precision loss because anvil used wrong dtype numbers and absolute offsets",
-        "benefits": "anvil can edit standard GGUF files; real Q8_0 edit now has zero requantization error and loads in llama.cpp",
-        "risks": "contract: Gguf gains data_offset; dependency: std-only; concurrency: none; state: gguf.rs, quant.rs, six test fixtures",
-        "mitigation": "failing-first dtype test, real-model edit and llama.cpp load smoke, full tests and strict gate"
-      },
-      "plan_digest": "92a68f9a2325298294a2c21489e71607d8eb44110b4c210f5c51c39bc89a7768",
-      "handoff": {
-        "state": "wave1.gguf loads on port 8090",
-        "next": "search candidate edits and confirm with stats compare"
-      },
       "workspaces": [
         {
           "name": "anvil",
@@ -95,16 +47,16 @@
       ]
     },
     {
-      "task_id": "anvil-real-gguf-fix",
-      "phase": "phase 4",
-      "phase_num": 4,
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
       "description": "Phase 4: 71/71 tests; real Q8_0 edit has zero precision loss and loads in llama.cpp; ADR-022",
       "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
       "status": "in_progress",
-      "timestamp": 1795385603.6080139,
+      "task_id": "anvil-real-gguf-fix",
+      "timestamp": 1795385603.608014,
       "timestamp_str": "2026-11-23 01:13:23",
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
       "workspaces": [
         {
           "name": "anvil",
@@ -113,43 +65,43 @@
       ]
     },
     {
-      "task_id": "anvil-real-gguf-fix",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'anvil-real-gguf-fix' completed successfully.",
-      "status": "completed",
-      "timestamp": 1795385936.0933876,
-      "timestamp_str": "2026-11-23 01:18:56",
       "agent": "opencode:hy4-flash-free",
-      "head": "2e75190c5688515be491171c0d85432bd5d6f0d4",
       "delivery": {
+        "forced": false,
         "roots": [
           "."
-        ],
-        "forced": false
-      }
+        ]
+      },
+      "description": "Task 'anvil-real-gguf-fix' completed successfully.",
+      "head": "2e75190c5688515be491171c0d85432bd5d6f0d4",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-real-gguf-fix",
+      "timestamp": 1795385936.0933876,
+      "timestamp_str": "2026-11-23 01:18:56"
     },
     {
-      "task_id": "anvil-edit-waves",
-      "phase": "phase 2",
-      "phase_num": 2,
+      "agent": "opencode:hy4-flash-free",
       "description": "[1/5] Search real GGUF weight edits across waves and adopt the quality-first winner with paired confirmation",
       "files_affected": [],
+      "handoff": {
+        "next": "continue wave 5 or verify adopted model on a stronger exam",
+        "state": "adopted rows-48 GGUF in runs/rows-48.gguf"
+      },
+      "impact_assessment": {
+        "benefits": "A confirmed, adopted edit with +56.7pp on public-code, no regressions in 11 categories, and logged speed",
+        "mitigation": "two tuning seeds, fresh unseen confirmation seeds, significance gate, full 11-category regression sweep, head-to-head speed check",
+        "risks": "contract: no code change, artifacts only; dependency: local GGUF and servers; concurrency: multiple localhost servers; state: runs/ artifacts, ADR, docs",
+        "why": "The project was ready for work but had never actually improved the model; only the harness was proven"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "fcf5f57b966d2fc76fb566628a4b46f898e8a286066e71c13cc16993c476dc7c",
       "status": "in_progress",
+      "task_id": "anvil-edit-waves",
       "timestamp": 1795388673.3789942,
       "timestamp_str": "2026-11-23 02:04:33",
-      "agent": "opencode:hy4-flash-free",
-      "impact_assessment": {
-        "why": "The project was ready for work but had never actually improved the model; only the harness was proven",
-        "benefits": "A confirmed, adopted edit with +56.7pp on public-code, no regressions in 11 categories, and logged speed",
-        "risks": "contract: no code change, artifacts only; dependency: local GGUF and servers; concurrency: multiple localhost servers; state: runs/ artifacts, ADR, docs",
-        "mitigation": "two tuning seeds, fresh unseen confirmation seeds, significance gate, full 11-category regression sweep, head-to-head speed check"
-      },
-      "plan_digest": "fcf5f57b966d2fc76fb566628a4b46f898e8a286066e71c13cc16993c476dc7c",
-      "handoff": {
-        "state": "adopted rows-48 GGUF in runs/rows-48.gguf",
-        "next": "continue wave 5 or verify adopted model on a stronger exam"
-      },
       "workspaces": [
         {
           "name": "anvil",
@@ -158,16 +110,16 @@
       ]
     },
     {
-      "task_id": "anvil-edit-waves",
-      "phase": "phase 4",
-      "phase_num": 4,
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
       "description": "Phase 4: four waves, three rejects, one adopted edit; 10/30->27/30 p=0.000221; ADR-023",
       "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
       "status": "in_progress",
+      "task_id": "anvil-edit-waves",
       "timestamp": 1795388673.7040958,
       "timestamp_str": "2026-11-23 02:04:33",
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
       "workspaces": [
         {
           "name": "anvil",
@@ -176,43 +128,43 @@
       ]
     },
     {
-      "task_id": "anvil-edit-waves",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'anvil-edit-waves' completed successfully.",
-      "status": "completed",
-      "timestamp": 1795388737.6619027,
-      "timestamp_str": "2026-11-23 02:05:37",
       "agent": "opencode:hy4-flash-free",
-      "head": "91c8db2b04fd4a41f5f3bd91878c63d1963ff50a",
       "delivery": {
+        "forced": false,
         "roots": [
           "."
-        ],
-        "forced": false
-      }
+        ]
+      },
+      "description": "Task 'anvil-edit-waves' completed successfully.",
+      "head": "91c8db2b04fd4a41f5f3bd91878c63d1963ff50a",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-edit-waves",
+      "timestamp": 1795388737.661903,
+      "timestamp_str": "2026-11-23 02:05:37"
     },
     {
-      "task_id": "anvil-edit-wave6",
-      "phase": "phase 2",
-      "phase_num": 2,
+      "agent": "opencode:hy4-flash-free",
       "description": "[1/5] Search layers and row ranges for a candidate that improves both quality and speed",
       "files_affected": [],
+      "handoff": {
+        "next": "continue wave 7 or verify on the frozen 282-item exam",
+        "state": "adopted runs/range-48.gguf"
+      },
+      "impact_assessment": {
+        "benefits": "Rows 48-95 of layer 0 give +66.7pp on public-code with higher tok/s",
+        "mitigation": "two tuning seeds, two fresh confirmation seeds, 11-category regression sweep, bench compare speed log",
+        "risks": "contract: no code change, artifacts only; dependency: local servers; concurrency: several localhost servers; state: runs/ artifacts, ADR, docs",
+        "why": "The previous adopted edit improved quality but was slower per item; the milestone asked for a candidate that improves both"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "80aaedc616a03d25859c563a57103bf960154b0d677722073b8cc56a8d43c552",
       "status": "in_progress",
+      "task_id": "anvil-edit-wave6",
       "timestamp": 1795390218.3935394,
       "timestamp_str": "2026-11-23 02:30:18",
-      "agent": "opencode:hy4-flash-free",
-      "impact_assessment": {
-        "why": "The previous adopted edit improved quality but was slower per item; the milestone asked for a candidate that improves both",
-        "benefits": "Rows 48-95 of layer 0 give +66.7pp on public-code with higher tok/s",
-        "risks": "contract: no code change, artifacts only; dependency: local servers; concurrency: several localhost servers; state: runs/ artifacts, ADR, docs",
-        "mitigation": "two tuning seeds, two fresh confirmation seeds, 11-category regression sweep, bench compare speed log"
-      },
-      "plan_digest": "80aaedc616a03d25859c563a57103bf960154b0d677722073b8cc56a8d43c552",
-      "handoff": {
-        "state": "adopted runs/range-48.gguf",
-        "next": "continue wave 7 or verify on the frozen 282-item exam"
-      },
       "workspaces": [
         {
           "name": "anvil",
@@ -221,16 +173,16 @@
       ]
     },
     {
-      "task_id": "anvil-edit-wave6",
-      "phase": "phase 4",
-      "phase_num": 4,
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
       "description": "Phase 4: rows 48-95 adopted, 10/30->30/30 p=0.000002, qualityPerSec 70->214, ADR-024",
       "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
       "status": "in_progress",
+      "task_id": "anvil-edit-wave6",
       "timestamp": 1795390218.7735314,
       "timestamp_str": "2026-11-23 02:30:18",
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
       "workspaces": [
         {
           "name": "anvil",
@@ -239,43 +191,43 @@
       ]
     },
     {
-      "task_id": "anvil-edit-wave6",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'anvil-edit-wave6' completed successfully.",
-      "status": "completed",
-      "timestamp": 1795390253.3085737,
-      "timestamp_str": "2026-11-23 02:30:53",
       "agent": "opencode:hy4-flash-free",
-      "head": "4d7971d3bdaca9d5adbff1c069a8a59b501bd82b",
       "delivery": {
+        "forced": false,
         "roots": [
           "."
-        ],
-        "forced": false
-      }
+        ]
+      },
+      "description": "Task 'anvil-edit-wave6' completed successfully.",
+      "head": "4d7971d3bdaca9d5adbff1c069a8a59b501bd82b",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-edit-wave6",
+      "timestamp": 1795390253.3085735,
+      "timestamp_str": "2026-11-23 02:30:53"
     },
     {
-      "task_id": "anvil-probe-resilience",
-      "phase": "phase 2",
-      "phase_num": 2,
+      "agent": "opencode:hy4-flash-free",
       "description": "[1/5] Isolate per-item probe failures so one context-overflow item cannot abort an exam",
       "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795392006.4099445,
-      "timestamp_str": "2026-11-23 03:00:06",
-      "agent": "opencode:hy4-flash-free",
-      "impact_assessment": {
-        "why": "Frozen exam verification aborted on a single 9381-token prompt beyond the model's 8192-token context",
-        "benefits": "Complete comparable arms with failed_probes counted explicitly",
-        "risks": "contract: report gains failed_probes field; dependency: std-only core; concurrency: none; state: shell.rs, tests",
-        "mitigation": "failing-first CLI integration test, full frozen exam smoke, strict gate"
-      },
-      "plan_digest": "a864d23893b0c29e4deba0114902adfd16fd119b58784370ff7498801b386472",
       "handoff": {
-        "state": "both arms completed with failed_probes 2",
-        "next": "commit and continue searching zero families"
+        "next": "commit and continue searching zero families",
+        "state": "both arms completed with failed_probes 2"
       },
+      "impact_assessment": {
+        "benefits": "Complete comparable arms with failed_probes counted explicitly",
+        "mitigation": "failing-first CLI integration test, full frozen exam smoke, strict gate",
+        "risks": "contract: report gains failed_probes field; dependency: std-only core; concurrency: none; state: shell.rs, tests",
+        "why": "Frozen exam verification aborted on a single 9381-token prompt beyond the model's 8192-token context"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "a864d23893b0c29e4deba0114902adfd16fd119b58784370ff7498801b386472",
+      "status": "in_progress",
+      "task_id": "anvil-probe-resilience",
+      "timestamp": 1795392006.4099443,
+      "timestamp_str": "2026-11-23 03:00:06",
       "workspaces": [
         {
           "name": "anvil",
@@ -284,16 +236,16 @@
       ]
     },
     {
-      "task_id": "anvil-probe-resilience",
-      "phase": "phase 4",
-      "phase_num": 4,
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
       "description": "Phase 4: 72/72 tests; frozen exam completed both arms; ADR-025",
       "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
       "status": "in_progress",
+      "task_id": "anvil-probe-resilience",
       "timestamp": 1795392006.964435,
       "timestamp_str": "2026-11-23 03:00:06",
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
       "workspaces": [
         {
           "name": "anvil",
@@ -302,124 +254,33 @@
       ]
     },
     {
-      "task_id": "anvil-probe-resilience",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'anvil-probe-resilience' completed successfully.",
-      "status": "completed",
-      "timestamp": 1795392313.6918023,
-      "timestamp_str": "2026-11-23 03:05:13",
       "agent": "opencode:hy4-flash-free",
-      "head": "6ea3213c3b9cbdaf145cc02f132e7a9a7c1c7965",
       "delivery": {
+        "forced": false,
         "roots": [
           "."
-        ],
-        "forced": false
-      }
+        ]
+      },
+      "description": "Task 'anvil-probe-resilience' completed successfully.",
+      "head": "6ea3213c3b9cbdaf145cc02f132e7a9a7c1c7965",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-probe-resilience",
+      "timestamp": 1795392313.6918025,
+      "timestamp_str": "2026-11-23 03:05:13"
     },
     {
-      "task_id": "anvil-quant-speed",
-      "phase": "phase 4",
-      "phase_num": 4,
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
       "description": "Phase 4: Q4 rejected (-13.3pp at +45% speed), Q5 rejected (degenerate output); ADR-026",
       "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795398825.248573,
-      "timestamp_str": "2026-11-23 04:53:45",
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "task_id": "anvil-quant-speed",
-      "phase": "phase 2",
-      "phase_num": 2,
-      "description": "[1/5] Test whole-model Q4_0/Q5_0 requantization for speed against the adopted Q8_0 model",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795398856.557752,
-      "timestamp_str": "2026-11-23 04:54:16",
-      "agent": "opencode:hy4-flash-free",
-      "impact_assessment": {
-        "why": "Quality improved but a larger speed gain was sought through lower-precision weight representation",
-        "benefits": "A measured answer to whether lower precision pays for itself",
-        "risks": "contract: no code change, data tooling only; dependency: local GGUF and llama.cpp; concurrency: several servers; state: runs/ artifacts and ADR",
-        "mitigation": "two paired seeds per arm, stats gate and floor rule, quality-first decision"
-      },
-      "plan_digest": "e7aeeb86f442ccd81021e192d48e6e8d5d544e09c7c39c8a11103ee80756ef5d",
-      "handoff": {
-        "state": "Q4 and Q5 both rejected by quality gate",
-        "next": "keep the Q8 adopted model"
-      },
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "task_id": "anvil-quant-speed",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'anvil-quant-speed' completed successfully.",
-      "status": "completed",
-      "timestamp": 1795398856.9860916,
-      "timestamp_str": "2026-11-23 04:54:16",
-      "agent": "opencode:hy4-flash-free",
-      "head": "75fea329051f90b862e547c152b389bba6a75e2d",
-      "delivery": {
-        "roots": [
-          "."
-        ],
-        "forced": false
-      }
-    },
-    {
-      "task_id": "anvil-wave10",
-      "phase": "phase 2",
-      "phase_num": 2,
-      "description": "[1/5] Combine row ranges in layer 0 ffn_down to test for further quality or speed gains",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795406001.6432393,
-      "timestamp_str": "2026-11-23 06:53:21",
-      "agent": "opencode:hy4-flash-free",
-      "impact_assessment": {
-        "why": "The adopted edit is at quality ceiling; combined ranges might retain quality while improving throughput",
-        "benefits": "A measured decision on whether a wider edit helps",
-        "risks": "contract: no code change; dependency: local GGUF and servers; concurrency: per-candidate servers; state: runs/ artifacts and ADR",
-        "mitigation": "two tuning seeds, speed measurement, quality-first decision"
-      },
-      "plan_digest": "97c410d6d4ea028e3b704d59dccdd91ec099596bfc89e2cb133ed49aa53f6276",
-      "handoff": {
-        "state": "adopted rows 48-95 unchanged",
-        "next": "no further edit wave justified without a different model or item generator"
-      },
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "task_id": "anvil-wave10",
       "phase": "phase 4",
       "phase_num": 4,
-      "description": "Phase 4: r48-143 ties adopted, r96-143 loses 2 checks for marginal speed, r0-95 worse; ADR-027",
-      "files_affected": [],
       "status": "in_progress",
-      "timestamp": 1795406002.0310988,
-      "timestamp_str": "2026-11-23 06:53:22",
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
+      "task_id": "anvil-quant-speed",
+      "timestamp": 1795398825.248573,
+      "timestamp_str": "2026-11-23 04:53:45",
       "workspaces": [
         {
           "name": "anvil",
@@ -428,21 +289,158 @@
       ]
     },
     {
-      "task_id": "anvil-wave10",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'anvil-wave10' completed successfully.",
-      "status": "completed",
-      "timestamp": 1795406022.3689737,
-      "timestamp_str": "2026-11-23 06:53:42",
       "agent": "opencode:hy4-flash-free",
-      "head": "ce391e1d7013568c6fbf252b16904ca747436764",
+      "description": "[1/5] Test whole-model Q4_0/Q5_0 requantization for speed against the adopted Q8_0 model",
+      "files_affected": [],
+      "handoff": {
+        "next": "keep the Q8 adopted model",
+        "state": "Q4 and Q5 both rejected by quality gate"
+      },
+      "impact_assessment": {
+        "benefits": "A measured answer to whether lower precision pays for itself",
+        "mitigation": "two paired seeds per arm, stats gate and floor rule, quality-first decision",
+        "risks": "contract: no code change, data tooling only; dependency: local GGUF and llama.cpp; concurrency: several servers; state: runs/ artifacts and ADR",
+        "why": "Quality improved but a larger speed gain was sought through lower-precision weight representation"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "e7aeeb86f442ccd81021e192d48e6e8d5d544e09c7c39c8a11103ee80756ef5d",
+      "status": "in_progress",
+      "task_id": "anvil-quant-speed",
+      "timestamp": 1795398856.557752,
+      "timestamp_str": "2026-11-23 04:54:16",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
       "delivery": {
+        "forced": false,
         "roots": [
           "."
-        ],
-        "forced": false
-      }
+        ]
+      },
+      "description": "Task 'anvil-quant-speed' completed successfully.",
+      "head": "75fea329051f90b862e547c152b389bba6a75e2d",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-quant-speed",
+      "timestamp": 1795398856.9860916,
+      "timestamp_str": "2026-11-23 04:54:16"
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "description": "[1/5] Combine row ranges in layer 0 ffn_down to test for further quality or speed gains",
+      "files_affected": [],
+      "handoff": {
+        "next": "no further edit wave justified without a different model or item generator",
+        "state": "adopted rows 48-95 unchanged"
+      },
+      "impact_assessment": {
+        "benefits": "A measured decision on whether a wider edit helps",
+        "mitigation": "two tuning seeds, speed measurement, quality-first decision",
+        "risks": "contract: no code change; dependency: local GGUF and servers; concurrency: per-candidate servers; state: runs/ artifacts and ADR",
+        "why": "The adopted edit is at quality ceiling; combined ranges might retain quality while improving throughput"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "97c410d6d4ea028e3b704d59dccdd91ec099596bfc89e2cb133ed49aa53f6276",
+      "status": "in_progress",
+      "task_id": "anvil-wave10",
+      "timestamp": 1795406001.6432393,
+      "timestamp_str": "2026-11-23 06:53:21",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "description": "Phase 4: r48-143 ties adopted, r96-143 loses 2 checks for marginal speed, r0-95 worse; ADR-027",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave10",
+      "timestamp": 1795406002.0310988,
+      "timestamp_str": "2026-11-23 06:53:22",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-wave10' completed successfully.",
+      "head": "ce391e1d7013568c6fbf252b16904ca747436764",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-wave10",
+      "timestamp": 1795406022.3689735,
+      "timestamp_str": "2026-11-23 06:53:42"
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "description": "[1/5] Make all frozen-exam checks gradable via a pure JSON serializer and a localhost Node grader wired into probe-exam --grader",
+      "files_affected": [],
+      "handoff": {
+        "next": "continue searching zero families with the now-gradable exam",
+        "state": "base 11/286 vs adopted 9/286 p=0.500"
+      },
+      "impact_assessment": {
+        "benefits": "The 282-item exam can discriminate between models; adopted edit validated on a second surface",
+        "mitigation": "failing-first serializer test, grader test, full 282-item both-arm run, strict gate",
+        "risks": "contract: Json::to_text and --grader flag additive; dependency: node (already present); concurrency: grader subprocess per item; state: json.rs, shell.rs, probes/, tests",
+        "why": "134 of 286 frozen checks were unscorable, making the broad exam blind"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "6f137180d34fcb4fa1aa7cd2ea58b8fd2b393761d10e333e71f31953eeeea1e8",
+      "status": "in_progress",
+      "task_id": "anvil-frozen-grader",
+      "timestamp": 1795411705.8487682,
+      "timestamp_str": "2026-11-23 08:28:25",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "description": "Phase 4: 74/74 tests; full exam graded on both arms; ADR-028",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-frozen-grader",
+      "timestamp": 1795411706.330499,
+      "timestamp_str": "2026-11-23 08:28:26",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }

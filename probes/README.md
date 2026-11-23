@@ -63,6 +63,18 @@ the shell also records `median_item_ms` and `items_per_sec` independently.
 "checks" counts individual checks (coding items carry two). This is a baseline of the unedited
 model, not evidence for any edit. Reports live in `runs/baseline-<category>.json`.
 
+## Grading the full frozen exam
+
+Add `--grader "node probes/grade_checks.mjs"` to `probe-exam`. The shell passes the answer and checks
+to the grader through `ANVIL_GRADE_JSON`; the grader runs JS tests in a timeout-bounded `vm` sandbox
+and returns `{passed,total}`. Without it, the core only scores `exact`/`contains`/`number`/`choice`
+(136 of 286 checks). With it, all 286 checks are scorable. Run the server with `-c 16384` because two
+exam prompts exceed 8k tokens; those two are recorded as `failed_probes` and scored zero.
+
+On the fully graded exam the adopted edit scored 9/286 versus the base model's 11/286 — an
+item-level McNemar p=0.500 with only 2 discordant items, i.e. no significant regression — while
+throughput rose from 161.5 to 178.3 tok/s.
+
 ## Adopted edit (waves 2-4, 2026-11-23)
 
 Current adopted model: `runs/range-48.gguf` — zeroes rows 48-95 of `blk.0.ffn_down.weight` in three

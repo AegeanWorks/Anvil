@@ -4,7 +4,7 @@ Run everything with:
 ```bash
 cargo +stable-x86_64-pc-windows-gnu test
 ```
-Current result: **72 tests, 0 failed** (18 integration binaries). Every test was written
+Current result: **74 tests, 0 failed** (19 integration binaries). Every test was written
 before the production code it pins.
 
 ## Pure core tests
@@ -31,8 +31,9 @@ before the production code it pins.
 | `tests/bench_feedback.rs` | 2 | ArmDelta JSON round-trip and verdict-driven signal reweighting (Adopt ×1.1, Tradeoff ×0.9, Reject ×0.5) |
 | `tests/real_probe.rs` | 4 | JSON check evaluation from actual text, probe stdout parsing, per-item aggregation, and shell timings that discard NAN/negative values and fail closed to zero |
 | `tests/stats.rs` | 8 | Wilson intervals, exact McNemar symmetry, Holm monotonicity, fail-closed outcome parsing, exact-coverage and duplicate guards, 30-item power floor, paired gain and significant-decline gates |
-| `tests/probe_adapter.rs` | 3 | shipped probe reads `ANVIL_PROMPT`, targets localhost only (no external API), documents startup/baseline/confirmation commands, and emits an output shape anvil accepts |
 | `tests/probe_resilience.rs` | 1 | CLI-level: a failing per-item probe scores zero but does not abort the exam; a report is still written with both items |
+| `tests/json_roundtrip.rs` | 1 | pure JSON serializer round-trips through the parser, including escaped strings |
+| `tests/probe_adapter.rs` | 4 | adapter is localhost-only, docs exist, output shape is accepted, and the Node grader scores jsTests/regex checks |
 | `tests/trend.rs` | 2 | repeated rejects retire a family, adopts rescue it, missing family tag refused |
 
 ## Fixed exam vs fresh confirmation items

@@ -59,6 +59,42 @@ impl Json {
     pub fn as_array(&self) -> Option<&[Json]> {
         match self { Json::Arr(items) => Some(items), _ => None }
     }
+
+    /// Deterministic text form for passing parsed values across an I/O edge.
+    /// Pure: the caller decides where the text goes.
+    pub fn to_text(&self) -> String {
+        match self {
+            Json::Null => "null".to_string(),
+            Json::Bool(value) => value.to_string(),
+            Json::Int(value) => value.to_string(),
+            Json::Num(value) => format!("{value:?}"),
+            Json::Str(value) => {
+                let mut out = String::with_capacity(value.len() + 2);
+                out.push('"');
+                for c in value.chars() {
+                    match c {
+                        '"' => out.push_str("\\\""),
+                        '\\' => out.push_str("\\\\"),
+                        '\n' => out.push_str("\\n"),
+                        '\r' => out.push_str("\\r"),
+                        '\t' => out.push_str("\\t"),
+                        c if (c as u32) < 0x20 => out.push_str(&format!("\\u{:04x}", c as u32)),
+                        c => out.push(c),
+                    }
+                }
+                out.push('"');
+                out
+            }
+            Json::Arr(items) => format!("[{}]", items.iter().map(Json::to_text).collect::<Vec<_>>().join(",")),
+            Json::Obj(entries) => format!(
+                "{{{}}}",
+                entries.iter()
+                    .map(|(key, value)| format!("{}:{}", Json::Str(key.clone()).to_text(), value.to_text()))
+                    .collect::<Vec<_>>()
+                    .join(",")
+            ),
+        }
+    }
 }
 
 struct Parser<'a> {
