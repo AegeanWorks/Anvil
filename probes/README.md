@@ -80,6 +80,16 @@ Zero-row edits in `blk.0.ffn_down` were searched on qwen (layers 0/1/5, rows 0/4
 train-run16a (rows 0/48/72): none improved generated reasoning; qwen's calibrated reasoning moved
 72 -> 74-75/100, which is not significant. ADR-034 records the inventory and null results.
 
+## Faster fine-tune: Q4_K_M from F16
+
+`runs/train16b-q4km.gguf` is `train-run16b-F16.gguf` (2,950 MB) quantized with the local
+`llama-quantize.exe ... Q4_K_M 4` to 940 MB. On two fresh seeds it matched F16 exactly on generated
+reasoning (18/30) and bugfix (30/30), McNemar p=1.0, while throughput rose from 16.0 to 41.2 tok/s.
+`bench compare` logged qualityPerSec 9.58 -> 24.72, verdict Adopt. This differs from the rejected
+Q4_0 experiment in ADR-026: k-quant from F16 preserves quality, hand-reconversion of Q8_0 does not.
+ADR-035 records the decision; this is a speed improvement on a different model, not a replacement
+for the adopted SmolLM2 weight edit.
+
 ## Grading the full frozen exam
 
 Add `--grader "node probes/grade_checks.mjs"` to `probe-exam`. The shell passes the answer and checks

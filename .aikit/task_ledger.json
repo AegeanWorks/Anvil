@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-model-inventory",
+    "task_id": "anvil-q4km-speed",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795431163.950844,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795433245.2461429,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795438363.950844,
+    "lease_until": 1795440445.2461429,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,47 +15,9 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795431229.6617975,
-    "completed_head": "d5266442fbfbb3c7f59170b64e682ef9e08e427c",
-    "completed_tree": "b27ee048b293c2521db1a736181a58a2042d5901"
+    ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "Phase 4: 74/74 tests; full exam graded on both arms; ADR-028",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-frozen-grader",
-      "timestamp": 1795411706.330499,
-      "timestamp_str": "2026-11-23 08:28:26",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'anvil-frozen-grader' completed successfully.",
-      "head": "d00e060d9387b764437753cb07859607e74f0bc3",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-frozen-grader",
-      "timestamp": 1795411741.7441893,
-      "timestamp_str": "2026-11-23 08:29:01"
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "description": "[1/5] Validate anvil's grader against ModelDuck saved verdicts and fix exact-answer normalization",
@@ -433,6 +395,52 @@
       "task_id": "anvil-model-inventory",
       "timestamp": 1795431229.727996,
       "timestamp_str": "2026-11-23 13:53:49"
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "description": "[1/5] Quantize train-run16b F16 to Q4_K_M with local llama-quantize and verify speed gain at equal quality",
+      "files_affected": [],
+      "handoff": {
+        "next": "apply the adopted edit approach to the Q4_K_M model",
+        "state": "train16b-q4km.gguf 41 tok/s, quality equal"
+      },
+      "impact_assessment": {
+        "benefits": "940 MB model at 41 tok/s with identical measured quality to 2,950 MB F16 at 16 tok/s",
+        "mitigation": "cleaned 25 GB of stale candidates, two fresh paired seeds, stats and bench gates",
+        "risks": "contract: no code change; dependency: local quantize binary and models; concurrency: two servers; state: runs/ artifacts and docs",
+        "why": "Q4_0 requantization of Q8_0 was rejected for quality; proper k-quant from F16 was untested and disk was full of derived candidates"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "e8df2fa61bbfc7c72f1a6122dc9d9092b13fc1ed84e086009fe2ad343f766cdc",
+      "status": "in_progress",
+      "task_id": "anvil-q4km-speed",
+      "timestamp": 1795433244.6784534,
+      "timestamp_str": "2026-11-23 14:27:24",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "description": "Phase 4: quality identical p=1.0 on two seeds, 16->41 tok/s, bench Adopt; ADR-035",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-q4km-speed",
+      "timestamp": 1795433245.2461429,
+      "timestamp_str": "2026-11-23 14:27:25",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }
