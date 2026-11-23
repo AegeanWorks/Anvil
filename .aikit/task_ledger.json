@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "anvil-wave-up72",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795450257.282955,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795457457.282955,
@@ -15,37 +15,12 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ]
+    ],
+    "completed_at": 1795450300.8624272,
+    "completed_head": "a6af0207c28d0e526a511da3862ee5703165f5e6",
+    "completed_tree": "7a4ba012071fa1cb7ccbb76ed61ed09afd3af8e2"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/5] Add pure pooled sweep with an explicit G-003 verdict and a stats sweep CLI",
-      "files_affected": [],
-      "handoff": {
-        "next": "use stats sweep for wave verdicts",
-        "state": "Adopt p=0.000002 on 330 paired items"
-      },
-      "impact_assessment": {
-        "benefits": "One command applies the quality-first rule across all powered categories",
-        "mitigation": "four failing-first tests, CLI smoke on 11 categories, strict gate",
-        "risks": "contract: new stats API and CLI action; dependency: std-only core; concurrency: none; state: stats.rs, shell.rs, tests, docs",
-        "why": "Every wave re-derived the same decision by hand; per-category gates gave no combined verdict"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "8ec099f125f77a121b1bd39399f2183e75ca28252a533ec623e0ed0374bf6d2f",
-      "status": "in_progress",
-      "task_id": "anvil-stats-sweep",
-      "timestamp": 1795440342.760879,
-      "timestamp_str": "2026-11-23 16:25:42",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "checklists": "passed",
@@ -441,6 +416,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-wave-up72' completed successfully.",
+      "head": "a6af0207c28d0e526a511da3862ee5703165f5e6",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-wave-up72",
+      "timestamp": 1795450300.9373748,
+      "timestamp_str": "2026-11-23 19:11:40"
     }
   ]
 }
