@@ -88,7 +88,27 @@ Expected discordance peaks when items sit at the model's decision boundary
 - **Seed:** `--random-seed` (OS entropy) for confirmation; curated items are a
   fixed tuning surface and are never quoted as unbiased evidence.
 
-## 6. Success criteria for the new exam
+## 6. Calibration status (2026-11-24)
+
+`exam/candidate-pool.json` (590 graded items) was measured in two passes against
+the incumbent; tiers near 50% were selected into `exam/curated-v2.json` (200
+items). Verified pass rates:
+
+| family | rate | family | rate |
+|---|---:|---|---:|
+| bugfix | 53% | recall | 55% |
+| comprehension | 50% | public-code | 63% |
+| context | 50% | reasoning | 38% |
+| bugfix-long | 67% | coding | 25% |
+| bugfix-repo | 73% | code-long | 13% |
+| code-repo | 96% | | |
+
+Six families are now in/near the informative band (previously 0 or 100%).
+Families still needing tier work: code-long, coding, code-repo. Sizes are below
+the 33/family target, so pooled power is below the 85% design goal — more tiers
+are required to reach full size.
+
+## 7. Success criteria for the new exam
 
 1. Every family's baseline pass rate lands in 40–60% (calibrated by pilot).
 2. Pooled sweep on the fixed exam has ≥80% power for a 10pp gain.

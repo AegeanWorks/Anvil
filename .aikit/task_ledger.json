@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-exam-design",
+    "task_id": "anvil-exam-calibration",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795465722.509941,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795470721.6126382,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795472922.509941,
+    "lease_until": 1795477921.6126382,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,47 +15,9 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795465860.9178479,
-    "completed_head": "5890485f66f6000845e6d7e7383d47f284ac2e1e",
-    "completed_tree": "e0f5551cb1ec5eb59128a7fbbc44699f743fd23a"
+    ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "Phase 4: 87/87 tests; scale rejected by head-to-head; ADR-047",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave-s72",
-      "timestamp": 1795452973.7133498,
-      "timestamp_str": "2026-11-23 19:56:13",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'anvil-wave-s72' completed successfully.",
-      "head": "3a79807a545f61b466dd4a8b07584221a7339888",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-wave-s72",
-      "timestamp": 1795453076.5714204,
-      "timestamp_str": "2026-11-23 19:57:56"
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "description": "[1/5] Stack rows 144-159 zero on the incumbent and confirm with three-seed complete quality-first sweep",
@@ -433,6 +395,52 @@
       "task_id": "anvil-exam-design",
       "timestamp": 1795465861.0027337,
       "timestamp_str": "2026-11-23 23:31:01"
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "description": "[1/5] Calibrate curated exam via graded candidate pool and tier selection into the informative band",
+      "files_affected": [],
+      "handoff": {
+        "next": "add tiers for code-long/coding/code-repo to reach 33/family",
+        "state": "six families in band"
+      },
+      "impact_assessment": {
+        "benefits": "200-item calibrated exam with six families in the 40-60% band",
+        "mitigation": "two-pass pilot of 590 items, tier-based selection, well-formed test, full suite and strict gate",
+        "risks": "contract: new exam files and test; dependency: local model and grader; concurrency: one server; state: exam, tests, docs",
+        "why": "The first curated exam was at ceiling; a systematic measured calibration was needed"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "43f5f16d02891cc608db7f00d161a9aaaf553200200f46469ac8c082c1337414",
+      "status": "in_progress",
+      "task_id": "anvil-exam-calibration",
+      "timestamp": 1795470720.8101532,
+      "timestamp_str": "2026-11-24 00:52:00",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "description": "Phase 4: 92/92 tests; 200-item calibrated exam, six families in band; ADR-055",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-exam-calibration",
+      "timestamp": 1795470721.6126382,
+      "timestamp_str": "2026-11-24 00:52:01",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }
