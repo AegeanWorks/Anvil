@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-sweep-complete",
+    "task_id": "anvil-wave-s96",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795446845.536491,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795447462.4559774,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795454045.536491,
+    "lease_until": 1795454662.4559774,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,47 +15,9 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795446860.443867,
-    "completed_head": "ef72d1412d2389210d08bda6a4e3bf70a0fa281b",
-    "completed_tree": "906a3783ed044e0672678db05684d559772c84f6"
+    ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "Phase 4: reasoning +1/-1 p=1.0, no speed gain; ADR-036",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-combined-null",
-      "timestamp": 1795434211.9330204,
-      "timestamp_str": "2026-11-23 14:43:31",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'anvil-combined-null' completed successfully.",
-      "head": "0a91f908b63b1a5d81f547a16c70c34044e6b116",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-combined-null",
-      "timestamp": 1795434240.86005,
-      "timestamp_str": "2026-11-23 14:44:00"
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "description": "[1/5] Requantize the adopted Q8_0 edit to Q4_K_M and check whether speed comes free",
@@ -433,6 +395,52 @@
       "task_id": "anvil-sweep-complete",
       "timestamp": 1795446860.5104344,
       "timestamp_str": "2026-11-23 18:14:20"
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "description": "[1/5] Evaluate adopted edit plus 0.25 scale on rows 96-111 with the mandated complete 11-family sweep",
+      "files_affected": [],
+      "handoff": {
+        "next": "keep the adopted model",
+        "state": "complete sweep Tradeoff p=0.125, no speed gain"
+      },
+      "impact_assessment": {
+        "benefits": "A clean full-gate decision on a new candidate",
+        "mitigation": "two arms over all 11 families, validated grader, stats sweep --require-complete",
+        "risks": "contract: no code change; dependency: local GGUF and servers; concurrency: two servers; state: runs/ artifacts and ADR",
+        "why": "Rows 96-111 were untouched by the adopted edit and a gentle scale had not been tested there"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "bd8dee9b1289bca73986d2831e99947026d36310535aac796b8beccc2f74ba3c",
+      "status": "in_progress",
+      "task_id": "anvil-wave-s96",
+      "timestamp": 1795447461.8402894,
+      "timestamp_str": "2026-11-23 18:24:21",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "description": "Phase 4: complete:true, Tradeoff p=0.125, candidate rejected; ADR-042",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave-s96",
+      "timestamp": 1795447462.4559774,
+      "timestamp_str": "2026-11-23 18:24:22",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }
