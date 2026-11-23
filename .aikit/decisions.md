@@ -326,3 +326,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The adopted edit zeros `blk.0.ffn_down` rows 72-95. An untested candidate added zeros to the same rows of `blk.0.ffn_up`, chained in two edits to respect the 16-index cap, with zero requantization error.
 - **Decision**: Paired both arms on all 11 generated families (330 items each, seed 913570, validated grader) and ran `stats sweep --require-complete --speed-ratio 0.991`. The gate passed completeness and returned `quality_verdict Reject` with pooled p=0.000002: coding collapsed by 86.7pp (Holm p=0.000000) and public-code fell 16.7pp. The combined `verdict` stayed Reject; the slightly lower speed could not rescue it.
 - **Consequences**: No adoption; `runs/adopted-r72-95.gguf` remains the quality model. This was the first real use of ADR-043's combined verdict: a Reject quality verdict stayed Reject even with a speed ratio present, confirming quality-before-speed on actual data.
+
+### ADR-046: Third zeroed tensor (ffn_gate) also collapses coding
+- **Date**: 2026-11-23
+- **Status**: Accepted
+- **Context**: After ADR-045 rejected ffn_up zeros, the remaining untested FFN tensor was `blk.0.ffn_gate`, zeroed at the same rows 72-95 on top of the adopted edit.
+- **Decision**: Paired both arms across all 11 generated families (330 items each, seed 913580, validated grader) and ran `stats sweep --require-complete --speed-ratio 0.992`. Completeness passed; `quality_verdict Reject`, pooled p=0.000003: coding fell 100pp (Holm p=0.000000), public-code -16.7pp, while bugfix-repo and code-repo each gained 10pp (Holm p=1.0). Combined verdict Reject. No adoption.
+- **Consequences**: A clear pattern across ADR-023/045/046: zeroing rows of `ffn_down` at 72-95 is the only edit that improves quality, while zeroing the paired `ffn_up` or `ffn_gate` rows destroys code generation. The FFN down projection at these rows is the sensitive, productive surface; the gate and up projections are not. `runs/adopted-r72-95.gguf` remains the adopted model.
