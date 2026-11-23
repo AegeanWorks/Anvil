@@ -4,7 +4,7 @@ Run everything with:
 ```bash
 cargo +stable-x86_64-pc-windows-gnu test
 ```
-Current result: **87 tests, 0 failed** (21 integration binaries). Every test was written
+Current result: **89 tests, 0 failed** (22 integration binaries). Every test was written
 before the production code it pins.
 
 ## Pure core tests
@@ -35,6 +35,7 @@ before the production code it pins.
 | `tests/json_roundtrip.rs` | 1 | pure JSON serializer round-trips through the parser, including escaped strings |
 | `tests/itemgen_calibrated.rs` | 3 | calibrated generator covers the zero families, is seed-deterministic with unique ids, and refuses unknown categories |
 | `tests/stats_sweep.rs` | 7 | pooled sweep adopts significant gains, rejects declines, returns Tradeoff on equal quality, skips underpowered categories, marks partial sweeps incomplete, enforces `--require-complete`, and applies quality-before-speed in one final verdict |
+| `tests/random_seed.rs` | 2 | OS entropy draws vary across calls, and `probe-exam --random-seed` works and records the drawn seed |
 | `tests/probe_adapter.rs` | 6 | adapter is localhost-only, docs exist, output shape is accepted, grader scores jsTests/regex, normalizes exact answers like ModelDuck, and accepts generated items' direct-key check schema |
 | `tests/trend.rs` | 2 | repeated rejects retire a family, adopts rescue it, missing family tag refused |
 

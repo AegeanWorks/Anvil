@@ -20,6 +20,8 @@ use crate::stats::{analyze, final_verdict, outcomes_from_json, sweep, Verdict as
 use crate::state::{Effect, Workflow};
 use crate::{metrics_from_json, judge, Metrics, Verdict};
 use std::fs;
+#[cfg(not(windows))]
+use std::io::Read;
 use std::process::{Command, Stdio};
 use std::thread;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
@@ -91,6 +93,33 @@ mod mmap {
         }
         pub fn as_slice(&self) -> &[u8] { &self.bytes }
     }
+}
+
+/// Draw a seed from OS entropy at the edge. The core stays deterministic and
+/// pure; only the shell touches the OS. This closes the G-004 gap where a seed
+/// previously had to be chosen (and therefore seen) by the analyst.
+#[cfg(windows)]
+fn os_random_u64() -> Result<u64, String> {
+    #[link(name = "advapi32")]
+    extern "system" {
+        #[link_name = "SystemFunction036"]
+        fn rtl_gen_random(buffer: *mut u8, length: u32) -> u8;
+    }
+    let mut bytes = [0u8; 8];
+    let ok = unsafe { rtl_gen_random(bytes.as_mut_ptr(), bytes.len() as u32) };
+    if ok == 0 {
+        return Err("Why: OS entropy source failed. Fix: retry the command.".into());
+    }
+    Ok(u64::from_le_bytes(bytes))
+}
+
+#[cfg(not(windows))]
+fn os_random_u64() -> Result<u64, String> {
+    let mut bytes = [0u8; 8];
+    std::fs::File::open("/dev/urandom")
+        .and_then(|mut f| f.read_exact(&mut bytes))
+        .map_err(|e| format!("Why: cannot read OS entropy: {e}. Fix: retry the command."))?;
+    Ok(u64::from_le_bytes(bytes))
 }
 
 pub fn read_text(path: &str) -> Result<String, String> {
@@ -331,6 +360,10 @@ fn manifest(path: &str) -> Result<crate::harness::Manifest, String> {
 
 pub fn run(args: &[String]) -> Result<(), String> {
     match args.first().map(String::as_str) {
+        Some("random-seed") => {
+            println!("{}", os_random_u64()?);
+            Ok(())
+        }
         None | Some("help") | Some("--help") | Some("-h") => {
             println!("anvil — fast manual weight editing (functional core, imperative shell)");
             println!("commands:");
@@ -416,11 +449,17 @@ pub fn run(args: &[String]) -> Result<(), String> {
             Ok(())
         }
         Some("probe-exam") => {
-            let usage = "anvil probe-exam --exam <f> --probe '<cmd>' --out <f> [--generate --category <c> --seed <n> [--calibrated]] [--grader 'node probes/grade_checks.mjs'] [--limit N] [--timeout-ms N]";
+            let usage = "anvil probe-exam --exam <f> --probe '<cmd>' --out <f> [--generate --category <c> (--seed <n> | --random-seed) [--calibrated]] [--grader 'node probes/grade_checks.mjs'] [--limit N] [--timeout-ms N]";
+            let mut seed_used = 0u64;
             let exam = if flag(args, "--generate").is_some() {
                 let category = require(args, "--category", usage)?;
-                let seed = require(args, "--seed", usage)?.parse::<u64>()
-                    .map_err(|_| "Why: --seed must be an integer.".to_string())?;
+                let seed = if args.iter().any(|a| a == "--random-seed") {
+                    os_random_u64()?
+                } else {
+                    require(args, "--seed", usage)?.parse::<u64>()
+                        .map_err(|_| "Why: --seed must be an integer.".to_string())?
+                };
+                seed_used = seed;
                 let count = flag(args, "--count").and_then(|v| v.parse::<usize>().ok()).unwrap_or(30);
                 let items = if flag(args, "--calibrated").is_some() {
                     generate_calibrated(category, seed, count)
@@ -491,8 +530,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 .collect();
             categories.sort();
             let text = format!(
-                "{{\"exam\":\"{}\",\"exam_hash\":{},\"items\":{},\"failed_probes\":{},\"checks_passed\":{},\"checks_total\":{},\"median_tok_s\":{:.3},\"median_item_ms\":{:.3},\"items_per_sec\":{:.3},\"qualityPerSec\":{:.3},\"outcomes\":[{}],\"categories\":[{}]}}\n",
-                exam.name, exam.hash(), results.len(), failed_probes, passed, total, median_tok_s,
+                "{{\"exam\":\"{}\",\"exam_hash\":{},\"seed\":{},\"items\":{},\"failed_probes\":{},\"checks_passed\":{},\"checks_total\":{},\"median_tok_s\":{:.3},\"median_item_ms\":{:.3},\"items_per_sec\":{:.3},\"qualityPerSec\":{:.3},\"outcomes\":[{}],\"categories\":[{}]}}\n",
+                exam.name, exam.hash(), seed_used, results.len(), failed_probes, passed, total, median_tok_s,
                 median_item_ms, items_per_sec, rate * median_tok_s, outcomes.join(","), categories.join(",")
             );
             perform(Effect::WriteSpec { path: out, text: text.clone() });

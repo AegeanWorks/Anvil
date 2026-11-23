@@ -81,7 +81,7 @@ and `run` is the same pure walk with edge-provided metrics.
   + `tests/itemgen.rs` (2) + `tests/bench_feedback.rs` (2) + `tests/real_probe.rs` (4)
   + `tests/stats.rs` (8) + `tests/probe_adapter.rs` (4) + `tests/probe_resilience.rs` (1)
   + `tests/json_roundtrip.rs` (1) + `tests/itemgen_calibrated.rs` (3)
-  + `tests/stats_sweep.rs` (7) = 87 tests.
+  + `tests/stats_sweep.rs` (7) + `tests/random_seed.rs` (2) = 89 tests.
   Full inventory: `docs/TESTS.md`.
 
 Now implemented: pure GGUF F32+F16+BF16 (dtype 32) plus Q4_0/Q5_0/Q5_1/Q8_0 subset parse/edit

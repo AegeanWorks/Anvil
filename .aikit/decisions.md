@@ -368,3 +368,17 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Stacking zeroed rows 72-95 of `blk.1.ffn_down.weight` on the incumbent produced an equal-quality result (pooled p=0.089531, quality_verdict Tradeoff) with speed_ratio 1.004 — a 0.4% difference. The existing `final_verdict` adopted on any ratio above 1.0, so the combined verdict said Adopt for what is plainly measurement noise.
 - **Decision**: Added `MIN_SPEED_RATIO_TO_ADOPT = 1.05` to the pure rule: at equal quality, only a speedup of at least 5% justifies adoption. A failing-first test pins both the noise case (1.004 -> Tradeoff) and a real gain (1.06 -> Adopt). Re-ran the layer-1 wave with the corrected binary: verdict Tradeoff, so no adoption.
 - **Consequences**: `runs/adopt-plus-r144.gguf` stays. This closes a gate-gaming hole: previously a 0.4% fluctuation could replace a model with no evidence of improvement. 87 tests pass.
+
+### ADR-052: Calibrated-surface verification of the r144 incumbent
+- **Date**: 2026-11-23
+- **Status**: Accepted
+- **Context**: ADR-048 adopted the stacked rows 144-159 edit using only the 11 generated families. ADR-032 had previously shown that generated families can miss regressions visible on calibrated surfaces, so the incumbent needed verification there before further waves.
+- **Decision**: Paired base against `runs/adopt-plus-r144.gguf` on the five calibrated families (30 items each) over two seeds 913640/913641 with the validated grader and `stats sweep --require-complete`. Both seeds: `complete:true`, no skipped families, `quality_verdict Tradeoff`, pooled p=0.625. Reasoning improved 12->14 and 10->12 items; context, comprehension, recall and bugfix were unchanged.
+- **Consequences**: No hidden regression; the ADR-048 adoption stands and is now supported on generated and calibrated surfaces. The reasoning gain is small and not significant on its own, so it is recorded as directional only. This check is added to the adoption checklist: after a generated-family sweep, verify the calibrated surfaces too.
+
+### ADR-053: OS-drawn seeds fix seed selection, but do not by themselves fix overfitting
+- **Date**: 2026-11-23
+- **Status**: Accepted
+- **Context**: The user asked whether test selection is randomized. Honest answer: it was not — item generation is a deterministic LCG and every seed had been chosen and printed by the same agent doing the analysis, so G-004's "seed never shown to the analyst" was not met. The deeper question was whether randomization even prevents overfitting.
+- **Decision**: Added `os_random_u64()` at the shell edge (`RtlGenRandom` on Windows, `/dev/urandom` on Unix), an `anvil random-seed` command, and `probe-exam --generate --random-seed`, which draws the seed at run time and records it in the report for reproducibility. Two failing-first CLI tests pin that draws vary and that the report carries the seed.
+- **Consequences**: Seed selection is no longer analyst-chosen, which closes one overfitting channel. But this does NOT eliminate overfitting: the generator still emits a fixed family of templates (only numbers vary), so repeated draws cannot create genuinely new task families, and the same agent still observes every result. The real guards remain: multiple independent item surfaces (generated families, calibrated items, frozen ModelDuck exam, 46 extra items), the mandatory full 11-family sweep, fresh seeds, and narrow claims limited to measured families. 89 tests pass.

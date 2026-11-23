@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-speed-floor",
+    "task_id": "anvil-random-seed",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795458488.3182867,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795460030.9528422,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795465688.3182867,
+    "lease_until": 1795467230.9528422,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,47 +15,9 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795458528.9547184,
-    "completed_head": "84d4e27afcf91a3e599b905bb89fd338e9215f29",
-    "completed_tree": "72d29ec23068a36083775309b2952d71833b7bf5"
+    ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "Phase 4: quality_verdict Reject pooled p=0.000002, combined verdict Reject; ADR-045",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave-up72",
-      "timestamp": 1795450257.282955,
-      "timestamp_str": "2026-11-23 19:10:57",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'anvil-wave-up72' completed successfully.",
-      "head": "a6af0207c28d0e526a511da3862ee5703165f5e6",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-wave-up72",
-      "timestamp": 1795450300.9373748,
-      "timestamp_str": "2026-11-23 19:11:40"
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "description": "[1/5] Evaluate adopted edit plus ffn_gate row zeros with the quality-first complete gate",
@@ -433,6 +395,52 @@
       "task_id": "anvil-speed-floor",
       "timestamp": 1795458529.0241258,
       "timestamp_str": "2026-11-23 21:28:49"
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "description": "[1/5] Draw confirmation seeds from OS entropy at the shell edge instead of analyst-chosen seeds",
+      "files_affected": [],
+      "handoff": {
+        "next": "keep multiple surfaces and narrow claims",
+        "state": "OS entropy works, 89 tests"
+      },
+      "impact_assessment": {
+        "benefits": "Seeds are no longer chosen by the analyst; G-004 strengthened",
+        "mitigation": "two failing-first CLI tests, full suite, strict gate",
+        "risks": "contract: new CLI command and flag; dependency: OS entropy at edge only; concurrency: none; state: shell.rs, tests, docs",
+        "why": "The user asked if selection is randomized; it was not, which left an overfitting channel open"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "87b6a8c6d72b3de43ac3360896133b1513fe60fd06af1dbdd4c969145dc25cc7",
+      "status": "in_progress",
+      "task_id": "anvil-random-seed",
+      "timestamp": 1795460030.2630508,
+      "timestamp_str": "2026-11-23 21:53:50",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "description": "Phase 4: 89/89 tests; random seed tests pass; ADR-053 records the overfitting limit",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-random-seed",
+      "timestamp": 1795460030.9528422,
+      "timestamp_str": "2026-11-23 21:53:50",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }
