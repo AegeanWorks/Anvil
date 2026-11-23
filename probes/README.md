@@ -77,9 +77,12 @@ throughput rose from 161.5 to 178.3 tok/s.
 
 ## Adopted edit (waves 2-4, 2026-11-23)
 
-Current adopted model: `runs/range-48.gguf` — zeroes rows 48-95 of `blk.0.ffn_down.weight` in three
-16-row edits. Confirmed on two fresh seeds: public-code `10/30 -> 30/30` (+66.7pp, McNemar
-p=0.000002), no quality change in the other 10 categories, and throughput improved
-(tok/s `209.8 -> 213.7`). `bench compare` logged qualityPerSec `69.9 -> 213.7`, verdict **Adopt**.
-Earlier waves are recorded in ADR-023/024: wave 3 (also zeroing `ffn_up`) was rejected for a
-coding floor break, and the earlier rows 0-47 edit was superseded because it was slower.
+Current adopted model: `runs/adopted-r72-95.gguf` — zeroes rows 72-95 of `blk.0.ffn_down.weight`
+in two 16-row edits. Confirmed on two fresh seeds across three surfaces: public-code
+`10/30 -> 30/30` (+66.7pp, p=0.000002), calibrated reasoning +8pp and +11pp (both significant),
+calibrated context -1pp and -3pp (not significant; gate passes). An 11-category sweep found no
+quality regression. `bench compare` logged qualityPerSec `73.7 -> 215.9`, verdict **Adopt**.
+
+The superseded `runs/range-48.gguf` (rows 48-95) also gained quality but caused a significant
+decline on easy calibrated context items (p=0.000977); the narrower 72-95 edit keeps the gains
+without that loss (ADR-032/033). Earlier waves are in ADR-023/024.

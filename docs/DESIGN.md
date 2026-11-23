@@ -113,10 +113,11 @@ so articles can cite reproducible evidence. The shell writes that line when it p
 
 ## Next milestones
 
-1. Look for quality gains in the categories still at zero (reasoning, recall, context, bugfix)
-   using a larger local model or an item generator those tasks can actually exercise. The adopted
-   edit is now validated on both surfaces: +66.7pp on generated public-code and a non-significant
-   −0.7pp on the fully graded 282-item exam with +10% throughput (ADR-024, ADR-028).
+1. Look for gains in the remaining zero families (generated recall/context/bugfix) or for a
+   speed improvement that keeps the current quality. The adopted edit (`runs/adopted-r72-95.gguf`)
+   now gains on public-code (+66.7pp), calibrated reasoning (+8 to +11pp) and the fully graded
+   frozen exam shows no significant regression; no measured family has a significant decline
+   (ADR-028, ADR-032, ADR-033).
 
 Host note: this box has no MSVC linker; use `cargo +stable-x86_64-pc-windows-gnu test` (recorded as
 the project test command).
