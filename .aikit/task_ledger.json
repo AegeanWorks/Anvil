@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "anvil-broader-surface",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795417011.0283365,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795424211.0283365,
@@ -15,37 +15,12 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ]
+    ],
+    "completed_at": 1795417024.7319808,
+    "completed_head": "09f9bca80bfaf7d1c2fe6f0db2d5c75cfa4260e4",
+    "completed_tree": "2421897fd52252b86488e4b35e5eee6318682515"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/5] Isolate per-item probe failures so one context-overflow item cannot abort an exam",
-      "files_affected": [],
-      "handoff": {
-        "next": "commit and continue searching zero families",
-        "state": "both arms completed with failed_probes 2"
-      },
-      "impact_assessment": {
-        "benefits": "Complete comparable arms with failed_probes counted explicitly",
-        "mitigation": "failing-first CLI integration test, full frozen exam smoke, strict gate",
-        "risks": "contract: report gains failed_probes field; dependency: std-only core; concurrency: none; state: shell.rs, tests",
-        "why": "Frozen exam verification aborted on a single 9381-token prompt beyond the model's 8192-token context"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "a864d23893b0c29e4deba0114902adfd16fd119b58784370ff7498801b386472",
-      "status": "in_progress",
-      "task_id": "anvil-probe-resilience",
-      "timestamp": 1795392006.4099443,
-      "timestamp_str": "2026-11-23 03:00:06",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "checklists": "passed",
@@ -441,6 +416,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-broader-surface' completed successfully.",
+      "head": "09f9bca80bfaf7d1c2fe6f0db2d5c75cfa4260e4",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-broader-surface",
+      "timestamp": 1795417024.799533,
+      "timestamp_str": "2026-11-23 09:57:04"
     }
   ]
 }
