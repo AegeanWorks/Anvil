@@ -17,6 +17,9 @@ pub enum Verdict { Adopt, Tradeoff, Reject }
 pub struct SweepResult {
     pub categories: Vec<CategoryResult>,
     pub skipped_categories: usize,
+    /// False when any category was skipped. A verdict from an incomplete sweep
+    /// must not be used as an adoption gate.
+    pub complete: bool,
     pub pooled_p: f64,
     pub verdict: Verdict,
 }
@@ -178,7 +181,13 @@ pub fn sweep(before: &[ItemOutcome], after: &[ItemOutcome]) -> Result<SweepResul
     } else {
         Verdict::Tradeoff
     };
-    Ok(SweepResult { categories, skipped_categories: skipped, pooled_p, verdict })
+    Ok(SweepResult {
+        categories,
+        skipped_categories: skipped,
+        complete: skipped == 0,
+        pooled_p,
+        verdict,
+    })
 }
 
 /// Pair two runs item-by-item and compute per-category significance.

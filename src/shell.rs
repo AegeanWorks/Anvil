@@ -506,6 +506,12 @@ pub fn run(args: &[String]) -> Result<(), String> {
                     let before = outcomes_from_json(&read_text(require(args, "--before", usage)?)?)?;
                     let after = outcomes_from_json(&read_text(require(args, "--after", usage)?)?)?;
                     let result = sweep(&before, &after)?;
+                    if args.iter().any(|a| a == "--require-complete") && !result.complete {
+                        return Err(format!(
+                            "Why: sweep skipped {} underpowered categor(ies), so its verdict is not a valid adoption gate. Fix: probe at least 30 items per family, then rerun.",
+                            result.skipped_categories
+                        ));
+                    }
                     let verdict = match result.verdict {
                         SweepVerdict::Adopt => "Adopt",
                         SweepVerdict::Tradeoff => "Tradeoff",
@@ -519,8 +525,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
                         ));
                     }
                     let text = format!(
-                        "{{\"verdict\":\"{verdict}\",\"pooled_p\":{:.6},\"skipped_categories\":{},\"categories\":[{}]}}\n",
-                        result.pooled_p, result.skipped_categories, rows.join(",")
+                        "{{\"verdict\":\"{verdict}\",\"complete\":{},\"pooled_p\":{:.6},\"skipped_categories\":{},\"categories\":[{}]}}\n",
+                        result.complete, result.pooled_p, result.skipped_categories, rows.join(",")
                     );
                     if let Some(out) = flag(args, "--out") {
                         perform(Effect::WriteSpec { path: out.to_string(), text: text.clone() });

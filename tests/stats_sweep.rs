@@ -40,6 +40,53 @@ fn sweep_is_tradeoff_when_quality_is_equal() {
 }
 
 #[test]
+fn cli_require_complete_rejects_a_partial_sweep() {
+    use std::fs;
+    use std::process::Command;
+
+    let dir = std::env::temp_dir().join(format!("anvil-sweep-gate-{}", std::process::id()));
+    let _ = fs::create_dir_all(&dir);
+    let before = dir.join("before.json");
+    let after = dir.join("after.json");
+    let outcomes = r#"{"outcomes":[{"id":"a","category":"reasoning","passed":true}]}"#;
+    fs::write(&before, outcomes).unwrap();
+    fs::write(&after, outcomes).unwrap();
+
+    let run = |enforce: bool| {
+        let mut args = vec![
+            "stats".to_string(), "sweep".to_string(),
+            "--before".to_string(), before.to_str().unwrap().to_string(),
+            "--after".to_string(), after.to_str().unwrap().to_string(),
+        ];
+        if enforce { args.push("--require-complete".to_string()); }
+        Command::new(env!("CARGO_BIN_EXE_anvil")).args(&args).output().unwrap()
+    };
+
+    let lax = run(false);
+    assert!(lax.status.success());
+    assert!(String::from_utf8_lossy(&lax.stdout).contains("\"complete\":false"));
+
+    let strict = run(true);
+    assert!(!strict.status.success(), "--require-complete must fail on a partial sweep");
+    assert!(String::from_utf8_lossy(&strict.stderr).contains("underpowered"));
+}
+
+#[test]
+fn sweep_marks_a_partial_sweep_as_incomplete() {
+    let (b, a) = paired(10, 24);
+    assert!(sweep(&b, &a).unwrap().complete, "a fully powered sweep is complete");
+
+    let mut b = vec![outcome("small0", "reasoning", true)];
+    let mut a = b.clone();
+    let (big_b, big_a) = paired(10, 24);
+    b.extend(big_b);
+    a.extend(big_a);
+    let result = sweep(&b, &a).unwrap();
+    assert!(!result.complete, "a skipped family makes the verdict incomplete");
+    assert_eq!(result.skipped_categories, 1);
+}
+
+#[test]
 fn sweep_skips_underpowered_categories_but_keeps_powered_ones() {
     let mut b = vec![outcome("small0", "reasoning", true), outcome("small1", "reasoning", false)];
     let mut a = b.clone();
