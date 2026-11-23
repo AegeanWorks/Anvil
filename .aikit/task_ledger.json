@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "anvil-full-exam-v3",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795477122.2412415,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795484322.2412415,
@@ -15,37 +15,12 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ]
+    ],
+    "completed_at": 1795477217.5001087,
+    "completed_head": "42dc7c07f7e6df645a601d9069246ce4ce2403e0",
+    "completed_tree": "347fbc874c34543e4d7bc37da81dfdc16d9d7640"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/5] Stack rows 32-47 zero on incumbent and apply quality-first full gate",
-      "files_affected": [],
-      "handoff": {
-        "next": "keep incumbent",
-        "state": "pooled p=0.02 Reject despite 2.3pct speedup"
-      },
-      "impact_assessment": {
-        "benefits": "A measured rejection confirming the incumbent's gains are position-specific",
-        "mitigation": "11-family paired gate with validated grader and stats sweep --require-complete --speed-ratio",
-        "risks": "contract: no code change; dependency: local GGUF and servers; concurrency: two servers; state: runs/ artifacts and ADR",
-        "why": "Rows 32-47 were an untested range at the productive ffn_down tensor"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "c14fc46f4614688a183f3fdb3401638c8b0fe14b619ddc975c1b70778b554aee",
-      "status": "in_progress",
-      "task_id": "anvil-wave-r32",
-      "timestamp": 1795456886.5199144,
-      "timestamp_str": "2026-11-23 21:01:26",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "checklists": "passed",
@@ -441,6 +416,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-full-exam-v3' completed successfully.",
+      "head": "42dc7c07f7e6df645a601d9069246ce4ce2403e0",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-full-exam-v3",
+      "timestamp": 1795477217.5718486,
+      "timestamp_str": "2026-11-24 02:40:17"
     }
   ]
 }
