@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "anvil-quality-first",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795448756.4227207,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795455956.4227207,
@@ -15,37 +15,12 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ]
+    ],
+    "completed_at": 1795448834.058815,
+    "completed_head": "5a82022af7882c7f040947dea8cf57832424c69b",
+    "completed_tree": "609c6194d875d33f4707079ceeb680205a47f84c"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/5] Edit F16 SmolLM2 and quantize to Q4_K_M to combine quality edit with speed",
-      "files_affected": [],
-      "handoff": {
-        "next": "keep Q8_0 edit on SmolLM2",
-        "state": "F16 Q4_K_M collapses reasoning -17/-21pp"
-      },
-      "impact_assessment": {
-        "benefits": "A measured boundary for quantization on this model",
-        "mitigation": "two fresh paired seeds across three surfaces; stats gate",
-        "risks": "contract: no code change; dependency: local models and quantizer; concurrency: two servers; state: runs/ artifacts and docs",
-        "why": "F16-sourced Q4_K_M worked on the larger fine-tune; the small model might allow the same"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "1273bbde08731c4f59626a1915aa3149e4314a82131fc0316b2dc95bb943b2ec",
-      "status": "in_progress",
-      "task_id": "anvil-f16quant-small",
-      "timestamp": 1795438163.797843,
-      "timestamp_str": "2026-11-23 15:49:23",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "checklists": "passed",
@@ -441,6 +416,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-quality-first' completed successfully.",
+      "head": "5a82022af7882c7f040947dea8cf57832424c69b",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-quality-first",
+      "timestamp": 1795448834.379249,
+      "timestamp_str": "2026-11-23 18:47:14"
     }
   ]
 }
