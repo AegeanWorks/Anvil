@@ -10,6 +10,17 @@ const ALPHA: f64 = 0.05;
 const FLOOR_PP: f64 = 5.0;
 const MIN_CATEGORY_SAMPLES: usize = 30;
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Verdict { Adopt, Tradeoff, Reject }
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct SweepResult {
+    pub categories: Vec<CategoryResult>,
+    pub skipped_categories: usize,
+    pub pooled_p: f64,
+    pub verdict: Verdict,
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct ItemOutcome {
     pub id: String,
@@ -100,6 +111,74 @@ pub fn outcomes_from_json(text: &str) -> Result<Vec<ItemOutcome>, String> {
             .ok_or_else(|| format!("Why: outcomes[{i}] has no boolean 'passed'."))?;
         Ok(ItemOutcome { id: id.to_string(), category: category.to_string(), passed })
     }).collect()
+}
+
+/// Pool paired items across categories to one quality-first verdict.
+/// Categories with fewer than 30 paired items are skipped (reported, not
+/// silently scored). The verdict applies G-003: a significant decline rejects;
+/// a significant gain adopts; equal quality is a Tradeoff decided on speed.
+pub fn sweep(before: &[ItemOutcome], after: &[ItemOutcome]) -> Result<SweepResult, String> {
+    if before.is_empty() { return Err("Why: before run has no items. Fix: probe both arms.".into()); }
+    let mut index: HashMap<&str, &ItemOutcome> = HashMap::new();
+    for item in before {
+        if index.insert(&item.id, item).is_some() {
+            return Err(format!("Why: before run has duplicate item {}. Fix: re-run with unique ids.", item.id));
+        }
+    }
+    let mut pairs: BTreeMap<&str, Vec<(&ItemOutcome, &ItemOutcome)>> = BTreeMap::new();
+    let mut seen: HashSet<&str> = HashSet::new();
+    for item in after {
+        if !seen.insert(item.id.as_str()) {
+            return Err(format!("Why: after run has duplicate item {}. Fix: re-run with unique ids.", item.id));
+        }
+        let original = index.get(item.id.as_str())
+            .ok_or_else(|| format!("Why: after run has item {} absent from before. Fix: use the same exam.", item.id))?;
+        if original.category != item.category {
+            return Err(format!("Why: item {} changed category from {} to {}. Fix: re-freeze the exam.", item.id, original.category, item.category));
+        }
+        pairs.entry(&original.category).or_default().push((original, item));
+    }
+    if seen.len() != before.len() {
+        return Err(format!("Why: after run covers {} of {} before items. Fix: compare complete runs.", seen.len(), before.len()));
+    }
+
+    let mut categories = Vec::new();
+    let mut skipped = 0;
+    let mut pooled_before_only = 0;
+    let mut pooled_after_only = 0;
+    for (name, rows) in pairs {
+        if rows.len() < MIN_CATEGORY_SAMPLES { skipped += 1; continue; }
+        let n = rows.len();
+        let before_pass = rows.iter().filter(|(b, _)| b.passed).count();
+        let after_pass = rows.iter().filter(|(_, a)| a.passed).count();
+        let b_only = rows.iter().filter(|(x, y)| x.passed && !y.passed).count();
+        let a_only = rows.iter().filter(|(x, y)| !x.passed && y.passed).count();
+        pooled_before_only += b_only;
+        pooled_after_only += a_only;
+        categories.push(CategoryResult {
+            category: name.to_string(), n, before_pass, after_pass,
+            delta_pp: (after_pass as f64 - before_pass as f64) / n as f64 * 100.0,
+            before_ci: wilson_interval(before_pass, n),
+            after_ci: wilson_interval(after_pass, n),
+            mcnemar_p: mcnemar_exact(b_only, a_only),
+            holm_p: 0.0,
+        });
+    }
+    let p_values: Vec<f64> = categories.iter().map(|r| r.mcnemar_p).collect();
+    let adjusted = holm_adjust(&p_values);
+    for (row, p) in categories.iter_mut().zip(adjusted) { row.holm_p = p; }
+
+    let pooled_p = mcnemar_exact(pooled_before_only, pooled_after_only);
+    let significant_decline = pooled_p < ALPHA && pooled_before_only > pooled_after_only;
+    let significant_gain = pooled_p < ALPHA && pooled_after_only > pooled_before_only;
+    let verdict = if significant_decline || categories.iter().any(|r| r.delta_pp < 0.0 && r.holm_p < ALPHA) {
+        Verdict::Reject
+    } else if significant_gain {
+        Verdict::Adopt
+    } else {
+        Verdict::Tradeoff
+    };
+    Ok(SweepResult { categories, skipped_categories: skipped, pooled_p, verdict })
 }
 
 /// Pair two runs item-by-item and compute per-category significance.

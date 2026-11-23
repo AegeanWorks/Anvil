@@ -16,7 +16,7 @@ use crate::harness::{
     parse_probe_output, regrade_with_speed, verify_claims, wall_text, ItemSet, Report,
 };
 use crate::json::Json;
-use crate::stats::{analyze, outcomes_from_json};
+use crate::stats::{analyze, outcomes_from_json, sweep, Verdict as SweepVerdict};
 use crate::state::{Effect, Workflow};
 use crate::{metrics_from_json, judge, Metrics, Verdict};
 use std::fs;
@@ -342,7 +342,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             println!("  judge --base <f> --candidate <f> [--control <f>]  print a verdict from saved metrics");
             println!("  run   --spec <f> --base <f> --candidate <f>       walk the saved-metrics state machine");
             println!("  probe-exam --exam <f> --probe '<cmd>' --out <f>   run every exam item through a bounded probe");
-            println!("  stats compare --before <f> --after <f>           Wilson CIs, exact McNemar, Holm, pass gate");
+            println!("  stats compare|sweep --before <f> --after <f>    per-category gates or one pooled quality-first verdict");
             println!("  bench run|compare                                before/after quality-per-second deltas");
             println!("  feedback --signals <f> --bench <f>               reweight signals from a bench verdict");
             Ok(())
@@ -500,8 +500,34 @@ pub fn run(args: &[String]) -> Result<(), String> {
             Ok(())
         }
         Some("stats") => {
-            let usage = "anvil stats compare --before runs/before.json --after runs/after.json [--out <f>]";
+            let usage = "anvil stats compare|sweep --before runs/before.json --after runs/after.json [--out <f>]";
             match args.get(1).map(String::as_str) {
+                Some("sweep") => {
+                    let before = outcomes_from_json(&read_text(require(args, "--before", usage)?)?)?;
+                    let after = outcomes_from_json(&read_text(require(args, "--after", usage)?)?)?;
+                    let result = sweep(&before, &after)?;
+                    let verdict = match result.verdict {
+                        SweepVerdict::Adopt => "Adopt",
+                        SweepVerdict::Tradeoff => "Tradeoff",
+                        SweepVerdict::Reject => "Reject",
+                    };
+                    let mut rows = Vec::new();
+                    for row in &result.categories {
+                        rows.push(format!(
+                            "{{\"category\":{},\"n\":{},\"delta_pp\":{:.3},\"holm_p\":{:.6}}}",
+                            json_str(&row.category), row.n, row.delta_pp, row.holm_p
+                        ));
+                    }
+                    let text = format!(
+                        "{{\"verdict\":\"{verdict}\",\"pooled_p\":{:.6},\"skipped_categories\":{},\"categories\":[{}]}}\n",
+                        result.pooled_p, result.skipped_categories, rows.join(",")
+                    );
+                    if let Some(out) = flag(args, "--out") {
+                        perform(Effect::WriteSpec { path: out.to_string(), text: text.clone() });
+                    }
+                    println!("{text}");
+                    Ok(())
+                }
                 Some("compare") => {
                     let before = outcomes_from_json(&read_text(require(args, "--before", usage)?)?)?;
                     let after = outcomes_from_json(&read_text(require(args, "--after", usage)?)?)?;
