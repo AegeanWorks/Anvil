@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "anvil-combined-null",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795434211.9330204,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795441411.9330204,
@@ -15,37 +15,12 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ]
+    ],
+    "completed_at": 1795434240.7996569,
+    "completed_head": "0a91f908b63b1a5d81f547a16c70c34044e6b116",
+    "completed_tree": "2a27b2b6576dc85beb95249ba39e2045aee3a6b1"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/5] Support both frozen and generated check schemas in the grader, with a failing-first test",
-      "files_affected": [],
-      "handoff": {
-        "next": "keep using the validated grader for both exam surfaces",
-        "state": "33/33 ModelDuck agreement, 10->30 generated"
-      },
-      "impact_assessment": {
-        "benefits": "Both exam surfaces agree under either evaluator; adopted edit confirmed at 10/30->30/30",
-        "mitigation": "failing-first direct-key test, cross-check against pure core evaluator, ModelDuck agreement script",
-        "risks": "contract: grader dispatch only; dependency: node; concurrency: none; state: grade_checks.mjs, tests, docs",
-        "why": "Generated items use direct check keys while frozen items use type/value; the grader silently scored generated items zero"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "0d3ab68c3a6a74a99b66d9932f4a1175ac2793b1b5a23942bf60f2bc73dc9d29",
-      "status": "in_progress",
-      "task_id": "anvil-grader-schemas",
-      "timestamp": 1795416703.3146589,
-      "timestamp_str": "2026-11-23 09:51:43",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "checklists": "passed",
@@ -441,6 +416,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-combined-null' completed successfully.",
+      "head": "0a91f908b63b1a5d81f547a16c70c34044e6b116",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-combined-null",
+      "timestamp": 1795434240.86005,
+      "timestamp_str": "2026-11-23 14:44:00"
     }
   ]
 }
