@@ -36,6 +36,18 @@ fn local_grader_scores_js_and_regex_checks() {
 }
 
 #[test]
+fn grader_normalizes_exact_answers_like_modelduck() {
+    let payload = r#"{"answer":"  DUCK-427  ","checks":[{"type":"exact","value":"duck-427"}]}"#;
+    let result = Command::new("node")
+        .arg("probes/grade_checks.mjs")
+        .env("ANVIL_GRADE_JSON", payload)
+        .output()
+        .expect("node must be installed");
+    assert!(result.status.success(), "{}", String::from_utf8_lossy(&result.stderr));
+    assert!(String::from_utf8_lossy(&result.stdout).contains("\"passed\":1"));
+}
+
+#[test]
 fn adapter_success_shape_is_accepted_by_anvil() {
     let (text, speed) = parse_probe_output(r#"{"text":"The capital of France is Paris.","tok_s":173.452}"#).unwrap();
     assert_eq!(text, "The capital of France is Paris.");

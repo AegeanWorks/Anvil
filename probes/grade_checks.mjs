@@ -17,6 +17,12 @@ function lastNumber(text) {
   return matches && matches.length ? Number(matches[matches.length - 1]) : null;
 }
 
+// ModelDuck's scorer normalizes case and surrounding whitespace before exact
+// comparison; matching that keeps anvil's grades comparable with saved baselines.
+function normalized(text) {
+  return String(text ?? '').trim().toLowerCase();
+}
+
 function same(a, b) {
   if (a === b) return true;
   try { return JSON.stringify(a) === JSON.stringify(b); } catch { return false; }
@@ -43,7 +49,7 @@ function jsTests(check, code) {
 function evaluate(check) {
   switch (check.type) {
     case 'exact':
-      return answer.trim() === String(check.value ?? '').trim();
+      return normalized(answer) === normalized(check.value);
     case 'contains':
       return answer.includes(String(check.value ?? ''));
     case 'number': {
