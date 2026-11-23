@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "anvil-f16quant-small",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795438164.2254882,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795445364.2254882,
@@ -15,37 +15,12 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ]
+    ],
+    "completed_at": 1795438185.0932703,
+    "completed_head": "48f4cc908e5e800ec247fc0d4a9cfc5efabd8d00",
+    "completed_tree": "ff1fc6a890dabc9a872234394e56056ec3ea661a"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/5] Add a calibrated pure item generator with number/contains checks and expose it via probe-exam --calibrated",
-      "files_affected": [],
-      "handoff": {
-        "next": "weigh the context tradeoff or seek an edit without it",
-        "state": "reasoning +8pp p=0.007, context -5.5pp p=0.000977"
-      },
-      "impact_assessment": {
-        "benefits": "A second measurable family: adopted edit gains +8pp reasoning at p=0.007 over 200 paired items",
-        "mitigation": "three failing-first tests, two fresh 100-item seeds, paired McNemar merge, five-candidate tradeoff search",
-        "risks": "contract: new generator and flag; dependency: std-only core; concurrency: none; state: itemgen.rs, shell.rs, tests, docs",
-        "why": "strict exact checks scored a capable 135M model at zero, hiding any candidate difference"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "2d963401f960e8706f29935b6a45961af0268be3223adcac40a296d643f87193",
-      "status": "in_progress",
-      "task_id": "anvil-calibrated",
-      "timestamp": 1795419306.6469676,
-      "timestamp_str": "2026-11-23 10:35:06",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "checklists": "passed",
@@ -441,6 +416,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-f16quant-small' completed successfully.",
+      "head": "48f4cc908e5e800ec247fc0d4a9cfc5efabd8d00",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-f16quant-small",
+      "timestamp": 1795438185.4449458,
+      "timestamp_str": "2026-11-23 15:49:45"
     }
   ]
 }
