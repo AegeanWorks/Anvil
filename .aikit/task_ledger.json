@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "anvil-stats-sweep",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795440343.1837215,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795447543.1837215,
@@ -15,37 +15,12 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ]
+    ],
+    "completed_at": 1795440374.8385415,
+    "completed_head": "641f69c98bb2521d791a33402e3acf18f6500ed3",
+    "completed_tree": "d707a99b7653d0a9a00ecc3c951633d4211fc530"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/5] Adopt rows 72-95 after a three-surface search that removes the context regression",
-      "files_affected": [],
-      "handoff": {
-        "next": "continue seeking gains in still-zero families without regressions",
-        "state": "adopted runs/adopted-r72-95.gguf"
-      },
-      "impact_assessment": {
-        "benefits": "Same public-code gain plus significant reasoning gain, with no significant decline in any measured family",
-        "mitigation": "finer range search, two fresh paired seeds on three surfaces, 11-category sweep",
-        "risks": "contract: no code change; dependency: local GGUF and servers; concurrency: per-candidate servers; state: runs/ artifacts, ADR, docs",
-        "why": "The previous adopted edit traded a significant context decline for its quality gains"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "0c869c42e8d8561827df3ddac5ccf2f2965c6faecd7dab8e781fa108729fada4",
-      "status": "in_progress",
-      "task_id": "anvil-adopt-r72",
-      "timestamp": 1795427204.8300428,
-      "timestamp_str": "2026-11-23 12:46:44",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "checklists": "passed",
@@ -441,6 +416,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-stats-sweep' completed successfully.",
+      "head": "641f69c98bb2521d791a33402e3acf18f6500ed3",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-stats-sweep",
+      "timestamp": 1795440374.8926804,
+      "timestamp_str": "2026-11-23 16:26:14"
     }
   ]
 }
