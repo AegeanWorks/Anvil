@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-adopt-r72",
+    "task_id": "anvil-model-inventory",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795427205.299864,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795431163.950844,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795434405.299864,
+    "lease_until": 1795438363.950844,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,47 +15,9 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795427229.6029887,
-    "completed_head": "4c4104986bb5c4ccaf30a404dbf43a192c632b6c",
-    "completed_tree": "c0f485a2981182c942c58abf4363e698d379ef5d"
+    ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "Phase 4: r48-143 ties adopted, r96-143 loses 2 checks for marginal speed, r0-95 worse; ADR-027",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave10",
-      "timestamp": 1795406002.0310988,
-      "timestamp_str": "2026-11-23 06:53:22",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'anvil-wave10' completed successfully.",
-      "head": "ce391e1d7013568c6fbf252b16904ca747436764",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-wave10",
-      "timestamp": 1795406022.3689735,
-      "timestamp_str": "2026-11-23 06:53:42"
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "description": "[1/5] Make all frozen-exam checks gradable via a pure JSON serializer and a localhost Node grader wired into probe-exam --grader",
@@ -433,6 +395,52 @@
       "task_id": "anvil-adopt-r72",
       "timestamp": 1795427230.2292652,
       "timestamp_str": "2026-11-23 12:47:10"
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "description": "[1/5] Inventory the 16 local GGUFs and baseline/edit-search the larger qwen and train-run models",
+      "files_affected": [],
+      "handoff": {
+        "next": "use the inventory to pick a model for the next quality wave",
+        "state": "no edit gains on qwen or train-run16a"
+      },
+      "impact_assessment": {
+        "benefits": "Measured baselines for three model sizes; future work can select a model by measured quality/speed",
+        "mitigation": "paired seeds, same generators and grader, 11-family comparison, strict gate",
+        "risks": "contract: docs only; dependency: local models and servers; concurrency: per-model servers; state: runs/ artifacts, ADR, docs",
+        "why": "An earlier claim of a single local model was wrong; larger models might unlock the zero families"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "e1a90a9fb55db4ff443254fbab0a5e50677c615cdbaacdd46f7e2cb1cc8a32db",
+      "status": "in_progress",
+      "task_id": "anvil-model-inventory",
+      "timestamp": 1795431163.4370682,
+      "timestamp_str": "2026-11-23 13:52:43",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "description": "Phase 4: baselines 0/12/18 reasoning across three models; no edit gains; ADR-034",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-model-inventory",
+      "timestamp": 1795431163.950844,
+      "timestamp_str": "2026-11-23 13:52:43",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }

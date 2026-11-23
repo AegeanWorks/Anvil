@@ -63,6 +63,23 @@ the shell also records `median_item_ms` and `items_per_sec` independently.
 "checks" counts individual checks (coding items carry two). This is a baseline of the unedited
 model, not evidence for any edit. Reports live in `runs/baseline-<category>.json`.
 
+## Local model inventory
+
+`C:\Users\Yunus-Emre\.modelduck\models` holds 16 GGUFs (set `ANVIL_MODEL` to use any of them):
+qwen2.5-coder 0.5B/1.5B, qwen2.5 0.5B/1.5B, Llama-3.2-3B, Phi-3.5-mini, SmolLM2-135M variants,
+and `train-run16a/b` fine-tunes. `.cache/brain/models` holds the SmolLM2-135M-Q8_0 used for the
+adopted edit. Measured on seed 913500 with 30 generated items per family:
+
+| model | reasoning | recall/context/bugfix/public-code | tok/s |
+|---|---:|---|---:|
+| SmolLM2-135M-Q8_0 | 0/30 | partly solvable (public-code 10/30) | ~240 |
+| qwen2.5-coder-0.5B-Q8_0 | 12/30 | mostly 30/30 | ~50-67 |
+| train-run16a-Q8_0 | 18/30 | 30/30 | ~23 |
+
+Zero-row edits in `blk.0.ffn_down` were searched on qwen (layers 0/1/5, rows 0/48/72) and
+train-run16a (rows 0/48/72): none improved generated reasoning; qwen's calibrated reasoning moved
+72 -> 74-75/100, which is not significant. ADR-034 records the inventory and null results.
+
 ## Grading the full frozen exam
 
 Add `--grader "node probes/grade_checks.mjs"` to `probe-exam`. The shell passes the answer and checks
