@@ -90,6 +90,10 @@ Q4_0 experiment in ADR-026: k-quant from F16 preserves quality, hand-reconversio
 ADR-035 records the decision; this is a speed improvement on a different model, not a replacement
 for the adopted SmolLM2 weight edit.
 
+ADR-036 records a null result: zeroing rows 72-95 in the F16 fine-tune **before** quantizing to
+Q4_K_M gave no quality or speed gain (reasoning +1 then -1 item, p=1.0 on both seeds). The row edit
+does not transfer from SmolLM2 to the larger fine-tune.
+
 ## Grading the full frozen exam
 
 Add `--grader "node probes/grade_checks.mjs"` to `probe-exam`. The shell passes the answer and checks

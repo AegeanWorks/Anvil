@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-q4km-speed",
+    "task_id": "anvil-combined-null",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795433245.2461429,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795434211.9330204,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795440445.2461429,
+    "lease_until": 1795441411.9330204,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,47 +15,9 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795433273.3672442,
-    "completed_head": "154589c30626fbc8966733dfb09b7dce194ed3f5",
-    "completed_tree": "2c8ae5079f4d031dd22a682335c8fec08d47e3ba"
+    ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "Phase 4: 75/75 tests; grader agreement 33/33; ADR-029",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-grader-validation",
-      "timestamp": 1795416258.6515794,
-      "timestamp_str": "2026-11-23 09:44:18",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'anvil-grader-validation' completed successfully.",
-      "head": "89eac310c4d3875a2da229f649214ffbba521b8e",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-grader-validation",
-      "timestamp": 1795416329.5983984,
-      "timestamp_str": "2026-11-23 09:45:29"
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "description": "[1/5] Support both frozen and generated check schemas in the grader, with a failing-first test",
@@ -433,6 +395,52 @@
       "task_id": "anvil-q4km-speed",
       "timestamp": 1795433273.4320152,
       "timestamp_str": "2026-11-23 14:27:53"
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "description": "[1/5] Test the adopted row edit applied before Q4_K_M quantization on the F16 fine-tune",
+      "files_affected": [],
+      "handoff": {
+        "next": "keep the two improvements separate",
+        "state": "edit gives no gain on train16b"
+      },
+      "impact_assessment": {
+        "benefits": "A documented answer on whether the weight edit transfers to the larger model",
+        "mitigation": "two paired fresh seeds, stats gate, speed comparison",
+        "risks": "contract: no code change; dependency: local models and quantizer; concurrency: two servers; state: runs/ artifacts and docs",
+        "why": "The two accepted improvements might combine into a single faster and better model"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "49e0ec298c58caeab2a116f6d9d3334dba0c9fb86f101ec875d29940e81d288f",
+      "status": "in_progress",
+      "task_id": "anvil-combined-null",
+      "timestamp": 1795434211.474192,
+      "timestamp_str": "2026-11-23 14:43:31",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "description": "Phase 4: reasoning +1/-1 p=1.0, no speed gain; ADR-036",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-combined-null",
+      "timestamp": 1795434211.9330204,
+      "timestamp_str": "2026-11-23 14:43:31",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }
