@@ -263,3 +263,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: ADR-033 adopted a row edit on the 135M Q8_0 model and ADR-035 adopted Q4_K_M quantization of the F16 fine-tune. The obvious combination was to edit the F16 tensors (dtype 1, supported by anvil) and then quantize to Q4_K_M.
 - **Decision**: Zeroed rows 72-95 of `blk.0.ffn_down.weight` in `train-run16b-F16.gguf` with two sequential 16-row edits (the 16-index cap forced chaining), with zero requantization error, then quantized to Q4_K_M. Paired both arms on two fresh seeds: reasoning +1 then -1 item (p=1.0 both), bugfix and public-code unchanged (p=1.0). Throughput moved 34.1 -> 37.0 then 40.3 -> 34.9 tok/s, i.e. no consistent speed effect.
 - **Consequences**: No candidate adopted. The two accepted improvements remain separate: `runs/adopted-r72-95.gguf` for quality on the small model, and `runs/train16b-q4km.gguf` for speed at equal quality on the fine-tune. The edit that works on SmolLM2 does not transfer to the larger fine-tune, even when applied before quantization.
+
+### ADR-037: Requantizing the adopted Q8_0 edit to Q4_K_M is rejected
+- **Date**: 2026-11-23
+- **Status**: Accepted
+- **Context**: ADR-035 adopted Q4_K_M quantization from F16 for speed. The cheapest way to combine it with the adopted SmolLM2 weight edit would be to requantize the edited Q8_0 file directly with `llama-quantize --allow-requantize`.
+- **Decision**: Requantized `runs/adopted-r72-95.gguf` (138 MB) to Q4_K_M (101 MB) and paired it against the Q8_0 edit on two fresh seeds. Public-code stayed 30/30 (p=1.0) and calibrated reasoning stayed 49/100 then 45 -> 43/100 (p=0.774), but calibrated context collapsed from 100/100 to 29/100 and from 98/100 to 25/100 (delta -71 to -73pp, McNemar p=0.000000). Gate rejected; no adoption.
+- **Consequences**: The rule is now consistent across ADR-026 and ADR-035: precision reduction must start from F16/F32 source, not from an already-quantized file. The two accepted improvements stay separate — the Q8_0 weight edit for quality and the F16-sourced Q4_K_M fine-tune for speed.

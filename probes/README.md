@@ -90,6 +90,10 @@ Q4_0 experiment in ADR-026: k-quant from F16 preserves quality, hand-reconversio
 ADR-035 records the decision; this is a speed improvement on a different model, not a replacement
 for the adopted SmolLM2 weight edit.
 
+ADR-037 records another rejection: requantizing the adopted **Q8_0** edit to Q4_K_M keeps
+public-code at 30/30 but collapses calibrated context from ~100/100 to ~27/100 (p=0.000000).
+Precision reduction must start from F16, not from an already-quantized file.
+
 ADR-036 records a null result: zeroing rows 72-95 in the F16 fine-tune **before** quantizing to
 Q4_K_M gave no quality or speed gain (reasoning +1 then -1 item, p=1.0 on both seeds). The row edit
 does not transfer from SmolLM2 to the larger fine-tune.

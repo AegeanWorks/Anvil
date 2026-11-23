@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-combined-null",
+    "task_id": "anvil-requant-reject",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795434211.9330204,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795436917.8218257,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795441411.9330204,
+    "lease_until": 1795444117.8218257,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,47 +15,9 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795434240.7996569,
-    "completed_head": "0a91f908b63b1a5d81f547a16c70c34044e6b116",
-    "completed_tree": "2a27b2b6576dc85beb95249ba39e2045aee3a6b1"
+    ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "Phase 4: 76/76 tests; both graders agree on generated and frozen exams; ADR-030",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-grader-schemas",
-      "timestamp": 1795416703.919538,
-      "timestamp_str": "2026-11-23 09:51:43",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'anvil-grader-schemas' completed successfully.",
-      "head": "a7c79c9dfbdf733b0fa5ae66ad44130d06f8567c",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-grader-schemas",
-      "timestamp": 1795416720.1516483,
-      "timestamp_str": "2026-11-23 09:52:00"
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "description": "[1/5] Test a broader independent item surface and look for a larger local model",
@@ -433,6 +395,52 @@
       "task_id": "anvil-combined-null",
       "timestamp": 1795434240.86005,
       "timestamp_str": "2026-11-23 14:44:00"
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "description": "[1/5] Requantize the adopted Q8_0 edit to Q4_K_M and check whether speed comes free",
+      "files_affected": [],
+      "handoff": {
+        "next": "keep precision reduction F16-only",
+        "state": "Q8 requant collapses context -71pp"
+      },
+      "impact_assessment": {
+        "benefits": "A measured boundary on when quantization is safe",
+        "mitigation": "two paired fresh seeds across three surfaces; stats gate",
+        "risks": "contract: no code change; dependency: local quantizer and servers; concurrency: two servers; state: runs/ artifacts and docs",
+        "why": "The F16-sourced Q4_K_M speed win might be combinable with the Q8_0 weight edit"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "d3164c0673b87a7cbfb60babefd7d1214942967a7ad3e83cfde88aee34dc9d67",
+      "status": "in_progress",
+      "task_id": "anvil-requant-reject",
+      "timestamp": 1795436917.3915708,
+      "timestamp_str": "2026-11-23 15:28:37",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "description": "Phase 4: context -71/-73pp p=0, gate rejected; ADR-037",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-requant-reject",
+      "timestamp": 1795436917.8218255,
+      "timestamp_str": "2026-11-23 15:28:37",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }
