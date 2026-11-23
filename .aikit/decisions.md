@@ -214,3 +214,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: A grader that disagrees with the original ModelDuck scorer would invalidate every comparison made with it. The first validation run against `benchmarks/baseline-chat.json` showed only 66.7% agreement: ModelDuck normalizes case and surrounding whitespace for `exact` checks, while anvil's grader compared literally (`DUCK-427` vs `duck-427`).
 - **Decision**: Add pure `normalized()` to `probes/grade_checks.mjs` (trim + lowercase) for exact checks, with a failing-first Rust integration test. Re-run the agreement check against all saved baseline answers that have scorable checks.
 - **Consequences**: Agreement rose from 22/33 to **33/33 (100%)** on every comparable saved prompt; 122 prompts without text/checks were skipped. 75 tests pass. The grader now matches the original scorer on the check types it implements, so anvil's grades are comparable with ModelDuck's historical baselines.
+
+### ADR-030: Grader accepts both check schemas
+- **Date**: 2026-11-23
+- **Status**: Accepted
+- **Context**: After normalizing exact answers, a regrade with `--grader` scored generated public-code items 0/30 on both arms while the pure core evaluator scored 10/30 and 30/30. The generated items encode checks as `{"contains":"return"}`, while frozen items use `{"type":"contains","value":"return"}`; the grader only understood the latter.
+- **Decision**: `grade_checks.mjs` now detects a direct check key when present and falls back to `type`/`value`. Added a failing-first test for the direct-key schema.
+- **Consequences**: Both surfaces now agree: generated public-code regrades 10/30 -> 30/30 (p=0.000002) under either evaluator, and ModelDuck saved-verdict agreement remains 33/33 (100%). The adopted `runs/range-48.gguf` is confirmed on both surfaces. 76 tests pass.

@@ -36,6 +36,18 @@ fn local_grader_scores_js_and_regex_checks() {
 }
 
 #[test]
+fn grader_scores_generated_items_without_a_type_field() {
+    let payload = r#"{"answer":"return x;","checks":[{"contains":"return"}]}"#;
+    let result = Command::new("node")
+        .arg("probes/grade_checks.mjs")
+        .env("ANVIL_GRADE_JSON", payload)
+        .output()
+        .expect("node must be installed");
+    assert!(result.status.success(), "{}", String::from_utf8_lossy(&result.stderr));
+    assert!(String::from_utf8_lossy(&result.stdout).contains("\"passed\":1"));
+}
+
+#[test]
 fn grader_normalizes_exact_answers_like_modelduck() {
     let payload = r#"{"answer":"  DUCK-427  ","checks":[{"type":"exact","value":"duck-427"}]}"#;
     let result = Command::new("node")

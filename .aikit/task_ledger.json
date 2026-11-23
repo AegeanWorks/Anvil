@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-grader-validation",
+    "task_id": "anvil-grader-schemas",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795416258.6515794,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795416703.919538,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795423458.6515794,
+    "lease_until": 1795423903.919538,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,47 +15,9 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795416327.1320605,
-    "completed_head": "89eac310c4d3875a2da229f649214ffbba521b8e",
-    "completed_tree": "b4c0165ee9c91917a4b1f12d02eb2b2c15468c0e"
+    ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "Phase 4: four waves, three rejects, one adopted edit; 10/30->27/30 p=0.000221; ADR-023",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-edit-waves",
-      "timestamp": 1795388673.7040958,
-      "timestamp_str": "2026-11-23 02:04:33",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'anvil-edit-waves' completed successfully.",
-      "head": "91c8db2b04fd4a41f5f3bd91878c63d1963ff50a",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-edit-waves",
-      "timestamp": 1795388737.661903,
-      "timestamp_str": "2026-11-23 02:05:37"
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "description": "[1/5] Search layers and row ranges for a candidate that improves both quality and speed",
@@ -433,6 +395,52 @@
       "task_id": "anvil-grader-validation",
       "timestamp": 1795416329.5983984,
       "timestamp_str": "2026-11-23 09:45:29"
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "description": "[1/5] Support both frozen and generated check schemas in the grader, with a failing-first test",
+      "files_affected": [],
+      "handoff": {
+        "next": "keep using the validated grader for both exam surfaces",
+        "state": "33/33 ModelDuck agreement, 10->30 generated"
+      },
+      "impact_assessment": {
+        "benefits": "Both exam surfaces agree under either evaluator; adopted edit confirmed at 10/30->30/30",
+        "mitigation": "failing-first direct-key test, cross-check against pure core evaluator, ModelDuck agreement script",
+        "risks": "contract: grader dispatch only; dependency: node; concurrency: none; state: grade_checks.mjs, tests, docs",
+        "why": "Generated items use direct check keys while frozen items use type/value; the grader silently scored generated items zero"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "0d3ab68c3a6a74a99b66d9932f4a1175ac2793b1b5a23942bf60f2bc73dc9d29",
+      "status": "in_progress",
+      "task_id": "anvil-grader-schemas",
+      "timestamp": 1795416703.3146589,
+      "timestamp_str": "2026-11-23 09:51:43",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "description": "Phase 4: 76/76 tests; both graders agree on generated and frozen exams; ADR-030",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-grader-schemas",
+      "timestamp": 1795416703.919538,
+      "timestamp_str": "2026-11-23 09:51:43",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }

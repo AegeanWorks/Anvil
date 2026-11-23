@@ -46,26 +46,35 @@ function jsTests(check, code) {
   }
 }
 
+const DIRECT_KEYS = ['exact', 'contains', 'number', 'choice', 'oneOf', 'regex', 'jsSyntax', 'jsTests'];
+
 function evaluate(check) {
-  switch (check.type) {
+  // Frozen items use {"type":"contains","value":"..."}; generated items use
+  // {"contains":"..."}. Support both so one grader serves both exam surfaces.
+  const direct = DIRECT_KEYS.find((key) => Object.prototype.hasOwnProperty.call(check, key));
+  const kind = direct || check.type;
+  const value = direct ? check[direct] : check.value;
+  switch (kind) {
     case 'exact':
-      return normalized(answer) === normalized(check.value);
+      return normalized(answer) === normalized(value);
     case 'contains':
-      return answer.includes(String(check.value ?? ''));
+      return answer.includes(String(value ?? ''));
     case 'number': {
       const n = lastNumber(answer);
-      return n !== null && Math.abs(n - Number(check.value)) <= Number(check.tol ?? 0.001);
+      return n !== null && Math.abs(n - Number(value)) <= Number(check.tol ?? 0.001);
     }
     case 'choice': {
       const t = answer.trim();
-      return t === check.value || t.split(/\s+/).pop() === check.value;
+      return t === value || t.split(/\s+/).pop() === value;
     }
-    case 'oneOf':
-      return (Array.isArray(check.values) ? check.values : []).some(
+    case 'oneOf': {
+      const values = direct ? value : check.values;
+      return (Array.isArray(values) ? values : []).some(
         (v) => answer.trim() === v || answer.includes(String(v)),
       );
+    }
     case 'regex':
-      try { return new RegExp(check.pattern, check.flags || '').test(answer); } catch { return false; }
+      try { return new RegExp(value, check.flags || '').test(answer); } catch { return false; }
     case 'jsSyntax':
       try { new vm.Script(codeOf(answer)); return true; } catch { return false; }
     case 'jsTests':
