@@ -4,7 +4,7 @@ Run everything with:
 ```bash
 cargo +stable-x86_64-pc-windows-gnu test
 ```
-Current result: **70 tests, 0 failed** (17 integration binaries). Every test was written
+Current result: **72 tests, 0 failed** (18 integration binaries). Every test was written
 before the production code it pins.
 
 ## Pure core tests
@@ -32,6 +32,7 @@ before the production code it pins.
 | `tests/real_probe.rs` | 4 | JSON check evaluation from actual text, probe stdout parsing, per-item aggregation, and shell timings that discard NAN/negative values and fail closed to zero |
 | `tests/stats.rs` | 8 | Wilson intervals, exact McNemar symmetry, Holm monotonicity, fail-closed outcome parsing, exact-coverage and duplicate guards, 30-item power floor, paired gain and significant-decline gates |
 | `tests/probe_adapter.rs` | 3 | shipped probe reads `ANVIL_PROMPT`, targets localhost only (no external API), documents startup/baseline/confirmation commands, and emits an output shape anvil accepts |
+| `tests/probe_resilience.rs` | 1 | CLI-level: a failing per-item probe scores zero but does not abort the exam; a report is still written with both items |
 | `tests/trend.rs` | 2 | repeated rejects retire a family, adopts rescue it, missing family tag refused |
 
 ## Fixed exam vs fresh confirmation items
