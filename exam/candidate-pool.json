@@ -13021,6 +13021,3768 @@
           }
         }
       ]
+    },
+    {
+      "id": "pool-code-long-t0b-054",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function add0(a,b) { return a + b; } exactly:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "add0",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  3
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  7,
+                  8
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-055",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function diff1(a,b) that returns a minus b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "diff1",
+            "cases": [
+              {
+                "args": [
+                  9,
+                  4
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  3,
+                  7
+                ],
+                "expect": -4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-056",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function dbl2(a) that returns twice a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "dbl2",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 10
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-057",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function sub3(a,b,c) that returns a+b-c:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sub3",
+            "cases": [
+              {
+                "args": [
+                  10,
+                  3,
+                  2
+                ],
+                "expect": 11
+              },
+              {
+                "args": [
+                  5,
+                  5,
+                  5
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-058",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function add4(a,b) { return a + b; } exactly:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "add4",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  3
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  7,
+                  8
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-059",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function diff5(a,b) that returns a minus b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "diff5",
+            "cases": [
+              {
+                "args": [
+                  9,
+                  4
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  3,
+                  7
+                ],
+                "expect": -4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-060",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function dbl6(a) that returns twice a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "dbl6",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 10
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-061",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function sub7(a,b,c) that returns a+b-c:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sub7",
+            "cases": [
+              {
+                "args": [
+                  10,
+                  3,
+                  2
+                ],
+                "expect": 11
+              },
+              {
+                "args": [
+                  5,
+                  5,
+                  5
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-062",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function add8(a,b) { return a + b; } exactly:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "add8",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  3
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  7,
+                  8
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-063",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function diff9(a,b) that returns a minus b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "diff9",
+            "cases": [
+              {
+                "args": [
+                  9,
+                  4
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  3,
+                  7
+                ],
+                "expect": -4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-064",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function dbl10(a) that returns twice a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "dbl10",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 10
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-065",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function sub11(a,b,c) that returns a+b-c:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sub11",
+            "cases": [
+              {
+                "args": [
+                  10,
+                  3,
+                  2
+                ],
+                "expect": 11
+              },
+              {
+                "args": [
+                  5,
+                  5,
+                  5
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-066",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function add12(a,b) { return a + b; } exactly:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "add12",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  3
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  7,
+                  8
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-067",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function diff13(a,b) that returns a minus b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "diff13",
+            "cases": [
+              {
+                "args": [
+                  9,
+                  4
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  3,
+                  7
+                ],
+                "expect": -4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-068",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function dbl14(a) that returns twice a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "dbl14",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 10
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-069",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function sub15(a,b,c) that returns a+b-c:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sub15",
+            "cases": [
+              {
+                "args": [
+                  10,
+                  3,
+                  2
+                ],
+                "expect": 11
+              },
+              {
+                "args": [
+                  5,
+                  5,
+                  5
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-070",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function add16(a,b) { return a + b; } exactly:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "add16",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  3
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  7,
+                  8
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-071",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function diff17(a,b) that returns a minus b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "diff17",
+            "cases": [
+              {
+                "args": [
+                  9,
+                  4
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  3,
+                  7
+                ],
+                "expect": -4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-072",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function dbl18(a) that returns twice a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "dbl18",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 10
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-073",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function sub19(a,b,c) that returns a+b-c:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sub19",
+            "cases": [
+              {
+                "args": [
+                  10,
+                  3,
+                  2
+                ],
+                "expect": 11
+              },
+              {
+                "args": [
+                  5,
+                  5,
+                  5
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-074",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function add20(a,b) { return a + b; } exactly:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "add20",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  3
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  7,
+                  8
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-075",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function diff21(a,b) that returns a minus b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "diff21",
+            "cases": [
+              {
+                "args": [
+                  9,
+                  4
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  3,
+                  7
+                ],
+                "expect": -4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-076",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function dbl22(a) that returns twice a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "dbl22",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 10
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-077",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function sub23(a,b,c) that returns a+b-c:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sub23",
+            "cases": [
+              {
+                "args": [
+                  10,
+                  3,
+                  2
+                ],
+                "expect": 11
+              },
+              {
+                "args": [
+                  5,
+                  5,
+                  5
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-078",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function add24(a,b) { return a + b; } exactly:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "add24",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  3
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  7,
+                  8
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-079",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function diff25(a,b) that returns a minus b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "diff25",
+            "cases": [
+              {
+                "args": [
+                  9,
+                  4
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  3,
+                  7
+                ],
+                "expect": -4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-080",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function dbl26(a) that returns twice a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "dbl26",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 10
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-081",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function sub27(a,b,c) that returns a+b-c:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sub27",
+            "cases": [
+              {
+                "args": [
+                  10,
+                  3,
+                  2
+                ],
+                "expect": 11
+              },
+              {
+                "args": [
+                  5,
+                  5,
+                  5
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-082",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function add28(a,b) { return a + b; } exactly:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "add28",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  3
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  7,
+                  8
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-083",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function diff29(a,b) that returns a minus b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "diff29",
+            "cases": [
+              {
+                "args": [
+                  9,
+                  4
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  3,
+                  7
+                ],
+                "expect": -4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-084",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function dbl30(a) that returns twice a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "dbl30",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 10
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-085",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function sub31(a,b,c) that returns a+b-c:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sub31",
+            "cases": [
+              {
+                "args": [
+                  10,
+                  3,
+                  2
+                ],
+                "expect": 11
+              },
+              {
+                "args": [
+                  5,
+                  5,
+                  5
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-086",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function add32(a,b) { return a + b; } exactly:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "add32",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  3
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  7,
+                  8
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-087",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function diff33(a,b) that returns a minus b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "diff33",
+            "cases": [
+              {
+                "args": [
+                  9,
+                  4
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  3,
+                  7
+                ],
+                "expect": -4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-088",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function dbl34(a) that returns twice a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "dbl34",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 10
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-089",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function sub35(a,b,c) that returns a+b-c:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sub35",
+            "cases": [
+              {
+                "args": [
+                  10,
+                  3,
+                  2
+                ],
+                "expect": 11
+              },
+              {
+                "args": [
+                  5,
+                  5,
+                  5
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-090",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function add36(a,b) { return a + b; } exactly:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "add36",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  3
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  7,
+                  8
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-091",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function diff37(a,b) that returns a minus b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "diff37",
+            "cases": [
+              {
+                "args": [
+                  9,
+                  4
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  3,
+                  7
+                ],
+                "expect": -4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-092",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function dbl38(a) that returns twice a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "dbl38",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 10
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-long-t0b-093",
+      "family": "coding",
+      "category": "code-long",
+      "tier": "t0b",
+      "prompt": "Return only JavaScript code. Define function sub39(a,b,c) that returns a+b-c:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sub39",
+            "cases": [
+              {
+                "args": [
+                  10,
+                  3,
+                  2
+                ],
+                "expect": 11
+              },
+              {
+                "args": [
+                  5,
+                  5,
+                  5
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-072",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function pos0(n) that returns n if n>=0 else -n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pos0",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  -3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-073",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function third1(n) that returns n divided by 3:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "third1",
+            "cases": [
+              {
+                "args": [
+                  9
+                ],
+                "expect": 3
+              },
+              {
+                "args": [
+                  12
+                ],
+                "expect": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-074",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function isodd2(n) that returns true if n is odd:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "isodd2",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  4
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-075",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function add33(a,b,c) that returns a+b+c:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "add33",
+            "cases": [
+              {
+                "args": [
+                  1,
+                  2,
+                  3
+                ],
+                "expect": 6
+              },
+              {
+                "args": [
+                  5,
+                  5,
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-076",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function cnt4(s) that returns the length of string s:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "cnt4",
+            "cases": [
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  "a"
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-077",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function pos5(n) that returns n if n>=0 else -n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pos5",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  -3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-078",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function third6(n) that returns n divided by 3:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "third6",
+            "cases": [
+              {
+                "args": [
+                  9
+                ],
+                "expect": 3
+              },
+              {
+                "args": [
+                  12
+                ],
+                "expect": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-079",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function isodd7(n) that returns true if n is odd:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "isodd7",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  4
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-080",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function add38(a,b,c) that returns a+b+c:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "add38",
+            "cases": [
+              {
+                "args": [
+                  1,
+                  2,
+                  3
+                ],
+                "expect": 6
+              },
+              {
+                "args": [
+                  5,
+                  5,
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-081",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function cnt9(s) that returns the length of string s:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "cnt9",
+            "cases": [
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  "a"
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-082",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function pos10(n) that returns n if n>=0 else -n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pos10",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  -3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-083",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function third11(n) that returns n divided by 3:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "third11",
+            "cases": [
+              {
+                "args": [
+                  9
+                ],
+                "expect": 3
+              },
+              {
+                "args": [
+                  12
+                ],
+                "expect": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-084",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function isodd12(n) that returns true if n is odd:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "isodd12",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  4
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-085",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function add313(a,b,c) that returns a+b+c:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "add313",
+            "cases": [
+              {
+                "args": [
+                  1,
+                  2,
+                  3
+                ],
+                "expect": 6
+              },
+              {
+                "args": [
+                  5,
+                  5,
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-086",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function cnt14(s) that returns the length of string s:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "cnt14",
+            "cases": [
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  "a"
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-087",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function pos15(n) that returns n if n>=0 else -n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pos15",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  -3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-088",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function third16(n) that returns n divided by 3:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "third16",
+            "cases": [
+              {
+                "args": [
+                  9
+                ],
+                "expect": 3
+              },
+              {
+                "args": [
+                  12
+                ],
+                "expect": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-089",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function isodd17(n) that returns true if n is odd:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "isodd17",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  4
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-090",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function add318(a,b,c) that returns a+b+c:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "add318",
+            "cases": [
+              {
+                "args": [
+                  1,
+                  2,
+                  3
+                ],
+                "expect": 6
+              },
+              {
+                "args": [
+                  5,
+                  5,
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-091",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function cnt19(s) that returns the length of string s:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "cnt19",
+            "cases": [
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  "a"
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-092",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function pos20(n) that returns n if n>=0 else -n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pos20",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  -3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-093",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function third21(n) that returns n divided by 3:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "third21",
+            "cases": [
+              {
+                "args": [
+                  9
+                ],
+                "expect": 3
+              },
+              {
+                "args": [
+                  12
+                ],
+                "expect": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-094",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function isodd22(n) that returns true if n is odd:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "isodd22",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  4
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-095",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function add323(a,b,c) that returns a+b+c:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "add323",
+            "cases": [
+              {
+                "args": [
+                  1,
+                  2,
+                  3
+                ],
+                "expect": 6
+              },
+              {
+                "args": [
+                  5,
+                  5,
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-096",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function cnt24(s) that returns the length of string s:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "cnt24",
+            "cases": [
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  "a"
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-097",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function pos25(n) that returns n if n>=0 else -n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pos25",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  -3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-098",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function third26(n) that returns n divided by 3:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "third26",
+            "cases": [
+              {
+                "args": [
+                  9
+                ],
+                "expect": 3
+              },
+              {
+                "args": [
+                  12
+                ],
+                "expect": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-099",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function isodd27(n) that returns true if n is odd:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "isodd27",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  4
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-100",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function add328(a,b,c) that returns a+b+c:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "add328",
+            "cases": [
+              {
+                "args": [
+                  1,
+                  2,
+                  3
+                ],
+                "expect": 6
+              },
+              {
+                "args": [
+                  5,
+                  5,
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-101",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function cnt29(s) that returns the length of string s:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "cnt29",
+            "cases": [
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  "a"
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-102",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function pos30(n) that returns n if n>=0 else -n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pos30",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  -3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-103",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function third31(n) that returns n divided by 3:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "third31",
+            "cases": [
+              {
+                "args": [
+                  9
+                ],
+                "expect": 3
+              },
+              {
+                "args": [
+                  12
+                ],
+                "expect": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-104",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function isodd32(n) that returns true if n is odd:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "isodd32",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  4
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-105",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function add333(a,b,c) that returns a+b+c:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "add333",
+            "cases": [
+              {
+                "args": [
+                  1,
+                  2,
+                  3
+                ],
+                "expect": 6
+              },
+              {
+                "args": [
+                  5,
+                  5,
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-106",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function cnt34(s) that returns the length of string s:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "cnt34",
+            "cases": [
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  "a"
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-107",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function pos35(n) that returns n if n>=0 else -n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pos35",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  -3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-108",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function third36(n) that returns n divided by 3:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "third36",
+            "cases": [
+              {
+                "args": [
+                  9
+                ],
+                "expect": 3
+              },
+              {
+                "args": [
+                  12
+                ],
+                "expect": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-109",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function isodd37(n) that returns true if n is odd:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "isodd37",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  4
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-110",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function add338(a,b,c) that returns a+b+c:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "add338",
+            "cases": [
+              {
+                "args": [
+                  1,
+                  2,
+                  3
+                ],
+                "expect": 6
+              },
+              {
+                "args": [
+                  5,
+                  5,
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-coding-t2c-111",
+      "family": "coding",
+      "category": "coding",
+      "tier": "t2c",
+      "prompt": "Return only JavaScript code. Define function cnt39(s) that returns the length of string s:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "cnt39",
+            "cases": [
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  "a"
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-054",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function avg0(arr) that returns the average of array elements:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "avg0",
+            "cases": [
+              {
+                "args": [
+                  [
+                    2,
+                    4,
+                    6
+                  ]
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  [
+                    10
+                  ]
+                ],
+                "expect": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-055",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function contains1(arr,x) that returns true if arr contains x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "contains1",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  2
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  9
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-056",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function first2(arr) that returns the first element:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "first2",
+            "cases": [
+              {
+                "args": [
+                  [
+                    7,
+                    8,
+                    9
+                  ]
+                ],
+                "expect": 7
+              },
+              {
+                "args": [
+                  [
+                    5
+                  ]
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-057",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function sumpos3(arr) that returns the sum of positive numbers in arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sumpos3",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    -2,
+                    3
+                  ]
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  [
+                    -1,
+                    -2
+                  ]
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-058",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function avg4(arr) that returns the average of array elements:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "avg4",
+            "cases": [
+              {
+                "args": [
+                  [
+                    2,
+                    4,
+                    6
+                  ]
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  [
+                    10
+                  ]
+                ],
+                "expect": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-059",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function contains5(arr,x) that returns true if arr contains x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "contains5",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  2
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  9
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-060",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function first6(arr) that returns the first element:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "first6",
+            "cases": [
+              {
+                "args": [
+                  [
+                    7,
+                    8,
+                    9
+                  ]
+                ],
+                "expect": 7
+              },
+              {
+                "args": [
+                  [
+                    5
+                  ]
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-061",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function sumpos7(arr) that returns the sum of positive numbers in arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sumpos7",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    -2,
+                    3
+                  ]
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  [
+                    -1,
+                    -2
+                  ]
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-062",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function avg8(arr) that returns the average of array elements:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "avg8",
+            "cases": [
+              {
+                "args": [
+                  [
+                    2,
+                    4,
+                    6
+                  ]
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  [
+                    10
+                  ]
+                ],
+                "expect": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-063",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function contains9(arr,x) that returns true if arr contains x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "contains9",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  2
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  9
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-064",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function first10(arr) that returns the first element:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "first10",
+            "cases": [
+              {
+                "args": [
+                  [
+                    7,
+                    8,
+                    9
+                  ]
+                ],
+                "expect": 7
+              },
+              {
+                "args": [
+                  [
+                    5
+                  ]
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-065",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function sumpos11(arr) that returns the sum of positive numbers in arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sumpos11",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    -2,
+                    3
+                  ]
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  [
+                    -1,
+                    -2
+                  ]
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-066",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function avg12(arr) that returns the average of array elements:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "avg12",
+            "cases": [
+              {
+                "args": [
+                  [
+                    2,
+                    4,
+                    6
+                  ]
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  [
+                    10
+                  ]
+                ],
+                "expect": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-067",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function contains13(arr,x) that returns true if arr contains x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "contains13",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  2
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  9
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-068",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function first14(arr) that returns the first element:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "first14",
+            "cases": [
+              {
+                "args": [
+                  [
+                    7,
+                    8,
+                    9
+                  ]
+                ],
+                "expect": 7
+              },
+              {
+                "args": [
+                  [
+                    5
+                  ]
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-069",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function sumpos15(arr) that returns the sum of positive numbers in arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sumpos15",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    -2,
+                    3
+                  ]
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  [
+                    -1,
+                    -2
+                  ]
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-070",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function avg16(arr) that returns the average of array elements:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "avg16",
+            "cases": [
+              {
+                "args": [
+                  [
+                    2,
+                    4,
+                    6
+                  ]
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  [
+                    10
+                  ]
+                ],
+                "expect": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-071",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function contains17(arr,x) that returns true if arr contains x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "contains17",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  2
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  9
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-072",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function first18(arr) that returns the first element:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "first18",
+            "cases": [
+              {
+                "args": [
+                  [
+                    7,
+                    8,
+                    9
+                  ]
+                ],
+                "expect": 7
+              },
+              {
+                "args": [
+                  [
+                    5
+                  ]
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-073",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function sumpos19(arr) that returns the sum of positive numbers in arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sumpos19",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    -2,
+                    3
+                  ]
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  [
+                    -1,
+                    -2
+                  ]
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-074",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function avg20(arr) that returns the average of array elements:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "avg20",
+            "cases": [
+              {
+                "args": [
+                  [
+                    2,
+                    4,
+                    6
+                  ]
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  [
+                    10
+                  ]
+                ],
+                "expect": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-075",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function contains21(arr,x) that returns true if arr contains x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "contains21",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  2
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  9
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-076",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function first22(arr) that returns the first element:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "first22",
+            "cases": [
+              {
+                "args": [
+                  [
+                    7,
+                    8,
+                    9
+                  ]
+                ],
+                "expect": 7
+              },
+              {
+                "args": [
+                  [
+                    5
+                  ]
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-077",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function sumpos23(arr) that returns the sum of positive numbers in arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sumpos23",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    -2,
+                    3
+                  ]
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  [
+                    -1,
+                    -2
+                  ]
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-078",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function avg24(arr) that returns the average of array elements:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "avg24",
+            "cases": [
+              {
+                "args": [
+                  [
+                    2,
+                    4,
+                    6
+                  ]
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  [
+                    10
+                  ]
+                ],
+                "expect": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-079",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function contains25(arr,x) that returns true if arr contains x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "contains25",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  2
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  9
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-080",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function first26(arr) that returns the first element:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "first26",
+            "cases": [
+              {
+                "args": [
+                  [
+                    7,
+                    8,
+                    9
+                  ]
+                ],
+                "expect": 7
+              },
+              {
+                "args": [
+                  [
+                    5
+                  ]
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-081",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function sumpos27(arr) that returns the sum of positive numbers in arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sumpos27",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    -2,
+                    3
+                  ]
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  [
+                    -1,
+                    -2
+                  ]
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-082",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function avg28(arr) that returns the average of array elements:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "avg28",
+            "cases": [
+              {
+                "args": [
+                  [
+                    2,
+                    4,
+                    6
+                  ]
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  [
+                    10
+                  ]
+                ],
+                "expect": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-083",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function contains29(arr,x) that returns true if arr contains x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "contains29",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  2
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  9
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-084",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function first30(arr) that returns the first element:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "first30",
+            "cases": [
+              {
+                "args": [
+                  [
+                    7,
+                    8,
+                    9
+                  ]
+                ],
+                "expect": 7
+              },
+              {
+                "args": [
+                  [
+                    5
+                  ]
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-085",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function sumpos31(arr) that returns the sum of positive numbers in arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sumpos31",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    -2,
+                    3
+                  ]
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  [
+                    -1,
+                    -2
+                  ]
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-086",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function avg32(arr) that returns the average of array elements:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "avg32",
+            "cases": [
+              {
+                "args": [
+                  [
+                    2,
+                    4,
+                    6
+                  ]
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  [
+                    10
+                  ]
+                ],
+                "expect": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-087",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function contains33(arr,x) that returns true if arr contains x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "contains33",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  2
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  9
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-088",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function first34(arr) that returns the first element:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "first34",
+            "cases": [
+              {
+                "args": [
+                  [
+                    7,
+                    8,
+                    9
+                  ]
+                ],
+                "expect": 7
+              },
+              {
+                "args": [
+                  [
+                    5
+                  ]
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-089",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function sumpos35(arr) that returns the sum of positive numbers in arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sumpos35",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    -2,
+                    3
+                  ]
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  [
+                    -1,
+                    -2
+                  ]
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-090",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function avg36(arr) that returns the average of array elements:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "avg36",
+            "cases": [
+              {
+                "args": [
+                  [
+                    2,
+                    4,
+                    6
+                  ]
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  [
+                    10
+                  ]
+                ],
+                "expect": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-091",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function contains37(arr,x) that returns true if arr contains x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "contains37",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  2
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  9
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-092",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function first38(arr) that returns the first element:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "first38",
+            "cases": [
+              {
+                "args": [
+                  [
+                    7,
+                    8,
+                    9
+                  ]
+                ],
+                "expect": 7
+              },
+              {
+                "args": [
+                  [
+                    5
+                  ]
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pool-code-repo-t1c-093",
+      "family": "coding",
+      "category": "code-repo",
+      "tier": "t1c",
+      "prompt": "Return only JavaScript code. Define function sumpos39(arr) that returns the sum of positive numbers in arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sumpos39",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    -2,
+                    3
+                  ]
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  [
+                    -1,
+                    -2
+                  ]
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

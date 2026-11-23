@@ -117,34 +117,6 @@
       "id": "cur-bugfix-04",
       "family": "coding",
       "category": "bugfix",
-      "prompt": "Return only JavaScript code. Define function abs4(x) that returns the absolute value of x:",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "abs4",
-            "cases": [
-              {
-                "args": [
-                  -5
-                ],
-                "expect": 5
-              },
-              {
-                "args": [
-                  3
-                ],
-                "expect": 3
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-bugfix-05",
-      "family": "coding",
-      "category": "bugfix",
       "prompt": "Return only JavaScript code. Define function abs5(x) that returns the absolute value of x:",
       "checks": [
         {
@@ -170,63 +142,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-bugfix-06",
-      "family": "coding",
-      "category": "bugfix",
-      "prompt": "Return only JavaScript code. Define function abs6(x) that returns the absolute value of x:",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "abs6",
-            "cases": [
-              {
-                "args": [
-                  -5
-                ],
-                "expect": 5
-              },
-              {
-                "args": [
-                  3
-                ],
-                "expect": 3
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-bugfix-07",
-      "family": "coding",
-      "category": "bugfix",
-      "prompt": "Return only JavaScript code. Define function abs7(x) that returns the absolute value of x:",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "abs7",
-            "cases": [
-              {
-                "args": [
-                  -5
-                ],
-                "expect": 5
-              },
-              {
-                "args": [
-                  3
-                ],
-                "expect": 3
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-bugfix-08",
+      "id": "cur-bugfix-05",
       "family": "coding",
       "category": "bugfix",
       "prompt": "Return only JavaScript code. Define function abs8(x) that returns the absolute value of x:",
@@ -254,7 +170,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-bugfix-09",
+      "id": "cur-bugfix-06",
       "family": "coding",
       "category": "bugfix",
       "prompt": "Return only JavaScript code. Define function abs9(x) that returns the absolute value of x:",
@@ -280,6 +196,90 @@
         }
       ],
       "pilot_rate": 0.0
+    },
+    {
+      "id": "cur-bugfix-07",
+      "family": "coding",
+      "category": "bugfix",
+      "prompt": "Return only JavaScript code. Define function abs4(x) that returns the absolute value of x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "abs4",
+            "cases": [
+              {
+                "args": [
+                  -5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-bugfix-08",
+      "family": "coding",
+      "category": "bugfix",
+      "prompt": "Return only JavaScript code. Define function abs6(x) that returns the absolute value of x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "abs6",
+            "cases": [
+              {
+                "args": [
+                  -5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-bugfix-09",
+      "family": "coding",
+      "category": "bugfix",
+      "prompt": "Return only JavaScript code. Define function abs7(x) that returns the absolute value of x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "abs7",
+            "cases": [
+              {
+                "args": [
+                  -5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
     },
     {
       "id": "cur-bugfix-10",
@@ -425,28 +425,6 @@
       "id": "cur-bugfix-long-00",
       "family": "coding",
       "category": "bugfix-long",
-      "prompt": "Return only JavaScript code. Define function count0(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "count0",
-            "cases": [
-              {
-                "args": [
-                  5
-                ],
-                "expect": 15
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-bugfix-long-01",
-      "family": "coding",
-      "category": "bugfix-long",
       "prompt": "Return only JavaScript code. Define function count1(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
       "checks": [
         {
@@ -466,51 +444,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-bugfix-long-02",
-      "family": "coding",
-      "category": "bugfix-long",
-      "prompt": "Return only JavaScript code. Define function count2(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "count2",
-            "cases": [
-              {
-                "args": [
-                  5
-                ],
-                "expect": 15
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-bugfix-long-03",
-      "family": "coding",
-      "category": "bugfix-long",
-      "prompt": "Return only JavaScript code. Define function count3(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "count3",
-            "cases": [
-              {
-                "args": [
-                  5
-                ],
-                "expect": 15
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-bugfix-long-04",
+      "id": "cur-bugfix-long-01",
       "family": "coding",
       "category": "bugfix-long",
       "prompt": "Return only JavaScript code. Define function count4(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
@@ -532,7 +466,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-bugfix-long-05",
+      "id": "cur-bugfix-long-02",
       "family": "coding",
       "category": "bugfix-long",
       "prompt": "Return only JavaScript code. Define function count5(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
@@ -554,51 +488,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-bugfix-long-06",
-      "family": "coding",
-      "category": "bugfix-long",
-      "prompt": "Return only JavaScript code. Define function count6(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "count6",
-            "cases": [
-              {
-                "args": [
-                  5
-                ],
-                "expect": 15
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-bugfix-long-07",
-      "family": "coding",
-      "category": "bugfix-long",
-      "prompt": "Return only JavaScript code. Define function count7(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "count7",
-            "cases": [
-              {
-                "args": [
-                  5
-                ],
-                "expect": 15
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-bugfix-long-08",
+      "id": "cur-bugfix-long-03",
       "family": "coding",
       "category": "bugfix-long",
       "prompt": "Return only JavaScript code. Define function count8(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
@@ -620,7 +510,139 @@
       "pilot_rate": 0.0
     },
     {
+      "id": "cur-bugfix-long-04",
+      "family": "coding",
+      "category": "bugfix-long",
+      "prompt": "Return only JavaScript code. Define function count11(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count11",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 0.0
+    },
+    {
+      "id": "cur-bugfix-long-05",
+      "family": "coding",
+      "category": "bugfix-long",
+      "prompt": "Return only JavaScript code. Define function count0(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count0",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-bugfix-long-06",
+      "family": "coding",
+      "category": "bugfix-long",
+      "prompt": "Return only JavaScript code. Define function count2(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count2",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-bugfix-long-07",
+      "family": "coding",
+      "category": "bugfix-long",
+      "prompt": "Return only JavaScript code. Define function count3(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count3",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-bugfix-long-08",
+      "family": "coding",
+      "category": "bugfix-long",
+      "prompt": "Return only JavaScript code. Define function count6(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count6",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
       "id": "cur-bugfix-long-09",
+      "family": "coding",
+      "category": "bugfix-long",
+      "prompt": "Return only JavaScript code. Define function count7(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count7",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-bugfix-long-10",
       "family": "coding",
       "category": "bugfix-long",
       "prompt": "Return only JavaScript code. Define function count9(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
@@ -642,7 +664,7 @@
       "pilot_rate": 1.0
     },
     {
-      "id": "cur-bugfix-long-10",
+      "id": "cur-bugfix-long-11",
       "family": "coding",
       "category": "bugfix-long",
       "prompt": "Return only JavaScript code. Define function count10(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
@@ -662,28 +684,6 @@
         }
       ],
       "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-bugfix-long-11",
-      "family": "coding",
-      "category": "bugfix-long",
-      "prompt": "Return only JavaScript code. Define function count11(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "count11",
-            "cases": [
-              {
-                "args": [
-                  5
-                ],
-                "expect": 15
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 0.0
     },
     {
       "id": "cur-bugfix-long-12",
@@ -783,34 +783,6 @@
       "id": "cur-bugfix-repo-01",
       "family": "coding",
       "category": "bugfix-repo",
-      "prompt": "Return only JavaScript code. Define function compose1(x) that returns x+1 using two helper functions addone1(x) and apply1(f,x):",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "compose1",
-            "cases": [
-              {
-                "args": [
-                  5
-                ],
-                "expect": 6
-              },
-              {
-                "args": [
-                  0
-                ],
-                "expect": 1
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-bugfix-repo-02",
-      "family": "coding",
-      "category": "bugfix-repo",
       "prompt": "Return only JavaScript code. Define function compose2(x) that returns x+1 using two helper functions addone2(x) and apply2(f,x):",
       "checks": [
         {
@@ -836,91 +808,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-bugfix-repo-03",
-      "family": "coding",
-      "category": "bugfix-repo",
-      "prompt": "Return only JavaScript code. Define function compose3(x) that returns x+1 using two helper functions addone3(x) and apply3(f,x):",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "compose3",
-            "cases": [
-              {
-                "args": [
-                  5
-                ],
-                "expect": 6
-              },
-              {
-                "args": [
-                  0
-                ],
-                "expect": 1
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-bugfix-repo-04",
-      "family": "coding",
-      "category": "bugfix-repo",
-      "prompt": "Return only JavaScript code. Define function compose4(x) that returns x+1 using two helper functions addone4(x) and apply4(f,x):",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "compose4",
-            "cases": [
-              {
-                "args": [
-                  5
-                ],
-                "expect": 6
-              },
-              {
-                "args": [
-                  0
-                ],
-                "expect": 1
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-bugfix-repo-05",
-      "family": "coding",
-      "category": "bugfix-repo",
-      "prompt": "Return only JavaScript code. Define function compose5(x) that returns x+1 using two helper functions addone5(x) and apply5(f,x):",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "compose5",
-            "cases": [
-              {
-                "args": [
-                  5
-                ],
-                "expect": 6
-              },
-              {
-                "args": [
-                  0
-                ],
-                "expect": 1
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-bugfix-repo-06",
+      "id": "cur-bugfix-repo-02",
       "family": "coding",
       "category": "bugfix-repo",
       "prompt": "Return only JavaScript code. Define function compose6(x) that returns x+1 using two helper functions addone6(x) and apply6(f,x):",
@@ -948,35 +836,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-bugfix-repo-07",
-      "family": "coding",
-      "category": "bugfix-repo",
-      "prompt": "Return only JavaScript code. Define function compose7(x) that returns x+1 using two helper functions addone7(x) and apply7(f,x):",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "compose7",
-            "cases": [
-              {
-                "args": [
-                  5
-                ],
-                "expect": 6
-              },
-              {
-                "args": [
-                  0
-                ],
-                "expect": 1
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-bugfix-repo-08",
+      "id": "cur-bugfix-repo-03",
       "family": "coding",
       "category": "bugfix-repo",
       "prompt": "Return only JavaScript code. Define function compose8(x) that returns x+1 using two helper functions addone8(x) and apply8(f,x):",
@@ -1002,6 +862,146 @@
         }
       ],
       "pilot_rate": 0.0
+    },
+    {
+      "id": "cur-bugfix-repo-04",
+      "family": "coding",
+      "category": "bugfix-repo",
+      "prompt": "Return only JavaScript code. Define function compose1(x) that returns x+1 using two helper functions addone1(x) and apply1(f,x):",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "compose1",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 6
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-bugfix-repo-05",
+      "family": "coding",
+      "category": "bugfix-repo",
+      "prompt": "Return only JavaScript code. Define function compose3(x) that returns x+1 using two helper functions addone3(x) and apply3(f,x):",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "compose3",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 6
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-bugfix-repo-06",
+      "family": "coding",
+      "category": "bugfix-repo",
+      "prompt": "Return only JavaScript code. Define function compose4(x) that returns x+1 using two helper functions addone4(x) and apply4(f,x):",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "compose4",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 6
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-bugfix-repo-07",
+      "family": "coding",
+      "category": "bugfix-repo",
+      "prompt": "Return only JavaScript code. Define function compose5(x) that returns x+1 using two helper functions addone5(x) and apply5(f,x):",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "compose5",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 6
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-bugfix-repo-08",
+      "family": "coding",
+      "category": "bugfix-repo",
+      "prompt": "Return only JavaScript code. Define function compose7(x) that returns x+1 using two helper functions addone7(x) and apply7(f,x):",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "compose7",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 6
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
     },
     {
       "id": "cur-bugfix-repo-09",
@@ -1455,34 +1455,6 @@
       "id": "cur-code-long-10",
       "family": "coding",
       "category": "code-long",
-      "prompt": "Return only JavaScript code. Define function count10(n) that returns how many integers from 1 to n are divisible by 2:",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "count10",
-            "cases": [
-              {
-                "args": [
-                  10
-                ],
-                "expect": 5
-              },
-              {
-                "args": [
-                  20
-                ],
-                "expect": 10
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-code-long-11",
-      "family": "coding",
-      "category": "code-long",
       "prompt": "Return only JavaScript code. Define function count11(n) that returns how many integers from 1 to n are divisible by 3:",
       "checks": [
         {
@@ -1508,7 +1480,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-code-long-12",
+      "id": "cur-code-long-11",
       "family": "coding",
       "category": "code-long",
       "prompt": "Return only JavaScript code. Define function count12(n) that returns how many integers from 1 to n are divisible by 4:",
@@ -1536,7 +1508,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-code-long-13",
+      "id": "cur-code-long-12",
       "family": "coding",
       "category": "code-long",
       "prompt": "Return only JavaScript code. Define function count13(n) that returns how many integers from 1 to n are divisible by 5:",
@@ -1562,6 +1534,34 @@
         }
       ],
       "pilot_rate": 0.0
+    },
+    {
+      "id": "cur-code-long-13",
+      "family": "coding",
+      "category": "code-long",
+      "prompt": "Return only JavaScript code. Define function count10(n) that returns how many integers from 1 to n are divisible by 2:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count10",
+            "cases": [
+              {
+                "args": [
+                  10
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  20
+                ],
+                "expect": 10
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
     },
     {
       "id": "cur-code-long-14",
@@ -1595,80 +1595,84 @@
       "id": "cur-code-repo-00",
       "family": "coding",
       "category": "code-repo",
-      "prompt": "Return only JavaScript code. Define function max0(arr) that returns the largest number in arr:",
+      "prompt": "Return only JavaScript code. Define function contains1(arr,x) that returns true if arr contains x:",
       "checks": [
         {
           "jsTests": {
-            "entry": "max0",
+            "entry": "contains1",
             "cases": [
               {
                 "args": [
                   [
                     1,
-                    5,
-                    2
-                  ]
+                    2,
+                    3
+                  ],
+                  2
                 ],
-                "expect": 5
+                "expect": true
               },
               {
                 "args": [
                   [
-                    9,
+                    1,
+                    2,
                     3
-                  ]
+                  ],
+                  9
                 ],
-                "expect": 9
+                "expect": false
               }
             ]
           }
         }
       ],
-      "pilot_rate": 1.0
+      "pilot_rate": 0.0
     },
     {
       "id": "cur-code-repo-01",
       "family": "coding",
       "category": "code-repo",
-      "prompt": "Return only JavaScript code. Define function len1(arr) that returns the number of elements in arr:",
+      "prompt": "Return only JavaScript code. Define function sumpos3(arr) that returns the sum of positive numbers in arr:",
       "checks": [
         {
           "jsTests": {
-            "entry": "len1",
+            "entry": "sumpos3",
             "cases": [
               {
                 "args": [
                   [
                     1,
-                    2,
+                    -2,
                     3
                   ]
                 ],
-                "expect": 3
+                "expect": 4
               },
               {
                 "args": [
                   [
-                    7
+                    -1,
+                    -2
                   ]
                 ],
-                "expect": 1
+                "expect": 0
               }
             ]
           }
         }
       ],
-      "pilot_rate": 1.0
+      "pilot_rate": 0.0
     },
     {
       "id": "cur-code-repo-02",
       "family": "coding",
       "category": "code-repo",
-      "prompt": "Return only JavaScript code. Define function last2(arr) that returns the last element of arr:",
+      "prompt": "Return only JavaScript code. Define function contains5(arr,x) that returns true if arr contains x:",
       "checks": [
         {
           "jsTests": {
-            "entry": "last2",
+            "entry": "contains5",
             "cases": [
               {
                 "args": [
@@ -1676,18 +1680,21 @@
                     1,
                     2,
                     3
-                  ]
+                  ],
+                  2
                 ],
-                "expect": 3
+                "expect": true
               },
               {
                 "args": [
                   [
-                    8,
-                    9
-                  ]
+                    1,
+                    2,
+                    3
+                  ],
+                  9
                 ],
-                "expect": 9
+                "expect": false
               }
             ]
           }
@@ -1699,46 +1706,46 @@
       "id": "cur-code-repo-03",
       "family": "coding",
       "category": "code-repo",
-      "prompt": "Return only JavaScript code. Define function max3(arr) that returns the largest number in arr:",
+      "prompt": "Return only JavaScript code. Define function sumpos7(arr) that returns the sum of positive numbers in arr:",
       "checks": [
         {
           "jsTests": {
-            "entry": "max3",
+            "entry": "sumpos7",
             "cases": [
               {
                 "args": [
                   [
                     1,
-                    5,
-                    2
+                    -2,
+                    3
                   ]
                 ],
-                "expect": 5
+                "expect": 4
               },
               {
                 "args": [
                   [
-                    9,
-                    3
+                    -1,
+                    -2
                   ]
                 ],
-                "expect": 9
+                "expect": 0
               }
             ]
           }
         }
       ],
-      "pilot_rate": 1.0
+      "pilot_rate": 0.0
     },
     {
       "id": "cur-code-repo-04",
       "family": "coding",
       "category": "code-repo",
-      "prompt": "Return only JavaScript code. Define function len4(arr) that returns the number of elements in arr:",
+      "prompt": "Return only JavaScript code. Define function contains9(arr,x) that returns true if arr contains x:",
       "checks": [
         {
           "jsTests": {
-            "entry": "len4",
+            "entry": "contains9",
             "cases": [
               {
                 "args": [
@@ -1746,364 +1753,373 @@
                     1,
                     2,
                     3
-                  ]
+                  ],
+                  2
                 ],
-                "expect": 3
+                "expect": true
               },
               {
                 "args": [
                   [
-                    7
-                  ]
+                    1,
+                    2,
+                    3
+                  ],
+                  9
                 ],
-                "expect": 1
+                "expect": false
               }
             ]
           }
         }
       ],
-      "pilot_rate": 1.0
+      "pilot_rate": 0.0
     },
     {
       "id": "cur-code-repo-05",
       "family": "coding",
       "category": "code-repo",
-      "prompt": "Return only JavaScript code. Define function last5(arr) that returns the last element of arr:",
+      "prompt": "Return only JavaScript code. Define function sumpos11(arr) that returns the sum of positive numbers in arr:",
       "checks": [
         {
           "jsTests": {
-            "entry": "last5",
+            "entry": "sumpos11",
             "cases": [
               {
                 "args": [
                   [
                     1,
-                    2,
+                    -2,
                     3
                   ]
                 ],
-                "expect": 3
+                "expect": 4
               },
               {
                 "args": [
                   [
-                    8,
-                    9
+                    -1,
+                    -2
                   ]
                 ],
-                "expect": 9
+                "expect": 0
               }
             ]
           }
         }
       ],
-      "pilot_rate": 1.0
+      "pilot_rate": 0.0
     },
     {
       "id": "cur-code-repo-06",
       "family": "coding",
       "category": "code-repo",
-      "prompt": "Return only JavaScript code. Define function max6(arr) that returns the largest number in arr:",
+      "prompt": "Return only JavaScript code. Define function sumpos15(arr) that returns the sum of positive numbers in arr:",
       "checks": [
         {
           "jsTests": {
-            "entry": "max6",
+            "entry": "sumpos15",
             "cases": [
               {
                 "args": [
                   [
                     1,
-                    5,
-                    2
+                    -2,
+                    3
                   ]
                 ],
-                "expect": 5
+                "expect": 4
               },
               {
                 "args": [
                   [
-                    9,
-                    3
+                    -1,
+                    -2
                   ]
                 ],
-                "expect": 9
+                "expect": 0
               }
             ]
           }
         }
       ],
-      "pilot_rate": 1.0
+      "pilot_rate": 0.0
     },
     {
       "id": "cur-code-repo-07",
       "family": "coding",
       "category": "code-repo",
-      "prompt": "Return only JavaScript code. Define function len7(arr) that returns the number of elements in arr:",
+      "prompt": "Return only JavaScript code. Define function sumpos19(arr) that returns the sum of positive numbers in arr:",
       "checks": [
         {
           "jsTests": {
-            "entry": "len7",
+            "entry": "sumpos19",
             "cases": [
               {
                 "args": [
                   [
                     1,
-                    2,
+                    -2,
                     3
                   ]
                 ],
-                "expect": 3
+                "expect": 4
               },
               {
                 "args": [
                   [
-                    7
+                    -1,
+                    -2
                   ]
                 ],
-                "expect": 1
+                "expect": 0
               }
             ]
           }
         }
       ],
-      "pilot_rate": 1.0
+      "pilot_rate": 0.0
     },
     {
       "id": "cur-code-repo-08",
       "family": "coding",
       "category": "code-repo",
-      "prompt": "Return only JavaScript code. Define function last8(arr) that returns the last element of arr:",
+      "prompt": "Return only JavaScript code. Define function sumpos23(arr) that returns the sum of positive numbers in arr:",
       "checks": [
         {
           "jsTests": {
-            "entry": "last8",
+            "entry": "sumpos23",
             "cases": [
               {
                 "args": [
                   [
                     1,
-                    2,
+                    -2,
                     3
                   ]
                 ],
-                "expect": 3
+                "expect": 4
               },
               {
                 "args": [
                   [
-                    8,
-                    9
+                    -1,
+                    -2
                   ]
                 ],
-                "expect": 9
+                "expect": 0
               }
             ]
           }
         }
       ],
-      "pilot_rate": 1.0
+      "pilot_rate": 0.0
     },
     {
       "id": "cur-code-repo-09",
       "family": "coding",
       "category": "code-repo",
-      "prompt": "Return only JavaScript code. Define function max9(arr) that returns the largest number in arr:",
+      "prompt": "Return only JavaScript code. Define function contains25(arr,x) that returns true if arr contains x:",
       "checks": [
         {
           "jsTests": {
-            "entry": "max9",
+            "entry": "contains25",
             "cases": [
               {
                 "args": [
                   [
                     1,
-                    5,
-                    2
-                  ]
+                    2,
+                    3
+                  ],
+                  2
                 ],
-                "expect": 5
+                "expect": true
               },
               {
                 "args": [
                   [
-                    9,
+                    1,
+                    2,
                     3
-                  ]
+                  ],
+                  9
                 ],
-                "expect": 9
+                "expect": false
               }
             ]
           }
         }
       ],
-      "pilot_rate": 1.0
+      "pilot_rate": 0.0
     },
     {
       "id": "cur-code-repo-10",
       "family": "coding",
       "category": "code-repo",
-      "prompt": "Return only JavaScript code. Define function len10(arr) that returns the number of elements in arr:",
+      "prompt": "Return only JavaScript code. Define function sumpos27(arr) that returns the sum of positive numbers in arr:",
       "checks": [
         {
           "jsTests": {
-            "entry": "len10",
+            "entry": "sumpos27",
             "cases": [
               {
                 "args": [
                   [
                     1,
-                    2,
+                    -2,
                     3
                   ]
                 ],
-                "expect": 3
+                "expect": 4
               },
               {
                 "args": [
                   [
-                    7
+                    -1,
+                    -2
                   ]
                 ],
-                "expect": 1
+                "expect": 0
               }
             ]
           }
         }
       ],
-      "pilot_rate": 1.0
+      "pilot_rate": 0.0
     },
     {
       "id": "cur-code-repo-11",
       "family": "coding",
       "category": "code-repo",
-      "prompt": "Return only JavaScript code. Define function last11(arr) that returns the last element of arr:",
+      "prompt": "Return only JavaScript code. Define function sumpos31(arr) that returns the sum of positive numbers in arr:",
       "checks": [
         {
           "jsTests": {
-            "entry": "last11",
+            "entry": "sumpos31",
             "cases": [
               {
                 "args": [
                   [
                     1,
-                    2,
+                    -2,
                     3
                   ]
                 ],
-                "expect": 3
+                "expect": 4
               },
               {
                 "args": [
                   [
-                    8,
-                    9
+                    -1,
+                    -2
                   ]
                 ],
-                "expect": 9
+                "expect": 0
               }
             ]
           }
         }
       ],
-      "pilot_rate": 1.0
+      "pilot_rate": 0.0
     },
     {
       "id": "cur-code-repo-12",
       "family": "coding",
       "category": "code-repo",
-      "prompt": "Return only JavaScript code. Define function max12(arr) that returns the largest number in arr:",
+      "prompt": "Return only JavaScript code. Define function sumpos35(arr) that returns the sum of positive numbers in arr:",
       "checks": [
         {
           "jsTests": {
-            "entry": "max12",
+            "entry": "sumpos35",
             "cases": [
               {
                 "args": [
                   [
                     1,
-                    5,
-                    2
+                    -2,
+                    3
                   ]
                 ],
-                "expect": 5
+                "expect": 4
               },
               {
                 "args": [
                   [
-                    9,
-                    3
+                    -1,
+                    -2
                   ]
                 ],
-                "expect": 9
+                "expect": 0
               }
             ]
           }
         }
       ],
-      "pilot_rate": 1.0
+      "pilot_rate": 0.0
     },
     {
       "id": "cur-code-repo-13",
       "family": "coding",
       "category": "code-repo",
-      "prompt": "Return only JavaScript code. Define function len13(arr) that returns the number of elements in arr:",
+      "prompt": "Return only JavaScript code. Define function sumpos39(arr) that returns the sum of positive numbers in arr:",
       "checks": [
         {
           "jsTests": {
-            "entry": "len13",
+            "entry": "sumpos39",
             "cases": [
               {
                 "args": [
                   [
                     1,
-                    2,
+                    -2,
                     3
                   ]
                 ],
-                "expect": 3
+                "expect": 4
               },
               {
                 "args": [
                   [
-                    7
+                    -1,
+                    -2
                   ]
                 ],
-                "expect": 1
+                "expect": 0
               }
             ]
           }
         }
       ],
-      "pilot_rate": 1.0
+      "pilot_rate": 0.0
     },
     {
       "id": "cur-code-repo-14",
       "family": "coding",
       "category": "code-repo",
-      "prompt": "Return only JavaScript code. Define function last14(arr) that returns the last element of arr:",
+      "prompt": "Return only JavaScript code. Define function avg0(arr) that returns the average of array elements:",
       "checks": [
         {
           "jsTests": {
-            "entry": "last14",
+            "entry": "avg0",
             "cases": [
               {
                 "args": [
                   [
-                    1,
                     2,
-                    3
+                    4,
+                    6
                   ]
                 ],
-                "expect": 3
+                "expect": 4
               },
               {
                 "args": [
                   [
-                    8,
-                    9
+                    10
                   ]
                 ],
-                "expect": 9
+                "expect": 10
               }
             ]
           }
@@ -2115,30 +2131,29 @@
       "id": "cur-code-repo-15",
       "family": "coding",
       "category": "code-repo",
-      "prompt": "Return only JavaScript code. Define function max15(arr) that returns the largest number in arr:",
+      "prompt": "Return only JavaScript code. Define function first2(arr) that returns the first element:",
       "checks": [
         {
           "jsTests": {
-            "entry": "max15",
+            "entry": "first2",
             "cases": [
               {
                 "args": [
                   [
-                    1,
-                    5,
-                    2
+                    7,
+                    8,
+                    9
                   ]
                 ],
-                "expect": 5
+                "expect": 7
               },
               {
                 "args": [
                   [
-                    9,
-                    3
+                    5
                   ]
                 ],
-                "expect": 9
+                "expect": 5
               }
             ]
           }
@@ -2150,29 +2165,29 @@
       "id": "cur-code-repo-16",
       "family": "coding",
       "category": "code-repo",
-      "prompt": "Return only JavaScript code. Define function len16(arr) that returns the number of elements in arr:",
+      "prompt": "Return only JavaScript code. Define function avg4(arr) that returns the average of array elements:",
       "checks": [
         {
           "jsTests": {
-            "entry": "len16",
+            "entry": "avg4",
             "cases": [
               {
                 "args": [
                   [
-                    1,
                     2,
-                    3
+                    4,
+                    6
                   ]
                 ],
-                "expect": 3
+                "expect": 4
               },
               {
                 "args": [
                   [
-                    7
+                    10
                   ]
                 ],
-                "expect": 1
+                "expect": 10
               }
             ]
           }
@@ -2184,30 +2199,29 @@
       "id": "cur-code-repo-17",
       "family": "coding",
       "category": "code-repo",
-      "prompt": "Return only JavaScript code. Define function last17(arr) that returns the last element of arr:",
+      "prompt": "Return only JavaScript code. Define function first6(arr) that returns the first element:",
       "checks": [
         {
           "jsTests": {
-            "entry": "last17",
+            "entry": "first6",
             "cases": [
               {
                 "args": [
                   [
-                    1,
-                    2,
-                    3
-                  ]
-                ],
-                "expect": 3
-              },
-              {
-                "args": [
-                  [
+                    7,
                     8,
                     9
                   ]
                 ],
-                "expect": 9
+                "expect": 7
+              },
+              {
+                "args": [
+                  [
+                    5
+                  ]
+                ],
+                "expect": 5
               }
             ]
           }
@@ -2219,30 +2233,29 @@
       "id": "cur-code-repo-18",
       "family": "coding",
       "category": "code-repo",
-      "prompt": "Return only JavaScript code. Define function max18(arr) that returns the largest number in arr:",
+      "prompt": "Return only JavaScript code. Define function avg8(arr) that returns the average of array elements:",
       "checks": [
         {
           "jsTests": {
-            "entry": "max18",
+            "entry": "avg8",
             "cases": [
               {
                 "args": [
                   [
-                    1,
-                    5,
-                    2
+                    2,
+                    4,
+                    6
                   ]
                 ],
-                "expect": 5
+                "expect": 4
               },
               {
                 "args": [
                   [
-                    9,
-                    3
+                    10
                   ]
                 ],
-                "expect": 9
+                "expect": 10
               }
             ]
           }
@@ -2254,29 +2267,29 @@
       "id": "cur-code-repo-19",
       "family": "coding",
       "category": "code-repo",
-      "prompt": "Return only JavaScript code. Define function len19(arr) that returns the number of elements in arr:",
+      "prompt": "Return only JavaScript code. Define function first10(arr) that returns the first element:",
       "checks": [
         {
           "jsTests": {
-            "entry": "len19",
+            "entry": "first10",
             "cases": [
               {
                 "args": [
                   [
-                    1,
-                    2,
-                    3
+                    7,
+                    8,
+                    9
                   ]
                 ],
-                "expect": 3
+                "expect": 7
               },
               {
                 "args": [
                   [
-                    7
+                    5
                   ]
                 ],
-                "expect": 1
+                "expect": 5
               }
             ]
           }
@@ -2288,30 +2301,29 @@
       "id": "cur-code-repo-20",
       "family": "coding",
       "category": "code-repo",
-      "prompt": "Return only JavaScript code. Define function last20(arr) that returns the last element of arr:",
+      "prompt": "Return only JavaScript code. Define function avg12(arr) that returns the average of array elements:",
       "checks": [
         {
           "jsTests": {
-            "entry": "last20",
+            "entry": "avg12",
             "cases": [
               {
                 "args": [
                   [
-                    1,
                     2,
-                    3
+                    4,
+                    6
                   ]
                 ],
-                "expect": 3
+                "expect": 4
               },
               {
                 "args": [
                   [
-                    8,
-                    9
+                    10
                   ]
                 ],
-                "expect": 9
+                "expect": 10
               }
             ]
           }
@@ -2323,30 +2335,33 @@
       "id": "cur-code-repo-21",
       "family": "coding",
       "category": "code-repo",
-      "prompt": "Return only JavaScript code. Define function max21(arr) that returns the largest number in arr:",
+      "prompt": "Return only JavaScript code. Define function contains13(arr,x) that returns true if arr contains x:",
       "checks": [
         {
           "jsTests": {
-            "entry": "max21",
+            "entry": "contains13",
             "cases": [
               {
                 "args": [
                   [
                     1,
-                    5,
-                    2
-                  ]
+                    2,
+                    3
+                  ],
+                  2
                 ],
-                "expect": 5
+                "expect": true
               },
               {
                 "args": [
                   [
-                    9,
+                    1,
+                    2,
                     3
-                  ]
+                  ],
+                  9
                 ],
-                "expect": 9
+                "expect": false
               }
             ]
           }
@@ -2358,29 +2373,29 @@
       "id": "cur-code-repo-22",
       "family": "coding",
       "category": "code-repo",
-      "prompt": "Return only JavaScript code. Define function len22(arr) that returns the number of elements in arr:",
+      "prompt": "Return only JavaScript code. Define function first14(arr) that returns the first element:",
       "checks": [
         {
           "jsTests": {
-            "entry": "len22",
+            "entry": "first14",
             "cases": [
               {
                 "args": [
                   [
-                    1,
-                    2,
-                    3
+                    7,
+                    8,
+                    9
                   ]
                 ],
-                "expect": 3
+                "expect": 7
               },
               {
                 "args": [
                   [
-                    7
+                    5
                   ]
                 ],
-                "expect": 1
+                "expect": 5
               }
             ]
           }
@@ -2392,11 +2407,45 @@
       "id": "cur-code-repo-23",
       "family": "coding",
       "category": "code-repo",
-      "prompt": "Return only JavaScript code. Define function last23(arr) that returns the last element of arr:",
+      "prompt": "Return only JavaScript code. Define function avg16(arr) that returns the average of array elements:",
       "checks": [
         {
           "jsTests": {
-            "entry": "last23",
+            "entry": "avg16",
+            "cases": [
+              {
+                "args": [
+                  [
+                    2,
+                    4,
+                    6
+                  ]
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  [
+                    10
+                  ]
+                ],
+                "expect": 10
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-code-repo-24",
+      "family": "coding",
+      "category": "code-repo",
+      "prompt": "Return only JavaScript code. Define function contains17(arr,x) that returns true if arr contains x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "contains17",
             "cases": [
               {
                 "args": [
@@ -2404,18 +2453,547 @@
                     1,
                     2,
                     3
-                  ]
+                  ],
+                  2
                 ],
-                "expect": 3
+                "expect": true
               },
               {
                 "args": [
                   [
+                    1,
+                    2,
+                    3
+                  ],
+                  9
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-code-repo-25",
+      "family": "coding",
+      "category": "code-repo",
+      "prompt": "Return only JavaScript code. Define function first18(arr) that returns the first element:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "first18",
+            "cases": [
+              {
+                "args": [
+                  [
+                    7,
                     8,
                     9
                   ]
                 ],
-                "expect": 9
+                "expect": 7
+              },
+              {
+                "args": [
+                  [
+                    5
+                  ]
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-code-repo-26",
+      "family": "coding",
+      "category": "code-repo",
+      "prompt": "Return only JavaScript code. Define function avg20(arr) that returns the average of array elements:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "avg20",
+            "cases": [
+              {
+                "args": [
+                  [
+                    2,
+                    4,
+                    6
+                  ]
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  [
+                    10
+                  ]
+                ],
+                "expect": 10
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-code-repo-27",
+      "family": "coding",
+      "category": "code-repo",
+      "prompt": "Return only JavaScript code. Define function contains21(arr,x) that returns true if arr contains x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "contains21",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  2
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  9
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-code-repo-28",
+      "family": "coding",
+      "category": "code-repo",
+      "prompt": "Return only JavaScript code. Define function first22(arr) that returns the first element:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "first22",
+            "cases": [
+              {
+                "args": [
+                  [
+                    7,
+                    8,
+                    9
+                  ]
+                ],
+                "expect": 7
+              },
+              {
+                "args": [
+                  [
+                    5
+                  ]
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-code-repo-29",
+      "family": "coding",
+      "category": "code-repo",
+      "prompt": "Return only JavaScript code. Define function avg24(arr) that returns the average of array elements:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "avg24",
+            "cases": [
+              {
+                "args": [
+                  [
+                    2,
+                    4,
+                    6
+                  ]
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  [
+                    10
+                  ]
+                ],
+                "expect": 10
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-code-repo-30",
+      "family": "coding",
+      "category": "code-repo",
+      "prompt": "Return only JavaScript code. Define function first26(arr) that returns the first element:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "first26",
+            "cases": [
+              {
+                "args": [
+                  [
+                    7,
+                    8,
+                    9
+                  ]
+                ],
+                "expect": 7
+              },
+              {
+                "args": [
+                  [
+                    5
+                  ]
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-code-repo-31",
+      "family": "coding",
+      "category": "code-repo",
+      "prompt": "Return only JavaScript code. Define function avg28(arr) that returns the average of array elements:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "avg28",
+            "cases": [
+              {
+                "args": [
+                  [
+                    2,
+                    4,
+                    6
+                  ]
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  [
+                    10
+                  ]
+                ],
+                "expect": 10
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-code-repo-32",
+      "family": "coding",
+      "category": "code-repo",
+      "prompt": "Return only JavaScript code. Define function contains29(arr,x) that returns true if arr contains x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "contains29",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  2
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  9
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-code-repo-33",
+      "family": "coding",
+      "category": "code-repo",
+      "prompt": "Return only JavaScript code. Define function first30(arr) that returns the first element:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "first30",
+            "cases": [
+              {
+                "args": [
+                  [
+                    7,
+                    8,
+                    9
+                  ]
+                ],
+                "expect": 7
+              },
+              {
+                "args": [
+                  [
+                    5
+                  ]
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-code-repo-34",
+      "family": "coding",
+      "category": "code-repo",
+      "prompt": "Return only JavaScript code. Define function avg32(arr) that returns the average of array elements:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "avg32",
+            "cases": [
+              {
+                "args": [
+                  [
+                    2,
+                    4,
+                    6
+                  ]
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  [
+                    10
+                  ]
+                ],
+                "expect": 10
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-code-repo-35",
+      "family": "coding",
+      "category": "code-repo",
+      "prompt": "Return only JavaScript code. Define function contains33(arr,x) that returns true if arr contains x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "contains33",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  2
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  9
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-code-repo-36",
+      "family": "coding",
+      "category": "code-repo",
+      "prompt": "Return only JavaScript code. Define function first34(arr) that returns the first element:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "first34",
+            "cases": [
+              {
+                "args": [
+                  [
+                    7,
+                    8,
+                    9
+                  ]
+                ],
+                "expect": 7
+              },
+              {
+                "args": [
+                  [
+                    5
+                  ]
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-code-repo-37",
+      "family": "coding",
+      "category": "code-repo",
+      "prompt": "Return only JavaScript code. Define function avg36(arr) that returns the average of array elements:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "avg36",
+            "cases": [
+              {
+                "args": [
+                  [
+                    2,
+                    4,
+                    6
+                  ]
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  [
+                    10
+                  ]
+                ],
+                "expect": 10
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-code-repo-38",
+      "family": "coding",
+      "category": "code-repo",
+      "prompt": "Return only JavaScript code. Define function contains37(arr,x) that returns true if arr contains x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "contains37",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  2
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  9
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-code-repo-39",
+      "family": "coding",
+      "category": "code-repo",
+      "prompt": "Return only JavaScript code. Define function first38(arr) that returns the first element:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "first38",
+            "cases": [
+              {
+                "args": [
+                  [
+                    7,
+                    8,
+                    9
+                  ]
+                ],
+                "expect": 7
+              },
+              {
+                "args": [
+                  [
+                    5
+                  ]
+                ],
+                "expect": 5
               }
             ]
           }
@@ -2489,34 +3067,6 @@
       "id": "cur-coding-02",
       "family": "coding",
       "category": "coding",
-      "prompt": "Return only JavaScript code. Define function square2(n) that returns n*n:",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "square2",
-            "cases": [
-              {
-                "args": [
-                  3
-                ],
-                "expect": 9
-              },
-              {
-                "args": [
-                  7
-                ],
-                "expect": 49
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-coding-03",
-      "family": "coding",
-      "category": "coding",
       "prompt": "Return only JavaScript code. Define function sign3(n) that returns 1 if n>0, -1 if n<0, else 0:",
       "checks": [
         {
@@ -2548,7 +3098,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-coding-04",
+      "id": "cur-coding-03",
       "family": "coding",
       "category": "coding",
       "prompt": "Return only JavaScript code. Define function clamp4(x) that returns x if 0<=x<=2, else 2 if x>2, else 0:",
@@ -2582,7 +3132,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-coding-05",
+      "id": "cur-coding-04",
       "family": "coding",
       "category": "coding",
       "prompt": "Return only JavaScript code. Define function iseven5(n) that returns true if n is even:",
@@ -2610,35 +3160,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-coding-06",
-      "family": "coding",
-      "category": "coding",
-      "prompt": "Return only JavaScript code. Define function square6(n) that returns n*n:",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "square6",
-            "cases": [
-              {
-                "args": [
-                  3
-                ],
-                "expect": 9
-              },
-              {
-                "args": [
-                  7
-                ],
-                "expect": 49
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-coding-07",
+      "id": "cur-coding-05",
       "family": "coding",
       "category": "coding",
       "prompt": "Return only JavaScript code. Define function sign7(n) that returns 1 if n>0, -1 if n<0, else 0:",
@@ -2672,7 +3194,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-coding-08",
+      "id": "cur-coding-06",
       "family": "coding",
       "category": "coding",
       "prompt": "Return only JavaScript code. Define function clamp8(x) that returns x if 0<=x<=2, else 2 if x>2, else 0:",
@@ -2706,7 +3228,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-coding-09",
+      "id": "cur-coding-07",
       "family": "coding",
       "category": "coding",
       "prompt": "Return only JavaScript code. Define function iseven9(n) that returns true if n is even:",
@@ -2734,35 +3256,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-coding-10",
-      "family": "coding",
-      "category": "coding",
-      "prompt": "Return only JavaScript code. Define function square10(n) that returns n*n:",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "square10",
-            "cases": [
-              {
-                "args": [
-                  3
-                ],
-                "expect": 9
-              },
-              {
-                "args": [
-                  7
-                ],
-                "expect": 49
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-coding-11",
+      "id": "cur-coding-08",
       "family": "coding",
       "category": "coding",
       "prompt": "Return only JavaScript code. Define function sign11(n) that returns 1 if n>0, -1 if n<0, else 0:",
@@ -2796,7 +3290,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-coding-12",
+      "id": "cur-coding-09",
       "family": "coding",
       "category": "coding",
       "prompt": "Return only JavaScript code. Define function clamp12(x) that returns x if 0<=x<=2, else 2 if x>2, else 0:",
@@ -2830,7 +3324,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-coding-13",
+      "id": "cur-coding-10",
       "family": "coding",
       "category": "coding",
       "prompt": "Return only JavaScript code. Define function iseven13(n) that returns true if n is even:",
@@ -2858,35 +3352,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-coding-14",
-      "family": "coding",
-      "category": "coding",
-      "prompt": "Return only JavaScript code. Define function square14(n) that returns n*n:",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "square14",
-            "cases": [
-              {
-                "args": [
-                  3
-                ],
-                "expect": 9
-              },
-              {
-                "args": [
-                  7
-                ],
-                "expect": 49
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-coding-15",
+      "id": "cur-coding-11",
       "family": "coding",
       "category": "coding",
       "prompt": "Return only JavaScript code. Define function sign15(n) that returns 1 if n>0, -1 if n<0, else 0:",
@@ -2920,7 +3386,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-coding-16",
+      "id": "cur-coding-12",
       "family": "coding",
       "category": "coding",
       "prompt": "Return only JavaScript code. Define function clamp16(x) that returns x if 0<=x<=2, else 2 if x>2, else 0:",
@@ -2954,7 +3420,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-coding-17",
+      "id": "cur-coding-13",
       "family": "coding",
       "category": "coding",
       "prompt": "Return only JavaScript code. Define function iseven17(n) that returns true if n is even:",
@@ -2982,35 +3448,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-coding-18",
-      "family": "coding",
-      "category": "coding",
-      "prompt": "Return only JavaScript code. Define function square18(n) that returns n*n:",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "square18",
-            "cases": [
-              {
-                "args": [
-                  3
-                ],
-                "expect": 9
-              },
-              {
-                "args": [
-                  7
-                ],
-                "expect": 49
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-coding-19",
+      "id": "cur-coding-14",
       "family": "coding",
       "category": "coding",
       "prompt": "Return only JavaScript code. Define function sign19(n) that returns 1 if n>0, -1 if n<0, else 0:",
@@ -3044,7 +3482,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-coding-20",
+      "id": "cur-coding-15",
       "family": "coding",
       "category": "coding",
       "prompt": "Return only JavaScript code. Define function clamp20(x) that returns x if 0<=x<=2, else 2 if x>2, else 0:",
@@ -3078,7 +3516,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-coding-21",
+      "id": "cur-coding-16",
       "family": "coding",
       "category": "coding",
       "prompt": "Return only JavaScript code. Define function iseven21(n) that returns true if n is even:",
@@ -3106,35 +3544,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-coding-22",
-      "family": "coding",
-      "category": "coding",
-      "prompt": "Return only JavaScript code. Define function square22(n) that returns n*n:",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "square22",
-            "cases": [
-              {
-                "args": [
-                  3
-                ],
-                "expect": 9
-              },
-              {
-                "args": [
-                  7
-                ],
-                "expect": 49
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-coding-23",
+      "id": "cur-coding-17",
       "family": "coding",
       "category": "coding",
       "prompt": "Return only JavaScript code. Define function sign23(n) that returns 1 if n>0, -1 if n<0, else 0:",
@@ -3168,72 +3578,175 @@
       "pilot_rate": 0.0
     },
     {
+      "id": "cur-coding-18",
+      "family": "coding",
+      "category": "coding",
+      "prompt": "Return only JavaScript code. Define function square2(n) that returns n*n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "square2",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  7
+                ],
+                "expect": 49
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-coding-19",
+      "family": "coding",
+      "category": "coding",
+      "prompt": "Return only JavaScript code. Define function square6(n) that returns n*n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "square6",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  7
+                ],
+                "expect": 49
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-coding-20",
+      "family": "coding",
+      "category": "coding",
+      "prompt": "Return only JavaScript code. Define function square10(n) that returns n*n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "square10",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  7
+                ],
+                "expect": 49
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-coding-21",
+      "family": "coding",
+      "category": "coding",
+      "prompt": "Return only JavaScript code. Define function square14(n) that returns n*n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "square14",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  7
+                ],
+                "expect": 49
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-coding-22",
+      "family": "coding",
+      "category": "coding",
+      "prompt": "Return only JavaScript code. Define function square18(n) that returns n*n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "square18",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  7
+                ],
+                "expect": 49
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-coding-23",
+      "family": "coding",
+      "category": "coding",
+      "prompt": "Return only JavaScript code. Define function square22(n) that returns n*n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "square22",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  7
+                ],
+                "expect": 49
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
       "id": "cur-comprehension-00",
-      "family": "comprehension",
-      "category": "comprehension",
-      "prompt": "The train departs at 1 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
-      "checks": [
-        {
-          "number": 1,
-          "tol": 0.001
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-comprehension-01",
-      "family": "comprehension",
-      "category": "comprehension",
-      "prompt": "The train departs at 2 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
-      "checks": [
-        {
-          "number": 2,
-          "tol": 0.001
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-comprehension-02",
-      "family": "comprehension",
-      "category": "comprehension",
-      "prompt": "The train departs at 3 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
-      "checks": [
-        {
-          "number": 3,
-          "tol": 0.001
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-comprehension-03",
-      "family": "comprehension",
-      "category": "comprehension",
-      "prompt": "The train departs at 4 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
-      "checks": [
-        {
-          "number": 4,
-          "tol": 0.001
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-comprehension-04",
-      "family": "comprehension",
-      "category": "comprehension",
-      "prompt": "The train departs at 5 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
-      "checks": [
-        {
-          "number": 5,
-          "tol": 0.001
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-comprehension-05",
       "family": "comprehension",
       "category": "comprehension",
       "prompt": "The train departs at 6 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
@@ -3246,7 +3759,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-comprehension-06",
+      "id": "cur-comprehension-01",
       "family": "comprehension",
       "category": "comprehension",
       "prompt": "The train departs at 7 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
@@ -3259,7 +3772,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-comprehension-07",
+      "id": "cur-comprehension-02",
       "family": "comprehension",
       "category": "comprehension",
       "prompt": "The train departs at 8 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
@@ -3272,7 +3785,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-comprehension-08",
+      "id": "cur-comprehension-03",
       "family": "comprehension",
       "category": "comprehension",
       "prompt": "The train departs at 9 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
@@ -3285,7 +3798,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-comprehension-09",
+      "id": "cur-comprehension-04",
       "family": "comprehension",
       "category": "comprehension",
       "prompt": "The train departs at 10 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
@@ -3298,7 +3811,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-comprehension-10",
+      "id": "cur-comprehension-05",
       "family": "comprehension",
       "category": "comprehension",
       "prompt": "The train departs at 11 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
@@ -3311,7 +3824,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-comprehension-11",
+      "id": "cur-comprehension-06",
       "family": "comprehension",
       "category": "comprehension",
       "prompt": "The train departs at 12 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
@@ -3324,72 +3837,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-comprehension-12",
-      "family": "comprehension",
-      "category": "comprehension",
-      "prompt": "The train departs at 1 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
-      "checks": [
-        {
-          "number": 1,
-          "tol": 0.001
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-comprehension-13",
-      "family": "comprehension",
-      "category": "comprehension",
-      "prompt": "The train departs at 2 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
-      "checks": [
-        {
-          "number": 2,
-          "tol": 0.001
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-comprehension-14",
-      "family": "comprehension",
-      "category": "comprehension",
-      "prompt": "The train departs at 3 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
-      "checks": [
-        {
-          "number": 3,
-          "tol": 0.001
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-comprehension-15",
-      "family": "comprehension",
-      "category": "comprehension",
-      "prompt": "The train departs at 4 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
-      "checks": [
-        {
-          "number": 4,
-          "tol": 0.001
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-comprehension-16",
-      "family": "comprehension",
-      "category": "comprehension",
-      "prompt": "The train departs at 5 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
-      "checks": [
-        {
-          "number": 5,
-          "tol": 0.001
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-comprehension-17",
+      "id": "cur-comprehension-07",
       "family": "comprehension",
       "category": "comprehension",
       "prompt": "The train departs at 6 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
@@ -3402,7 +3850,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-comprehension-18",
+      "id": "cur-comprehension-08",
       "family": "comprehension",
       "category": "comprehension",
       "prompt": "The train departs at 7 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
@@ -3415,7 +3863,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-comprehension-19",
+      "id": "cur-comprehension-09",
       "family": "comprehension",
       "category": "comprehension",
       "prompt": "The train departs at 8 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
@@ -3428,46 +3876,137 @@
       "pilot_rate": 0.0
     },
     {
+      "id": "cur-comprehension-10",
+      "family": "comprehension",
+      "category": "comprehension",
+      "prompt": "The train departs at 1 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
+      "checks": [
+        {
+          "number": 1,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-comprehension-11",
+      "family": "comprehension",
+      "category": "comprehension",
+      "prompt": "The train departs at 2 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
+      "checks": [
+        {
+          "number": 2,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-comprehension-12",
+      "family": "comprehension",
+      "category": "comprehension",
+      "prompt": "The train departs at 3 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
+      "checks": [
+        {
+          "number": 3,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-comprehension-13",
+      "family": "comprehension",
+      "category": "comprehension",
+      "prompt": "The train departs at 4 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
+      "checks": [
+        {
+          "number": 4,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-comprehension-14",
+      "family": "comprehension",
+      "category": "comprehension",
+      "prompt": "The train departs at 5 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
+      "checks": [
+        {
+          "number": 5,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-comprehension-15",
+      "family": "comprehension",
+      "category": "comprehension",
+      "prompt": "The train departs at 1 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
+      "checks": [
+        {
+          "number": 1,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-comprehension-16",
+      "family": "comprehension",
+      "category": "comprehension",
+      "prompt": "The train departs at 2 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
+      "checks": [
+        {
+          "number": 2,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-comprehension-17",
+      "family": "comprehension",
+      "category": "comprehension",
+      "prompt": "The train departs at 3 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
+      "checks": [
+        {
+          "number": 3,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-comprehension-18",
+      "family": "comprehension",
+      "category": "comprehension",
+      "prompt": "The train departs at 4 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
+      "checks": [
+        {
+          "number": 4,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-comprehension-19",
+      "family": "comprehension",
+      "category": "comprehension",
+      "prompt": "The train departs at 5 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.",
+      "checks": [
+        {
+          "number": 5,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
       "id": "cur-context-00",
-      "family": "recall",
-      "category": "context",
-      "prompt": "Ledger: row 0: tree 1 holds the ash nest. row 1: tree 2 holds the oak nest. row 2: tree 3 holds the ash nest. row 3: tree 4 holds the oak nest. row 4: tree 5 holds the ash nest. row 5: tree 6 holds the oak nest. row 20: tree 90 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
-      "checks": [
-        {
-          "number": 90,
-          "tol": 0.001
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-context-01",
-      "family": "recall",
-      "category": "context",
-      "prompt": "Ledger: row 1: tree 2 holds the ash nest. row 2: tree 3 holds the oak nest. row 3: tree 4 holds the ash nest. row 4: tree 5 holds the oak nest. row 5: tree 6 holds the ash nest. row 6: tree 7 holds the oak nest. row 21: tree 91 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
-      "checks": [
-        {
-          "number": 91,
-          "tol": 0.001
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-context-02",
-      "family": "recall",
-      "category": "context",
-      "prompt": "Ledger: row 2: tree 3 holds the ash nest. row 3: tree 4 holds the oak nest. row 4: tree 5 holds the ash nest. row 5: tree 6 holds the oak nest. row 6: tree 7 holds the ash nest. row 7: tree 8 holds the oak nest. row 22: tree 92 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
-      "checks": [
-        {
-          "number": 92,
-          "tol": 0.001
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-context-03",
       "family": "recall",
       "category": "context",
       "prompt": "Ledger: row 3: tree 4 holds the ash nest. row 4: tree 5 holds the oak nest. row 5: tree 6 holds the ash nest. row 6: tree 7 holds the oak nest. row 7: tree 8 holds the ash nest. row 8: tree 9 holds the oak nest. row 23: tree 93 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
@@ -3480,20 +4019,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-context-04",
-      "family": "recall",
-      "category": "context",
-      "prompt": "Ledger: row 4: tree 5 holds the ash nest. row 5: tree 6 holds the oak nest. row 6: tree 7 holds the ash nest. row 7: tree 8 holds the oak nest. row 8: tree 9 holds the ash nest. row 9: tree 10 holds the oak nest. row 24: tree 94 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
-      "checks": [
-        {
-          "number": 94,
-          "tol": 0.001
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-context-05",
+      "id": "cur-context-01",
       "family": "recall",
       "category": "context",
       "prompt": "Ledger: row 5: tree 6 holds the ash nest. row 6: tree 7 holds the oak nest. row 7: tree 8 holds the ash nest. row 8: tree 9 holds the oak nest. row 9: tree 10 holds the ash nest. row 10: tree 11 holds the oak nest. row 25: tree 95 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
@@ -3506,7 +4032,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-context-06",
+      "id": "cur-context-02",
       "family": "recall",
       "category": "context",
       "prompt": "Ledger: row 6: tree 7 holds the ash nest. row 7: tree 8 holds the oak nest. row 8: tree 9 holds the ash nest. row 9: tree 10 holds the oak nest. row 10: tree 11 holds the ash nest. row 11: tree 12 holds the oak nest. row 26: tree 96 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
@@ -3519,7 +4045,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-context-07",
+      "id": "cur-context-03",
       "family": "recall",
       "category": "context",
       "prompt": "Ledger: row 7: tree 8 holds the ash nest. row 8: tree 9 holds the oak nest. row 9: tree 10 holds the ash nest. row 10: tree 11 holds the oak nest. row 11: tree 12 holds the ash nest. row 12: tree 13 holds the oak nest. row 27: tree 97 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
@@ -3532,7 +4058,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-context-08",
+      "id": "cur-context-04",
       "family": "recall",
       "category": "context",
       "prompt": "Ledger: row 8: tree 9 holds the ash nest. row 9: tree 10 holds the oak nest. row 10: tree 11 holds the ash nest. row 11: tree 12 holds the oak nest. row 12: tree 13 holds the ash nest. row 13: tree 14 holds the oak nest. row 28: tree 98 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
@@ -3545,7 +4071,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-context-09",
+      "id": "cur-context-05",
       "family": "recall",
       "category": "context",
       "prompt": "Ledger: row 9: tree 10 holds the ash nest. row 10: tree 11 holds the oak nest. row 11: tree 12 holds the ash nest. row 12: tree 13 holds the oak nest. row 13: tree 14 holds the ash nest. row 14: tree 15 holds the oak nest. row 29: tree 99 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
@@ -3558,85 +4084,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-context-10",
-      "family": "recall",
-      "category": "context",
-      "prompt": "Ledger: row 10: tree 11 holds the ash nest. row 11: tree 12 holds the oak nest. row 12: tree 13 holds the ash nest. row 13: tree 14 holds the oak nest. row 14: tree 15 holds the ash nest. row 15: tree 16 holds the oak nest. row 30: tree 100 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
-      "checks": [
-        {
-          "number": 100,
-          "tol": 0.001
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-context-11",
-      "family": "recall",
-      "category": "context",
-      "prompt": "Ledger: row 11: tree 12 holds the ash nest. row 12: tree 13 holds the oak nest. row 13: tree 14 holds the ash nest. row 14: tree 15 holds the oak nest. row 15: tree 16 holds the ash nest. row 16: tree 17 holds the oak nest. row 31: tree 101 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
-      "checks": [
-        {
-          "number": 101,
-          "tol": 0.001
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-context-12",
-      "family": "recall",
-      "category": "context",
-      "prompt": "Ledger: row 12: tree 13 holds the ash nest. row 13: tree 14 holds the oak nest. row 14: tree 15 holds the ash nest. row 15: tree 16 holds the oak nest. row 16: tree 17 holds the ash nest. row 17: tree 18 holds the oak nest. row 32: tree 102 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
-      "checks": [
-        {
-          "number": 102,
-          "tol": 0.001
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-context-13",
-      "family": "recall",
-      "category": "context",
-      "prompt": "Ledger: row 13: tree 14 holds the ash nest. row 14: tree 15 holds the oak nest. row 15: tree 16 holds the ash nest. row 16: tree 17 holds the oak nest. row 17: tree 18 holds the ash nest. row 18: tree 19 holds the oak nest. row 33: tree 103 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
-      "checks": [
-        {
-          "number": 103,
-          "tol": 0.001
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-context-14",
-      "family": "recall",
-      "category": "context",
-      "prompt": "Ledger: row 14: tree 15 holds the ash nest. row 15: tree 16 holds the oak nest. row 16: tree 17 holds the ash nest. row 17: tree 18 holds the oak nest. row 18: tree 19 holds the ash nest. row 19: tree 20 holds the oak nest. row 34: tree 104 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
-      "checks": [
-        {
-          "number": 104,
-          "tol": 0.001
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-context-15",
-      "family": "recall",
-      "category": "context",
-      "prompt": "Ledger: row 15: tree 16 holds the ash nest. row 16: tree 17 holds the oak nest. row 17: tree 18 holds the ash nest. row 18: tree 19 holds the oak nest. row 19: tree 20 holds the ash nest. row 20: tree 21 holds the oak nest. row 35: tree 105 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
-      "checks": [
-        {
-          "number": 105,
-          "tol": 0.001
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-context-16",
+      "id": "cur-context-06",
       "family": "recall",
       "category": "context",
       "prompt": "Ledger: row 16: tree 17 holds the ash nest. row 17: tree 18 holds the oak nest. row 18: tree 19 holds the ash nest. row 19: tree 20 holds the oak nest. row 20: tree 21 holds the ash nest. row 21: tree 22 holds the oak nest. row 36: tree 106 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
@@ -3649,7 +4097,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-context-17",
+      "id": "cur-context-07",
       "family": "recall",
       "category": "context",
       "prompt": "Ledger: row 17: tree 18 holds the ash nest. row 18: tree 19 holds the oak nest. row 19: tree 20 holds the ash nest. row 20: tree 21 holds the oak nest. row 21: tree 22 holds the ash nest. row 22: tree 23 holds the oak nest. row 37: tree 107 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
@@ -3662,7 +4110,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-context-18",
+      "id": "cur-context-08",
       "family": "recall",
       "category": "context",
       "prompt": "Ledger: row 18: tree 19 holds the ash nest. row 19: tree 20 holds the oak nest. row 20: tree 21 holds the ash nest. row 21: tree 22 holds the oak nest. row 22: tree 23 holds the ash nest. row 23: tree 24 holds the oak nest. row 38: tree 108 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
@@ -3675,7 +4123,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-context-19",
+      "id": "cur-context-09",
       "family": "recall",
       "category": "context",
       "prompt": "Ledger: row 19: tree 20 holds the ash nest. row 20: tree 21 holds the oak nest. row 21: tree 22 holds the ash nest. row 22: tree 23 holds the oak nest. row 23: tree 24 holds the ash nest. row 24: tree 25 holds the oak nest. row 39: tree 109 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
@@ -3686,6 +4134,136 @@
         }
       ],
       "pilot_rate": 0.0
+    },
+    {
+      "id": "cur-context-10",
+      "family": "recall",
+      "category": "context",
+      "prompt": "Ledger: row 0: tree 1 holds the ash nest. row 1: tree 2 holds the oak nest. row 2: tree 3 holds the ash nest. row 3: tree 4 holds the oak nest. row 4: tree 5 holds the ash nest. row 5: tree 6 holds the oak nest. row 20: tree 90 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 90,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-context-11",
+      "family": "recall",
+      "category": "context",
+      "prompt": "Ledger: row 1: tree 2 holds the ash nest. row 2: tree 3 holds the oak nest. row 3: tree 4 holds the ash nest. row 4: tree 5 holds the oak nest. row 5: tree 6 holds the ash nest. row 6: tree 7 holds the oak nest. row 21: tree 91 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 91,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-context-12",
+      "family": "recall",
+      "category": "context",
+      "prompt": "Ledger: row 2: tree 3 holds the ash nest. row 3: tree 4 holds the oak nest. row 4: tree 5 holds the ash nest. row 5: tree 6 holds the oak nest. row 6: tree 7 holds the ash nest. row 7: tree 8 holds the oak nest. row 22: tree 92 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 92,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-context-13",
+      "family": "recall",
+      "category": "context",
+      "prompt": "Ledger: row 4: tree 5 holds the ash nest. row 5: tree 6 holds the oak nest. row 6: tree 7 holds the ash nest. row 7: tree 8 holds the oak nest. row 8: tree 9 holds the ash nest. row 9: tree 10 holds the oak nest. row 24: tree 94 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 94,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-context-14",
+      "family": "recall",
+      "category": "context",
+      "prompt": "Ledger: row 10: tree 11 holds the ash nest. row 11: tree 12 holds the oak nest. row 12: tree 13 holds the ash nest. row 13: tree 14 holds the oak nest. row 14: tree 15 holds the ash nest. row 15: tree 16 holds the oak nest. row 30: tree 100 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 100,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-context-15",
+      "family": "recall",
+      "category": "context",
+      "prompt": "Ledger: row 11: tree 12 holds the ash nest. row 12: tree 13 holds the oak nest. row 13: tree 14 holds the ash nest. row 14: tree 15 holds the oak nest. row 15: tree 16 holds the ash nest. row 16: tree 17 holds the oak nest. row 31: tree 101 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 101,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-context-16",
+      "family": "recall",
+      "category": "context",
+      "prompt": "Ledger: row 12: tree 13 holds the ash nest. row 13: tree 14 holds the oak nest. row 14: tree 15 holds the ash nest. row 15: tree 16 holds the oak nest. row 16: tree 17 holds the ash nest. row 17: tree 18 holds the oak nest. row 32: tree 102 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 102,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-context-17",
+      "family": "recall",
+      "category": "context",
+      "prompt": "Ledger: row 13: tree 14 holds the ash nest. row 14: tree 15 holds the oak nest. row 15: tree 16 holds the ash nest. row 16: tree 17 holds the oak nest. row 17: tree 18 holds the ash nest. row 18: tree 19 holds the oak nest. row 33: tree 103 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 103,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-context-18",
+      "family": "recall",
+      "category": "context",
+      "prompt": "Ledger: row 14: tree 15 holds the ash nest. row 15: tree 16 holds the oak nest. row 16: tree 17 holds the ash nest. row 17: tree 18 holds the oak nest. row 18: tree 19 holds the ash nest. row 19: tree 20 holds the oak nest. row 34: tree 104 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 104,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-context-19",
+      "family": "recall",
+      "category": "context",
+      "prompt": "Ledger: row 15: tree 16 holds the ash nest. row 16: tree 17 holds the oak nest. row 17: tree 18 holds the ash nest. row 18: tree 19 holds the oak nest. row 19: tree 20 holds the ash nest. row 20: tree 21 holds the oak nest. row 35: tree 105 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 105,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 1.0
     },
     {
       "id": "cur-public-code-00",
@@ -3721,6 +4299,246 @@
       "id": "cur-public-code-01",
       "family": "coding",
       "category": "public-code",
+      "prompt": "Return only JavaScript code. Define function pow3(a,b) that returns a raised to power b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pow3",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  3
+                ],
+                "expect": 8
+              },
+              {
+                "args": [
+                  5,
+                  2
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 0.0
+    },
+    {
+      "id": "cur-public-code-02",
+      "family": "coding",
+      "category": "public-code",
+      "prompt": "Return only JavaScript code. Define function min4(a,b) that returns the smaller of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "min4",
+            "cases": [
+              {
+                "args": [
+                  3,
+                  7
+                ],
+                "expect": 3
+              },
+              {
+                "args": [
+                  9,
+                  2
+                ],
+                "expect": 2
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 0.0
+    },
+    {
+      "id": "cur-public-code-03",
+      "family": "coding",
+      "category": "public-code",
+      "prompt": "Return only JavaScript code. Define function pow6(a,b) that returns a raised to power b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pow6",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  3
+                ],
+                "expect": 8
+              },
+              {
+                "args": [
+                  5,
+                  2
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 0.0
+    },
+    {
+      "id": "cur-public-code-04",
+      "family": "coding",
+      "category": "public-code",
+      "prompt": "Return only JavaScript code. Define function pow9(a,b) that returns a raised to power b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pow9",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  3
+                ],
+                "expect": 8
+              },
+              {
+                "args": [
+                  5,
+                  2
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 0.0
+    },
+    {
+      "id": "cur-public-code-05",
+      "family": "coding",
+      "category": "public-code",
+      "prompt": "Return only JavaScript code. Define function pow12(a,b) that returns a raised to power b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pow12",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  3
+                ],
+                "expect": 8
+              },
+              {
+                "args": [
+                  5,
+                  2
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 0.0
+    },
+    {
+      "id": "cur-public-code-06",
+      "family": "coding",
+      "category": "public-code",
+      "prompt": "Return only JavaScript code. Define function pow15(a,b) that returns a raised to power b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pow15",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  3
+                ],
+                "expect": 8
+              },
+              {
+                "args": [
+                  5,
+                  2
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 0.0
+    },
+    {
+      "id": "cur-public-code-07",
+      "family": "coding",
+      "category": "public-code",
+      "prompt": "Return only JavaScript code. Define function pow18(a,b) that returns a raised to power b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pow18",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  3
+                ],
+                "expect": 8
+              },
+              {
+                "args": [
+                  5,
+                  2
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 0.0
+    },
+    {
+      "id": "cur-public-code-08",
+      "family": "coding",
+      "category": "public-code",
+      "prompt": "Return only JavaScript code. Define function pow21(a,b) that returns a raised to power b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pow21",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  3
+                ],
+                "expect": 8
+              },
+              {
+                "args": [
+                  5,
+                  2
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ],
+      "pilot_rate": 0.0
+    },
+    {
+      "id": "cur-public-code-09",
+      "family": "coding",
+      "category": "public-code",
       "prompt": "Return only JavaScript code. Define function min1(a,b) that returns the smaller of a and b:",
       "checks": [
         {
@@ -3748,7 +4566,7 @@
       "pilot_rate": 1.0
     },
     {
-      "id": "cur-public-code-02",
+      "id": "cur-public-code-10",
       "family": "coding",
       "category": "public-code",
       "prompt": "Return only JavaScript code. Define function isprime2(n) that returns true if n is prime:",
@@ -3782,67 +4600,7 @@
       "pilot_rate": 1.0
     },
     {
-      "id": "cur-public-code-03",
-      "family": "coding",
-      "category": "public-code",
-      "prompt": "Return only JavaScript code. Define function pow3(a,b) that returns a raised to power b:",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "pow3",
-            "cases": [
-              {
-                "args": [
-                  2,
-                  3
-                ],
-                "expect": 8
-              },
-              {
-                "args": [
-                  5,
-                  2
-                ],
-                "expect": 25
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 0.0
-    },
-    {
-      "id": "cur-public-code-04",
-      "family": "coding",
-      "category": "public-code",
-      "prompt": "Return only JavaScript code. Define function min4(a,b) that returns the smaller of a and b:",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "min4",
-            "cases": [
-              {
-                "args": [
-                  3,
-                  7
-                ],
-                "expect": 3
-              },
-              {
-                "args": [
-                  9,
-                  2
-                ],
-                "expect": 2
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 0.0
-    },
-    {
-      "id": "cur-public-code-05",
+      "id": "cur-public-code-11",
       "family": "coding",
       "category": "public-code",
       "prompt": "Return only JavaScript code. Define function isprime5(n) that returns true if n is prime:",
@@ -3876,37 +4634,7 @@
       "pilot_rate": 1.0
     },
     {
-      "id": "cur-public-code-06",
-      "family": "coding",
-      "category": "public-code",
-      "prompt": "Return only JavaScript code. Define function pow6(a,b) that returns a raised to power b:",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "pow6",
-            "cases": [
-              {
-                "args": [
-                  2,
-                  3
-                ],
-                "expect": 8
-              },
-              {
-                "args": [
-                  5,
-                  2
-                ],
-                "expect": 25
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 0.0
-    },
-    {
-      "id": "cur-public-code-07",
+      "id": "cur-public-code-12",
       "family": "coding",
       "category": "public-code",
       "prompt": "Return only JavaScript code. Define function min7(a,b) that returns the smaller of a and b:",
@@ -3936,7 +4664,7 @@
       "pilot_rate": 1.0
     },
     {
-      "id": "cur-public-code-08",
+      "id": "cur-public-code-13",
       "family": "coding",
       "category": "public-code",
       "prompt": "Return only JavaScript code. Define function isprime8(n) that returns true if n is prime:",
@@ -3970,37 +4698,7 @@
       "pilot_rate": 1.0
     },
     {
-      "id": "cur-public-code-09",
-      "family": "coding",
-      "category": "public-code",
-      "prompt": "Return only JavaScript code. Define function pow9(a,b) that returns a raised to power b:",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "pow9",
-            "cases": [
-              {
-                "args": [
-                  2,
-                  3
-                ],
-                "expect": 8
-              },
-              {
-                "args": [
-                  5,
-                  2
-                ],
-                "expect": 25
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 0.0
-    },
-    {
-      "id": "cur-public-code-10",
+      "id": "cur-public-code-14",
       "family": "coding",
       "category": "public-code",
       "prompt": "Return only JavaScript code. Define function min10(a,b) that returns the smaller of a and b:",
@@ -4030,7 +4728,7 @@
       "pilot_rate": 1.0
     },
     {
-      "id": "cur-public-code-11",
+      "id": "cur-public-code-15",
       "family": "coding",
       "category": "public-code",
       "prompt": "Return only JavaScript code. Define function isprime11(n) that returns true if n is prime:",
@@ -4064,37 +4762,7 @@
       "pilot_rate": 1.0
     },
     {
-      "id": "cur-public-code-12",
-      "family": "coding",
-      "category": "public-code",
-      "prompt": "Return only JavaScript code. Define function pow12(a,b) that returns a raised to power b:",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "pow12",
-            "cases": [
-              {
-                "args": [
-                  2,
-                  3
-                ],
-                "expect": 8
-              },
-              {
-                "args": [
-                  5,
-                  2
-                ],
-                "expect": 25
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 0.0
-    },
-    {
-      "id": "cur-public-code-13",
+      "id": "cur-public-code-16",
       "family": "coding",
       "category": "public-code",
       "prompt": "Return only JavaScript code. Define function min13(a,b) that returns the smaller of a and b:",
@@ -4124,7 +4792,7 @@
       "pilot_rate": 1.0
     },
     {
-      "id": "cur-public-code-14",
+      "id": "cur-public-code-17",
       "family": "coding",
       "category": "public-code",
       "prompt": "Return only JavaScript code. Define function isprime14(n) that returns true if n is prime:",
@@ -4158,37 +4826,7 @@
       "pilot_rate": 1.0
     },
     {
-      "id": "cur-public-code-15",
-      "family": "coding",
-      "category": "public-code",
-      "prompt": "Return only JavaScript code. Define function pow15(a,b) that returns a raised to power b:",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "pow15",
-            "cases": [
-              {
-                "args": [
-                  2,
-                  3
-                ],
-                "expect": 8
-              },
-              {
-                "args": [
-                  5,
-                  2
-                ],
-                "expect": 25
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 0.0
-    },
-    {
-      "id": "cur-public-code-16",
+      "id": "cur-public-code-18",
       "family": "coding",
       "category": "public-code",
       "prompt": "Return only JavaScript code. Define function min16(a,b) that returns the smaller of a and b:",
@@ -4218,7 +4856,7 @@
       "pilot_rate": 1.0
     },
     {
-      "id": "cur-public-code-17",
+      "id": "cur-public-code-19",
       "family": "coding",
       "category": "public-code",
       "prompt": "Return only JavaScript code. Define function isprime17(n) that returns true if n is prime:",
@@ -4252,37 +4890,7 @@
       "pilot_rate": 1.0
     },
     {
-      "id": "cur-public-code-18",
-      "family": "coding",
-      "category": "public-code",
-      "prompt": "Return only JavaScript code. Define function pow18(a,b) that returns a raised to power b:",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "pow18",
-            "cases": [
-              {
-                "args": [
-                  2,
-                  3
-                ],
-                "expect": 8
-              },
-              {
-                "args": [
-                  5,
-                  2
-                ],
-                "expect": 25
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 0.0
-    },
-    {
-      "id": "cur-public-code-19",
+      "id": "cur-public-code-20",
       "family": "coding",
       "category": "public-code",
       "prompt": "Return only JavaScript code. Define function min19(a,b) that returns the smaller of a and b:",
@@ -4312,7 +4920,7 @@
       "pilot_rate": 1.0
     },
     {
-      "id": "cur-public-code-20",
+      "id": "cur-public-code-21",
       "family": "coding",
       "category": "public-code",
       "prompt": "Return only JavaScript code. Define function isprime20(n) that returns true if n is prime:",
@@ -4344,36 +4952,6 @@
         }
       ],
       "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-public-code-21",
-      "family": "coding",
-      "category": "public-code",
-      "prompt": "Return only JavaScript code. Define function pow21(a,b) that returns a raised to power b:",
-      "checks": [
-        {
-          "jsTests": {
-            "entry": "pow21",
-            "cases": [
-              {
-                "args": [
-                  2,
-                  3
-                ],
-                "expect": 8
-              },
-              {
-                "args": [
-                  5,
-                  2
-                ],
-                "expect": 25
-              }
-            ]
-          }
-        }
-      ],
-      "pilot_rate": 0.0
     },
     {
       "id": "cur-public-code-22",
@@ -4443,19 +5021,6 @@
       "id": "cur-reasoning-00",
       "family": "reasoning",
       "category": "reasoning",
-      "prompt": "What is 104 plus 23? Reply with only the number.",
-      "checks": [
-        {
-          "number": 127,
-          "tol": 0.001
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-reasoning-01",
-      "family": "reasoning",
-      "category": "reasoning",
       "prompt": "What is 117 plus 36? Reply with only the number.",
       "checks": [
         {
@@ -4466,7 +5031,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-reasoning-02",
+      "id": "cur-reasoning-01",
       "family": "reasoning",
       "category": "reasoning",
       "prompt": "What is 143 plus 28? Reply with only the number.",
@@ -4479,7 +5044,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-reasoning-03",
+      "id": "cur-reasoning-02",
       "family": "reasoning",
       "category": "reasoning",
       "prompt": "What is 156 plus 47? Reply with only the number.",
@@ -4492,7 +5057,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-reasoning-04",
+      "id": "cur-reasoning-03",
       "family": "reasoning",
       "category": "reasoning",
       "prompt": "What is 189 plus 34? Reply with only the number.",
@@ -4505,33 +5070,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-reasoning-05",
-      "family": "reasoning",
-      "category": "reasoning",
-      "prompt": "What is 172 plus 56? Reply with only the number.",
-      "checks": [
-        {
-          "number": 228,
-          "tol": 0.001
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-reasoning-06",
-      "family": "reasoning",
-      "category": "reasoning",
-      "prompt": "What is 134 plus 29? Reply with only the number.",
-      "checks": [
-        {
-          "number": 163,
-          "tol": 0.001
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-reasoning-07",
+      "id": "cur-reasoning-04",
       "family": "reasoning",
       "category": "reasoning",
       "prompt": "What is 198 plus 43? Reply with only the number.",
@@ -4544,19 +5083,46 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-recall-00",
-      "family": "recall",
-      "category": "recall",
-      "prompt": "Fact: X0 = AMBER-0. F1 = V1. F2 = V2. F3 = V3. F4 = V4.\nQuestion: What is X0? Reply with only the value.",
+      "id": "cur-reasoning-05",
+      "family": "reasoning",
+      "category": "reasoning",
+      "prompt": "What is 104 plus 23? Reply with only the number.",
       "checks": [
         {
-          "contains": "AMBER-0"
+          "number": 127,
+          "tol": 0.001
         }
       ],
       "pilot_rate": 1.0
     },
     {
-      "id": "cur-recall-01",
+      "id": "cur-reasoning-06",
+      "family": "reasoning",
+      "category": "reasoning",
+      "prompt": "What is 172 plus 56? Reply with only the number.",
+      "checks": [
+        {
+          "number": 228,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-reasoning-07",
+      "family": "reasoning",
+      "category": "reasoning",
+      "prompt": "What is 134 plus 29? Reply with only the number.",
+      "checks": [
+        {
+          "number": 163,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-recall-00",
       "family": "recall",
       "category": "recall",
       "prompt": "Fact: X1 = BIRCH-1. F2 = V2. F3 = V3. F4 = V4. F5 = V5.\nQuestion: What is X1? Reply with only the value.",
@@ -4568,31 +5134,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-recall-02",
-      "family": "recall",
-      "category": "recall",
-      "prompt": "Fact: X2 = CEDAR-2. F3 = V3. F4 = V4. F5 = V5. F6 = V6.\nQuestion: What is X2? Reply with only the value.",
-      "checks": [
-        {
-          "contains": "CEDAR-2"
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-recall-03",
-      "family": "recall",
-      "category": "recall",
-      "prompt": "Fact: X3 = DELTA-3. F4 = V4. F5 = V5. F6 = V6. F7 = V7.\nQuestion: What is X3? Reply with only the value.",
-      "checks": [
-        {
-          "contains": "DELTA-3"
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-recall-04",
+      "id": "cur-recall-01",
       "family": "recall",
       "category": "recall",
       "prompt": "Fact: X4 = EMBER-4. F5 = V5. F6 = V6. F7 = V7. F8 = V8.\nQuestion: What is X4? Reply with only the value.",
@@ -4604,7 +5146,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-recall-05",
+      "id": "cur-recall-02",
       "family": "recall",
       "category": "recall",
       "prompt": "Fact: X5 = FLINT-5. F6 = V6. F7 = V7. F8 = V8. F9 = V9.\nQuestion: What is X5? Reply with only the value.",
@@ -4616,7 +5158,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-recall-06",
+      "id": "cur-recall-03",
       "family": "recall",
       "category": "recall",
       "prompt": "Fact: X6 = GRANITE-6. F7 = V7. F8 = V8. F9 = V9. F10 = V10.\nQuestion: What is X6? Reply with only the value.",
@@ -4628,7 +5170,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-recall-07",
+      "id": "cur-recall-04",
       "family": "recall",
       "category": "recall",
       "prompt": "Fact: X7 = HOLLY-7. F8 = V8. F9 = V9. F10 = V10. F11 = V11.\nQuestion: What is X7? Reply with only the value.",
@@ -4640,19 +5182,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-recall-08",
-      "family": "recall",
-      "category": "recall",
-      "prompt": "Fact: X8 = AMBER-8. F9 = V9. F10 = V10. F11 = V11. F12 = V12.\nQuestion: What is X8? Reply with only the value.",
-      "checks": [
-        {
-          "contains": "AMBER-8"
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-recall-09",
+      "id": "cur-recall-05",
       "family": "recall",
       "category": "recall",
       "prompt": "Fact: X9 = BIRCH-9. F10 = V10. F11 = V11. F12 = V12. F13 = V13.\nQuestion: What is X9? Reply with only the value.",
@@ -4664,55 +5194,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-recall-10",
-      "family": "recall",
-      "category": "recall",
-      "prompt": "Fact: X10 = CEDAR-10. F11 = V11. F12 = V12. F13 = V13. F14 = V14.\nQuestion: What is X10? Reply with only the value.",
-      "checks": [
-        {
-          "contains": "CEDAR-10"
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-recall-11",
-      "family": "recall",
-      "category": "recall",
-      "prompt": "Fact: X11 = DELTA-11. F12 = V12. F13 = V13. F14 = V14. F15 = V15.\nQuestion: What is X11? Reply with only the value.",
-      "checks": [
-        {
-          "contains": "DELTA-11"
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-recall-12",
-      "family": "recall",
-      "category": "recall",
-      "prompt": "Fact: X12 = EMBER-12. F13 = V13. F14 = V14. F15 = V15. F16 = V16.\nQuestion: What is X12? Reply with only the value.",
-      "checks": [
-        {
-          "contains": "EMBER-12"
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-recall-13",
-      "family": "recall",
-      "category": "recall",
-      "prompt": "Fact: X13 = FLINT-13. F14 = V14. F15 = V15. F16 = V16. F17 = V17.\nQuestion: What is X13? Reply with only the value.",
-      "checks": [
-        {
-          "contains": "FLINT-13"
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-recall-14",
+      "id": "cur-recall-06",
       "family": "recall",
       "category": "recall",
       "prompt": "Fact: X14 = GRANITE-14. F15 = V15. F16 = V16. F17 = V17. F18 = V18.\nQuestion: What is X14? Reply with only the value.",
@@ -4724,7 +5206,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-recall-15",
+      "id": "cur-recall-07",
       "family": "recall",
       "category": "recall",
       "prompt": "Fact: X15 = HOLLY-15. F16 = V16. F17 = V17. F18 = V18. F19 = V19.\nQuestion: What is X15? Reply with only the value.",
@@ -4736,19 +5218,7 @@
       "pilot_rate": 0.0
     },
     {
-      "id": "cur-recall-16",
-      "family": "recall",
-      "category": "recall",
-      "prompt": "Fact: X16 = AMBER-16. F17 = V17. F18 = V18. F19 = V19. F20 = V20.\nQuestion: What is X16? Reply with only the value.",
-      "checks": [
-        {
-          "contains": "AMBER-16"
-        }
-      ],
-      "pilot_rate": 1.0
-    },
-    {
-      "id": "cur-recall-17",
+      "id": "cur-recall-08",
       "family": "recall",
       "category": "recall",
       "prompt": "Fact: X17 = BIRCH-17. F18 = V18. F19 = V19. F20 = V20. F21 = V21.\nQuestion: What is X17? Reply with only the value.",
@@ -4758,6 +5228,114 @@
         }
       ],
       "pilot_rate": 0.0
+    },
+    {
+      "id": "cur-recall-09",
+      "family": "recall",
+      "category": "recall",
+      "prompt": "Fact: X0 = AMBER-0. F1 = V1. F2 = V2. F3 = V3. F4 = V4.\nQuestion: What is X0? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "AMBER-0"
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-recall-10",
+      "family": "recall",
+      "category": "recall",
+      "prompt": "Fact: X2 = CEDAR-2. F3 = V3. F4 = V4. F5 = V5. F6 = V6.\nQuestion: What is X2? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "CEDAR-2"
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-recall-11",
+      "family": "recall",
+      "category": "recall",
+      "prompt": "Fact: X3 = DELTA-3. F4 = V4. F5 = V5. F6 = V6. F7 = V7.\nQuestion: What is X3? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "DELTA-3"
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-recall-12",
+      "family": "recall",
+      "category": "recall",
+      "prompt": "Fact: X8 = AMBER-8. F9 = V9. F10 = V10. F11 = V11. F12 = V12.\nQuestion: What is X8? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "AMBER-8"
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-recall-13",
+      "family": "recall",
+      "category": "recall",
+      "prompt": "Fact: X10 = CEDAR-10. F11 = V11. F12 = V12. F13 = V13. F14 = V14.\nQuestion: What is X10? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "CEDAR-10"
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-recall-14",
+      "family": "recall",
+      "category": "recall",
+      "prompt": "Fact: X11 = DELTA-11. F12 = V12. F13 = V13. F14 = V14. F15 = V15.\nQuestion: What is X11? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "DELTA-11"
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-recall-15",
+      "family": "recall",
+      "category": "recall",
+      "prompt": "Fact: X12 = EMBER-12. F13 = V13. F14 = V14. F15 = V15. F16 = V16.\nQuestion: What is X12? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "EMBER-12"
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-recall-16",
+      "family": "recall",
+      "category": "recall",
+      "prompt": "Fact: X13 = FLINT-13. F14 = V14. F15 = V15. F16 = V16. F17 = V17.\nQuestion: What is X13? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "FLINT-13"
+        }
+      ],
+      "pilot_rate": 1.0
+    },
+    {
+      "id": "cur-recall-17",
+      "family": "recall",
+      "category": "recall",
+      "prompt": "Fact: X16 = AMBER-16. F17 = V17. F18 = V18. F19 = V19. F20 = V20.\nQuestion: What is X16? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "AMBER-16"
+        }
+      ],
+      "pilot_rate": 1.0
     },
     {
       "id": "cur-recall-18",
