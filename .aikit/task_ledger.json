@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "anvil-requant-reject",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795436917.8218257,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795444117.8218257,
@@ -15,37 +15,12 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ]
+    ],
+    "completed_at": 1795436941.3848958,
+    "completed_head": "ca180fc8da57234e578ca603924d086f4cdcb528",
+    "completed_tree": "f066179ad3c73a40871f1dc85c364bdc763db56d"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/5] Test a broader independent item surface and look for a larger local model",
-      "files_affected": [],
-      "handoff": {
-        "next": "blocked on a larger local GGUF or intermediate-difficulty items",
-        "state": "extra exam 1/46 both arms"
-      },
-      "impact_assessment": {
-        "benefits": "A documented decision on whether further quality work is possible with local resources",
-        "mitigation": "exported ModelDuck's own fixed items, validated grader, paired both arms",
-        "risks": "contract: no code change; dependency: local GGUFs and ModelDuck generators; concurrency: two servers; state: runs/ artifacts and ADR",
-        "why": "Prior waves saturated generated public-code and found zero-signal families; a different model or items were the remaining options"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "dbd1a7e2aff8b3c1b61bc5ebfc64f9b27772c8e85bcb703238283d1fd93feb5d",
-      "status": "in_progress",
-      "task_id": "anvil-broader-surface",
-      "timestamp": 1795417010.4457066,
-      "timestamp_str": "2026-11-23 09:56:50",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "checklists": "passed",
@@ -441,6 +416,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-requant-reject' completed successfully.",
+      "head": "ca180fc8da57234e578ca603924d086f4cdcb528",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-requant-reject",
+      "timestamp": 1795436941.4494605,
+      "timestamp_str": "2026-11-23 15:29:01"
     }
   ]
 }
