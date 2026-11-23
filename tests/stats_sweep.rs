@@ -45,9 +45,13 @@ fn quality_decides_before_speed() {
     assert_eq!(final_verdict(QualityVerdict::Adopt, 0.5), QualityVerdict::Adopt);
     // A significant quality loss rejects even when the candidate is much faster.
     assert_eq!(final_verdict(QualityVerdict::Reject, 2.0), QualityVerdict::Reject);
-    // Only at equal quality does speed decide.
+    // Only at equal quality does speed decide, and only above a meaningful
+    // threshold: a 0.4% speedup is measurement noise, not a reason to adopt.
     assert_eq!(final_verdict(QualityVerdict::Tradeoff, 1.2), QualityVerdict::Adopt);
     assert_eq!(final_verdict(QualityVerdict::Tradeoff, 0.8), QualityVerdict::Tradeoff);
+    assert_eq!(final_verdict(QualityVerdict::Tradeoff, 1.004), QualityVerdict::Tradeoff,
+        "a noise-level speedup must not trigger adoption");
+    assert_eq!(final_verdict(QualityVerdict::Tradeoff, 1.06), QualityVerdict::Adopt);
 }
 
 #[test]

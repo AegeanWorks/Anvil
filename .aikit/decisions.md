@@ -361,3 +361,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: After ADR-049 showed rows 160-175 reverse the 144-159 gain, the next untested range was rows 32-47 of `blk.0.ffn_down.weight`, stacked on the incumbent.
 - **Decision**: Paired incumbent against candidate over all 11 generated families (seed 913620, validated grader) with `stats sweep --require-complete --speed-ratio 1.023`. Completeness passed; `quality_verdict Reject`, pooled p=0.020062: bugfix-repo and code-repo each fell 23.3pp (Holm p=1.0 individually, but significant pooled), all other families unchanged. The 2.3% speedup did not change the combined Reject verdict.
 - **Consequences**: No adoption; `runs/adopt-plus-r144.gguf` stays. Together with ADR-049 this establishes that the beneficial edits are narrow and position-specific: adding zeros at other ranges of the same tensor degrades the small gains already won. The full 11-family gate continues to catch regressions that a subset check would miss.
+
+### ADR-051: Noise-level speedups cannot trigger adoption; layer-1 edit not adopted
+- **Date**: 2026-11-23
+- **Status**: Accepted
+- **Context**: Stacking zeroed rows 72-95 of `blk.1.ffn_down.weight` on the incumbent produced an equal-quality result (pooled p=0.089531, quality_verdict Tradeoff) with speed_ratio 1.004 — a 0.4% difference. The existing `final_verdict` adopted on any ratio above 1.0, so the combined verdict said Adopt for what is plainly measurement noise.
+- **Decision**: Added `MIN_SPEED_RATIO_TO_ADOPT = 1.05` to the pure rule: at equal quality, only a speedup of at least 5% justifies adoption. A failing-first test pins both the noise case (1.004 -> Tradeoff) and a real gain (1.06 -> Adopt). Re-ran the layer-1 wave with the corrected binary: verdict Tradeoff, so no adoption.
+- **Consequences**: `runs/adopt-plus-r144.gguf` stays. This closes a gate-gaming hole: previously a 0.4% fluctuation could replace a model with no evidence of improvement. 87 tests pass.

@@ -13,13 +13,18 @@ const MIN_CATEGORY_SAMPLES: usize = 30;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Verdict { Adopt, Tradeoff, Reject }
 
+/// A speedup below this is measurement noise, not a defensible reason to
+/// adopt a model with equal quality.
+pub const MIN_SPEED_RATIO_TO_ADOPT: f64 = 1.05;
+
 /// Apply G-003 in order: quality first, speed only when quality is equal.
 /// A quality gain adopts even if slower; a quality loss rejects even if faster.
+/// At equal quality, only a speedup above the noise floor justifies adoption.
 pub fn final_verdict(quality: Verdict, speed_ratio: f64) -> Verdict {
     match quality {
         Verdict::Adopt => Verdict::Adopt,
         Verdict::Reject => Verdict::Reject,
-        Verdict::Tradeoff if speed_ratio > 1.0 => Verdict::Adopt,
+        Verdict::Tradeoff if speed_ratio >= MIN_SPEED_RATIO_TO_ADOPT => Verdict::Adopt,
         Verdict::Tradeoff => Verdict::Tradeoff,
     }
 }
