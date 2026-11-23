@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "anvil-wave-s72",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795452973.7133498,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795460173.7133498,
@@ -15,37 +15,12 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ]
+    ],
+    "completed_at": 1795453076.490583,
+    "completed_head": "3a79807a545f61b466dd4a8b07584221a7339888",
+    "completed_tree": "dc4cc595429d180150527e2b78ca5b7cb2558eb7"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/5] Evaluate F16-sourced Q5_K_M/Q6_K on the small model and apply the full sweep before adoption",
-      "files_affected": [],
-      "handoff": {
-        "next": "full sweep is mandatory before any adoption",
-        "state": "Q5 bugfix-long -100pp p=0"
-      },
-      "impact_assessment": {
-        "benefits": "A measured rejection and a process rule requiring the full family sweep",
-        "mitigation": "two paired seeds on three surfaces, then full 11-family sweep with stats compare",
-        "risks": "contract: no code change; dependency: local quantizer and models; concurrency: several servers; state: runs/ artifacts and docs",
-        "why": "Intermediate precision might keep quality where Q4_K_M failed while adding speed"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "e6083ce7e8cb1cdbd617d10c1a248f9fd15b04bacb386c01e1d0d208967651f1",
-      "status": "in_progress",
-      "task_id": "anvil-q5-reject",
-      "timestamp": 1795446541.0566795,
-      "timestamp_str": "2026-11-23 18:09:01",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "checklists": "passed",
@@ -441,6 +416,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-wave-s72' completed successfully.",
+      "head": "3a79807a545f61b466dd4a8b07584221a7339888",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-wave-s72",
+      "timestamp": 1795453076.5714204,
+      "timestamp_str": "2026-11-23 19:57:56"
     }
   ]
 }
