@@ -221,3 +221,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: After normalizing exact answers, a regrade with `--grader` scored generated public-code items 0/30 on both arms while the pure core evaluator scored 10/30 and 30/30. The generated items encode checks as `{"contains":"return"}`, while frozen items use `{"type":"contains","value":"return"}`; the grader only understood the latter.
 - **Decision**: `grade_checks.mjs` now detects a direct check key when present and falls back to `type`/`value`. Added a failing-first test for the direct-key schema.
 - **Consequences**: Both surfaces now agree: generated public-code regrades 10/30 -> 30/30 (p=0.000002) under either evaluator, and ModelDuck saved-verdict agreement remains 33/33 (100%). The adopted `runs/range-48.gguf` is confirmed on both surfaces. 76 tests pass.
+
+### ADR-031: No larger local model; extra ModelDuck items also give no signal
+- **Date**: 2026-11-23
+- **Status**: Accepted
+- **Context**: ADR-027 concluded that further quality waves need a different model or a broader item surface. Both possibilities were tested.
+- **Decision**: Searched all local caches and project directories for GGUF files: the only real model is `SmolLM2-135M-Instruct-Q8_0.gguf` (138 MB); every other GGUF is a derived anvil candidate or a vocab-only file. Built `runs/modelduck-extra.json` (46 fixed items) from ModelDuck's own `paraphrase-items.mjs` and `own-items-v13.mjs` generators, exported with the validated grader. Measured base and adopted arms on all 46 items: **1/46 vs 1/46**, throughput 222.3 -> 231.8 tok/s.
+- **Consequences**: The adopted edit remains the only accepted improvement. Neither a broader fixed item surface nor any local model swap can produce a measurable quality gain right now. Further quality work is blocked on a larger local GGUF (a model download/selection decision) or an item generator with intermediate difficulty that this 135M model can partially solve.
