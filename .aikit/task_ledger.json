@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-exam-v2-final",
+    "task_id": "anvil-full-exam-v3",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795474483.0449028,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795477122.2412415,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795481683.0449028,
+    "lease_until": 1795484322.2412415,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,47 +15,9 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795474729.3713663,
-    "completed_head": "35f624ca48cb6331692de37f961460d99f03ca9d",
-    "completed_tree": "06d7cc86a3a8444f71cfcc5a9cec04bbf10efd12"
+    ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "Phase 4: quality Reject p=0.000076 despite 1.2pct speedup; ADR-049",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave-r160",
-      "timestamp": 1795455529.249638,
-      "timestamp_str": "2026-11-23 20:38:49",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'anvil-wave-r160' completed successfully.",
-      "head": "cdc29cc01be66b7ededd54c79a55c44de5f567f5",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-wave-r160",
-      "timestamp": 1795455551.7229023,
-      "timestamp_str": "2026-11-23 20:39:11"
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "description": "[1/5] Stack rows 32-47 zero on incumbent and apply quality-first full gate",
@@ -433,6 +395,52 @@
       "task_id": "anvil-exam-v2-final",
       "timestamp": 1795474729.6576164,
       "timestamp_str": "2026-11-24 01:58:49"
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "description": "[1/5] Author 1189-item exam with >=100 per category and analyze measured difficulty and power",
+      "files_affected": [],
+      "handoff": {
+        "next": "rebalance the 7 floor/ceiling families",
+        "state": "4 floor, 3 ceiling, 4 in-band"
+      },
+      "impact_assessment": {
+        "benefits": "1189-item exam with 76% power for 5pp pooled gains; per-pattern difficulty map",
+        "mitigation": "failing-first >=100/category test, full pilot, measured Wilson CIs and power, strict gate",
+        "risks": "contract: new exam and test; dependency: local model and grader; concurrency: one server; state: exam, tests, docs",
+        "why": "The user asked for quality tests per category, >=100 each, then analysis"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "242b00bc5d09fbe3fb8add2b741e8737435c656b6eb0035c7fcaac7dc86a3604",
+      "status": "in_progress",
+      "task_id": "anvil-full-exam-v3",
+      "timestamp": 1795477121.6072173,
+      "timestamp_str": "2026-11-24 02:38:41",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "description": "Phase 4: 93/93 tests; 1189-item exam analyzed, 76% power at 5pp; ADR-058",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-full-exam-v3",
+      "timestamp": 1795477122.2412417,
+      "timestamp_str": "2026-11-24 02:38:42",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }
