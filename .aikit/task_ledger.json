@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "anvil-calibrated",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795419306.9594417,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795426506.9594417,
@@ -15,27 +15,12 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ]
+    ],
+    "completed_at": 1795419333.9291105,
+    "completed_head": "32f9bbf78561cf654be1847dc93f1487b8a7d59b",
+    "completed_tree": "7c3858ae2f767726a713bc8b210f747623006a0b"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "Phase 4: Q4 rejected (-13.3pp at +45% speed), Q5 rejected (degenerate output); ADR-026",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-quant-speed",
-      "timestamp": 1795398825.248573,
-      "timestamp_str": "2026-11-23 04:53:45",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "description": "[1/5] Test whole-model Q4_0/Q5_0 requantization for speed against the adopted Q8_0 model",
@@ -441,6 +426,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-calibrated' completed successfully.",
+      "head": "32f9bbf78561cf654be1847dc93f1487b8a7d59b",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-calibrated",
+      "timestamp": 1795419333.982392,
+      "timestamp_str": "2026-11-23 10:35:33"
     }
   ]
 }
