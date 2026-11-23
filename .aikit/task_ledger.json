@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "anvil-exam-design",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795465722.509941,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795472922.509941,
@@ -15,37 +15,12 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ]
+    ],
+    "completed_at": 1795465860.9178479,
+    "completed_head": "5890485f66f6000845e6d7e7383d47f284ac2e1e",
+    "completed_tree": "e0f5551cb1ec5eb59128a7fbbc44699f743fd23a"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/5] Test scale 0.25 on ffn_down rows 72-95; fix generator overflow bug exposed by the wave",
-      "files_affected": [],
-      "handoff": {
-        "next": "keep adopted model",
-        "state": "scale beats base but loses 19 vs 30 to incumbent"
-      },
-      "impact_assessment": {
-        "benefits": "A real generator bug fixed with a failing-first test across 200 seeds; full-gate decision on a new candidate",
-        "mitigation": "failing-first 200-seed test, full 11-family gate on two seeds, head-to-head vs incumbent",
-        "risks": "contract: generator bounds change; dependency: std-only; concurrency: two servers; state: itemgen.rs, tests, runs/ artifacts, ADR",
-        "why": "A gentler alternative to the adopted edit was untested, and the wave surfaced a generator panic on some seeds"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "a6498bd5c9fc2476ff6424f69a42bd646cb3dae7a8e79982107fe2ff44bda5d7",
-      "status": "in_progress",
-      "task_id": "anvil-wave-s72",
-      "timestamp": 1795452972.9811757,
-      "timestamp_str": "2026-11-23 19:56:12",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "checklists": "passed",
@@ -441,6 +416,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-exam-design' completed successfully.",
+      "head": "5890485f66f6000845e6d7e7383d47f284ac2e1e",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-exam-design",
+      "timestamp": 1795465861.0027337,
+      "timestamp_str": "2026-11-23 23:31:01"
     }
   ]
 }
