@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-quant-speed",
-    "last_phase": "phase 2",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795398856.557752,
+    "task_id": "anvil-wave10",
+    "last_phase": "phase 4",
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795406002.0310988,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795406056.557752,
+    "lease_until": 1795413202.0310988,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,53 +15,9 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "impact_assessment": {
-      "why": "Quality improved but a larger speed gain was sought through lower-precision weight representation",
-      "benefits": "A measured answer to whether lower precision pays for itself",
-      "risks": "contract: no code change, data tooling only; dependency: local GGUF and llama.cpp; concurrency: several servers; state: runs/ artifacts and ADR",
-      "mitigation": "two paired seeds per arm, stats gate and floor rule, quality-first decision"
-    },
-    "completed_at": 1795398856.9204757,
-    "completed_head": "75fea329051f90b862e547c152b389bba6a75e2d",
-    "completed_tree": "e06f7e8c744e1e6782bba4c287c9cad158a112d4"
+    ]
   },
   "checkpoints": [
-    {
-      "task_id": "anvil-statistics",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "Phase 4: 67/67 tests; Wilson+McNemar+Holm with 30-item floor; stats CLI verified on gain and decline; ADR-020",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795383250.057811,
-      "timestamp_str": "2026-11-23 00:34:10",
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "task_id": "anvil-statistics",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'anvil-statistics' completed successfully.",
-      "status": "completed",
-      "timestamp": 1795383264.8037972,
-      "timestamp_str": "2026-11-23 00:34:24",
-      "agent": "opencode:hy4-flash-free",
-      "head": "e9eac1d7a374d7dd21b65afae0b32584c5a32dcb",
-      "delivery": {
-        "roots": [
-          "."
-        ],
-        "forced": false
-      }
-    },
     {
       "task_id": "anvil-live-probe",
       "phase": "phase 4",
@@ -439,6 +395,52 @@
         ],
         "forced": false
       }
+    },
+    {
+      "task_id": "anvil-wave10",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/5] Combine row ranges in layer 0 ffn_down to test for further quality or speed gains",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795406001.6432393,
+      "timestamp_str": "2026-11-23 06:53:21",
+      "agent": "opencode:hy4-flash-free",
+      "impact_assessment": {
+        "why": "The adopted edit is at quality ceiling; combined ranges might retain quality while improving throughput",
+        "benefits": "A measured decision on whether a wider edit helps",
+        "risks": "contract: no code change; dependency: local GGUF and servers; concurrency: per-candidate servers; state: runs/ artifacts and ADR",
+        "mitigation": "two tuning seeds, speed measurement, quality-first decision"
+      },
+      "plan_digest": "97c410d6d4ea028e3b704d59dccdd91ec099596bfc89e2cb133ed49aa53f6276",
+      "handoff": {
+        "state": "adopted rows 48-95 unchanged",
+        "next": "no further edit wave justified without a different model or item generator"
+      },
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "task_id": "anvil-wave10",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "description": "Phase 4: r48-143 ties adopted, r96-143 loses 2 checks for marginal speed, r0-95 worse; ADR-027",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795406002.0310988,
+      "timestamp_str": "2026-11-23 06:53:22",
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }
