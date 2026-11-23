@@ -30,7 +30,7 @@ def main() -> int:
         return 2
     url = os.environ.get("ANVIL_SERVER", DEFAULT_URL)
     try:
-        max_tokens = max(1, int(os.environ.get("ANVIL_MAX_TOKENS", "48")))
+        max_tokens = max(1, int(os.environ.get("ANVIL_MAX_TOKENS", "160")))
     except ValueError:
         print(json.dumps({"error": "ANVIL_MAX_TOKENS must be an integer"}))
         return 2

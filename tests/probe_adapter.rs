@@ -36,6 +36,18 @@ fn local_grader_scores_js_and_regex_checks() {
 }
 
 #[test]
+fn grader_scores_direct_key_jstests_checks() {
+    let payload = r#"{"answer":"function f(x){ return x*3; }","checks":[{"jsTests":{"entry":"f","cases":[{"args":[2],"expect":6},{"args":[5],"expect":15}]}}]}"#;
+    let result = Command::new("node")
+        .arg("probes/grade_checks.mjs")
+        .env("ANVIL_GRADE_JSON", payload)
+        .output()
+        .expect("node must be installed");
+    assert!(result.status.success(), "{}", String::from_utf8_lossy(&result.stderr));
+    assert!(String::from_utf8_lossy(&result.stdout).contains("\"passed\":1"));
+}
+
+#[test]
 fn grader_scores_generated_items_without_a_type_field() {
     let payload = r#"{"answer":"return x;","checks":[{"contains":"return"}]}"#;
     let result = Command::new("node")

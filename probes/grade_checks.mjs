@@ -77,8 +77,12 @@ function evaluate(check) {
       try { return new RegExp(value, check.flags || '').test(answer); } catch { return false; }
     case 'jsSyntax':
       try { new vm.Script(codeOf(answer)); return true; } catch { return false; }
-    case 'jsTests':
-      return jsTests(check, codeOf(answer));
+    case 'jsTests': {
+      // Direct-key form nests the spec: {"jsTests":{entry,cases}}.
+      // Typed form keeps it flat: {"type":"jsTests","entry":...,"cases":...}.
+      const spec = direct && value && typeof value === 'object' ? value : check;
+      return jsTests(spec, codeOf(answer));
+    }
     default:
       return false;
   }

@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-random-seed",
+    "task_id": "anvil-exam-design",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795460030.9528422,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795465722.509941,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795467230.9528422,
+    "lease_until": 1795472922.509941,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,47 +15,9 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795460109.1969361,
-    "completed_head": "3034f5f85d37111f01ce3c3788e402ec746a80ba",
-    "completed_tree": "6912e4703a54f62dfb51e3b94d239e0aef6deebb"
+    ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "Phase 4: quality_verdict Reject pooled p=0.000003, coding -100pp; ADR-046",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave-gate72",
-      "timestamp": 1795450942.8579197,
-      "timestamp_str": "2026-11-23 19:22:22",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'anvil-wave-gate72' completed successfully.",
-      "head": "5cba5b1f79265303f80ed23dfe5b97118ed7634a",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-wave-gate72",
-      "timestamp": 1795450973.8496585,
-      "timestamp_str": "2026-11-23 19:22:53"
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "description": "[1/5] Test scale 0.25 on ffn_down rows 72-95; fix generator overflow bug exposed by the wave",
@@ -433,6 +395,52 @@
       "task_id": "anvil-random-seed",
       "timestamp": 1795460109.2757654,
       "timestamp_str": "2026-11-23 21:55:09"
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "description": "[1/5] Analyze exam power, author a 363-item curated exam, and fix grader defects found in piloting",
+      "files_affected": [],
+      "handoff": {
+        "next": "calibrate curated items into the 40-60% band",
+        "state": "foundation committed, reasoning in-band"
+      },
+      "impact_assessment": {
+        "benefits": "Computed power tables and a documented 363-item design; two real grader bugs fixed",
+        "mitigation": "failing-first tests for exam well-formedness and both grader bugs, full suite, strict gate",
+        "risks": "contract: new exam file, grader fixes; dependency: node and local models; concurrency: several servers; state: exam, probes, tests, docs",
+        "why": "The user asked for statistical sizing before writing high-quality tests"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "62d49e4ef2e7f60d447721579270d365d426d7ea629691a967336708fa57cdd0",
+      "status": "in_progress",
+      "task_id": "anvil-exam-design",
+      "timestamp": 1795465721.877576,
+      "timestamp_str": "2026-11-23 23:28:41",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "description": "Phase 4: 91/91 tests; analysis and curated exam committed; ADR-054",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-exam-design",
+      "timestamp": 1795465722.509941,
+      "timestamp_str": "2026-11-23 23:28:42",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }
