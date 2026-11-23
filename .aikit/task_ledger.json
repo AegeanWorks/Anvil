@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-probe-resilience",
+    "task_id": "anvil-quant-speed",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795392006.964435,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795398825.248573,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795399206.964435,
+    "lease_until": 1795406025.248573,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,30 +15,9 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795392313.6348116,
-    "completed_head": "6ea3213c3b9cbdaf145cc02f132e7a9a7c1c7965",
-    "completed_tree": "5348082b6c3908b03888e7183a8e0b18ded92e27"
+    ]
   },
   "checkpoints": [
-    {
-      "task_id": "anvil-probe-timing",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "Phase 4: 59/59 tests; probe-exam reports shell-measured median_item_ms/items_per_sec and checks_passed/checks_total; ADR-019",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795382637.7259495,
-      "timestamp_str": "2026-11-23 00:23:57",
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "task_id": "anvil-probe-timing",
       "phase": "completed",
@@ -433,6 +412,24 @@
         ],
         "forced": false
       }
+    },
+    {
+      "task_id": "anvil-quant-speed",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "description": "Phase 4: Q4 rejected (-13.3pp at +45% speed), Q5 rejected (degenerate output); ADR-026",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795398825.248573,
+      "timestamp_str": "2026-11-23 04:53:45",
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }

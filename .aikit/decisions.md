@@ -186,3 +186,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Verifying the adopted edit on the 282-item frozen exam aborted on the first prompt that exceeded the model's 8192-token training context. A harness that dies on one unanswerable item cannot produce comparable arms.
 - **Decision**: `probe-exam` now isolates each item's probe: a failed/timeouts/context-overflow probe scores zero for that item, is counted in a new `failed_probes` report field, and the exam continues. `tests/probe_resilience.rs` was written first (failing, then passing) to pin this with a CLI-level test.
 - **Consequences**: The full frozen exam completed with `failed_probes: 2` on each arm and `checks_passed: 0` on both, tok/s 206.4 -> 199.1. The ModelDuck frozen exam (its jsTests checks are not scorable by this evaluator, and the remaining exact checks are too hard for a 135M model) provides no discriminating signal here. Generated per-category items remain the measurement surface for this model; 72 tests pass.
+
+### ADR-026: Lower-precision requantization rejected on quality
+- **Date**: 2026-11-23
+- **Status**: Accepted
+- **Context**: The adopted edit improves quality and slightly improves throughput, but a larger speed gain was sought by requantizing the whole adopted GGUF from Q8_0 to smaller types using anvil's codec (data tooling in `reports/reforge/requantize_q4.py` and `requantize_q5.py`).
+- **Decision**: Tested two paired seeds on generated public-code items. Q4_0 (78 MB vs 145 MB) raised tok/s from ~240 to ~365 but dropped quality 30/30 -> 26/30 on both seeds: `floor_ok false`, gate rejected. Q5_0 (94 MB) produced degenerate output (`preserv preserv ...`, 0/30, p=0.000000) and was rejected outright. The Q8_0 adopted model remains in place.
+- **Consequences**: G-003 was applied again: a 45% speed gain cannot compensate a measured quality regression, even when the regression is not statistically significant (p=0.125 for Q4). No production code changed; the conversion scripts are local data tooling. The per-weight edit that produced the adopted model is still the only accepted improvement.
