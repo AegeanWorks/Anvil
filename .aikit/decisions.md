@@ -305,3 +305,17 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: After ADR-040/041 made the complete sweep mandatory, the next untested candidate was the adopted edit plus a 0.25 scale on rows 96-111 of `blk.0.ffn_down.weight` — rows the adopted edit leaves untouched.
 - **Decision**: Paired both arms on all 11 generated families (330 items each, seed 913560, validated grader) and ran `stats sweep --require-complete`. The gate passed completeness (`complete:true`, `skipped_categories:0`) and returned `Tradeoff` with pooled p=0.125: public-code fell 30/30 -> 28/30 (Holm p=1.0), bugfix-repo and code-repo each -1 item, all other families unchanged. Throughput did not improve consistently (e.g. public-code 212.6 -> 211.9 tok/s), so G-003's speed tiebreak rejects the candidate.
 - **Consequences**: No adoption; `runs/adopted-r72-95.gguf` remains the quality model. This is the first wave decided entirely by the mechanical full-sweep gate, confirming that `--require-complete` and the pooled verdict work on real data.
+
+### ADR-043: One final verdict applies quality first, then speed
+- **Date**: 2026-11-23
+- **Status**: Accepted
+- **Context**: The user restated the priority as "first quality then speed". `stats sweep` produced a quality verdict and `bench compare` produced a speed ratio, but no single command combined them in G-003 order; a reader could mistake a `Tradeoff` for a rejection or adopt on speed when quality had regressed.
+- **Decision**: Add pure `stats::final_verdict(quality, speed_ratio)`: Adopt stays Adopt even when slower, Reject stays Reject even when faster, and only Tradeoff is resolved by speed (faster -> Adopt, otherwise Tradeoff). `stats sweep --speed-ratio <f>` prints both `quality_verdict` and the combined `verdict`. A failing-first test pins all four cases.
+- **Consequences**: The decision order is now explicit in one function and in the CLI output. 86 tests pass. The full frozen-exam comparison is running in the background with the validated grader; its result will be judged through this rule.
+
+### ADR-044: Frozen exam on the current adopted model gives no quality signal
+- **Date**: 2026-11-23
+- **Status**: Accepted
+- **Context**: Earlier frozen-exam comparisons used superseded edits. The current adopted model (`runs/adopted-r72-95.gguf`) had never been graded on all 282 items with the corrected grader.
+- **Decision**: Ran both arms with 16384-token context and `--grader node probes/grade_checks.mjs`: base 14/286, adopted 14/286, with 7 vs 2 context-overflow/timeout failures scored zero. `stats sweep --require-complete` correctly refused the verdict (`exit 2`) because 8 of 11 categories have fewer than 30 items; only code, code-comprehension and recall were powered and all three had zero delta. A pooled item-level McNemar over all 282 paired outcomes gave before_only=3, after_only=3, p=1.000000, throughput 196.0 -> 181.1 tok/s.
+- **Consequences**: No adoption from this surface, and no claim of a frozen-exam gain for the current edit. The generated 30-item families remain the only admissible adoption gate; the frozen exam is useful as a coverage check but cannot pass `--require-complete`. The refusal is the designed behavior, not a failure.

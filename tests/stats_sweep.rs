@@ -1,4 +1,4 @@
-use anvil::stats::{sweep, ItemOutcome, Verdict as QualityVerdict};
+use anvil::stats::{final_verdict, sweep, ItemOutcome, Verdict as QualityVerdict};
 
 fn outcome(id: &str, category: &str, passed: bool) -> ItemOutcome {
     ItemOutcome { id: id.to_string(), category: category.to_string(), passed }
@@ -37,6 +37,17 @@ fn sweep_is_tradeoff_when_quality_is_equal() {
     let (b, a) = paired(20, 20);
     let result = sweep(&b, &a).unwrap();
     assert_eq!(result.verdict, QualityVerdict::Tradeoff, "{result:?}");
+}
+
+#[test]
+fn quality_decides_before_speed() {
+    // A significant quality gain adopts even when the candidate is much slower.
+    assert_eq!(final_verdict(QualityVerdict::Adopt, 0.5), QualityVerdict::Adopt);
+    // A significant quality loss rejects even when the candidate is much faster.
+    assert_eq!(final_verdict(QualityVerdict::Reject, 2.0), QualityVerdict::Reject);
+    // Only at equal quality does speed decide.
+    assert_eq!(final_verdict(QualityVerdict::Tradeoff, 1.2), QualityVerdict::Adopt);
+    assert_eq!(final_verdict(QualityVerdict::Tradeoff, 0.8), QualityVerdict::Tradeoff);
 }
 
 #[test]

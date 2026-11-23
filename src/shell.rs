@@ -16,7 +16,7 @@ use crate::harness::{
     parse_probe_output, regrade_with_speed, verify_claims, wall_text, ItemSet, Report,
 };
 use crate::json::Json;
-use crate::stats::{analyze, outcomes_from_json, sweep, Verdict as SweepVerdict};
+use crate::stats::{analyze, final_verdict, outcomes_from_json, sweep, Verdict as SweepVerdict};
 use crate::state::{Effect, Workflow};
 use crate::{metrics_from_json, judge, Metrics, Verdict};
 use std::fs;
@@ -512,7 +512,16 @@ pub fn run(args: &[String]) -> Result<(), String> {
                             result.skipped_categories
                         ));
                     }
-                    let verdict = match result.verdict {
+                    let quality_verdict = result.verdict;
+                    let speed_ratio = flag(args, "--speed-ratio")
+                        .and_then(|v| v.parse::<f64>().ok())
+                        .unwrap_or(1.0);
+                    let verdict = match final_verdict(quality_verdict, speed_ratio) {
+                        SweepVerdict::Adopt => "Adopt",
+                        SweepVerdict::Tradeoff => "Tradeoff",
+                        SweepVerdict::Reject => "Reject",
+                    };
+                    let quality_name = match quality_verdict {
                         SweepVerdict::Adopt => "Adopt",
                         SweepVerdict::Tradeoff => "Tradeoff",
                         SweepVerdict::Reject => "Reject",
@@ -525,8 +534,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
                         ));
                     }
                     let text = format!(
-                        "{{\"verdict\":\"{verdict}\",\"complete\":{},\"pooled_p\":{:.6},\"skipped_categories\":{},\"categories\":[{}]}}\n",
-                        result.complete, result.pooled_p, result.skipped_categories, rows.join(",")
+                        "{{\"verdict\":\"{verdict}\",\"quality_verdict\":\"{quality_name}\",\"speed_ratio\":{:.3},\"complete\":{},\"pooled_p\":{:.6},\"skipped_categories\":{},\"categories\":[{}]}}\n",
+                        speed_ratio, result.complete, result.pooled_p, result.skipped_categories, rows.join(",")
                     );
                     if let Some(out) = flag(args, "--out") {
                         perform(Effect::WriteSpec { path: out.to_string(), text: text.clone() });

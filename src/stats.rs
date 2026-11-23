@@ -13,6 +13,17 @@ const MIN_CATEGORY_SAMPLES: usize = 30;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Verdict { Adopt, Tradeoff, Reject }
 
+/// Apply G-003 in order: quality first, speed only when quality is equal.
+/// A quality gain adopts even if slower; a quality loss rejects even if faster.
+pub fn final_verdict(quality: Verdict, speed_ratio: f64) -> Verdict {
+    match quality {
+        Verdict::Adopt => Verdict::Adopt,
+        Verdict::Reject => Verdict::Reject,
+        Verdict::Tradeoff if speed_ratio > 1.0 => Verdict::Adopt,
+        Verdict::Tradeoff => Verdict::Tradeoff,
+    }
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct SweepResult {
     pub categories: Vec<CategoryResult>,
