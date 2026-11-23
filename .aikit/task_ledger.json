@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "anvil-q5-reject",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795446541.7585027,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795453741.7585027,
@@ -15,37 +15,12 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ]
+    ],
+    "completed_at": 1795446556.8558028,
+    "completed_head": "3f3348af2345cf5aa477924e380757fdceaf7a7b",
+    "completed_tree": "5d439bf705f6ea8a3ec63b9578e1c0e6719ed13f"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/5] Quantize train-run16b F16 to Q4_K_M with local llama-quantize and verify speed gain at equal quality",
-      "files_affected": [],
-      "handoff": {
-        "next": "apply the adopted edit approach to the Q4_K_M model",
-        "state": "train16b-q4km.gguf 41 tok/s, quality equal"
-      },
-      "impact_assessment": {
-        "benefits": "940 MB model at 41 tok/s with identical measured quality to 2,950 MB F16 at 16 tok/s",
-        "mitigation": "cleaned 25 GB of stale candidates, two fresh paired seeds, stats and bench gates",
-        "risks": "contract: no code change; dependency: local quantize binary and models; concurrency: two servers; state: runs/ artifacts and docs",
-        "why": "Q4_0 requantization of Q8_0 was rejected for quality; proper k-quant from F16 was untested and disk was full of derived candidates"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "e8df2fa61bbfc7c72f1a6122dc9d9092b13fc1ed84e086009fe2ad343f766cdc",
-      "status": "in_progress",
-      "task_id": "anvil-q4km-speed",
-      "timestamp": 1795433244.6784534,
-      "timestamp_str": "2026-11-23 14:27:24",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "checklists": "passed",
@@ -441,6 +416,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-q5-reject' completed successfully.",
+      "head": "3f3348af2345cf5aa477924e380757fdceaf7a7b",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-q5-reject",
+      "timestamp": 1795446556.918759,
+      "timestamp_str": "2026-11-23 18:09:16"
     }
   ]
 }
