@@ -354,3 +354,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: After ADR-048 adopted zeroing rows 144-159, the next natural candidate stacked a zero on rows 160-175 of the same tensor.
 - **Decision**: Paired the incumbent (`runs/adopt-plus-r144.gguf`) against the stacked candidate across all 11 generated families (seed 913610, validated grader) and ran `stats sweep --require-complete --speed-ratio 1.012`. Completeness passed; `quality_verdict Reject`, pooled p=0.000076: bugfix-repo and code-repo each fell 30pp (Holm p=0.043) — exactly the families ADR-048 had improved. Public-code rose 3.3pp (Holm p=1.0). The combined verdict stayed Reject despite a 1.2% speedup.
 - **Consequences**: No adoption; `runs/adopt-plus-r144.gguf` stays. Two lessons: the beneficial effect is specific to rows 144-159, not a general "more zeroed rows is better" trend, and G-003's quality-first order was exercised on a genuinely faster candidate — a speed win does not rescue a significant regression.
+
+### ADR-050: Rows 32-47 zeroed also erodes the incumbent gains
+- **Date**: 2026-11-23
+- **Status**: Accepted
+- **Context**: After ADR-049 showed rows 160-175 reverse the 144-159 gain, the next untested range was rows 32-47 of `blk.0.ffn_down.weight`, stacked on the incumbent.
+- **Decision**: Paired incumbent against candidate over all 11 generated families (seed 913620, validated grader) with `stats sweep --require-complete --speed-ratio 1.023`. Completeness passed; `quality_verdict Reject`, pooled p=0.020062: bugfix-repo and code-repo each fell 23.3pp (Holm p=1.0 individually, but significant pooled), all other families unchanged. The 2.3% speedup did not change the combined Reject verdict.
+- **Consequences**: No adoption; `runs/adopt-plus-r144.gguf` stays. Together with ADR-049 this establishes that the beneficial edits are narrow and position-specific: adding zeros at other ranges of the same tensor degrades the small gains already won. The full 11-family gate continues to catch regressions that a subset check would miss.
