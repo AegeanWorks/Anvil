@@ -270,3 +270,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: ADR-035 adopted Q4_K_M quantization from F16 for speed. The cheapest way to combine it with the adopted SmolLM2 weight edit would be to requantize the edited Q8_0 file directly with `llama-quantize --allow-requantize`.
 - **Decision**: Requantized `runs/adopted-r72-95.gguf` (138 MB) to Q4_K_M (101 MB) and paired it against the Q8_0 edit on two fresh seeds. Public-code stayed 30/30 (p=1.0) and calibrated reasoning stayed 49/100 then 45 -> 43/100 (p=0.774), but calibrated context collapsed from 100/100 to 29/100 and from 98/100 to 25/100 (delta -71 to -73pp, McNemar p=0.000000). Gate rejected; no adoption.
 - **Consequences**: The rule is now consistent across ADR-026 and ADR-035: precision reduction must start from F16/F32 source, not from an already-quantized file. The two accepted improvements stay separate — the Q8_0 weight edit for quality and the F16-sourced Q4_K_M fine-tune for speed.
+
+### ADR-038: F16-sourced Q4_K_M on SmolLM2 is rejected for reasoning loss
+- **Date**: 2026-11-23
+- **Status**: Accepted
+- **Context**: ADR-035 adopted Q4_K_M from F16 on the larger train-run16b fine-tune. ADR-037 rejected Q8_0-sourced Q4_K_M on SmolLM2. The remaining combination was the correct F16-sourced Q4_K_M on SmolLM2 with the rows 72-95 edit applied before quantization.
+- **Decision**: Edited `SmolLM2-135M-Instruct-F16.gguf` (zero precision loss), quantized to Q4_K_M (100.6 MB), and paired against the adopted Q8_0 edit on two fresh seeds. Public-code stayed 30/30 (p=1.0), calibrated context fell only 2-4pp (p=0.29/0.63), but calibrated reasoning collapsed from 47/100 to 30/100 and from 49/100 to 28/100 (delta -17 to -21pp, McNemar p=0.000488 / 0.000104). Gate rejected; no adoption.
+- **Consequences**: Q4_K_M is safe on the larger fine-tune but not on this 135M model even when quantized from F16. The accepted set is unchanged: the Q8_0 weight edit for quality on SmolLM2, and the F16-sourced Q4_K_M fine-tune for speed on train-run16b. Precision and model-size interactions are model-specific and must be measured, not assumed.
