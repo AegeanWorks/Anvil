@@ -114,8 +114,10 @@ so articles can cite reproducible evidence. The shell writes that line when it p
 
 ## Next milestones
 
-1. Look for gains in the remaining zero families (generated recall/context/bugfix) or for a
-   speed improvement that keeps the current quality. The adopted edit (`runs/adopted-r72-95.gguf`)
+1. **Every adoption must end with the full 11-family sweep plus `stats sweep`** — a gain on a
+   subset is not sufficient (ADR-040: Q5_K_M looked equal-and-faster on three surfaces but
+   collapsed generated bugfix-long by 100 points). Then look for gains in the remaining zero
+   families (generated recall/context/bugfix) or for a speed improvement that keeps quality. The adopted edit (`runs/adopted-r72-95.gguf`)
    now gains on public-code (+66.7pp), calibrated reasoning (+8 to +11pp) and the fully graded
    frozen exam shows no significant regression; no measured family has a significant decline
    (ADR-028, ADR-032, ADR-033).

@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-sweep-verify",
+    "task_id": "anvil-q5-reject",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795441253.7354267,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795446541.7585027,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795448453.7354267,
+    "lease_until": 1795453741.7585027,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,47 +15,9 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795441254.0620766,
-    "completed_head": "6d28721cab8e1675107ce5bd024c20c9774839bc",
-    "completed_tree": "e1e3221019415de2fb65e4a72ee50eb89fb77fb6"
+    ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "Phase 4: baselines 0/12/18 reasoning across three models; no edit gains; ADR-034",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-model-inventory",
-      "timestamp": 1795431163.950844,
-      "timestamp_str": "2026-11-23 13:52:43",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'anvil-model-inventory' completed successfully.",
-      "head": "d5266442fbfbb3c7f59170b64e682ef9e08e427c",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-model-inventory",
-      "timestamp": 1795431229.727996,
-      "timestamp_str": "2026-11-23 13:53:49"
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "description": "[1/5] Quantize train-run16b F16 to Q4_K_M with local llama-quantize and verify speed gain at equal quality",
@@ -433,6 +395,52 @@
       "task_id": "anvil-sweep-verify",
       "timestamp": 1795441254.1218095,
       "timestamp_str": "2026-11-23 16:40:54"
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "description": "[1/5] Evaluate F16-sourced Q5_K_M/Q6_K on the small model and apply the full sweep before adoption",
+      "files_affected": [],
+      "handoff": {
+        "next": "full sweep is mandatory before any adoption",
+        "state": "Q5 bugfix-long -100pp p=0"
+      },
+      "impact_assessment": {
+        "benefits": "A measured rejection and a process rule requiring the full family sweep",
+        "mitigation": "two paired seeds on three surfaces, then full 11-family sweep with stats compare",
+        "risks": "contract: no code change; dependency: local quantizer and models; concurrency: several servers; state: runs/ artifacts and docs",
+        "why": "Intermediate precision might keep quality where Q4_K_M failed while adding speed"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "e6083ce7e8cb1cdbd617d10c1a248f9fd15b04bacb386c01e1d0d208967651f1",
+      "status": "in_progress",
+      "task_id": "anvil-q5-reject",
+      "timestamp": 1795446541.0566795,
+      "timestamp_str": "2026-11-23 18:09:01",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "description": "Phase 4: Q5 bugfix-long 30->0 p=0, rejected; ADR-040",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-q5-reject",
+      "timestamp": 1795446541.7585027,
+      "timestamp_str": "2026-11-23 18:09:01",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }
