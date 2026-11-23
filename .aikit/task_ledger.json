@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "anvil-model-inventory",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795431163.950844,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795438363.950844,
@@ -15,37 +15,12 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ]
+    ],
+    "completed_at": 1795431229.6617975,
+    "completed_head": "d5266442fbfbb3c7f59170b64e682ef9e08e427c",
+    "completed_tree": "b27ee048b293c2521db1a736181a58a2042d5901"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/5] Make all frozen-exam checks gradable via a pure JSON serializer and a localhost Node grader wired into probe-exam --grader",
-      "files_affected": [],
-      "handoff": {
-        "next": "continue searching zero families with the now-gradable exam",
-        "state": "base 11/286 vs adopted 9/286 p=0.500"
-      },
-      "impact_assessment": {
-        "benefits": "The 282-item exam can discriminate between models; adopted edit validated on a second surface",
-        "mitigation": "failing-first serializer test, grader test, full 282-item both-arm run, strict gate",
-        "risks": "contract: Json::to_text and --grader flag additive; dependency: node (already present); concurrency: grader subprocess per item; state: json.rs, shell.rs, probes/, tests",
-        "why": "134 of 286 frozen checks were unscorable, making the broad exam blind"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "6f137180d34fcb4fa1aa7cd2ea58b8fd2b393761d10e333e71f31953eeeea1e8",
-      "status": "in_progress",
-      "task_id": "anvil-frozen-grader",
-      "timestamp": 1795411705.8487682,
-      "timestamp_str": "2026-11-23 08:28:25",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "checklists": "passed",
@@ -441,6 +416,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-model-inventory' completed successfully.",
+      "head": "d5266442fbfbb3c7f59170b64e682ef9e08e427c",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-model-inventory",
+      "timestamp": 1795431229.727996,
+      "timestamp_str": "2026-11-23 13:53:49"
     }
   ]
 }
