@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "anvil-frozen-grader",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795411706.330499,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795418906.330499,
@@ -15,37 +15,12 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ]
+    ],
+    "completed_at": 1795411741.403024,
+    "completed_head": "d00e060d9387b764437753cb07859607e74f0bc3",
+    "completed_tree": "a23935709e98796d441375544d1b5c92b57afc63"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/5] Fix GGUF dtype enum and relative tensor offsets so standard Q8_0 models can be edited",
-      "files_affected": [],
-      "handoff": {
-        "next": "search candidate edits and confirm with stats compare",
-        "state": "wave1.gguf loads on port 8090"
-      },
-      "impact_assessment": {
-        "benefits": "anvil can edit standard GGUF files; real Q8_0 edit now has zero requantization error and loads in llama.cpp",
-        "mitigation": "failing-first dtype test, real-model edit and llama.cpp load smoke, full tests and strict gate",
-        "risks": "contract: Gguf gains data_offset; dependency: std-only; concurrency: none; state: gguf.rs, quant.rs, six test fixtures",
-        "why": "The first real-model edit corrupted the candidate with f16-infinity precision loss because anvil used wrong dtype numbers and absolute offsets"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "92a68f9a2325298294a2c21489e71607d8eb44110b4c210f5c51c39bc89a7768",
-      "status": "in_progress",
-      "task_id": "anvil-real-gguf-fix",
-      "timestamp": 1795385603.2347105,
-      "timestamp_str": "2026-11-23 01:13:23",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "checklists": "passed",
@@ -441,6 +416,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-frozen-grader' completed successfully.",
+      "head": "d00e060d9387b764437753cb07859607e74f0bc3",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-frozen-grader",
+      "timestamp": 1795411741.7441893,
+      "timestamp_str": "2026-11-23 08:29:01"
     }
   ]
 }
