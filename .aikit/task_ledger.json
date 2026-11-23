@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "anvil-wave10",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795406002.0310988,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795413202.0310988,
@@ -15,27 +15,12 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ]
+    ],
+    "completed_at": 1795406021.7216244,
+    "completed_head": "ce391e1d7013568c6fbf252b16904ca747436764",
+    "completed_tree": "26b2582dda3162359d48f4ebcceb569d4a1b2de5"
   },
   "checkpoints": [
-    {
-      "task_id": "anvil-live-probe",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "Phase 4: 70/70 tests; real model baselines for 11 categories, 170-236 tok/s; probes README and ADR-021",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795384237.8895106,
-      "timestamp_str": "2026-11-23 00:50:37",
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "task_id": "anvil-live-probe",
       "phase": "phase 2",
@@ -441,6 +426,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "task_id": "anvil-wave10",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'anvil-wave10' completed successfully.",
+      "status": "completed",
+      "timestamp": 1795406022.3689737,
+      "timestamp_str": "2026-11-23 06:53:42",
+      "agent": "opencode:hy4-flash-free",
+      "head": "ce391e1d7013568c6fbf252b16904ca747436764",
+      "delivery": {
+        "roots": [
+          "."
+        ],
+        "forced": false
+      }
     }
   ]
 }
