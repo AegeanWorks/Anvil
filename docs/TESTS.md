@@ -4,7 +4,7 @@ Run everything with:
 ```bash
 cargo +stable-x86_64-pc-windows-gnu test
 ```
-Current result: **86 tests, 0 failed** (21 integration binaries). Every test was written
+Current result: **87 tests, 0 failed** (21 integration binaries). Every test was written
 before the production code it pins.
 
 ## Pure core tests
@@ -27,7 +27,7 @@ before the production code it pins.
 | `tests/feedback.rs` | 3 | log feedback reweighting, article claim table, Published effect |
 | `tests/probe.rs` | 2 | probe stdout JSON parsing, timeout carried as an effect value |
 | `tests/bench.rs` | 5 | frozen exam families/hash, UTF-8 prompts, robust median, before/after comparison, **30 fresh items per category** |
-| `tests/itemgen.rs` | 2 | fresh items are seed-deterministic, all categories generate 30, unknown category is empty |
+| `tests/itemgen.rs` | 3 | fresh items are seed-deterministic, all categories generate 30, unknown category is empty, and no valid seed triggers arithmetic overflow |
 | `tests/bench_feedback.rs` | 2 | ArmDelta JSON round-trip and verdict-driven signal reweighting (Adopt ×1.1, Tradeoff ×0.9, Reject ×0.5) |
 | `tests/real_probe.rs` | 4 | JSON check evaluation from actual text, probe stdout parsing, per-item aggregation, and shell timings that discard NAN/negative values and fail closed to zero |
 | `tests/stats.rs` | 8 | Wilson intervals, exact McNemar symmetry, Holm monotonicity, fail-closed outcome parsing, exact-coverage and duplicate guards, 30-item power floor, paired gain and significant-decline gates |

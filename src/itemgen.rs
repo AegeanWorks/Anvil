@@ -35,7 +35,9 @@ pub fn generate(category: &str, seed: u64, count: usize) -> Vec<ExamItem> {
         let id = format!("{category}-{seed}-{i}");
         let a = next(&mut state) % 97 + 2;
         let b = next(&mut state) % 97 + 2;
-        let c = next(&mut state) % 20 + 1;
+        // Keep the subtraction non-negative: the item asks how many balls
+        // remain, so the number removed must not exceed the starting total.
+        let c = (next(&mut state) % (a + b).min(20)) + 1;
         let (prompt, checks) = match category {
             "reasoning" => match i % 3 {
                 0 => (

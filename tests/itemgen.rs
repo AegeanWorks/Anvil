@@ -22,6 +22,14 @@ fn every_category_generates_thirty_fresh_items() {
 }
 
 #[test]
+fn every_seed_produces_items_without_arithmetic_overflow() {
+    for seed in 0..200 {
+        let items = generate("reasoning", seed, 30);
+        assert_eq!(items.len(), 30, "seed {seed}");
+    }
+}
+
+#[test]
 fn fresh_items_are_seed_dependent_and_deterministic() {
     let a = generate("reasoning", 42, 10);
     let b = generate("reasoning", 42, 10);
