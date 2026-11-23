@@ -319,3 +319,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Earlier frozen-exam comparisons used superseded edits. The current adopted model (`runs/adopted-r72-95.gguf`) had never been graded on all 282 items with the corrected grader.
 - **Decision**: Ran both arms with 16384-token context and `--grader node probes/grade_checks.mjs`: base 14/286, adopted 14/286, with 7 vs 2 context-overflow/timeout failures scored zero. `stats sweep --require-complete` correctly refused the verdict (`exit 2`) because 8 of 11 categories have fewer than 30 items; only code, code-comprehension and recall were powered and all three had zero delta. A pooled item-level McNemar over all 282 paired outcomes gave before_only=3, after_only=3, p=1.000000, throughput 196.0 -> 181.1 tok/s.
 - **Consequences**: No adoption from this surface, and no claim of a frozen-exam gain for the current edit. The generated 30-item families remain the only admissible adoption gate; the frozen exam is useful as a coverage check but cannot pass `--require-complete`. The refusal is the designed behavior, not a failure.
+
+### ADR-045: Adding ffn_up zeros to the adopted model rejected by quality-first gate
+- **Date**: 2026-11-23
+- **Status**: Accepted
+- **Context**: The adopted edit zeros `blk.0.ffn_down` rows 72-95. An untested candidate added zeros to the same rows of `blk.0.ffn_up`, chained in two edits to respect the 16-index cap, with zero requantization error.
+- **Decision**: Paired both arms on all 11 generated families (330 items each, seed 913570, validated grader) and ran `stats sweep --require-complete --speed-ratio 0.991`. The gate passed completeness and returned `quality_verdict Reject` with pooled p=0.000002: coding collapsed by 86.7pp (Holm p=0.000000) and public-code fell 16.7pp. The combined `verdict` stayed Reject; the slightly lower speed could not rescue it.
+- **Consequences**: No adoption; `runs/adopted-r72-95.gguf` remains the quality model. This was the first real use of ADR-043's combined verdict: a Reject quality verdict stayed Reject even with a speed ratio present, confirming quality-before-speed on actual data.
