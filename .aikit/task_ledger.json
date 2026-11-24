@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-strict-checks",
+    "task_id": "anvil-scale-wave",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795530428.1588671,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795532547.5310297,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795537628.1588671,
+    "lease_until": 1795539747.5310297,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,47 +15,9 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795530428.7055404,
-    "completed_head": "26ff4328ecacb5bfbf0e1c4a928ba4830614b128",
-    "completed_tree": "3b29b03584bf392661358cab850047332f60e03d"
+    ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "Phase 4: full gate complete:true Tradeoff, ADR-062",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-full-gate-v4",
-      "timestamp": 1795487861.736761,
-      "timestamp_str": "2026-11-24 05:37:41",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'anvil-full-gate-v4' completed successfully.",
-      "head": "5eba5c32ea3d573fbb6e8b51becf6cae11194abd",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-full-gate-v4",
-      "timestamp": 1795487862.4405391,
-      "timestamp_str": "2026-11-24 05:37:42"
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "description": "[1/5] Run full calibrated-gate model waves: incumbent, layer-1 variant, and rows-48-only candidate",
@@ -433,6 +395,52 @@
       "task_id": "anvil-strict-checks",
       "timestamp": 1795530429.0402987,
       "timestamp_str": "2026-11-24 17:27:09"
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "description": "[1/5] Screen partial-scale row edits and run full gate on the promising 0.25 variant",
+      "files_affected": [],
+      "handoff": {
+        "next": "report full gate verdict for scale-0.25",
+        "state": "screening 75/130 comp, 67/105 code-repo"
+      },
+      "impact_assessment": {
+        "benefits": "Screened two scale variants; 0.25 keeps comprehension and gains code-repo/public-code",
+        "mitigation": "per-item failed=0 in screening, full gate running via anvil gate",
+        "risks": "contract: probe wrappers only; dependency: detached servers; concurrency: two servers; state: runs/ artifacts and wrappers",
+        "why": "The incumbent's gains are family-specific; partial scaling may keep comprehension while fixing code-repo"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "612cdf2068192a5d6ae4ab93d258f1647425658dbd799352f562846e7f89bc1b",
+      "status": "in_progress",
+      "task_id": "anvil-scale-wave",
+      "timestamp": 1795532532.9902515,
+      "timestamp_str": "2026-11-24 18:02:12",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "description": "Phase 4: scale-0.25 screened, full gate in flight",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-scale-wave",
+      "timestamp": 1795532547.5310297,
+      "timestamp_str": "2026-11-24 18:02:27",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }
