@@ -4,9 +4,10 @@ Run everything with:
 ```bash
 cargo +stable-x86_64-pc-windows-gnu test
 ```
-Current result: **107 tests, 0 failed** (33 integration binaries). Behavior changes are
+Current result: **108 tests, 0 failed** (33 integration binaries). Behavior changes are
 covered by failing-first tests; the gate-delta tests first failed on the missing
-`GateResult.categories` field and the missing CLI JSON array.
+`GateResult.categories` field and the missing CLI JSON array. The probe-timeout test first
+failed because the adapter exposed no configurable timeout function.
 
 ## Integration tests
 
@@ -35,7 +36,7 @@ covered by failing-first tests; the gate-delta tests first failed on the missing
 | `tests/log_data.rs` | 2 | family tags survive JSONL logging and tagged logs drive the confirmation wall |
 | `tests/precision.rs` | 2 | requantization max-abs error is reported for Q8 and zero for F32 |
 | `tests/probe.rs` | 2 | probe stdout metrics parse and timeout travels as an effect value |
-| `tests/probe_adapter.rs` | 7 | adapter is localhost-only, startup docs exist, output shape is accepted, and the grader scores JS/regex/generated direct-key checks |
+| `tests/probe_adapter.rs` | 8 | adapter is localhost-only, startup docs exist, output shape is accepted, HTTP timeout is configurable/fail-closed, and the grader scores JS/regex/generated direct-key checks |
 | `tests/probe_resilience.rs` | 1 | a failing per-item probe scores zero but still writes a complete report |
 | `tests/quant.rs` | 5 | Q8/Q4 block behavior, Q4/Q5/Q8 round-trips, row edit isolation, and real GGUF dtype numbers |
 | `tests/random_seed.rs` | 2 | OS entropy draws vary and `probe-exam --random-seed` records the drawn seed |

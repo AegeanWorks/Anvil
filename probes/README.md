@@ -11,7 +11,9 @@ probes/start_llama_server.cmd
 
 It runs ModelDuck's `llama-server.exe` against a local GGUF on `127.0.0.1:8089` and applies the
 model's own chat template. Override `ANVIL_MODEL` / `ANVIL_LLAMA_CLI` before the call if those
-paths differ on your machine. Leave this terminal open while measuring.
+paths differ on your machine. Leave this terminal open while measuring. For long prompts,
+set `ANVIL_HTTP_TIMEOUT_S=290` in the probe wrapper and pass `--timeout-ms 300000` so the HTTP
+request fails inside the shell budget instead of racing it.
 
 ## 2. Capture an arm
 

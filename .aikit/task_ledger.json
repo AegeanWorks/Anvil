@@ -5,69 +5,13 @@
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "in_progress",
-    "updated_at": 1795543153.6836228,
+    "updated_at": 1795545487.9060571,
     "owner": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-    "lease_until": 1795550353.6836228,
+    "lease_until": 1795552687.9060571,
     "started_by": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
     "continuations": []
   },
   "checkpoints": [
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[1/5] Create hybrid specs/models and reusable localhost probe wrappers",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "anvil-factorized-scale-wave",
-      "timestamp": 1795535468.497344,
-      "timestamp_str": "2026-11-24 18:51:08"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[1/5] Disk-full recovery: stopped owned gate, removed only regenerable anvil target artifacts, freed 553MB on C, and moved rebuild output to D:\\opencode-targets\\anvil; source/models/reports untouched",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "anvil-factorized-scale-wave",
-      "timestamp": 1795535943.101002,
-      "timestamp_str": "2026-11-24 18:59:03"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[1/5] Wave A attempt recovery: discarded a 60s-timeout run and a relative-path job run; relaunched durable job job-1795536561-33480 with absolute probe paths and 300s per-item timeout",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "anvil-factorized-scale-wave",
-      "timestamp": 1795536578.185295,
-      "timestamp_str": "2026-11-24 19:09:38"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "checklists": "passed",
-      "description": "[1/5] Both factorized hybrids rejected on four/five-family screens; measurements logged, ADR-073 and probe docs written; Phase 4 passed 5/5 gates and 107/107 tests; checklists: passed",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-factorized-scale-wave",
-      "timestamp": 1795539212.0630083,
-      "timestamp_str": "2026-11-24 19:53:32"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[1/5] Deliver factorized scale screen wrappers, docs, ADR and measurement evidence; milestones 2-5 not applicable because neither candidate survived screening",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 5,
-      "status": "in_progress",
-      "task_id": "anvil-factorized-scale-wave",
-      "timestamp": 1795539219.3928452,
-      "timestamp_str": "2026-11-24 19:53:39"
-    },
     {
       "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
       "delivery": {
@@ -274,6 +218,63 @@
       "task_id": "anvil-column16-wave",
       "timestamp": 1795543153.6836228,
       "timestamp_str": "2026-11-24 20:59:13"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "description": "[2/3] Run the full 11-family gate for columns 16-31 against the incumbent",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "anvil-column16-wave",
+      "timestamp": 1795543245.1941,
+      "timestamp_str": "2026-11-24 21:00:45"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "description": "[1/4] Revised plan: harden configurable probe HTTP timeout, rerun the full 11-family gate, then confirm any survivor on fresh OS-drawn independent surfaces; committed milestone 1 keeps its number",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "9dcdbbb89e7ba0b42be3a55c6f0ebb1d20a72ec7e5f4ea266a44ca756433e005",
+      "status": "in_progress",
+      "task_id": "anvil-column16-wave",
+      "timestamp": 1795545323.653725,
+      "timestamp_str": "2026-11-24 21:35:23"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "description": "[2/4] Add configurable ANVIL_HTTP_TIMEOUT_S with fail-closed validation and contract tests",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "anvil-column16-wave",
+      "timestamp": 1795545327.1027074,
+      "timestamp_str": "2026-11-24 21:35:27"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "checklists": "passed",
+      "description": "[2/4] Configurable probe HTTP timeout shipped with failing-first test; codebase map regenerated; Phase 4 passed 5/5 gates and 108/108 tests; checklists: passed",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-column16-wave",
+      "timestamp": 1795545484.434726,
+      "timestamp_str": "2026-11-24 21:38:04"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "description": "[2/4] Deliver timeout hardening before rerunning the full gate",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 5,
+      "status": "in_progress",
+      "task_id": "anvil-column16-wave",
+      "timestamp": 1795545487.9060571,
+      "timestamp_str": "2026-11-24 21:38:07"
     }
   ]
 }

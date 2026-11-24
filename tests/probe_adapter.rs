@@ -72,6 +72,50 @@ fn grader_normalizes_exact_answers_like_modelduck() {
 }
 
 #[test]
+fn probe_http_timeout_is_configurable_and_fail_closed() {
+    let run = |value: Option<&str>| {
+        let mut command = Command::new("python");
+        command.args([
+            "-c",
+            "import runpy; m=runpy.run_path('probes/llama_cpp_probe.py'); print(m['http_timeout_seconds']())",
+        ]);
+        if let Some(value) = value {
+            command.env("ANVIL_HTTP_TIMEOUT_S", value);
+        } else {
+            command.env_remove("ANVIL_HTTP_TIMEOUT_S");
+        }
+        command.output().expect("python must be installed")
+    };
+
+    let default = run(None);
+    assert!(default.status.success(), "{}", String::from_utf8_lossy(&default.stderr));
+    assert_eq!(String::from_utf8_lossy(&default.stdout).trim(), "120.0");
+
+    let configured = run(Some("300"));
+    assert!(configured.status.success(), "{}", String::from_utf8_lossy(&configured.stderr));
+    assert_eq!(String::from_utf8_lossy(&configured.stdout).trim(), "300.0");
+
+    for bad in ["0", "-1", "nan", "inf", "oops"] {
+        let result = run(Some(bad));
+        assert!(!result.status.success(), "{bad} must be refused");
+        assert!(
+            String::from_utf8_lossy(&result.stderr).contains("ANVIL_HTTP_TIMEOUT_S must be a positive finite number"),
+            "{bad}: {}",
+            String::from_utf8_lossy(&result.stderr)
+        );
+    }
+
+    let cli = Command::new("python")
+        .arg("probes/llama_cpp_probe.py")
+        .env("ANVIL_PROMPT", "x")
+        .env("ANVIL_HTTP_TIMEOUT_S", "oops")
+        .output()
+        .expect("python must be installed");
+    assert_eq!(cli.status.code(), Some(2));
+    assert!(String::from_utf8_lossy(&cli.stdout).contains("ANVIL_HTTP_TIMEOUT_S must be a positive finite number"));
+}
+
+#[test]
 fn adapter_success_shape_is_accepted_by_anvil() {
     let (text, speed) = parse_probe_output(r#"{"text":"The capital of France is Paris.","tok_s":173.452}"#).unwrap();
     assert_eq!(text, "The capital of France is Paris.");

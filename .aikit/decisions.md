@@ -544,3 +544,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Following the rejected columns 0-15 block, the same 0.5 scale was applied to columns 16-31 of blk.0.ffn_down on top of the incumbent.
 - **Decision**: The five-family fixed-v4 screen returned quality Tradeoff, pooled p=0.279956, complete:true, zero skipped and zero failed probes. Public-code improved +8.6pp, comprehension +3.1pp and code-repo +1.0pp; bugfix-repo fell -3.8pp and bugfix-long -1.9pp. An interleaved speed sample measured 513.3 -> 463.4 ms (1.108x), above the 5% noise floor. The candidate advances to the full 11-family gate; this screen is not adoption evidence.
 - **Consequences**: The incumbent stays unless the full gate and fresh independent surfaces confirm improvement. The candidate is logged with spec digest 931122219b0dfc45, manifest hash, precision error 0.006275, per-category metrics, speed ratio and host context.
+
+### ADR-077: Probe HTTP timeout is configurable inside the shell budget
+- **Date**: 2026-11-24
+- **Status**: Accepted
+- **Context**: The columns 16-31 full gate failed closed when two incumbent requests exceeded the adapter's hardcoded 120-second urllib timeout even though Anvil's shell budget was 300 seconds.
+- **Decision**: Add ANVIL_HTTP_TIMEOUT_S with a 120-second default, accept only positive finite numbers, and fail with exit 2 plus a JSON error on invalid input. Long-gate wrappers set 290 seconds under a 300-second shell budget. A failing-first integration test pins default, configured, invalid and CLI fail-closed behavior.
+- **Consequences**: Long prompts no longer fail prematurely inside the adapter, while the shell remains the outer bound. The full gate must be rerun from scratch; failed-probe output is never treated as quality evidence. The suite now has 108 tests.

@@ -8,9 +8,9 @@
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `1`
 - **Total Classes**: `0`
-- **Total Top-Level Functions**: `1`
+- **Total Top-Level Functions**: `2`
 - **Total Class Methods**: `0`
-- **Total Source Lines**: `79`
+- **Total Source Lines**: `98`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`1` module(s))
@@ -25,9 +25,10 @@
 ### [`probes/llama_cpp_probe.py`](probes/llama_cpp_probe.py)
 > *Real local-model probe for anvil.*
 
-**Size**: `79` lines
+**Size**: `98` lines
 
 **Functions:**
+- `def http_timeout_seconds()` - *Return the positive HTTP timeout, refusing silent fallback on bad input.*
 - `def main()`
 
 ---

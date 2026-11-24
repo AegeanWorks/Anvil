@@ -9,18 +9,32 @@ Start it with probes/start_llama_server.cmd before running the exam.
 Configuration through environment:
   ANVIL_SERVER     chat completions URL (default http://127.0.0.1:8089/v1/chat/completions)
   ANVIL_MODEL      model id sent with the request (default "local")
-  ANVIL_MAX_TOKENS max predicted tokens (default 48)
+  ANVIL_MAX_TOKENS max predicted tokens (default 160)
+  ANVIL_HTTP_TIMEOUT_S positive HTTP timeout in seconds (default 120)
 
 The anvil shell owns the per-item timeout; this adapter only makes the request.
 """
 
 import json
+import math
 import os
 import sys
 import urllib.error
 import urllib.request
 
 DEFAULT_URL = "http://127.0.0.1:8089/v1/chat/completions"
+
+
+def http_timeout_seconds() -> float:
+    """Return the positive HTTP timeout, refusing silent fallback on bad input."""
+    raw = os.environ.get("ANVIL_HTTP_TIMEOUT_S", "120")
+    try:
+        value = float(raw)
+    except ValueError as exc:
+        raise ValueError("ANVIL_HTTP_TIMEOUT_S must be a positive finite number") from exc
+    if not math.isfinite(value) or value <= 0:
+        raise ValueError("ANVIL_HTTP_TIMEOUT_S must be a positive finite number")
+    return value
 
 
 def main() -> int:
@@ -33,6 +47,11 @@ def main() -> int:
         max_tokens = max(1, int(os.environ.get("ANVIL_MAX_TOKENS", "160")))
     except ValueError:
         print(json.dumps({"error": "ANVIL_MAX_TOKENS must be an integer"}))
+        return 2
+    try:
+        timeout_s = http_timeout_seconds()
+    except ValueError as exc:
+        print(json.dumps({"error": str(exc)}))
         return 2
 
     payload = {
@@ -48,7 +67,7 @@ def main() -> int:
         method="POST",
     )
     try:
-        with urllib.request.urlopen(request, timeout=120) as response:
+        with urllib.request.urlopen(request, timeout=timeout_s) as response:
             body = json.loads(response.read().decode("utf-8"))
     except (OSError, urllib.error.URLError, ValueError) as exc:
         print(json.dumps({"error": f"local inference failed: {exc}. Start probes/start_llama_server.cmd."}))
