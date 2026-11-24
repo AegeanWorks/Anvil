@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "anvil-answer-keys",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795479077.8817065,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795486277.8817065,
@@ -15,37 +15,12 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ]
+    ],
+    "completed_at": 1795479176.7210987,
+    "completed_head": "7caa20c4ad0635128dce0152e1cd892f544b0429",
+    "completed_tree": "07a193860dc157766bf7e9af027e313a993efd9b"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/5] Require a 5 percent speedup threshold for the equal-quality adoption tiebreak; layer-1 edit not adopted",
-      "files_affected": [],
-      "handoff": {
-        "next": "keep incumbent",
-        "state": "equal-quality speed tiebreak needs >=1.05"
-      },
-      "impact_assessment": {
-        "benefits": "Noise-level speedups can no longer replace a model without evidence",
-        "mitigation": "failing-first test for 1.004 and 1.06 cases, re-run real wave with corrected binary",
-        "risks": "contract: final_verdict threshold constant; dependency: std-only; concurrency: none; state: stats.rs, tests, docs",
-        "why": "A 0.4 percent speed fluctuation triggered an Adopt verdict with no quality gain, a gate-gaming hole"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "78c27a735c8de39dd213aaef009006396b76cfedd6d2c63f2177e89456e5ed84",
-      "status": "in_progress",
-      "task_id": "anvil-speed-floor",
-      "timestamp": 1795458487.5732214,
-      "timestamp_str": "2026-11-23 21:28:07",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "checklists": "passed",
@@ -441,6 +416,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-answer-keys' completed successfully.",
+      "head": "7caa20c4ad0635128dce0152e1cd892f544b0429",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-answer-keys",
+      "timestamp": 1795479176.787383,
+      "timestamp_str": "2026-11-24 03:12:56"
     }
   ]
 }
