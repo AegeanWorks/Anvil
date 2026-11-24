@@ -4,7 +4,7 @@ Run everything with:
 ```bash
 cargo +stable-x86_64-pc-windows-gnu test
 ```
-Current result: **98 tests, 0 failed** (23 integration binaries). Every test was written
+Current result: **102 tests, 0 failed** (24 integration binaries). Every test was written
 before the production code it pins.
 
 ## Pure core tests
@@ -36,6 +36,7 @@ before the production code it pins.
 | `tests/itemgen_calibrated.rs` | 3 | calibrated generator covers the zero families, is seed-deterministic with unique ids, and refuses unknown categories |
 | `tests/stats_sweep.rs` | 7 | pooled sweep adopts significant gains, rejects declines, returns Tradeoff on equal quality, skips underpowered categories, marks partial sweeps incomplete, enforces `--require-complete`, and applies quality-before-speed in one final verdict |
 | `tests/gate.rs` | 4 | single-command gate refuses failed probes, coverage mismatch and unpaired ids, and emits a quality-first verdict for clean reports |
+| `tests/answerkey_core.rs` | 4 | pure key validator accepts a well-formed exam and rejects wrong numeric keys, wrong code keys, and missing jsTests entries |
 | `tests/random_seed.rs` | 2 | OS entropy draws vary across calls, and `probe-exam --random-seed` works and records the drawn seed |
 | `tests/probe_adapter.rs` | 6 | adapter is localhost-only, docs exist, output shape is accepted, grader scores jsTests/regex, normalizes exact answers like ModelDuck, and accepts generated items' direct-key check schema |
 | `tests/trend.rs` | 2 | repeated rejects retire a family, adopts rescue it, missing family tag refused |
