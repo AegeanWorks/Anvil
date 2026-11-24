@@ -4,31 +4,17 @@
     "task_id": "anvil-row128-wave",
     "last_phase": "in_progress",
     "active_phase": 5,
-    "status": "in_progress",
+    "status": "completed",
     "updated_at": 1795540687.0595098,
     "owner": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
     "lease_until": 1795547887.0595098,
     "started_by": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-    "continuations": []
+    "continuations": [],
+    "completed_at": 1795540708.2050543,
+    "completed_head": "07fe453a6a9c9dd3ea82b3586ce4b0a32e4d9086",
+    "completed_tree": "78a10cb94447f5edf758ce120c2abf1a4190497e"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'anvil-strict-checks' completed successfully.",
-      "head": "26ff4328ecacb5bfbf0e1c4a928ba4830614b128",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-strict-checks",
-      "timestamp": 1795530429.0402987,
-      "timestamp_str": "2026-11-24 17:27:09"
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "description": "[1/5] Screen partial-scale row edits and run full gate on the promising 0.25 variant",
@@ -310,6 +296,23 @@
       "task_id": "anvil-row128-wave",
       "timestamp": 1795540687.0595098,
       "timestamp_str": "2026-11-24 20:18:07"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-row128-wave' completed successfully.",
+      "head": "07fe453a6a9c9dd3ea82b3586ce4b0a32e4d9086",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-row128-wave",
+      "timestamp": 1795540708.2723346,
+      "timestamp_str": "2026-11-24 20:18:28"
     }
   ]
 }
