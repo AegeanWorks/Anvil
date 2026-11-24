@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-full-gate-v4",
+    "task_id": "anvil-model-waves-v4",
     "last_phase": "phase 4",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1795487861.7367613,
+    "updated_at": 1795499739.9995537,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795495061.7367613,
+    "lease_until": 1795506939.9995537,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -16,74 +16,11 @@
         "path": "projects/anvil"
       }
     ],
-    "completed_at": 1795487862.3380637,
-    "completed_head": "5eba5c32ea3d573fbb6e8b51becf6cae11194abd",
-    "completed_tree": "c0412a59ae2e384d0a171c1d31e7a6e9ede940ab"
+    "completed_at": 1795499742.4108758,
+    "completed_head": "b55a85453584260ef40564dc41859cec7145d1cc",
+    "completed_tree": "cbda8bc0d98bccd4d815cdde9df7a7d27bd02817"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/5] Analyze exam power, author a 363-item curated exam, and fix grader defects found in piloting",
-      "files_affected": [],
-      "handoff": {
-        "next": "calibrate curated items into the 40-60% band",
-        "state": "foundation committed, reasoning in-band"
-      },
-      "impact_assessment": {
-        "benefits": "Computed power tables and a documented 363-item design; two real grader bugs fixed",
-        "mitigation": "failing-first tests for exam well-formedness and both grader bugs, full suite, strict gate",
-        "risks": "contract: new exam file, grader fixes; dependency: node and local models; concurrency: several servers; state: exam, probes, tests, docs",
-        "why": "The user asked for statistical sizing before writing high-quality tests"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "62d49e4ef2e7f60d447721579270d365d426d7ea629691a967336708fa57cdd0",
-      "status": "in_progress",
-      "task_id": "anvil-exam-design",
-      "timestamp": 1795465721.877576,
-      "timestamp_str": "2026-11-23 23:28:41",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "Phase 4: 91/91 tests; analysis and curated exam committed; ADR-054",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-exam-design",
-      "timestamp": 1795465722.509941,
-      "timestamp_str": "2026-11-23 23:28:42",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'anvil-exam-design' completed successfully.",
-      "head": "5890485f66f6000845e6d7e7383d47f284ac2e1e",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-exam-design",
-      "timestamp": 1795465861.0027337,
-      "timestamp_str": "2026-11-23 23:31:01"
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "description": "[1/5] Calibrate curated exam via graded candidate pool and tier selection into the informative band",
@@ -433,6 +370,69 @@
       "task_id": "anvil-full-gate-v4",
       "timestamp": 1795487862.4405391,
       "timestamp_str": "2026-11-24 05:37:42"
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "description": "[1/5] Run full calibrated-gate model waves: incumbent, layer-1 variant, and rows-48-only candidate",
+      "files_affected": [],
+      "handoff": {
+        "next": "seek a candidate improving comprehension without bugfix-long loss",
+        "state": "incumbent best, 3 rejects"
+      },
+      "impact_assessment": {
+        "benefits": "Incumbent validated as best configuration; three alternatives rejected with full evidence",
+        "mitigation": "detached servers verified live, full 11-family gates, stats sweep --require-complete",
+        "risks": "contract: ADRs only; dependency: detached local servers; concurrency: two servers; state: runs/ artifacts and docs",
+        "why": "The calibrated exam finally allowed a complete gate for model decisions"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "072a7e99c36d81ea7f0246b159d69a76b75b772bf1cac3fb70de7ae1668b821a",
+      "status": "in_progress",
+      "task_id": "anvil-model-waves-v4",
+      "timestamp": 1795499738.6929,
+      "timestamp_str": "2026-11-24 08:55:38",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "description": "Phase 4: incumbent Tradeoff, l1b and rows48 rejected; ADR-062..065",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-model-waves-v4",
+      "timestamp": 1795499739.9995537,
+      "timestamp_str": "2026-11-24 08:55:39",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-model-waves-v4' completed successfully.",
+      "head": "b55a85453584260ef40564dc41859cec7145d1cc",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-model-waves-v4",
+      "timestamp": 1795499743.5587735,
+      "timestamp_str": "2026-11-24 08:55:43"
     }
   ]
 }
