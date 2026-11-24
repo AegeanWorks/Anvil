@@ -579,3 +579,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: A milder 0.25 scale on columns 16-31 tested whether the 0.5 candidate's repo-floor losses could be reduced without losing its public-code gain.
 - **Decision**: The five-family screen returned quality Tradeoff, pooled p=0.168978: public-code +8.6pp, comprehension +2.3pp and code-repo +1.0pp, with bugfix-repo and bugfix-long each -1.0pp. The interleaved speed sample was slower, 539.5 -> 640.1 ms (0.843x). With no significant quality gain, G-003 rejects the candidate at screening.
 - **Consequences**: The incumbent stays. Milder scaling reduced collateral losses but did not create a quality-speed improvement. Further scalar doses on this block are not justified; future waves should change mechanism or surface. The cycle is logged with spec digest, manifest hash, precision, category metrics, speed ratio and host context.
+
+### ADR-082: Layer-1 column transfer rejected on speed
+- **Date**: 2026-11-24
+- **Status**: Accepted
+- **Context**: The only promising layer-0 column block was transferred to blk.1.ffn_down at the same 0.5 scale to test depth transfer.
+- **Decision**: The five-family screen returned quality Tradeoff, pooled p=0.149613: comprehension +3.8pp, public-code +2.9pp, code-repo and bugfix-repo +1.0pp each, bugfix-long -1.0pp. The interleaved speed sample was slower, 392.9 -> 482.4 ms (0.814x). With no significant quality gain, G-003 rejects the candidate at screening.
+- **Consequences**: The incumbent stays. The layer-0 column signal does not transfer as a quality-speed improvement to layer 1. The cycle is logged with spec digest, manifest hash, precision error 0.008797, category metrics, speed ratio and host context.
