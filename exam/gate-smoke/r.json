@@ -1,0 +1,1 @@
+{"name": "smoke", "items": [{"id": "a", "family": "reasoning", "category": "reasoning", "prompt": "What is 2 + 2? Reply with only the number.", "checks": [{"number": 4, "tol": 0.001}]}, {"id": "b", "family": "reasoning", "category": "reasoning", "prompt": "What is 3 + 3? Reply with only the number.", "checks": [{"number": 6, "tol": 0.001}]}]}

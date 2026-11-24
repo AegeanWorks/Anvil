@@ -17,6 +17,7 @@ use crate::harness::{
 };
 use crate::json::Json;
 use crate::stats::{analyze, final_verdict, outcomes_from_json, sweep, Verdict as SweepVerdict};
+use crate::gate::{evaluate, ProbeReport};
 use crate::state::{Effect, Workflow};
 use crate::{metrics_from_json, judge, Metrics, Verdict};
 use std::fs;
@@ -362,6 +363,83 @@ pub fn run(args: &[String]) -> Result<(), String> {
     match args.first().map(String::as_str) {
         Some("random-seed") => {
             println!("{}", os_random_u64()?);
+            Ok(())
+        }
+        Some("gate") => {
+            // One command owns both arms and the verdict: no manual merge step,
+            // no port mix-ups, and failed probes are refused rather than scored.
+            let usage = "anvil gate --exams <dir> --before <cmd> --after <cmd> [--grader <cmd>] [--out <f>] [--timeout-ms N]";
+            let dir = require(args, "--exams", usage)?;
+            let before_cmd = require(args, "--before", usage)?.to_string();
+            let after_cmd = require(args, "--after", usage)?.to_string();
+            let grader = flag(args, "--grader").map(str::to_string);
+            let out = flag(args, "--out").unwrap_or("runs/gate.json").to_string();
+            let timeout_ms = flag(args, "--timeout-ms").and_then(|v| v.parse::<u64>().ok()).unwrap_or(60_000);
+
+            let mut paths: Vec<std::path::PathBuf> = fs::read_dir(dir)
+                .map_err(|e| format!("Why: cannot read exam dir {dir:?}: {e}. Fix: check the path."))?
+                .filter_map(|e| e.ok().map(|e| e.path()))
+                .filter(|p| p.extension().and_then(|e| e.to_str()) == Some("json"))
+                .collect();
+            paths.sort();
+            if paths.is_empty() {
+                return Err("Why: no exam files found. Fix: pass a directory of per-category exam JSON files.".into());
+            }
+
+            let run_arm = |command: &str| -> Result<ProbeReport, String> {
+                let mut outcomes = Vec::new();
+                let mut items = 0usize;
+                let mut failed = 0usize;
+                for path in &paths {
+                    let exam_text = fs::read_to_string(path)
+                        .map_err(|e| format!("Why: cannot read {path:?}: {e}."))?;
+                    // Probe each exam file via a temporary path: reuse the existing
+                    // probe-exam logic by constructing an in-memory exam here.
+                    let exam = FrozenExam::from_json(&exam_text)?;
+                    for item in &exam.items {
+                        let stdout = match run_probe_with_prompt(command, timeout_ms, Some(&item.prompt)) {
+                            Ok(s) => s,
+                            Err(_) => {
+                                failed += 1;
+                                String::new()
+                            }
+                        };
+                        let (answer, _speed) = parse_probe_output(&stdout).unwrap_or((String::new(), None));
+                        let checks = match &grader {
+                            Some(g) => run_grader(g, &answer, &item.checks).unwrap_or((0, item.checks.len())),
+                            None => evaluate_checks(&item.checks, &answer),
+                        };
+                        let passed = checks.1 > 0 && checks.0 == checks.1;
+                        outcomes.push(Json::Obj(vec![
+                            ("id".into(), Json::Str(item.id.clone())),
+                            ("category".into(), Json::Str(item.category.clone())),
+                            ("passed".into(), Json::Bool(passed)),
+                        ]));
+                        items += 1;
+                    }
+                }
+                Ok(ProbeReport {
+                    name: command.to_string(),
+                    items,
+                    failed_probes: failed,
+                    outcomes: Json::Obj(vec![("outcomes".into(), Json::Arr(outcomes))]),
+                })
+            };
+
+            let before = run_arm(&before_cmd)?;
+            let after = run_arm(&after_cmd)?;
+            let result = evaluate(&before, &after)?;
+            let verdict = match result.verdict {
+                crate::stats::Verdict::Adopt => "Adopt",
+                crate::stats::Verdict::Tradeoff => "Tradeoff",
+                crate::stats::Verdict::Reject => "Reject",
+            };
+            let text = format!(
+                "{{\"verdict\":\"{verdict}\",\"complete\":{},\"pooled_p\":{:.6},\"skipped_categories\":{},\"items\":{}}}\n",
+                result.complete, result.pooled_p, result.skipped_categories, before.items
+            );
+            perform(Effect::WriteSpec { path: out, text: text.clone() });
+            println!("{text}");
             Ok(())
         }
         None | Some("help") | Some("--help") | Some("-h") => {

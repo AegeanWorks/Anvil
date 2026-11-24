@@ -467,3 +467,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: After ADR-062 showed the incumbent has a large comprehension gain but a code-repo cost, a lighter candidate (rows 48-95 only, without the 144-159 edit) was tested on a full 11-family gate with detached servers so no data was lost.
 - **Decision**: Full gate on `curated-v4.json` (1239 items each arm), base vs rows-48-only: `verdict Reject`, pooled p=0.002345, complete:true. Comprehension +21.5pp (Holm p=0.000001) but bugfix-long collapsed -37.1pp (Holm p=0.000000); several other families declined. The 144-159 rows in the incumbent are protective for bugfix-long, so removing them is a net loss.
 - **Consequences**: `runs/adopt-plus-r144.gguf` remains the adopted model. Combined with ADR-063 (layer-1 variant) and ADR-062 (full gate Tradeoff), three alternatives have now been rejected on calibrated evidence; the incumbent is the best validated configuration.
+
+### ADR-066: Single-command `anvil gate` closes the recurring process failures
+- **Date**: 2026-11-24
+- **Status**: Accepted
+- **Context**: `reports/reforge/behavior_analysis.md` identified four recurring failures: corrupted gate data from dead servers interpreted as results (ADR-061/064), wrong answer keys measured as model failure (ADR-059), port mix-ups from overlapping background jobs, and a proliferation of ad-hoc merge scripts.
+- **Decision**: Added pure `gate::evaluate` (4 failing-first tests) and the `anvil gate --exams <dir> --before <cmd> --after <cmd>` command. It owns both arms and the verdict in one process, refuses any report with `failed_probes > 0`, requires equal coverage and paired ids, and applies the quality-first sweep. No manual merge step remains.
+- **Consequences**: Smoke verification: with no server configured the gate refused with "probe failures found (before 2, after 2)" — exactly the guard that would have prevented ADR-061's false Reject. With a live server it returned a complete verdict and honestly reported `complete:false` for the 2-item smoke exam. 98 tests pass.

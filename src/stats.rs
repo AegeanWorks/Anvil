@@ -119,6 +119,12 @@ pub fn holm_adjust(p_values: &[f64]) -> Vec<f64> {
 /// typed fields are errors, never silently skipped items.
 pub fn outcomes_from_json(text: &str) -> Result<Vec<ItemOutcome>, String> {
     let root = Json::parse(text)?;
+    outcomes_from_json_value(&root)
+}
+
+/// Parse outcomes from an already-parsed JSON value. Used by the pure gate so
+/// a report's outcome array need not be re-serialized just to be validated.
+pub fn outcomes_from_json_value(root: &Json) -> Result<Vec<ItemOutcome>, String> {
     let entries = root.get("outcomes").and_then(|v| v.as_array())
         .ok_or_else(|| "Why: report has no 'outcomes' array. Fix: re-run probe-exam with this anvil version.".to_string())?;
     entries.iter().enumerate().map(|(i, entry)| {

@@ -4,6 +4,7 @@
 
 pub mod analyst;
 pub mod bench;
+pub mod gate;
 pub mod gguf;
 pub mod itemgen;
 pub mod quant;
