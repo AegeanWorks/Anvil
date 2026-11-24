@@ -1,0 +1,1 @@
+{"name": "bad", "items": [{"id": "bad", "family": "reasoning", "category": "reasoning", "prompt": "What is 20% of 20? Reply with only the number.", "checks": [{"number": 40, "tol": 0.001}]}]}

@@ -396,6 +396,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                     // Probe each exam file via a temporary path: reuse the existing
                     // probe-exam logic by constructing an in-memory exam here.
                     let exam = FrozenExam::from_json(&exam_text)?;
+                    crate::answerkey::validate_exam(&exam)?;
                     for item in &exam.items {
                         let stdout = match run_probe_with_prompt(command, timeout_ms, Some(&item.prompt)) {
                             Ok(s) => s,

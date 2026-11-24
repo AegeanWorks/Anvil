@@ -3,6 +3,7 @@
 //! All I/O belongs to the imperative shell in `src/shell.rs`.
 
 pub mod analyst;
+pub mod answerkey;
 pub mod bench;
 pub mod gate;
 pub mod gguf;
