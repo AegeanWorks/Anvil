@@ -586,3 +586,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The only promising layer-0 column block was transferred to blk.1.ffn_down at the same 0.5 scale to test depth transfer.
 - **Decision**: The five-family screen returned quality Tradeoff, pooled p=0.149613: comprehension +3.8pp, public-code +2.9pp, code-repo and bugfix-repo +1.0pp each, bugfix-long -1.0pp. The interleaved speed sample was slower, 392.9 -> 482.4 ms (0.814x). With no significant quality gain, G-003 rejects the candidate at screening.
 - **Consequences**: The incumbent stays. The layer-0 column signal does not transfer as a quality-speed improvement to layer 1. The cycle is logged with spec digest, manifest hash, precision error 0.008797, category metrics, speed ratio and host context.
+
+### ADR-083: ffn_up column edit rejected on speed
+- **Date**: 2026-11-24
+- **Status**: Accepted
+- **Context**: Prior ffn_up work used destructive row zeros; this wave tested a bounded 0.5 scale on columns 0-15 of blk.0.ffn_up.
+- **Decision**: The five-family screen returned quality Tradeoff, pooled p=0.065245: public-code +6.7pp, code-repo +4.8pp and comprehension +3.8pp, with bugfix-repo -1.9pp and bugfix-long -2.9pp. The interleaved speed sample was slower, 1279.2 -> 1315.6 ms (0.972x). With no significant quality gain, G-003 rejects the candidate at screening.
+- **Consequences**: The incumbent stays. Mild ffn_up column scaling avoids the catastrophic row-zero collapse but is not a quality-speed improvement. The cycle is logged with tensor name, spec digest, manifest hash, precision error 0.003153, category metrics, speed ratio and host context.
