@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-gate-first-decision",
+    "task_id": "anvil-strict-checks",
     "last_phase": "phase 4",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1795525912.1732407,
+    "updated_at": 1795530428.1588671,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795533112.1732407,
+    "lease_until": 1795537628.1588671,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -16,74 +16,11 @@
         "path": "projects/anvil"
       }
     ],
-    "completed_at": 1795525913.5694325,
-    "completed_head": "8f52841fd729c1b19fb3c1959ed0ee75821b173c",
-    "completed_tree": "dcc7f95bf28bb2c2ca5df288f5d9949168c698c4"
+    "completed_at": 1795530428.7055404,
+    "completed_head": "26ff4328ecacb5bfbf0e1c4a928ba4830614b128",
+    "completed_tree": "3b29b03584bf392661358cab850047332f60e03d"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "Phase 4: exam v4 complete, 1239 items; ADR-060",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-exam-v4",
-      "timestamp": 1795481650.5919971,
-      "timestamp_str": "2026-11-24 03:54:10",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'anvil-exam-v4' completed successfully.",
-      "head": "f4e018d7b0baef2f5f875c56d9eaeba487ab9016",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-exam-v4",
-      "timestamp": 1795481651.2722287,
-      "timestamp_str": "2026-11-24 03:54:11"
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/5] Run the complete 11-family gate on the calibrated v4 exam against the incumbent",
-      "files_affected": [],
-      "handoff": {
-        "next": "seek an edit that improves the wider exam",
-        "state": "full gate Tradeoff p=0.17"
-      },
-      "impact_assessment": {
-        "benefits": "Honest full-gate verdict: Tradeoff with family-specific gains; valid adoption gate established",
-        "mitigation": "servers verified live, all 11 families probed, stats sweep --require-complete",
-        "risks": "contract: exam splits and ADR; dependency: local servers; concurrency: two servers; state: runs/ artifacts and docs",
-        "why": "A 3-family subset with a dead server gave a misleading Reject; the full gate was needed"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "3d6e1a1f5c0f321ed4de3a59ba7c1237ee3bd8a3c8af74e67102c8bf219c2acb",
-      "status": "in_progress",
-      "task_id": "anvil-full-gate-v4",
-      "timestamp": 1795487860.8235838,
-      "timestamp_str": "2026-11-24 05:37:40",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "checklists": "passed",
@@ -433,6 +370,69 @@
       "task_id": "anvil-gate-first-decision",
       "timestamp": 1795525914.4330125,
       "timestamp_str": "2026-11-24 16:11:54"
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "description": "[1/5] Make exam validation fail closed on unrecognized check shapes",
+      "files_affected": [],
+      "handoff": {
+        "next": "continue model waves through the gate",
+        "state": "105 tests passing"
+      },
+      "impact_assessment": {
+        "benefits": "Malformed exams can no longer reach the model; gate fully fail-closed",
+        "mitigation": "three failing-first tests, full suite, gate smoke",
+        "risks": "contract: answerkey validation stricter; dependency: std-only; concurrency: none; state: src, tests, docs",
+        "why": "An unrecognized check silently scored zero, which the gate reported as model failure"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "38578bef8743c8fd1b323a42625cac0159e23744e19d9ead4059b898d85de0be",
+      "status": "in_progress",
+      "task_id": "anvil-strict-checks",
+      "timestamp": 1795530427.158874,
+      "timestamp_str": "2026-11-24 17:27:07",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "description": "Phase 4: 105/105 tests; ADR-070",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-strict-checks",
+      "timestamp": 1795530428.1588671,
+      "timestamp_str": "2026-11-24 17:27:08",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-strict-checks' completed successfully.",
+      "head": "26ff4328ecacb5bfbf0e1c4a928ba4830614b128",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-strict-checks",
+      "timestamp": 1795530429.0402987,
+      "timestamp_str": "2026-11-24 17:27:09"
     }
   ]
 }
