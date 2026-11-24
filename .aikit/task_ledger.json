@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-full-exam-v3",
+    "task_id": "anvil-answer-keys",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795477122.2412415,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795479077.8817065,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795484322.2412415,
+    "lease_until": 1795486277.8817065,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,47 +15,9 @@
         "name": "anvil",
         "path": "projects/anvil"
       }
-    ],
-    "completed_at": 1795477217.5001087,
-    "completed_head": "42dc7c07f7e6df645a601d9069246ce4ce2403e0",
-    "completed_tree": "347fbc874c34543e4d7bc37da81dfdc16d9d7640"
+    ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "Phase 4: quality Reject pooled p=0.020 despite speedup; ADR-050",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave-r32",
-      "timestamp": 1795456887.2028766,
-      "timestamp_str": "2026-11-23 21:01:27",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'anvil-wave-r32' completed successfully.",
-      "head": "b6f5b9db3e923a2caa72d82c023ecb06412d0e5a",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-wave-r32",
-      "timestamp": 1795456943.8671117,
-      "timestamp_str": "2026-11-23 21:02:23"
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "description": "[1/5] Require a 5 percent speedup threshold for the equal-quality adoption tiebreak; layer-1 edit not adopted",
@@ -433,6 +395,52 @@
       "task_id": "anvil-full-exam-v3",
       "timestamp": 1795477217.5718486,
       "timestamp_str": "2026-11-24 02:40:17"
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "description": "[1/5] Validate authored answer keys independently and fix the percent formula bug",
+      "files_affected": [],
+      "handoff": {
+        "next": "rebuild balanced exam with validated keys",
+        "state": "all keys verified"
+      },
+      "impact_assessment": {
+        "benefits": "A new defect class is guarded; v3 84/84 and rebalance 50/50 keys verified",
+        "mitigation": "failing-first Rust validator plus independent Python validator, full suite and strict gate",
+        "risks": "contract: new test and corrected pool; dependency: std-only core; concurrency: none; state: tests, pool, docs",
+        "why": "A rebalancing pilot showed a 0% pattern caused by a wrong answer key, not model failure"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "c78b5e24dde3858611a18e9bf8c1bdfa2c18a6dc4f202c3233c57ba75f7851d5",
+      "status": "in_progress",
+      "task_id": "anvil-answer-keys",
+      "timestamp": 1795479077.2564993,
+      "timestamp_str": "2026-11-24 03:11:17",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "description": "Phase 4: 94/94 tests; keys validated; ADR-059",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-answer-keys",
+      "timestamp": 1795479077.8817065,
+      "timestamp_str": "2026-11-24 03:11:17",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ]
 }
