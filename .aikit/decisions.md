@@ -572,3 +572,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The next controlled column block used the same 0.5 scale on columns 32-47 of blk.0.ffn_down.
 - **Decision**: The five-family screen returned quality Tradeoff, pooled p=0.671811: public-code +6.7pp, code-repo +2.9pp and comprehension +0.8pp, with bugfix-repo -3.8pp and bugfix-long -2.9pp. The interleaved speed sample was slower, 543.3 -> 627.7 ms (0.866x). With no significant quality gain, G-003 cannot adopt on speed; the candidate is rejected at screening and does not consume a full gate.
 - **Consequences**: The incumbent stays. Columns 32-47 are not a quality-speed improvement. The cycle is logged with spec digest, manifest hash, precision error 0.008675, category metrics, speed ratio and host context.
+
+### ADR-081: Quarter-scale columns 16-31 rejected on speed
+- **Date**: 2026-11-24
+- **Status**: Accepted
+- **Context**: A milder 0.25 scale on columns 16-31 tested whether the 0.5 candidate's repo-floor losses could be reduced without losing its public-code gain.
+- **Decision**: The five-family screen returned quality Tradeoff, pooled p=0.168978: public-code +8.6pp, comprehension +2.3pp and code-repo +1.0pp, with bugfix-repo and bugfix-long each -1.0pp. The interleaved speed sample was slower, 539.5 -> 640.1 ms (0.843x). With no significant quality gain, G-003 rejects the candidate at screening.
+- **Consequences**: The incumbent stays. Milder scaling reduced collateral losses but did not create a quality-speed improvement. Further scalar doses on this block are not justified; future waves should change mechanism or surface. The cycle is logged with spec digest, manifest hash, precision, category metrics, speed ratio and host context.
