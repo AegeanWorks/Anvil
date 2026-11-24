@@ -4,26 +4,17 @@
     "task_id": "anvil-layer1-column-wave",
     "last_phase": "in_progress",
     "active_phase": 5,
-    "status": "in_progress",
+    "status": "completed",
     "updated_at": 1795551520.6417706,
     "owner": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
     "lease_until": 1795558720.6417706,
     "started_by": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-    "continuations": []
+    "continuations": [],
+    "completed_at": 1795551550.414263,
+    "completed_head": "967a3e638f36d5359c1a4fc83352a8590d2863f3",
+    "completed_tree": "447942d60a4c465fe6c65f867d01b1a7471c405a"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "checklists": "passed",
-      "description": "[3/4] Full gate Tradeoff p=0.546713 on 1239 items with zero failures; measurement logged, ADR-078 and docs written; Phase 4 passed 5/5 gates and 108/108 tests; checklists: passed",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-column16-wave",
-      "timestamp": 1795546829.7709043,
-      "timestamp_str": "2026-11-24 22:00:29"
-    },
     {
       "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
       "description": "[3/4] Deliver full-gate evidence and advance to fresh confirmation",
@@ -275,6 +266,23 @@
       "task_id": "anvil-layer1-column-wave",
       "timestamp": 1795551520.6417706,
       "timestamp_str": "2026-11-24 23:18:40"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-layer1-column-wave' completed successfully.",
+      "head": "967a3e638f36d5359c1a4fc83352a8590d2863f3",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-layer1-column-wave",
+      "timestamp": 1795551550.4807086,
+      "timestamp_str": "2026-11-24 23:19:10"
     }
   ]
 }
