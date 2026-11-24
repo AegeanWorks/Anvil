@@ -4,26 +4,17 @@
     "task_id": "anvil-column16-quarter-wave",
     "last_phase": "in_progress",
     "active_phase": 5,
-    "status": "in_progress",
+    "status": "completed",
     "updated_at": 1795550118.5301104,
     "owner": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
     "lease_until": 1795557318.5301104,
     "started_by": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-    "continuations": []
+    "continuations": [],
+    "completed_at": 1795550144.286831,
+    "completed_head": "8ee476b5a6317a3da2289776aa79d8f5b8d8bf62",
+    "completed_tree": "92b6df172d6d291ba7087fcddb21635a46bf5997"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[1/4] Revised plan: harden configurable probe HTTP timeout, rerun the full 11-family gate, then confirm any survivor on fresh OS-drawn independent surfaces; committed milestone 1 keeps its number",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "9dcdbbb89e7ba0b42be3a55c6f0ebb1d20a72ec7e5f4ea266a44ca756433e005",
-      "status": "in_progress",
-      "task_id": "anvil-column16-wave",
-      "timestamp": 1795545323.653725,
-      "timestamp_str": "2026-11-24 21:35:23"
-    },
     {
       "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
       "description": "[2/4] Add configurable ANVIL_HTTP_TIMEOUT_S with fail-closed validation and contract tests",
@@ -263,6 +254,23 @@
       "task_id": "anvil-column16-quarter-wave",
       "timestamp": 1795550118.5301104,
       "timestamp_str": "2026-11-24 22:55:18"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-column16-quarter-wave' completed successfully.",
+      "head": "8ee476b5a6317a3da2289776aa79d8f5b8d8bf62",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-column16-quarter-wave",
+      "timestamp": 1795550144.3563223,
+      "timestamp_str": "2026-11-24 22:55:44"
     }
   ]
 }
