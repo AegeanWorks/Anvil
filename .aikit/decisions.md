@@ -460,3 +460,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Multiple full-gate attempts produced corrupted data because `llama-server.exe` was launched as a foreground background shell with a 1-2 hour timeout; when the shell timed out, the server died mid-probe and subsequent items scored zero with connection errors, which the gate counted as model failures.
 - **Decision**: Launch inference servers as detached processes via `Start-Process -WindowStyle Hidden` so they are not tied to a shell timeout. Verify health on both ports before every gate. A gate whose candidate server dies partway must be discarded, not interpreted.
 - **Consequences**: Gate3 (base vs rows-48-only candidate) is running on detached servers to get trustworthy data. Several earlier candidate comparisons that showed apparent regressions (l1b, gate2 partial) were confounded by dead servers and must not be used for adoption decisions.
+
+### ADR-065: Rows-48-only candidate rejected on the full calibrated gate
+- **Date**: 2026-11-24
+- **Status**: Accepted
+- **Context**: After ADR-062 showed the incumbent has a large comprehension gain but a code-repo cost, a lighter candidate (rows 48-95 only, without the 144-159 edit) was tested on a full 11-family gate with detached servers so no data was lost.
+- **Decision**: Full gate on `curated-v4.json` (1239 items each arm), base vs rows-48-only: `verdict Reject`, pooled p=0.002345, complete:true. Comprehension +21.5pp (Holm p=0.000001) but bugfix-long collapsed -37.1pp (Holm p=0.000000); several other families declined. The 144-159 rows in the incumbent are protective for bugfix-long, so removing them is a net loss.
+- **Consequences**: `runs/adopt-plus-r144.gguf` remains the adopted model. Combined with ADR-063 (layer-1 variant) and ADR-062 (full gate Tradeoff), three alternatives have now been rejected on calibrated evidence; the incumbent is the best validated configuration.
