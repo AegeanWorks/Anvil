@@ -1,61 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-column16-wave",
+    "task_id": "anvil-column32-wave",
     "last_phase": "in_progress",
     "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795547626.411106,
+    "status": "in_progress",
+    "updated_at": 1795548738.9616356,
     "owner": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-    "lease_until": 1795554826.411106,
+    "lease_until": 1795555938.9616356,
     "started_by": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-    "continuations": [],
-    "completed_at": 1795547672.1144662,
-    "completed_head": "143ca0f8f704c40fd2010dc2cb5439114cb31eda",
-    "completed_tree": "4ff51f5e213acf274fb001876d7eab707eb197a6"
+    "continuations": []
   },
   "checkpoints": [
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[1/3] Build and screen a mild column-scale edit on blk.0.ffn_down",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Test a genuinely different weight-edit mechanism with a bounded 16-column 0.5 scale instead of another row zero",
-        "mitigation": "Use port 8266, health-check and smoke-probe before the gate, require zero failed probes, screen five families first, and require full-gate plus fresh OS-drawn surfaces before adoption",
-        "risks": "contract: one new probe wrapper; dependency: existing local llama.cpp/Python/Node; concurrency: one new localhost server plus incumbent; state: ignored GGUF/reports and tracked wrapper/docs/ADR",
-        "why": "Row-block waves are exhausted or negative, and column edits have only unit coverage, never a real-model measurement"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "e393b03f93b55e57d9ca398a3d0c976fc0112e26da47523761528ce8fe556f29",
-      "status": "in_progress",
-      "task_id": "anvil-column-scale-wave",
-      "timestamp": 1795540760.8252237,
-      "timestamp_str": "2026-11-24 20:19:20"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[1/3] Create column-scale candidate, wrapper and detached server on port 8266",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "anvil-column-scale-wave",
-      "timestamp": 1795540764.486937,
-      "timestamp_str": "2026-11-24 20:19:24"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "checklists": "passed",
-      "description": "[1/3] Columns 0-15 rejected p=0.036343; measurement logged, ADR-075 and docs written; Phase 4 passed 5/5 gates and 107/107 tests; checklists: passed",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-column-scale-wave",
-      "timestamp": 1795541762.3529568,
-      "timestamp_str": "2026-11-24 20:36:02"
-    },
     {
       "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
       "description": "[1/3] Deliver column-scale wrapper, docs, ADR and measurement evidence; later milestones not applicable after rejection",
@@ -248,6 +204,58 @@
       "task_id": "anvil-column16-wave",
       "timestamp": 1795547672.535658,
       "timestamp_str": "2026-11-24 22:14:32"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "description": "[1/3] Build and screen columns 32-47 scale 0.5 on blk.0.ffn_down",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Continue a controlled column-block search with identical magnitude, tensor and screen",
+        "mitigation": "Use port 8270, health-check and smoke-probe, require zero failed probes, screen five families, and require full-gate plus fresh OS-drawn independent surfaces before adoption",
+        "risks": "contract: one new probe wrapper; dependency: existing local inference stack; concurrency: one new localhost server plus incumbent; state: ignored GGUF/reports and tracked wrapper/docs/ADR",
+        "why": "Columns 16-31 produced a large generated-template bugfix gain but failed cross-surface confirmation; the next block tests whether another column range has a more transferable profile"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "4dbdf55611f02fd572e948372d08cbce5e5b6dc09e8143533d06a8f260b81cf5",
+      "status": "in_progress",
+      "task_id": "anvil-column32-wave",
+      "timestamp": 1795547704.9194045,
+      "timestamp_str": "2026-11-24 22:15:04"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "description": "[1/3] Create columns 32-47 candidate, wrapper and detached server on port 8270",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "anvil-column32-wave",
+      "timestamp": 1795547708.4708252,
+      "timestamp_str": "2026-11-24 22:15:08"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "checklists": "passed",
+      "description": "[1/3] Columns 32-47 Tradeoff p=0.671811 but slower 0.866x; rejected at screen; measurement logged, ADR-080 and docs written; Phase 4 passed 5/5 gates and 108/108 tests; checklists: passed",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-column32-wave",
+      "timestamp": 1795548734.1214275,
+      "timestamp_str": "2026-11-24 22:32:14"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "description": "[1/3] Deliver screen rejection; later milestones not applicable",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 5,
+      "status": "in_progress",
+      "task_id": "anvil-column32-wave",
+      "timestamp": 1795548738.9616356,
+      "timestamp_str": "2026-11-24 22:32:18"
     }
   ]
 }

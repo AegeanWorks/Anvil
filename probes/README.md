@@ -151,6 +151,8 @@ Two local wrappers isolate the confounded row blocks from the scale-0.5 candidat
   incumbent plus columns 0-15 of `blk.0.ffn_down` scaled 0.5.
 - `probe_col1631.cmd` → `127.0.0.1:8268`, `runs/col16-31-scale05.gguf`:
   incumbent plus columns 16-31 of `blk.0.ffn_down` scaled 0.5.
+- `probe_col3247.cmd` → `127.0.0.1:8270`, `runs/col32-47-scale05.gguf`:
+  incumbent plus columns 32-47 of `blk.0.ffn_down` scaled 0.5.
 
 Start each detached server with the existing `llama-server.exe`, for example:
 
@@ -160,6 +162,7 @@ llama-server.exe -m runs/hybrid-b.gguf --host 127.0.0.1 --port 8262 -t 4 --no-we
 llama-server.exe -m runs/row128.gguf --host 127.0.0.1 --port 8264 -t 4 --no-webui -c 1024
 llama-server.exe -m runs/col0-15-scale05.gguf --host 127.0.0.1 --port 8266 -t 4 --no-webui -c 1024
 llama-server.exe -m runs/col16-31-scale05.gguf --host 127.0.0.1 --port 8268 -t 4 --no-webui -c 1024
+llama-server.exe -m runs/col32-47-scale05.gguf --host 127.0.0.1 --port 8270 -t 4 --no-webui -c 1024
 ```
 
 Verify `/health` on both ports before a gate. The fixed v4 screen is tuning evidence only;
@@ -177,6 +180,7 @@ columns 16-31 advanced to the full gate:
 | rows 128-143 zero | -6.7 pp | +10.5 pp | -23.1 pp | -14.3 pp | -3.8 pp | Reject, pooled p=0.000003 |
 | columns 0-15 scale 0.5 | +6.7 pp | +1.9 pp | -3.1 pp | -10.5 pp | -10.5 pp | Reject, pooled p=0.036343 |
 | columns 16-31 scale 0.5 | +1.0 pp | +8.6 pp | +3.1 pp | -3.8 pp | -1.9 pp | Tradeoff, p=0.279956; full p=0.546713; not adopted |
+| columns 32-47 scale 0.5 | +2.9 pp | +6.7 pp | +0.8 pp | -3.8 pp | -2.9 pp | Tradeoff, p=0.671811; slower 0.866x; rejected |
 
 The first four candidates' gains do not survive their losses in the incumbent's strong
 families. Columns 16-31 avoided a significant regression on the full 1,239-item gate

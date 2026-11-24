@@ -565,3 +565,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The candidate passed fixed-v4 completeness and provisionally cleared the speed noise floor. G-004 required fresh OS-drawn generated and calibrated surfaces before adoption; seeds 12577306156738940757 and 15889461724001686447 were drawn before the confirmation results.
 - **Decision**: Generated sweep: Adopt, pooled p=0.000024, driven by bugfix 0/30 -> 30/30; however bugfix-repo and code-repo each fell 6.7pp and broke the 5pp floor. Calibrated sweep: Tradeoff, pooled p=1.0, with no significant change and a slower median-of-category-medians speed ratio of 0.928. The independent calibrated surface did not confirm the generated bugfix gain, and the authored v4 bugfix family was unchanged (78 -> 77). Under G-004's cross-surface rule, the template-specific gain is insufficient for model replacement. Not adopted.
 - **Consequences**: runs/adopt-plus-r144.gguf stays. The candidate remains an experimental artifact and no general quality-improvement claim is made. Future work needs a harder independent bugfix surface with headroom; both fresh sweeps and their floor failures are logged with seeds, manifest hashes, metrics, speed ratios and host context.
+
+### ADR-080: Columns 32-47 rejected on quality-speed tie
+- **Date**: 2026-11-24
+- **Status**: Accepted
+- **Context**: The next controlled column block used the same 0.5 scale on columns 32-47 of blk.0.ffn_down.
+- **Decision**: The five-family screen returned quality Tradeoff, pooled p=0.671811: public-code +6.7pp, code-repo +2.9pp and comprehension +0.8pp, with bugfix-repo -3.8pp and bugfix-long -2.9pp. The interleaved speed sample was slower, 543.3 -> 627.7 ms (0.866x). With no significant quality gain, G-003 cannot adopt on speed; the candidate is rejected at screening and does not consume a full gate.
+- **Consequences**: The incumbent stays. Columns 32-47 are not a quality-speed improvement. The cycle is logged with spec digest, manifest hash, precision error 0.008675, category metrics, speed ratio and host context.
