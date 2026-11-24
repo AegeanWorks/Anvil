@@ -5,6 +5,7 @@
 .aikit/*.corrupt_*
 .aikit/*.log
 .aikit/reforge.reviews/
+.aikit/jobs/
 __pycache__/
 *.py[cod]
 node_modules/

@@ -134,3 +134,34 @@ quality regression. `bench compare` logged qualityPerSec `73.7 -> 215.9`, verdic
 The superseded `runs/range-48.gguf` (rows 48-95) also gained quality but caused a significant
 decline on easy calibrated context items (p=0.000977); the narrower 72-95 edit keeps the gains
 without that loss (ADR-032/033). Earlier waves are in ADR-023/024.
+
+## Factorized scale probes (2026-11-24)
+
+Two local wrappers isolate the confounded row blocks from the scale-0.5 candidate:
+
+- `probe_hybrid_a.cmd` → `127.0.0.1:8260`, `runs/hybrid-a.gguf`:
+  rows 72-95 scaled 0.5, rows 144-159 kept zero.
+- `probe_hybrid_b.cmd` → `127.0.0.1:8262`, `runs/hybrid-b.gguf`:
+  rows 72-95 kept zero, rows 144-159 scaled 0.5.
+
+Start each detached server with the existing `llama-server.exe`, for example:
+
+```
+llama-server.exe -m runs/hybrid-a.gguf --host 127.0.0.1 --port 8260 -t 4 --no-webui -c 1024
+llama-server.exe -m runs/hybrid-b.gguf --host 127.0.0.1 --port 8262 -t 4 --no-webui -c 1024
+```
+
+Verify `/health` on both ports before a gate. The fixed v4 screen is tuning evidence only;
+any adoption still needs fresh OS-drawn seeds across independent generated/calibrated surfaces.
+
+### Screen results
+
+Both factorized hybrids were rejected on the fixed v4 tuning screen (zero failed probes):
+
+| candidate | code-repo | public-code | comprehension | bugfix-repo | bugfix-long | verdict |
+|---|---:|---:|---:|---:|---:|---|
+| hybrid A | +7.6 pp | +6.7 pp | -17.7 pp | -11.4 pp | — | Reject, pooled p=0.028627 |
+| hybrid B | +5.7 pp | +3.8 pp | -10.0 pp | -10.5 pp | -1.9 pp | Reject, pooled p=0.076369 |
+
+The gains do not survive the losses in the incumbent's strong families. The incumbent
+`runs/adopt-plus-r144.gguf` stays; neither hybrid advances to fresh-seed confirmation.
