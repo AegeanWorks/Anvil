@@ -4,42 +4,17 @@
     "task_id": "anvil-factorized-scale-wave",
     "last_phase": "in_progress",
     "active_phase": 5,
-    "status": "in_progress",
+    "status": "completed",
     "updated_at": 1795539219.3928452,
     "owner": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
     "lease_until": 1795546419.3928452,
     "started_by": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-    "continuations": []
+    "continuations": [],
+    "completed_at": 1795539320.4650962,
+    "completed_head": "9e95dd7b4b83f6440ac8a2397d8e21a659281b4d",
+    "completed_tree": "42db83738488c3a9899889ce46d4182be21e20aa"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/5] Run the first full candidate decision through single-command anvil gate",
-      "files_affected": [],
-      "handoff": {
-        "next": "keep incumbent",
-        "state": "first gate Reject p=0.87"
-      },
-      "impact_assessment": {
-        "benefits": "Proved the gate validates keys, probes 1239 items per arm, and emits one honest verdict",
-        "mitigation": "servers health-verified, zero failed probes, stats sweep complete gate",
-        "risks": "contract: ADR only; dependency: detached servers; concurrency: two servers; state: runs/ artifact and docs",
-        "why": "The hardened gate needed a real end-to-end model decision to prove it"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "3f3af138f1f1afb083735304527237828cf9627513ff3b42ecd5b10735a76248",
-      "status": "in_progress",
-      "task_id": "anvil-gate-first-decision",
-      "timestamp": 1795525908.2324493,
-      "timestamp_str": "2026-11-24 16:11:48",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "checklists": "passed",
@@ -350,6 +325,23 @@
       "task_id": "anvil-factorized-scale-wave",
       "timestamp": 1795539219.3928452,
       "timestamp_str": "2026-11-24 19:53:39"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-factorized-scale-wave' completed successfully.",
+      "head": "9e95dd7b4b83f6440ac8a2397d8e21a659281b4d",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-factorized-scale-wave",
+      "timestamp": 1795539321.873028,
+      "timestamp_str": "2026-11-24 19:55:21"
     }
   ]
 }
