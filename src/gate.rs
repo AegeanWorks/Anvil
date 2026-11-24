@@ -3,7 +3,7 @@
 //! No I/O, no clock, no randomness.
 
 use crate::json::Json;
-use crate::stats::{final_verdict, outcomes_from_json_value, sweep, Verdict};
+use crate::stats::{final_verdict, outcomes_from_json_value, sweep, CategoryDelta, Verdict};
 
 #[derive(Clone, Debug)]
 pub struct ProbeReport {
@@ -20,6 +20,9 @@ pub struct GateResult {
     pub complete: bool,
     pub pooled_p: f64,
     pub skipped_categories: usize,
+    /// Descriptive deltas for every observed family. Underpowered rows are
+    /// included for explainability but never contribute to the verdict.
+    pub categories: Vec<CategoryDelta>,
 }
 
 /// Validate both reports and produce one verdict. A report with failed probes
@@ -46,5 +49,6 @@ pub fn evaluate(before: &ProbeReport, after: &ProbeReport) -> Result<GateResult,
         complete: result.complete,
         pooled_p: result.pooled_p,
         skipped_categories: result.skipped_categories,
+        categories: result.category_deltas,
     })
 }

@@ -509,3 +509,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Screening on four families suggested scale-0.25 on rows 72-95 (plus scale-0.25 on 144-159) might keep comprehension while fixing code-repo and public-code. A full 11-family `anvil gate` was run against the incumbent.
 - **Decision**: `anvil gate --exams exam/v4-split --before <incumbent> --after <scale-0.25>` returned `verdict Reject, complete:true, pooled_p 0.806596, skipped_categories:0, items:1239`. The screening gains did not survive the full family set; no significant improvement over the incumbent. Not adopted.
 - **Consequences**: `runs/adopt-plus-r144.gguf` stays. This is the second candidate (after rows 200-215 in ADR-069) decided by the single-command gate, and it again shows why subset screening is not sufficient for adoption. 105 tests pass.
+
+### ADR-072: Gate reports every category delta without weakening significance
+- **Date**: 2026-11-24
+- **Status**: Accepted
+- **Context**: The single-command gate returned only a pooled verdict and skipped count, so a Reject or Tradeoff could not be explained by family. Underpowered categories disappeared from the report even though their raw counts are useful diagnostics.
+- **Decision**: Add a descriptive CategoryDelta DTO and carry raw n/before/after/delta_pp for every paired category through SweepResult and GateResult. The gate JSON now emits a categories array. Keep the 30-item significance floor unchanged: underpowered rows remain visible but are excluded from McNemar/Holm scoring and the verdict. Share one exact-coverage pairing validator between sweep and analyze.
+- **Consequences**: Gate reports are explainable without rerunning, smoke and partial exams retain diagnostic counts, and no underpowered family can influence adoption. Failing-first core and CLI tests pin the shape; the full suite passes 107 tests.

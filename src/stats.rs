@@ -31,7 +31,11 @@ pub fn final_verdict(quality: Verdict, speed_ratio: f64) -> Verdict {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct SweepResult {
+    /// Powered categories used for the significance verdict.
     pub categories: Vec<CategoryResult>,
+    /// Raw counts for every observed family, including underpowered ones.
+    /// These rows explain the result but never influence the verdict.
+    pub category_deltas: Vec<CategoryDelta>,
     pub skipped_categories: usize,
     /// False when any category was skipped. A verdict from an incomplete sweep
     /// must not be used as an adoption gate.
@@ -46,6 +50,15 @@ pub struct ItemOutcome {
     pub category: String,
     /// True only when every check for this item passed.
     pub passed: bool,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct CategoryDelta {
+    pub category: String,
+    pub n: usize,
+    pub before_pass: usize,
+    pub after_pass: usize,
+    pub delta_pp: f64,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -138,11 +151,12 @@ pub fn outcomes_from_json_value(root: &Json) -> Result<Vec<ItemOutcome>, String>
     }).collect()
 }
 
-/// Pool paired items across categories to one quality-first verdict.
-/// Categories with fewer than 30 paired items are skipped (reported, not
-/// silently scored). The verdict applies G-003: a significant decline rejects;
-/// a significant gain adopts; equal quality is a Tradeoff decided on speed.
-pub fn sweep(before: &[ItemOutcome], after: &[ItemOutcome]) -> Result<SweepResult, String> {
+/// Validate exact paired coverage and group rows by category. Both the
+/// significance sweep and the descriptive comparison use this one contract.
+fn paired_categories<'a, 'b>(
+    before: &'a [ItemOutcome],
+    after: &'b [ItemOutcome],
+) -> Result<BTreeMap<&'a str, Vec<(&'a ItemOutcome, &'b ItemOutcome)>>, String> {
     if before.is_empty() { return Err("Why: before run has no items. Fix: probe both arms.".into()); }
     let mut index: HashMap<&str, &ItemOutcome> = HashMap::new();
     for item in before {
@@ -166,12 +180,36 @@ pub fn sweep(before: &[ItemOutcome], after: &[ItemOutcome]) -> Result<SweepResul
     if seen.len() != before.len() {
         return Err(format!("Why: after run covers {} of {} before items. Fix: compare complete runs.", seen.len(), before.len()));
     }
+    Ok(pairs)
+}
 
+fn category_delta(category: &str, rows: &[(&ItemOutcome, &ItemOutcome)]) -> CategoryDelta {
+    let n = rows.len();
+    let before_pass = rows.iter().filter(|(b, _)| b.passed).count();
+    let after_pass = rows.iter().filter(|(_, a)| a.passed).count();
+    CategoryDelta {
+        category: category.to_string(),
+        n,
+        before_pass,
+        after_pass,
+        delta_pp: (after_pass as f64 - before_pass as f64) / n as f64 * 100.0,
+    }
+}
+
+/// Pool paired items across categories to one quality-first verdict.
+/// Categories with fewer than 30 paired items are skipped (reported, not
+/// silently scored). The verdict applies G-003: a significant decline rejects;
+/// a significant gain adopts; equal quality is a Tradeoff decided on speed.
+/// Raw deltas remain available for every observed category.
+pub fn sweep(before: &[ItemOutcome], after: &[ItemOutcome]) -> Result<SweepResult, String> {
+    let pairs = paired_categories(before, after)?;
     let mut categories = Vec::new();
+    let mut category_deltas = Vec::with_capacity(pairs.len());
     let mut skipped = 0;
     let mut pooled_before_only = 0;
     let mut pooled_after_only = 0;
     for (name, rows) in pairs {
+        category_deltas.push(category_delta(name, &rows));
         if rows.len() < MIN_CATEGORY_SAMPLES { skipped += 1; continue; }
         let n = rows.len();
         let before_pass = rows.iter().filter(|(b, _)| b.passed).count();
@@ -204,6 +242,7 @@ pub fn sweep(before: &[ItemOutcome], after: &[ItemOutcome]) -> Result<SweepResul
         Verdict::Tradeoff
     };
     Ok(SweepResult {
+        category_deltas,
         categories,
         skipped_categories: skipped,
         complete: skipped == 0,
@@ -216,32 +255,7 @@ pub fn sweep(before: &[ItemOutcome], after: &[ItemOutcome]) -> Result<SweepResul
 /// Exact coverage is mandatory: a subset or a duplicate must never be scored
 /// as a full comparison (the crucible WSP8 failure mode).
 pub fn analyze(before: &[ItemOutcome], after: &[ItemOutcome]) -> Result<Analysis, String> {
-    if before.is_empty() { return Err("Why: before run has no items. Fix: probe both arms.".into()); }
-    let mut index: HashMap<&str, &ItemOutcome> = HashMap::new();
-    for item in before {
-        if index.insert(&item.id, item).is_some() {
-            return Err(format!("Why: before run has duplicate item {}. Fix: re-run with unique ids.", item.id));
-        }
-    }
-    let mut pairs: BTreeMap<&str, Vec<(&ItemOutcome, &ItemOutcome)>> = BTreeMap::new();
-    let mut seen_ids: HashSet<&str> = HashSet::new();
-    let mut seen = 0;
-    for item in after {
-        if !seen_ids.insert(item.id.as_str()) {
-            return Err(format!("Why: after run has duplicate item {}. Fix: re-run with unique ids.", item.id));
-        }
-        let original = index.get(item.id.as_str())
-            .ok_or_else(|| format!("Why: after run has item {} absent from before. Fix: use the same exam.", item.id))?;
-        if original.category != item.category {
-            return Err(format!("Why: item {} changed category from {} to {}. Fix: re-freeze the exam.", item.id, original.category, item.category));
-        }
-        pairs.entry(&original.category).or_default().push((original, item));
-        seen += 1;
-    }
-    if seen != before.len() {
-        return Err(format!("Why: after run covers {seen} of {} before items. Fix: compare complete runs.", before.len()));
-    }
-
+    let pairs = paired_categories(before, after)?;
     for (category, rows) in &pairs {
         if rows.len() < MIN_CATEGORY_SAMPLES {
             return Err(format!(

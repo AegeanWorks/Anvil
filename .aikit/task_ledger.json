@@ -1,89 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-scale-wave",
-    "last_phase": "phase 4",
+    "task_id": "anvil-gate-deltas",
+    "last_phase": "in_progress",
     "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795533009.5052323,
-    "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795540209.5052323,
-    "started_by": "opencode:hy4-flash-free",
-    "continuations": [],
-    "workspaces": [
-      {
-        "name": "anvil",
-        "path": "projects/anvil"
-      }
-    ],
-    "completed_at": 1795533009.960822,
-    "completed_head": "0de413ac1cf7aea1fbf1d887dc51fa36169867b6",
-    "completed_tree": "2986af58287626474b44fa9d1c5bbed0667f8e06"
+    "status": "in_progress",
+    "updated_at": 1795535225.7678237,
+    "owner": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+    "lease_until": 1795542425.7678237,
+    "started_by": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+    "continuations": []
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'anvil-model-waves-v4' completed successfully.",
-      "head": "b55a85453584260ef40564dc41859cec7145d1cc",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-model-waves-v4",
-      "timestamp": 1795499743.5587735,
-      "timestamp_str": "2026-11-24 08:55:43"
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/5] Analyze recurring process failures and add a single-command quality-first gate",
-      "files_affected": [],
-      "handoff": {
-        "next": "use anvil gate for all future model decisions",
-        "state": "98 tests passing"
-      },
-      "impact_assessment": {
-        "benefits": "One command owns both arms and refuses failed probes; four failure classes closed",
-        "mitigation": "behavior analysis written first, four failing-first gate tests, smoke verification, strict gate",
-        "risks": "contract: new gate module and CLI; dependency: std-only core; concurrency: one shell process; state: src, tests, docs",
-        "why": "Dead servers, port mix-ups, wrong keys and ad-hoc merges repeatedly corrupted gate verdicts"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "4efb11314a90f2b5a31771dda353554827311526ab9880576edfa6585e487a32",
-      "status": "in_progress",
-      "task_id": "anvil-gate-tooling",
-      "timestamp": 1795503563.310267,
-      "timestamp_str": "2026-11-24 09:59:23",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "Phase 4: 98/98 tests; gate CLI smoke verified refusal and verdict; ADR-066",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-gate-tooling",
-      "timestamp": 1795503565.5044985,
-      "timestamp_str": "2026-11-24 09:59:25",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "delivery": {
@@ -433,6 +361,47 @@
       "task_id": "anvil-scale-wave",
       "timestamp": 1795533010.0268984,
       "timestamp_str": "2026-11-24 18:10:10"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "description": "[1/3] Expose complete per-category gate deltas without weakening significance rules",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Every gate result and JSON report includes observed category counts and deltas, including underpowered families, while adoption still uses only powered significance tests",
+        "mitigation": "Keep the 30-item significance floor unchanged; make output additive; retain exact-coverage validation; run focused failing-first tests, full suite and project check",
+        "risks": "contract: GateResult and gate JSON gain category data; dependency: std-only; concurrency: none; state: stats, gate, shell, tests, docs and ADR",
+        "why": "The gate verdict cannot currently explain which families improved or regressed, and an uncommitted failing-first test already pins the missing behavior"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "211765d4e9e805b457e8c57a2d1e1a15bf17e61756dbf40c3de8d0d8b30cf6ec",
+      "status": "in_progress",
+      "task_id": "anvil-gate-deltas",
+      "timestamp": 1795534716.275195,
+      "timestamp_str": "2026-11-24 18:38:36"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "checklists": "passed",
+      "description": "[2/3] README, test inventory and ADR-072 synchronized; [3/3] Phase 4 passed 5/5 project gates and 107/107 Rust tests; checklists: passed",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-gate-deltas",
+      "timestamp": 1795535219.9016466,
+      "timestamp_str": "2026-11-24 18:46:59"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "description": "[3/3] Deliver gate category deltas as a local conventional commit; project has no remote",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 5,
+      "status": "in_progress",
+      "task_id": "anvil-gate-deltas",
+      "timestamp": 1795535225.7678237,
+      "timestamp_str": "2026-11-24 18:47:05"
     }
   ]
 }

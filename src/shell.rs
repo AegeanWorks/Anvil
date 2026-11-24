@@ -436,9 +436,16 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 crate::stats::Verdict::Tradeoff => "Tradeoff",
                 crate::stats::Verdict::Reject => "Reject",
             };
+            let mut rows = Vec::new();
+            for row in &result.categories {
+                rows.push(format!(
+                    "{{\"category\":{},\"n\":{},\"before_pass\":{},\"after_pass\":{},\"delta_pp\":{:.3}}}",
+                    json_str(&row.category), row.n, row.before_pass, row.after_pass, row.delta_pp
+                ));
+            }
             let text = format!(
-                "{{\"verdict\":\"{verdict}\",\"complete\":{},\"pooled_p\":{:.6},\"skipped_categories\":{},\"items\":{}}}\n",
-                result.complete, result.pooled_p, result.skipped_categories, before.items
+                "{{\"verdict\":\"{verdict}\",\"complete\":{},\"pooled_p\":{:.6},\"skipped_categories\":{},\"items\":{},\"categories\":[{}]}}\n",
+                result.complete, result.pooled_p, result.skipped_categories, before.items, rows.join(",")
             );
             perform(Effect::WriteSpec { path: out, text: text.clone() });
             println!("{text}");
