@@ -474,3 +474,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: `reports/reforge/behavior_analysis.md` identified four recurring failures: corrupted gate data from dead servers interpreted as results (ADR-061/064), wrong answer keys measured as model failure (ADR-059), port mix-ups from overlapping background jobs, and a proliferation of ad-hoc merge scripts.
 - **Decision**: Added pure `gate::evaluate` (4 failing-first tests) and the `anvil gate --exams <dir> --before <cmd> --after <cmd>` command. It owns both arms and the verdict in one process, refuses any report with `failed_probes > 0`, requires equal coverage and paired ids, and applies the quality-first sweep. No manual merge step remains.
 - **Consequences**: Smoke verification: with no server configured the gate refused with "probe failures found (before 2, after 2)" — exactly the guard that would have prevented ADR-061's false Reject. With a live server it returned a complete verdict and honestly reported `complete:false` for the 2-item smoke exam. 98 tests pass.
+
+### ADR-067: Gate refuses exams with invalid answer keys (code + numeric)
+- **Date**: 2026-11-24
+- **Status**: Accepted
+- **Context**: ADR-066's behavior analysis listed an unfinished item: extend independent key validation to code/jsTests patterns and have `anvil gate` refuse an exam whose keys fail validation.
+- **Decision**: Added pure `answerkey::validate_exam` with 4 failing-first tests covering wrong numeric keys, wrong code keys, missing entries, and a well-formed exam. It re-derives reasoning answers from prompt text and simple explicit code formulas from the prompt plus case args, checks jsTests entry presence and case shape, and returns the first error with Why/Fix. `anvil gate` now calls it on every exam file before probing.
+- **Consequences**: Smoke verification: a bad-key exam ("20% of 20" keyed 40) is refused with `Why: answer key wrong ... key 40, independent derivation 4`, exit 2, before any model is probed. The gate can no longer measure a model against a wrong key. 102 tests pass.
