@@ -1,101 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-factorized-scale-wave",
+    "task_id": "anvil-row128-wave",
     "last_phase": "in_progress",
     "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795539219.3928452,
+    "status": "in_progress",
+    "updated_at": 1795540687.0595098,
     "owner": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-    "lease_until": 1795546419.3928452,
+    "lease_until": 1795547887.0595098,
     "started_by": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-    "continuations": [],
-    "completed_at": 1795539320.4650962,
-    "completed_head": "9e95dd7b4b83f6440ac8a2397d8e21a659281b4d",
-    "completed_tree": "42db83738488c3a9899889ce46d4182be21e20aa"
+    "continuations": []
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "Phase 4: gate Reject p=0.872 complete; ADR-069",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-gate-first-decision",
-      "timestamp": 1795525912.173241,
-      "timestamp_str": "2026-11-24 16:11:52",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'anvil-gate-first-decision' completed successfully.",
-      "head": "8f52841fd729c1b19fb3c1959ed0ee75821b173c",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-gate-first-decision",
-      "timestamp": 1795525914.4330125,
-      "timestamp_str": "2026-11-24 16:11:54"
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/5] Make exam validation fail closed on unrecognized check shapes",
-      "files_affected": [],
-      "handoff": {
-        "next": "continue model waves through the gate",
-        "state": "105 tests passing"
-      },
-      "impact_assessment": {
-        "benefits": "Malformed exams can no longer reach the model; gate fully fail-closed",
-        "mitigation": "three failing-first tests, full suite, gate smoke",
-        "risks": "contract: answerkey validation stricter; dependency: std-only; concurrency: none; state: src, tests, docs",
-        "why": "An unrecognized check silently scored zero, which the gate reported as model failure"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "38578bef8743c8fd1b323a42625cac0159e23744e19d9ead4059b898d85de0be",
-      "status": "in_progress",
-      "task_id": "anvil-strict-checks",
-      "timestamp": 1795530427.158874,
-      "timestamp_str": "2026-11-24 17:27:07",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "Phase 4: 105/105 tests; ADR-070",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-strict-checks",
-      "timestamp": 1795530428.1588671,
-      "timestamp_str": "2026-11-24 17:27:08",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "delivery": {
@@ -342,6 +258,58 @@
       "task_id": "anvil-factorized-scale-wave",
       "timestamp": 1795539321.873028,
       "timestamp_str": "2026-11-24 19:55:21"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "description": "[1/3] Build and screen incumbent plus zeroed rows 128-143 on five diagnostic families",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Test a new row block rather than another scalar variant; a survivor would get a full gate and fresh-seed confirmation",
+        "mitigation": "Use port 8264, health-check before probing, stop only the owned server, require zero failed probes, treat fixed v4 as tuning only, and require fresh OS-drawn independent surfaces before adoption",
+        "risks": "contract: one new probe wrapper; dependency: existing local llama.cpp/Python/Node; concurrency: one new localhost server plus incumbent; state: ignored GGUF/reports and tracked wrapper/docs/ADR",
+        "why": "The factorized scale hybrids failed, and the adjacent rows 128-143 have an existing spec but no recorded measurement"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "7a8dac07e0e12e57ba643428588b8cd833f82dc1404e04e79b833bec21a1488f",
+      "status": "in_progress",
+      "task_id": "anvil-row128-wave",
+      "timestamp": 1795539448.3952272,
+      "timestamp_str": "2026-11-24 19:57:28"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "description": "[1/3] Create row-128 candidate, wrapper and detached server on port 8264",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "anvil-row128-wave",
+      "timestamp": 1795539455.6954737,
+      "timestamp_str": "2026-11-24 19:57:35"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "checklists": "passed",
+      "description": "[1/3] Rows 128-143 rejected p=0.000003; measurement logged, ADR-074 and docs written; Phase 4 passed 5/5 gates and 107/107 tests; checklists: passed",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-row128-wave",
+      "timestamp": 1795540684.2005966,
+      "timestamp_str": "2026-11-24 20:18:04"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "description": "[1/3] Deliver row-128 wrapper, docs, ADR and measurement evidence; later milestones not applicable after rejection",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 5,
+      "status": "in_progress",
+      "task_id": "anvil-row128-wave",
+      "timestamp": 1795540687.0595098,
+      "timestamp_str": "2026-11-24 20:18:07"
     }
   ]
 }
