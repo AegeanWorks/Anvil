@@ -537,3 +537,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: All prior real-model waves edited rows. A bounded 0.5 scale on columns 0-15 of blk.0.ffn_down was applied to the incumbent to test the column path end-to-end.
 - **Decision**: The five-family fixed-v4 screen returned Reject, pooled p=0.036343, complete:true, zero skipped and zero failed probes. Code-repo improved +6.7pp and public-code +1.9pp, but bugfix-long and bugfix-repo each fell -10.5pp and comprehension -3.1pp. The interleaved speed sample was slower (0.655x), and Q8 requantization error was 0.007874. Not adopted.
 - **Consequences**: The incumbent stays. Column editing is now verified on a real GGUF, but this first block is net harmful; later column blocks remain exploratory. The judged cycle is logged with spec digest, manifest hash, precision, per-category metrics, speed ratio and host context.
+
+### ADR-076: Columns 16-31 scale candidate advances to full gate
+- **Date**: 2026-11-24
+- **Status**: Accepted
+- **Context**: Following the rejected columns 0-15 block, the same 0.5 scale was applied to columns 16-31 of blk.0.ffn_down on top of the incumbent.
+- **Decision**: The five-family fixed-v4 screen returned quality Tradeoff, pooled p=0.279956, complete:true, zero skipped and zero failed probes. Public-code improved +8.6pp, comprehension +3.1pp and code-repo +1.0pp; bugfix-repo fell -3.8pp and bugfix-long -1.9pp. An interleaved speed sample measured 513.3 -> 463.4 ms (1.108x), above the 5% noise floor. The candidate advances to the full 11-family gate; this screen is not adoption evidence.
+- **Consequences**: The incumbent stays unless the full gate and fresh independent surfaces confirm improvement. The candidate is logged with spec digest 931122219b0dfc45, manifest hash, precision error 0.006275, per-category metrics, speed ratio and host context.
