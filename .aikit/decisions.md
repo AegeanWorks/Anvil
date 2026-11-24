@@ -502,3 +502,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Reviewing `answerkey::validate_exam` showed a fail-open gap: a check with no recognized key (typo, unsupported type, or empty object) was silently skipped, so the grader would score it zero and the gate would report that as a model failure.
 - **Decision**: Added `DECLARED_KEYS` and reject any check that declares none of the nine types anvil implements. Three failing-first tests pin the two rejection cases and acceptance of all declared types. Full suite: 105 tests pass; gate smoke still accepts a valid exam.
 - **Consequences**: An exam with a malformed check can no longer reach the model. This completes the fail-closed property of the gate: bad keys, failed probes, coverage mismatch, unpaired ids, and now unrecognized checks are all refused before a verdict.
+
+### ADR-071: Partial-scale variant rejected by the full gate
+- **Date**: 2026-11-24
+- **Status**: Accepted
+- **Context**: Screening on four families suggested scale-0.25 on rows 72-95 (plus scale-0.25 on 144-159) might keep comprehension while fixing code-repo and public-code. A full 11-family `anvil gate` was run against the incumbent.
+- **Decision**: `anvil gate --exams exam/v4-split --before <incumbent> --after <scale-0.25>` returned `verdict Reject, complete:true, pooled_p 0.806596, skipped_categories:0, items:1239`. The screening gains did not survive the full family set; no significant improvement over the incumbent. Not adopted.
+- **Consequences**: `runs/adopt-plus-r144.gguf` stays. This is the second candidate (after rows 200-215 in ADR-069) decided by the single-command gate, and it again shows why subset screening is not sufficient for adoption. 105 tests pass.
