@@ -453,3 +453,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: After ADR-062 showed the incumbent's gains are family-specific (comprehension +38pp, code-repo -12pp), a candidate was sought that keeps comprehension while fixing code-repo. Zeroing rows 144-159 of `blk.1.ffn_down` (the incumbent zeros the same rows on layer 0) was untested.
 - **Decision**: On the four decisive calibrated families, incumbent vs candidate: comprehension 74 vs 67, code-repo 61 vs 67, bugfix-repo 102 vs 88, public-code 25 vs 28. The candidate gains code-repo (+6) and public-code (+3) but loses bugfix-repo (-14) and comprehension (-7) — a net quality regression with no speed advantage. Not adopted; a subset probe is sufficient here because the losses are large and in the incumbent's strongest families.
 - **Consequences**: `runs/adopt-plus-r144.gguf` stays. The layer-1 edit does not decouple comprehension from code-repo. 94 tests pass.
+
+### ADR-064: Infrastructure lesson — detached servers for long gates
+- **Date**: 2026-11-24
+- **Status**: Accepted
+- **Context**: Multiple full-gate attempts produced corrupted data because `llama-server.exe` was launched as a foreground background shell with a 1-2 hour timeout; when the shell timed out, the server died mid-probe and subsequent items scored zero with connection errors, which the gate counted as model failures.
+- **Decision**: Launch inference servers as detached processes via `Start-Process -WindowStyle Hidden` so they are not tied to a shell timeout. Verify health on both ports before every gate. A gate whose candidate server dies partway must be discarded, not interpreted.
+- **Consequences**: Gate3 (base vs rows-48-only candidate) is running on detached servers to get trustworthy data. Several earlier candidate comparisons that showed apparent regressions (l1b, gate2 partial) were confounded by dead servers and must not be used for adoption decisions.
