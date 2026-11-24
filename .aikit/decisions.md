@@ -530,3 +530,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: After both factorized scale hybrids were rejected, the existing untested comb-spec.json zeroed rows 128-143 of blk.0.ffn_down on top of the incumbent.
 - **Decision**: The five-family fixed-v4 screen returned Reject, pooled p=0.000003, complete:true, zero skipped and zero failed probes. Public-code improved +10.5pp, but comprehension fell -23.1pp, bugfix-repo -14.3pp, code-repo -6.7pp and bugfix-long -3.8pp. The interleaved speed sample was also slower (0.911x). Not adopted; no full gate or fresh confirmation is justified.
 - **Consequences**: runs/adopt-plus-r144.gguf stays. The adjacent 128-143 block is actively harmful, narrowing future row-block searches. The judged cycle is logged with spec digest 9f9ebbd2fe7f7489, manifest hash, per-category metrics, speed ratio and host context.
+
+### ADR-075: Column-scale edit rejected on five-family screen
+- **Date**: 2026-11-24
+- **Status**: Accepted
+- **Context**: All prior real-model waves edited rows. A bounded 0.5 scale on columns 0-15 of blk.0.ffn_down was applied to the incumbent to test the column path end-to-end.
+- **Decision**: The five-family fixed-v4 screen returned Reject, pooled p=0.036343, complete:true, zero skipped and zero failed probes. Code-repo improved +6.7pp and public-code +1.9pp, but bugfix-long and bugfix-repo each fell -10.5pp and comprehension -3.1pp. The interleaved speed sample was slower (0.655x), and Q8 requantization error was 0.007874. Not adopted.
+- **Consequences**: The incumbent stays. Column editing is now verified on a real GGUF, but this first block is net harmful; later column blocks remain exploratory. The judged cycle is logged with spec digest, manifest hash, precision, per-category metrics, speed ratio and host context.

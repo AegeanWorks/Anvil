@@ -145,6 +145,8 @@ Two local wrappers isolate the confounded row blocks from the scale-0.5 candidat
   rows 72-95 kept zero, rows 144-159 scaled 0.5.
 - `probe_row128.cmd` → `127.0.0.1:8264`, `runs/row128.gguf`:
   incumbent plus rows 128-143 zeroed.
+- `probe_col015.cmd` → `127.0.0.1:8266`, `runs/col0-15-scale05.gguf`:
+  incumbent plus columns 0-15 of `blk.0.ffn_down` scaled 0.5.
 
 Start each detached server with the existing `llama-server.exe`, for example:
 
@@ -152,6 +154,7 @@ Start each detached server with the existing `llama-server.exe`, for example:
 llama-server.exe -m runs/hybrid-a.gguf --host 127.0.0.1 --port 8260 -t 4 --no-webui -c 1024
 llama-server.exe -m runs/hybrid-b.gguf --host 127.0.0.1 --port 8262 -t 4 --no-webui -c 1024
 llama-server.exe -m runs/row128.gguf --host 127.0.0.1 --port 8264 -t 4 --no-webui -c 1024
+llama-server.exe -m runs/col0-15-scale05.gguf --host 127.0.0.1 --port 8266 -t 4 --no-webui -c 1024
 ```
 
 Verify `/health` on both ports before a gate. The fixed v4 screen is tuning evidence only;
@@ -159,13 +162,14 @@ any adoption still needs fresh OS-drawn seeds across independent generated/calib
 
 ### Screen results
 
-All three candidates were rejected on the fixed v4 tuning screen (zero failed probes):
+All four candidates were rejected on the fixed v4 tuning screen (zero failed probes):
 
 | candidate | code-repo | public-code | comprehension | bugfix-repo | bugfix-long | verdict |
 |---|---:|---:|---:|---:|---:|---|
 | hybrid A | +7.6 pp | +6.7 pp | -17.7 pp | -11.4 pp | — | Reject, pooled p=0.028627 |
 | hybrid B | +5.7 pp | +3.8 pp | -10.0 pp | -10.5 pp | -1.9 pp | Reject, pooled p=0.076369 |
 | rows 128-143 zero | -6.7 pp | +10.5 pp | -23.1 pp | -14.3 pp | -3.8 pp | Reject, pooled p=0.000003 |
+| columns 0-15 scale 0.5 | +6.7 pp | +1.9 pp | -3.1 pp | -10.5 pp | -10.5 pp | Reject, pooled p=0.036343 |
 
 The gains do not survive the losses in the incumbent's strong families. The incumbent
 `runs/adopt-plus-r144.gguf` stays; neither hybrid advances to fresh-seed confirmation.
