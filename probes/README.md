@@ -176,8 +176,10 @@ columns 16-31 advanced to the full gate:
 | hybrid B | +5.7 pp | +3.8 pp | -10.0 pp | -10.5 pp | -1.9 pp | Reject, pooled p=0.076369 |
 | rows 128-143 zero | -6.7 pp | +10.5 pp | -23.1 pp | -14.3 pp | -3.8 pp | Reject, pooled p=0.000003 |
 | columns 0-15 scale 0.5 | +6.7 pp | +1.9 pp | -3.1 pp | -10.5 pp | -10.5 pp | Reject, pooled p=0.036343 |
-| columns 16-31 scale 0.5 | +1.0 pp | +8.6 pp | +3.1 pp | -3.8 pp | -1.9 pp | Tradeoff, p=0.279956; advanced |
+| columns 16-31 scale 0.5 | +1.0 pp | +8.6 pp | +3.1 pp | -3.8 pp | -1.9 pp | Tradeoff, p=0.279956; full p=0.546713; pending fresh |
 
 The first four candidates' gains do not survive their losses in the incumbent's strong
-families. Columns 16-31 avoid a significant regression and clear the speed noise floor, so
-only that candidate advances; the incumbent stays until the full gate and fresh surfaces decide.
+families. Columns 16-31 avoided a significant regression on the full 1,239-item gate
+(quality Tradeoff, p=0.546713) and cleared the speed noise floor (1.108x), so only that
+candidate advances to fresh OS-drawn generated/calibrated confirmation. The incumbent stays
+until those independent surfaces decide.

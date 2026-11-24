@@ -551,3 +551,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The columns 16-31 full gate failed closed when two incumbent requests exceeded the adapter's hardcoded 120-second urllib timeout even though Anvil's shell budget was 300 seconds.
 - **Decision**: Add ANVIL_HTTP_TIMEOUT_S with a 120-second default, accept only positive finite numbers, and fail with exit 2 plus a JSON error on invalid input. Long-gate wrappers set 290 seconds under a 300-second shell budget. A failing-first integration test pins default, configured, invalid and CLI fail-closed behavior.
 - **Consequences**: Long prompts no longer fail prematurely inside the adapter, while the shell remains the outer bound. The full gate must be rerun from scratch; failed-probe output is never treated as quality evidence. The suite now has 108 tests.
+
+### ADR-078: Columns 16-31 pass completeness but need fresh confirmation
+- **Date**: 2026-11-24
+- **Status**: Accepted
+- **Context**: The columns 16-31 candidate survived the five-family screen and was run on all 11 curated-v4 families with the hardened probe timeout.
+- **Decision**: The full gate returned quality Tradeoff, pooled p=0.546713, complete:true, skipped_categories:0, items:1239 and zero failed probes. Public-code +8.6pp, code-long +7.6pp, comprehension +3.1pp and reasoning +2.2pp favored the candidate; context -8.6pp was the largest decline, but no family showed a significant regression. The interleaved speed sample remained 1.108x, so G-003 provisionally favors adoption on speed only. G-004 forbids adoption from this fixed exam: fresh OS-drawn generated and calibrated surfaces are required.
+- **Consequences**: The incumbent stays pending fresh confirmation. The full gate is logged with all category deltas, spec digest, manifest hash, speed ratio and host context. A candidate that survives both independent fresh surfaces may replace the incumbent; otherwise the fixed-v4 gains are tuning-only.
