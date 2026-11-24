@@ -400,8 +400,9 @@ pub fn run(args: &[String]) -> Result<(), String> {
                     for item in &exam.items {
                         let stdout = match run_probe_with_prompt(command, timeout_ms, Some(&item.prompt)) {
                             Ok(s) => s,
-                            Err(_) => {
+                            Err(why) => {
                                 failed += 1;
+                                eprintln!("Why: gate probe failed for {} on arm {}: {}", item.id, command, why);
                                 String::new()
                             }
                         };

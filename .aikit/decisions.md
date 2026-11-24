@@ -481,3 +481,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: ADR-066's behavior analysis listed an unfinished item: extend independent key validation to code/jsTests patterns and have `anvil gate` refuse an exam whose keys fail validation.
 - **Decision**: Added pure `answerkey::validate_exam` with 4 failing-first tests covering wrong numeric keys, wrong code keys, missing entries, and a well-formed exam. It re-derives reasoning answers from prompt text and simple explicit code formulas from the prompt plus case args, checks jsTests entry presence and case shape, and returns the first error with Why/Fix. `anvil gate` now calls it on every exam file before probing.
 - **Consequences**: Smoke verification: a bad-key exam ("20% of 20" keyed 40) is refused with `Why: answer key wrong ... key 40, independent derivation 4`, exit 2, before any model is probed. The gate can no longer measure a model against a wrong key. 102 tests pass.
+
+### ADR-068: Gate reports the failing item and reason
+- **Date**: 2026-11-24
+- **Status**: Accepted
+- **Context**: A full gate was refused with `probe failures found (before 0, after 1)` but no indication which item failed or why, so a single transient connection error cost a 40-minute run with no diagnosis.
+- **Decision**: The gate now prints `Why: gate probe failed for <id> on arm <cmd>: <reason>` to stderr as each failure occurs. The refusal message and the pure `ProbeReport` contract are unchanged; only edge diagnostics improved.
+- **Consequences**: A failure is attributable to a specific item and cause (timeout, connection reset, etc.) immediately. This closes the last diagnostic gap in the single-command gate. 102 tests pass.
