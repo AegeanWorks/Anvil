@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-key-validation",
+    "task_id": "anvil-gate-diagnostics",
     "last_phase": "phase 4",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1795514311.039443,
+    "updated_at": 1795522158.7508042,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795521511.039443,
+    "lease_until": 1795529358.7508042,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -16,74 +16,11 @@
         "path": "projects/anvil"
       }
     ],
-    "completed_at": 1795514314.2057717,
-    "completed_head": "3f3043967a03a17d2fb6377fe1b5a987f5e8f576",
-    "completed_tree": "34b102708d9c3b723808d9ba5cd38ca87c9081bd"
+    "completed_at": 1795522165.6811304,
+    "completed_head": "ee8fed31abbb5b296fc25140f376e1b50db32daa",
+    "completed_tree": "4c9fd544dcb575d1618c4d8ad50f3986d5cd75ba"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/5] Author 1189-item exam with >=100 per category and analyze measured difficulty and power",
-      "files_affected": [],
-      "handoff": {
-        "next": "rebalance the 7 floor/ceiling families",
-        "state": "4 floor, 3 ceiling, 4 in-band"
-      },
-      "impact_assessment": {
-        "benefits": "1189-item exam with 76% power for 5pp pooled gains; per-pattern difficulty map",
-        "mitigation": "failing-first >=100/category test, full pilot, measured Wilson CIs and power, strict gate",
-        "risks": "contract: new exam and test; dependency: local model and grader; concurrency: one server; state: exam, tests, docs",
-        "why": "The user asked for quality tests per category, >=100 each, then analysis"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "242b00bc5d09fbe3fb8add2b741e8737435c656b6eb0035c7fcaac7dc86a3604",
-      "status": "in_progress",
-      "task_id": "anvil-full-exam-v3",
-      "timestamp": 1795477121.6072173,
-      "timestamp_str": "2026-11-24 02:38:41",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "Phase 4: 93/93 tests; 1189-item exam analyzed, 76% power at 5pp; ADR-058",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-full-exam-v3",
-      "timestamp": 1795477122.2412417,
-      "timestamp_str": "2026-11-24 02:38:42",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'anvil-full-exam-v3' completed successfully.",
-      "head": "42dc7c07f7e6df645a601d9069246ce4ce2403e0",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-full-exam-v3",
-      "timestamp": 1795477217.5718486,
-      "timestamp_str": "2026-11-24 02:40:17"
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "description": "[1/5] Validate authored answer keys independently and fix the percent formula bug",
@@ -433,6 +370,69 @@
       "task_id": "anvil-key-validation",
       "timestamp": 1795514314.867199,
       "timestamp_str": "2026-11-24 12:58:34"
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "description": "[1/5] Report failing gate probe item and reason; re-run full candidate gate",
+      "files_affected": [],
+      "handoff": {
+        "next": "report full candidate gate verdict",
+        "state": "diagnostics committed"
+      },
+      "impact_assessment": {
+        "benefits": "Failures are attributable to item and cause; gate re-running on detached servers",
+        "mitigation": "102 tests pass, servers health-verified, failure detail printed at occurrence",
+        "risks": "contract: stderr diagnostics only; dependency: local servers; concurrency: two servers; state: shell.rs and ADR",
+        "why": "A single transient failure cost a 40-minute run with no diagnosis"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "8e0bd9bffe4d4102edfc89e5a76712871a20708b67e0df9c8a95bd35dd3d5542",
+      "status": "in_progress",
+      "task_id": "anvil-gate-diagnostics",
+      "timestamp": 1795522157.3257377,
+      "timestamp_str": "2026-11-24 15:09:17",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "description": "Phase 4: 102/102 tests; diagnostics committed; ADR-068",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-gate-diagnostics",
+      "timestamp": 1795522158.7508042,
+      "timestamp_str": "2026-11-24 15:09:18",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-gate-diagnostics' completed successfully.",
+      "head": "ee8fed31abbb5b296fc25140f376e1b50db32daa",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-gate-diagnostics",
+      "timestamp": 1795522166.2735217,
+      "timestamp_str": "2026-11-24 15:09:26"
     }
   ]
 }
