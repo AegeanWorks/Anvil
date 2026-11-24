@@ -488,3 +488,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: A full gate was refused with `probe failures found (before 0, after 1)` but no indication which item failed or why, so a single transient connection error cost a 40-minute run with no diagnosis.
 - **Decision**: The gate now prints `Why: gate probe failed for <id> on arm <cmd>: <reason>` to stderr as each failure occurs. The refusal message and the pure `ProbeReport` contract are unchanged; only edge diagnostics improved.
 - **Consequences**: A failure is attributable to a specific item and cause (timeout, connection reset, etc.) immediately. This closes the last diagnostic gap in the single-command gate. 102 tests pass.
+
+### ADR-069: First full candidate gate via single-command `anvil gate`
+- **Date**: 2026-11-24
+- **Status**: Accepted
+- **Context**: ADR-066/067/068 built and hardened `anvil gate`. The first full candidate decision using it was rows 200-215 of `blk.0.ffn_down` zeroed on top of the incumbent, with two detached servers.
+- **Decision**: `anvil gate --exams exam/v4-split --before <incumbent> --after <candidate> --grader ...` probed all 1239 items on both arms in one process and returned `verdict Reject, complete:true, pooled_p 0.872441, skipped_categories:0`. No significant quality difference means the extra edit adds nothing; the incumbent stays.
+- **Consequences**: The single-command gate works end-to-end on a real model decision: it validated all exam keys, probed both arms, refused nothing (zero failed probes), and emitted one honest verdict. No manual merge, port juggling, or partial data. 102 tests pass.
