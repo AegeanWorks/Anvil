@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-gate-tooling",
+    "task_id": "anvil-key-validation",
     "last_phase": "phase 4",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1795503565.5044985,
+    "updated_at": 1795514311.039443,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795510765.5044985,
+    "lease_until": 1795521511.039443,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -16,74 +16,11 @@
         "path": "projects/anvil"
       }
     ],
-    "completed_at": 1795503567.5360432,
-    "completed_head": "49eab2b652e348e95e86bec02ebb8a959b791004",
-    "completed_tree": "855db88ff7a60aa143dd747f3937ac6f8bc7498c"
+    "completed_at": 1795514314.2057717,
+    "completed_head": "3f3043967a03a17d2fb6377fe1b5a987f5e8f576",
+    "completed_tree": "34b102708d9c3b723808d9ba5cd38ca87c9081bd"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/5] Fill graded tiers and select a 216-item calibrated exam with honest power estimate",
-      "files_affected": [],
-      "handoff": {
-        "next": "expand families to 33 items to pass --require-complete",
-        "state": "pooled p=0.058, +7pp"
-      },
-      "impact_assessment": {
-        "benefits": "216-item exam with 92% power for 15pp gains; discriminates the adopted edit (+7pp, p=0.058)",
-        "mitigation": "measured tier aggregates, honest power computation, well-formed test, full suite, strict gate",
-        "risks": "contract: updated exam files; dependency: local model and grader; concurrency: two servers; state: exam and docs",
-        "why": "The first calibrated exam had uneven family sizes and needed more tiers for the code families"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "960f2161e0e06f3d580b0448f4a4521788fde5789bdf4f53c4a936bc4b850f59",
-      "status": "in_progress",
-      "task_id": "anvil-exam-v2-final",
-      "timestamp": 1795474482.1918898,
-      "timestamp_str": "2026-11-24 01:54:42",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "Phase 4: 92/92 tests; 216-item exam discriminates edit; ADR-056",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-exam-v2-final",
-      "timestamp": 1795474483.0449028,
-      "timestamp_str": "2026-11-24 01:54:43",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'anvil-exam-v2-final' completed successfully.",
-      "head": "35f624ca48cb6331692de37f961460d99f03ca9d",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-exam-v2-final",
-      "timestamp": 1795474729.6576164,
-      "timestamp_str": "2026-11-24 01:58:49"
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "description": "[1/5] Author 1189-item exam with >=100 per category and analyze measured difficulty and power",
@@ -433,6 +370,69 @@
       "task_id": "anvil-gate-tooling",
       "timestamp": 1795503567.893772,
       "timestamp_str": "2026-11-24 09:59:27"
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "description": "[1/5] Extend independent answer-key validation to code patterns and make the gate refuse invalid exams",
+      "files_affected": [],
+      "handoff": {
+        "next": "full candidate gate via anvil gate",
+        "state": "102 tests passing"
+      },
+      "impact_assessment": {
+        "benefits": "Gate now refuses bad keys before probing; four failure classes all closed",
+        "mitigation": "four failing-first tests, end-to-end bad-key refusal smoke, strict gate",
+        "risks": "contract: new answerkey module and gate check; dependency: std-only core; concurrency: none; state: src, tests, docs",
+        "why": "behavior_analysis.md left this item unfinished; a wrong key could still be measured as model failure"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "ccf12722989d4e69eebbe97838ebd546be9c8a6b50108ca42bba18c7b3dab1e4",
+      "status": "in_progress",
+      "task_id": "anvil-key-validation",
+      "timestamp": 1795514306.9190998,
+      "timestamp_str": "2026-11-24 12:58:26",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "description": "Phase 4: 102/102 tests; bad-key exam refused exit 2; ADR-067",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-key-validation",
+      "timestamp": 1795514311.039443,
+      "timestamp_str": "2026-11-24 12:58:31",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-key-validation' completed successfully.",
+      "head": "3f3043967a03a17d2fb6377fe1b5a987f5e8f576",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-key-validation",
+      "timestamp": 1795514314.867199,
+      "timestamp_str": "2026-11-24 12:58:34"
     }
   ]
 }
