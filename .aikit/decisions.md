@@ -495,3 +495,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: ADR-066/067/068 built and hardened `anvil gate`. The first full candidate decision using it was rows 200-215 of `blk.0.ffn_down` zeroed on top of the incumbent, with two detached servers.
 - **Decision**: `anvil gate --exams exam/v4-split --before <incumbent> --after <candidate> --grader ...` probed all 1239 items on both arms in one process and returned `verdict Reject, complete:true, pooled_p 0.872441, skipped_categories:0`. No significant quality difference means the extra edit adds nothing; the incumbent stays.
 - **Consequences**: The single-command gate works end-to-end on a real model decision: it validated all exam keys, probed both arms, refused nothing (zero failed probes), and emitted one honest verdict. No manual merge, port juggling, or partial data. 102 tests pass.
+
+### ADR-070: Answer-key validation fails closed on unrecognized check shapes
+- **Date**: 2026-11-24
+- **Status**: Accepted
+- **Context**: Reviewing `answerkey::validate_exam` showed a fail-open gap: a check with no recognized key (typo, unsupported type, or empty object) was silently skipped, so the grader would score it zero and the gate would report that as a model failure.
+- **Decision**: Added `DECLARED_KEYS` and reject any check that declares none of the nine types anvil implements. Three failing-first tests pin the two rejection cases and acceptance of all declared types. Full suite: 105 tests pass; gate smoke still accepts a valid exam.
+- **Consequences**: An exam with a malformed check can no longer reach the model. This completes the fail-closed property of the gate: bad keys, failed probes, coverage mismatch, unpaired ids, and now unrecognized checks are all refused before a verdict.

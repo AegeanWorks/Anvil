@@ -79,8 +79,22 @@ fn code_answer(prompt: &str, args: &[Json]) -> Option<f64> {
     None
 }
 
+/// Check types anvil's grader actually implements. Anything else is a typo
+/// or an unsupported check and must fail closed — otherwise it scores zero
+/// and looks like a model failure.
+const DECLARED_KEYS: [&str; 9] = [
+    "exact", "contains", "number", "choice", "oneOf", "regex", "jsSyntax", "jsTests", "type",
+];
+
 fn check_item(item: &ExamItem, report: &mut ValidationReport) -> Result<(), String> {
     for check in &item.checks {
+        let declared = DECLARED_KEYS.iter().any(|k| check.get(k).is_some());
+        if !declared {
+            return Err(format!(
+                "Why: unrecognized check shape in {} ({:?}). Fix: use exact|contains|number|choice|oneOf|regex|jsSyntax|jsTests.",
+                item.id, check
+            ));
+        }
         // numeric reasoning key
         if let Some(key) = check.get("number").and_then(|v| v.as_f64()) {
             if let Some(correct) = reasoning_answer(&item.prompt) {
