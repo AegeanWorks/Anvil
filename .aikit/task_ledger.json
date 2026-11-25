@@ -1,65 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-edit-allocs",
+    "task_id": "anvil-fingerprint-cache",
     "last_phase": "in_progress",
     "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795574351.402478,
+    "status": "in_progress",
+    "updated_at": 1795575012.8614917,
     "owner": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-    "lease_until": 1795581551.402478,
+    "lease_until": 1795582212.8614917,
     "started_by": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-    "continuations": [],
-    "completed_at": 1795574426.9587069,
-    "completed_head": "f19f5956b44919643075368166942aab5cf56711",
-    "completed_tree": "27d9a62143be1959913609963a74f13365086f2a"
+    "continuations": []
   },
   "checkpoints": [
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[2/4] Commit Rust HTTP milestone before concurrency work",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 5,
-      "status": "in_progress",
-      "task_id": "anvil-experiment-speed",
-      "timestamp": 1795566377.0489333,
-      "timestamp_str": "2026-11-25 03:26:17"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[3/4] Add slots-aware bounded concurrency for Rust HTTP probes with deterministic ordering and wall throughput metadata",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "anvil-experiment-speed",
-      "timestamp": 1795567032.588804,
-      "timestamp_str": "2026-11-25 03:37:12"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "checklists": "passed",
-      "description": "[3/4] Parallel Rust HTTP shipped; four-slot benchmark 513.58ms -> 266.03ms (1.93x), graded 1.73x; 122/122 tests and 5/5 gates pass; checklists: passed",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-experiment-speed",
-      "timestamp": 1795567280.7900891,
-      "timestamp_str": "2026-11-25 03:41:20"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[3/4] Commit concurrency milestone before final end-to-end verification",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 5,
-      "status": "in_progress",
-      "task_id": "anvil-experiment-speed",
-      "timestamp": 1795567284.558773,
-      "timestamp_str": "2026-11-25 03:41:24"
-    },
     {
       "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
       "checklists": "passed",
@@ -276,6 +228,58 @@
       "task_id": "anvil-edit-allocs",
       "timestamp": 1795574427.3454423,
       "timestamp_str": "2026-11-25 05:40:27"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "description": "[1/2] Cache baseline model fingerprints with strict filesystem identity invalidation",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Reduce cached-gate latency from 1220.25ms toward 496.80ms while preserving strict model identity checks",
+        "mitigation": "Validate schema, size, nanosecond mtime and platform file identity; fall back to hashing on missing/corrupt/mismatched sidecar; write atomically; test modification and corruption invalidation; benchmark real versus tiny fingerprint paths",
+        "risks": "contract: new sidecar cache file; dependency: std-only; concurrency: atomic sidecar writes; state: versioned fingerprint metadata",
+        "why": "Every cached gate re-hashes the 144MB baseline model, adding 723.45ms and dominating short repeat gates"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "beb19718b101b226ce4a2dfb6d5b2e1cd325becc551fba4c15a73250b6fbb18c",
+      "status": "in_progress",
+      "task_id": "anvil-fingerprint-cache",
+      "timestamp": 1795574541.8801494,
+      "timestamp_str": "2026-11-25 05:42:21"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "description": "[1/2] Implement metadata-validated fingerprint sidecar and invalidation tests",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "anvil-fingerprint-cache",
+      "timestamp": 1795574545.5141325,
+      "timestamp_str": "2026-11-25 05:42:25"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "checklists": "passed",
+      "description": "[1/2] Fingerprint sidecar shipped; cached gate 1119.18ms -> 571.65ms (1.96x) with identical verdict; 133/133 tests and 5/5 gates pass; checklists: passed",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-fingerprint-cache",
+      "timestamp": 1795575007.947185,
+      "timestamp_str": "2026-11-25 05:50:07"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "description": "[1/2] Deliver fingerprint sidecar and performance evidence; later milestone not applicable",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 5,
+      "status": "in_progress",
+      "task_id": "anvil-fingerprint-cache",
+      "timestamp": 1795575012.8614917,
+      "timestamp_str": "2026-11-25 05:50:12"
     }
   ]
 }

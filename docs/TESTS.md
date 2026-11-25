@@ -4,7 +4,7 @@ Run everything with:
 ```bash
 cargo +stable-x86_64-pc-windows-gnu test
 ```
-Current result: **131 tests, 0 failed** (37 integration binaries). Behavior changes are
+Current result: **133 tests, 0 failed** (37 integration binaries). Behavior changes are
 covered by failing-first tests; the gate-delta tests first failed on the missing
 `GateResult.categories` field and the missing CLI JSON array. The probe-timeout test first
 failed because the adapter exposed no configurable timeout function. Batch-grading tests
@@ -14,7 +14,8 @@ Parallel HTTP tests hold four in-flight requests, release them in reverse order 
 original-order output plus misuse refusal. Baseline-cache tests prove zero before-arm
 invocations on reuse and fail closed on model, exam, integrity and option mismatches.
 Quantization scratch-buffer tests prove bit-for-bit parity with the Vec codecs, including
-NaN, infinity and signed-zero inputs.
+NaN, infinity and signed-zero inputs. Fingerprint-sidecar tests prove reuse, model-change
+invalidation and corrupt-sidecar fallback.
 
 ## Integration tests
 

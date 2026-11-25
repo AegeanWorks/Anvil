@@ -29,6 +29,7 @@ surface; this benchmark measures loop latency, not unbiased model quality.
 | Full optimized loop | 10 real exam items | 3884.38 ms | 429.61 ms | 9.04× |
 | Validated baseline reuse | 10-item repeat gate | 2311.80 ms | 1446.53 ms | 1.60× |
 | Allocation-safe GGUF edit | one-row edit, 144 MB model | 1133.50 ms | 1106.53 ms | 1.02× |
+| Fingerprint sidecar | 10-item cached gate | 1119.18 ms | 571.65 ms | 1.96× |
 
 The startup microbenchmark measured Python probe startup at **266.76 ms median/item** and Node
 grader startup at **490.68 ms median/item** under load. Those fixed costs explained most of the
@@ -99,6 +100,17 @@ SHA-256 and precision report on the real incumbent. Seven alternating one-row ed
 1133.50 ms before versus 1106.53 ms after (1.02x). The gain is small because full-file output and
 tensor-wide requantization still dominate; sparse block patching would require an explicit
 precision-semantics change and is not treated as a behavior-preserving optimization.
+
+## Model fingerprint sidecar
+
+Baseline reuse validates the model with a 128-bit streaming fingerprint. Hashing the 144 MB
+incumbent cost about 723 ms per cached gate, so Anvil now stores a versioned sidecar next to the
+model. The sidecar is reused only when size, nanosecond mtime and platform file identity match;
+otherwise the model is re-hashed and the sidecar atomically replaced. Corrupt sidecars fall back
+to hashing, and a read-only model directory never blocks a gate.
+
+Seven alternating cached-gate runs measured 1119.18 ms with full re-hashing versus 571.65 ms
+with the sidecar (1.96x), with identical verdicts and categories.
 
 ## Rejected experiment: parallel gate arms
 

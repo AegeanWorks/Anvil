@@ -649,3 +649,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Quantized editing allocated a Vec per block during dequantization, requantization and precision measurement; floating encoding allocated a Vec per scalar; Tensor::apply allocated a positions Vec per edited row or column.
 - **Decision**: Add dequantize_block_into and quantize_block_into scratch-buffer APIs beside the existing Vec APIs, reuse fixed scratch arrays in gguf editing, encode floating scalars directly into the output buffer, and iterate row/column positions without allocating. Preserve arithmetic, iteration order, validation and precision calculation exactly; release the input mapping before full-command probing.
 - **Consequences**: Scratch codecs match the Vec APIs bit-for-bit across Q4_0/Q5_0/Q5_1/Q8_0 and special f32 values. Old and new binaries produced identical SHA-256 D960EE25E40943880D6150B307F652B31CA4EBF763C6DDD23BDAB7F44ECB9F05 and identical precision output on the real incumbent. Seven alternating edit runs measured 1133.50 ms versus 1106.53 ms median (1.02x). The suite now has 131 tests.
+
+### ADR-092: Model fingerprint sidecar nearly halves cached-gate overhead
+- **Date**: 2026-11-25
+- **Status**: Accepted
+- **Context**: Baseline cache validation re-hashed the 144MB incumbent model on every reuse. Profiling measured 723.45ms of avoidable hashing overhead.
+- **Decision**: Store a versioned fingerprint sidecar beside the baseline model. Reuse it only when file size, nanosecond mtime and platform file identity match exactly; otherwise hash the model and atomically replace the sidecar. Corrupt, malformed or unsupported sidecars fall back to hashing. Sidecar write failure never blocks a gate.
+- **Consequences**: Seven alternating cached-gate runs measured 1119.18 ms with full re-hashing versus 571.65 ms with the sidecar (1.96x), with identical verdicts and categories. Tests cover sidecar reuse, model-change invalidation and corrupt-sidecar fallback. The suite now has 133 tests.

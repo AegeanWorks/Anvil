@@ -139,7 +139,53 @@ fn json_from_path(path: &str) -> Result<Json, String> {
     Json::parse(&read_text(path)?)
 }
 
+#[cfg(windows)]
+fn file_identity(metadata: &fs::Metadata) -> String {
+    use std::os::windows::fs::MetadataExt;
+    format!("{}:{}", metadata.creation_time(), metadata.len())
+}
+
+#[cfg(unix)]
+fn file_identity(metadata: &fs::Metadata) -> String {
+    use std::os::unix::fs::MetadataExt;
+    format!("{}:{}", metadata.dev(), metadata.ino())
+}
+
+#[cfg(not(any(windows, unix)))]
+fn file_identity(_metadata: &fs::Metadata) -> String {
+    String::new()
+}
+
+fn modified_ns(metadata: &fs::Metadata) -> Result<u128, String> {
+    metadata.modified().map_err(|e| format!("Why: cannot read baseline model mtime: {e}."))?
+        .duration_since(UNIX_EPOCH).map(|value| value.as_nanos())
+        .map_err(|_| "Why: baseline model mtime predates the Unix epoch.".to_string())
+}
+
+fn valid_fingerprint(value: &str) -> bool {
+    value.len() == 32 && value.bytes().all(|byte| byte.is_ascii_hexdigit())
+}
+
 fn model_fingerprint(path: &str) -> Result<String, String> {
+    let metadata = fs::metadata(path)
+        .map_err(|e| format!("Why: cannot stat baseline model {path:?}: {e}. Fix: check --baseline-model."))?;
+    let identity = file_identity(&metadata);
+    let modified = modified_ns(&metadata)?;
+    let sidecar = format!("{path}.anvil-fingerprint.json");
+    if let Ok(text) = fs::read_to_string(&sidecar) {
+        if let Ok(root) = Json::parse(&text) {
+            let cached = root.get("fingerprint").and_then(Json::as_str);
+            if root.get("schema_version").and_then(Json::as_u64) == Some(1)
+                && root.get("size").and_then(Json::as_u64) == Some(metadata.len())
+                && root.get("identity").and_then(Json::as_str) == Some(identity.as_str())
+                && root.get("modified_ns").and_then(Json::as_u64).map(|value| value as u128) == Some(modified)
+                && cached.map(valid_fingerprint).unwrap_or(false)
+            {
+                return Ok(cached.unwrap().to_string());
+            }
+        }
+    }
+
     let mut file = fs::File::open(path)
         .map_err(|e| format!("Why: cannot open baseline model {path:?}: {e}. Fix: check --baseline-model."))?;
     let mut fingerprint = Fingerprint::new();
@@ -150,7 +196,18 @@ fn model_fingerprint(path: &str) -> Result<String, String> {
         if read == 0 { break; }
         fingerprint.update(&buffer[..read]);
     }
-    Ok(fingerprint.finish())
+    let value = fingerprint.finish();
+    let sidecar_json = Json::Obj(vec![
+        ("schema_version".into(), Json::Int(1)),
+        ("size".into(), Json::Int(metadata.len() as i128)),
+        ("identity".into(), Json::Str(identity)),
+        ("modified_ns".into(), Json::Int(modified as i128)),
+        ("fingerprint".into(), Json::Str(value.clone())),
+    ]);
+    if let Err(error) = write_atomic(&sidecar, &format!("{}\n", sidecar_json.to_text())) {
+        eprintln!("Why: fingerprint sidecar could not be written for {path:?}: {error}");
+    }
+    Ok(value)
 }
 
 fn write_atomic(path: &str, text: &str) -> Result<(), String> {
@@ -1418,4 +1475,45 @@ pub fn run(args: &[String]) -> Result<(), String> {
 
 pub fn verdict_line(v: Verdict) -> String {
     format!("{v:?}")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn temp_model(label: &str) -> (std::path::PathBuf, String) {
+        let nonce = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
+        let dir = std::env::temp_dir().join(format!("anvil-fingerprint-{label}-{}-{nonce}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("model.bin");
+        fs::write(&path, b"model-v1").unwrap();
+        let text_path = path.to_str().unwrap().to_string();
+        (dir, text_path)
+    }
+
+    #[test]
+    fn fingerprint_sidecar_is_reused_and_invalidated_on_change() {
+        let (dir, path) = temp_model("reuse");
+        let first = model_fingerprint(&path).unwrap();
+        let sidecar = format!("{path}.anvil-fingerprint.json");
+        assert!(Path::new(&sidecar).exists());
+        let root = Json::parse(&fs::read_to_string(&sidecar).unwrap()).unwrap();
+        assert_eq!(root.get("fingerprint").and_then(Json::as_str), Some(first.as_str()));
+        assert_eq!(model_fingerprint(&path).unwrap(), first);
+        fs::write(&path, b"model-v2").unwrap();
+        let second = model_fingerprint(&path).unwrap();
+        assert_ne!(first, second);
+        let root = Json::parse(&fs::read_to_string(&sidecar).unwrap()).unwrap();
+        assert_eq!(root.get("fingerprint").and_then(Json::as_str), Some(second.as_str()));
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn corrupt_fingerprint_sidecar_falls_back_to_hashing() {
+        let (dir, path) = temp_model("corrupt");
+        let expected = model_fingerprint(&path).unwrap();
+        fs::write(format!("{path}.anvil-fingerprint.json"), "not json").unwrap();
+        assert_eq!(model_fingerprint(&path).unwrap(), expected);
+        fs::remove_dir_all(dir).unwrap();
+    }
 }
