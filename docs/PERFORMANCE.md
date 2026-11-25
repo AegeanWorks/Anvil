@@ -153,6 +153,12 @@ a deterministic loopback mock measured 7633.51 ms with per-file batches versus 8
 one giant batch (0.93x), with identical reports. The change was reverted; a persistent process
 using the existing small per-file batches is the next candidate.
 
+## Persistent grader cleanup on Windows
+
+Windows uses a job object to own the persistent grader and its descendants before the grader starts. Terminating the job avoids starting `taskkill` on the normal path; if job creation, assignment or termination fails, the existing `taskkill` fallback is used. Quoted grader paths are supported.
+
+Seven alternating runs on fresh randomized short-answer exams against the local CPU model measured a median gate time of **1113.58 ms before and 1058.35 ms after** (1.05x), with identical model answers and gate reports. Each arm contained eight items across eight exam files. As a drift indicator, first-to-last gate times fell 4.0% in each mode. Two fresh mock-model families also improved, but those results primarily measure orchestration rather than inference. Raw per-run timing, seeds, token rates, hashes and verdicts are recorded in `runs/measurements.jsonl` under `job_cleanup_real_trial` and `job_cleanup_gate_trial`.
+
 ## Rejected experiment: parallel gate arms
 
 Running both HTTP arms concurrently sounded theoretically faster, but two four-slot CPU servers

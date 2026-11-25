@@ -1,23 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795628087.61268,
-    "completed_head": "4d3dd4a6e63c0ea214425adec8c767fb7d59e9d4",
-    "completed_tree": "ee43536797217b39c2e34d09f0f217b2f1390490",
-    "continuations": [
-      {
-        "agent": "codex:anvil",
-        "at": 1795627038.24637,
-        "from": "opencode:ses_df1cd281affejuKIFV7CbMPhSs"
-      }
-    ],
+    "active_phase": 4,
+    "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795635256.82425,
+    "lease_until": 1795639624.6206,
     "owner": "codex:anvil",
-    "started_by": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-    "status": "completed",
-    "task_id": "anvil-persistent-grader",
-    "updated_at": 1795628056.82425,
+    "started_by": "codex:anvil",
+    "status": "in_progress",
+    "task_id": "anvil-fast-grader-cleanup",
+    "updated_at": 1795632424.6206,
     "workspaces": [
       {
         "name": "anvil",
@@ -26,143 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'anvil-rust-grading' completed successfully.",
-      "head": "aa585bd889a95416f8fddf2a0da2613b0d2b93d1",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-rust-grading",
-      "timestamp": 1795583043.798251,
-      "timestamp_str": "2026-11-25 08:04:03"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "Record the fully optimized cached-gate benchmark in living performance documentation",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "anvil-combined-benchmark",
-      "timestamp": 1795583130.632441,
-      "timestamp_str": "2026-11-25 08:05:30"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "checklists": "passed",
-      "description": "Combined cached-gate benchmark recorded: 2311.80ms -> 486.76ms (4.75x); 140/140 tests and 5/5 gates pass; checklists: passed",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-combined-benchmark",
-      "timestamp": 1795583224.4038231,
-      "timestamp_str": "2026-11-25 08:07:04"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "Deliver combined repeat-gate performance evidence",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 5,
-      "status": "in_progress",
-      "task_id": "anvil-combined-benchmark",
-      "timestamp": 1795583228.8132942,
-      "timestamp_str": "2026-11-25 08:07:08"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'anvil-combined-benchmark' completed successfully.",
-      "head": "0a4dadf832f4f3ff40d218c6af7089d33db468da",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-combined-benchmark",
-      "timestamp": 1795583293.299815,
-      "timestamp_str": "2026-11-25 08:08:13"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[1/2] Add --jobs auto using llama.cpp slot metadata",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Automatically use available inference slots while keeping command probes serial and preserving deterministic output",
-        "mitigation": "Loopback-only bounded GET, require HTTP transport, fail closed on missing/invalid slot metadata, default unchanged, mock-server tests and real 1-vs-auto benchmark",
-        "risks": "contract: --jobs accepts auto; dependency: llama.cpp /props metadata; concurrency: worker count derived from server; state: effective jobs already stored in cache context",
-        "why": "HTTP gates default to one worker even when llama.cpp is serving four slots, leaving measured parallel speedup unused unless the caller remembers --jobs 4"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "c35d331f5673c52bcbb30a30a488fac9953d667d6820d5e65d03996400c54ae9",
-      "status": "in_progress",
-      "task_id": "anvil-auto-jobs",
-      "timestamp": 1795584379.2475245,
-      "timestamp_str": "2026-11-25 08:26:19"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[1/2] Implement bounded /props slot discovery and effective worker selection",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "anvil-auto-jobs",
-      "timestamp": 1795584418.4957757,
-      "timestamp_str": "2026-11-25 08:26:58"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "checklists": "passed",
-      "description": "[1/2] Auto HTTP jobs shipped; generated exam 2454.87ms -> 1129.97ms (2.17x) with identical report fields; 153/153 tests and 5/5 gates pass; checklists: passed",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-auto-jobs",
-      "timestamp": 1795587018.3135638,
-      "timestamp_str": "2026-11-25 09:10:18"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[1/2] Deliver auto HTTP jobs, boundary tests and performance evidence; later milestone not applicable",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 5,
-      "status": "in_progress",
-      "task_id": "anvil-auto-jobs",
-      "timestamp": 1795587046.6923084,
-      "timestamp_str": "2026-11-25 09:10:46"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'anvil-auto-jobs' completed successfully.",
-      "head": "46367b5d84016bccc6336c3b1b954ff5ca2577a7",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-auto-jobs",
-      "timestamp": 1795587215.8897653,
-      "timestamp_str": "2026-11-25 09:13:35"
-    },
     {
       "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
       "description": "[1/2] Batch all exam files in one grader call per gate arm",
@@ -341,6 +195,283 @@
       "task_id": "anvil-persistent-grader",
       "timestamp": 1795628087.61268,
       "timestamp_str": "2026-11-25 20:34:47"
+    },
+    {
+      "agent": "codex:anvil",
+      "description": "[1/1] Reduce persistent grader cleanup overhead while preserving bounded process-tree teardown",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Lower gate latency without changing grading outcomes",
+        "mitigation": "Failing-first lifecycle tests, verified process-tree ownership and fallback, bounded teardown, cross-platform tests, full gates and alternating randomized benchmarks",
+        "risks": "contract: shutdown semantics; dependency: operating-system APIs only; concurrency: child startup and cleanup races; state: no persistent schema change",
+        "why": "Windows taskkill adds approximately 122ms per grader arm"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "7b8582e06c82cc49a6ad709f10a7a655d3683ea3a210cc930185861cb73fc57e",
+      "status": "in_progress",
+      "task_id": "anvil-fast-grader-cleanup",
+      "timestamp": 1795629967.5206,
+      "timestamp_str": "2026-11-25 21:06:07",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "codex:anvil",
+      "description": "[1/1] Compile JavaScript answers before allocating grader sandboxes and verify performance",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Reduce grading latency for malformed code answers while preserving all scores",
+        "mitigation": "Node parity tests against saved baseline, bounded independent randomized valid and invalid inputs, alternating mock and real-model measurements, full gates",
+        "risks": "contract: invalid and valid JavaScript scoring; dependency: none; concurrency: no change; state: no change",
+        "why": "Invalid JavaScript answers currently create a VM context before failing syntax validation"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "2878cb13dd92b7853eb3f7287b2805195278d2b3b05546128fd0fd07e94b7e71",
+      "status": "in_progress",
+      "task_id": "anvil-fast-grader-cleanup",
+      "timestamp": 1795630009.51903,
+      "timestamp_str": "2026-11-25 21:06:49",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "codex:anvil",
+      "description": "[1/1] Use owned Windows job objects for persistent grader tree cleanup with a safe fallback",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Reduce Windows gate latency while retaining process-tree teardown",
+        "mitigation": "Bootstrap child only after job assignment, fallback to taskkill on failure, explicit job and process-tree tests, full gates and randomized paired benchmarks",
+        "risks": "contract: grader protocol and timeouts; dependency: native Windows APIs only; concurrency: job assignment before child creation; state: no persistent schema changes",
+        "why": "taskkill startup dominates short persistent-grader gates and an owned job terminated a child tree faster in a prototype"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "034a6659e19eddc0a145c7b8492418882f8f6658b17098e4b485c90a4a1dd795",
+      "status": "in_progress",
+      "task_id": "anvil-fast-grader-cleanup",
+      "timestamp": 1795630441.36623,
+      "timestamp_str": "2026-11-25 21:14:01",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "codex:anvil",
+      "checklists": "passed",
+      "description": "Windows job cleanup and full gates passed; syntax-first candidate separately regressed on real model, awaiting test-removal approval",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "README.md",
+        "docs/PERFORMANCE.md",
+        "probes/grade_checks.mjs",
+        "src/shell.rs",
+        "src/shell/persistent.rs",
+        "tests/batch_grading.rs",
+        "tests/probe_adapter.rs",
+        "src/shell/persistent/job.rs"
+      ],
+      "handoff": {
+        "evidence": "real-model job cleanup 1113.58ms to 1058.35ms across seven paired runs with identical answers and reports",
+        "next": "await approval to remove the new syntax-first test and revert that rejected candidate, record rejection ADR, rerun gates, then commit job cleanup"
+      },
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-fast-grader-cleanup",
+      "timestamp": 1795631085.42221,
+      "timestamp_str": "2026-11-25 21:24:45",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "codex:anvil",
+      "description": "Documented the seven-pair real-model benchmark drift; Windows job cleanup implementation remains ready for final verification after test-removal approval",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "README.md",
+        "docs/PERFORMANCE.md",
+        "probes/grade_checks.mjs",
+        "src/shell.rs",
+        "src/shell/persistent.rs",
+        "tests/batch_grading.rs",
+        "tests/probe_adapter.rs",
+        "src/shell/persistent/job.rs"
+      ],
+      "handoff": {
+        "evidence": "1113.58ms versus 1058.35ms, seven pairs, identical answers and reports, first-to-last drift minus 4 percent in each mode",
+        "next": "await approval to remove invalid_javascript_is_rejected_without_allocating_a_sandbox and revert syntax-first candidate, append ADR naming approval, rerun project gates, then commit Windows job cleanup"
+      },
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "anvil-fast-grader-cleanup",
+      "timestamp": 1795631151.69038,
+      "timestamp_str": "2026-11-25 21:25:51",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "codex:anvil",
+      "checklists": "passed",
+      "description": "All five gates passed with additional quoted-command and early-exit child cleanup tests; rejected syntax candidate awaits test-removal approval",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "README.md",
+        "docs/PERFORMANCE.md",
+        "probes/grade_checks.mjs",
+        "src/shell.rs",
+        "src/shell/persistent.rs",
+        "tests/batch_grading.rs",
+        "tests/probe_adapter.rs",
+        "src/shell/persistent/job.rs"
+      ],
+      "handoff": {
+        "evidence": "quoted command and child cleanup on success, timeout and parent exit",
+        "next": "await approval to remove invalid_javascript_is_rejected_without_allocating_a_sandbox and revert the rejected syntax-first candidate, record ADR naming approval, rerun gates and commit Windows job cleanup"
+      },
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-fast-grader-cleanup",
+      "timestamp": 1795631281.43267,
+      "timestamp_str": "2026-11-25 21:28:01",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "codex:anvil",
+      "checklists": "passed",
+      "description": "Five project gates passed; restricted-job experiment did not force assignment failure, leaving fallback path unverified; syntax candidate awaits test-removal approval",
+      "files_affected": [],
+      "handoff": {
+        "evidence": "logs contain fallback_test_feasibility",
+        "next": "await approval to remove invalid_javascript_is_rejected_without_allocating_a_sandbox and revert rejected syntax-first candidate, record ADR naming approval, rerun gates and commit Windows job cleanup",
+        "open": "nested-job restriction did not force fallback and fallback remains unverified"
+      },
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-fast-grader-cleanup",
+      "timestamp": 1795631402.15358,
+      "timestamp_str": "2026-11-25 21:30:02",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "codex:anvil",
+      "checklists": "passed",
+      "description": "Windows fallback passed forced-failure integration probe with quoted path and descendant cleanup; awaiting approval for separate rejected syntax test",
+      "files_affected": [],
+      "handoff": {
+        "evidence": "forced_fallback_integration_probe passed, using temporary copy that forces job creation failure",
+        "next": "await approval to remove invalid_javascript_is_rejected_without_allocating_a_sandbox and revert rejected syntax-first candidate, append ADR naming approval, rerun gates and commit Windows cleanup"
+      },
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-fast-grader-cleanup",
+      "timestamp": 1795631514.76614,
+      "timestamp_str": "2026-11-25 21:31:54",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "codex:anvil",
+      "checklists": "passed",
+      "description": "Forced Windows fallback probes passed for normal response, hang and premature exit with descendant cleanup; syntax test approval remains pending",
+      "files_affected": [],
+      "handoff": {
+        "evidence": "forced_fallback_integration_probe and forced_fallback_failure_probe passed using temporary copies that force job creation failure",
+        "next": "await approval to remove invalid_javascript_is_rejected_without_allocating_a_sandbox and revert rejected syntax-first candidate, append ADR naming approval, rerun gates and commit Windows cleanup"
+      },
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-fast-grader-cleanup",
+      "timestamp": 1795631573.11991,
+      "timestamp_str": "2026-11-25 21:32:53",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "codex:anvil",
+      "checklists": "passed",
+      "description": "Windows job cleanup verified; user-approved rejected syntax test removal recorded in ADR-098; all five gates passed",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "README.md",
+        "docs/PERFORMANCE.md",
+        "src/shell.rs",
+        "src/shell/persistent.rs",
+        "tests/batch_grading.rs",
+        "tests/probe_adapter.rs",
+        "src/shell/persistent/job.rs"
+      ],
+      "handoff": {
+        "evidence": "real-model median 1113.58ms to 1058.35ms across seven pairs, equal answers and reports",
+        "next": "commit the verified Windows cleanup and deliver the task"
+      },
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-fast-grader-cleanup",
+      "timestamp": 1795632424.6206,
+      "timestamp_str": "2026-11-25 21:47:04",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ],
   "version": 1

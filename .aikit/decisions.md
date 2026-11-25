@@ -684,3 +684,17 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Per-file batch grading repeatedly starts a grader; a giant batch was slower.
 - **Decision**: Use newline-delimited version-1 batch requests over one lazy grader process per arm when --persistent-grading is selected, fail closed on protocol errors and deadlines, and include the mode in cache identity.
 - **Consequences**: Existing grading modes remain available; persistent graders must implement --persistent and each process is terminated after its arm.
+
+### ADR-097: Use Windows jobs for persistent grader teardown
+- **Date**: 2026-11-25
+- **Status**: Accepted
+- **Context**: Launching taskkill twice per gate dominates short persistent-grader runs; direct snapshot traversal can race child creation.
+- **Decision**: On Windows, block cmd at bootstrap until it is assigned to a job, then release it and terminate the owned job on shutdown; retain taskkill fallback when job creation, assignment or termination fails. Use raw command-line arguments so quoted grader paths work.
+- **Consequences**: Windows grader descendants are cleaned up on success and timeout; existing non-Windows process-group behavior remains. Seven paired real-model runs gave 1113.58ms versus 1058.35ms median with identical responses and gate reports; runs/measurements.jsonl records details.
+
+### ADR-098: Reject syntax-first sandbox allocation experiment
+- **Date**: 2026-11-25
+- **Status**: Accepted
+- **Context**: The syntax-first grading candidate matched scores and improved isolated invalid-code grading but seven alternating real-model gates regressed from 2759.17 ms to 2976.15 ms median.
+- **Decision**: Reject and revert the syntax-first candidate. The user explicitly approved removing the new invalid_javascript_is_rejected_without_allocating_a_sandbox test and reverting the experiment on 2026-11-25.
+- **Consequences**: The grader retains its original scoring path; the separately measured Windows job cleanup proceeds. Per-run results are in runs/measurements.jsonl under syntax_first_real_extended and syntax_first_real_summary.

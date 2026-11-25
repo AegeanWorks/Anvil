@@ -277,3 +277,193 @@ fn persistent_timeout_fails_closed() {
     assert_eq!(report.get("failed_probes").and_then(Json::as_u64), Some(3));
     fs::remove_dir_all(dir).unwrap();
 }
+
+#[cfg(windows)]
+#[test]
+fn persistent_timeout_terminates_grader_descendant() {
+    use std::ffi::c_void;
+    use std::os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle};
+    #[link(name = "kernel32")]
+    extern "system" {
+        fn OpenProcess(access: u32, inherit: i32, pid: u32) -> *mut c_void;
+        fn WaitForSingleObject(handle: *mut c_void, timeout: u32) -> u32;
+    }
+    let dir = unique_dir("persistent-descendant");
+    let probe = write_probe(&dir);
+    let exam = write_exam(&dir);
+    let marker = dir.join("child.pid");
+    let script = dir.join("spawn_child.cjs");
+    fs::write(&script, r#"const child = require('node:child_process').spawn(process.execPath, ['-e', 'setInterval(()=>{},30000)'], {stdio:'ignore'});
+require('node:fs').writeFileSync(process.env.ANVIL_TEST_MARKER, String(child.pid));
+process.stdin.resume();
+setInterval(()=>{},30000);
+"#).unwrap();
+    let grader = format!("node {}", script.display());
+    let out = dir.join("out.json");
+    let result = Command::new(env!("CARGO_BIN_EXE_anvil"))
+        .args(["probe-exam", "--exam", exam.to_str().unwrap(), "--probe", &probe, "--grader", &grader,
+            "--persistent-grading", "--out", out.to_str().unwrap(), "--timeout-ms", "1000"])
+        .env("ANVIL_TEST_MARKER", &marker).output().unwrap();
+    assert!(result.status.success(), "{}", String::from_utf8_lossy(&result.stderr));
+    let pid: u32 = fs::read_to_string(&marker).unwrap().parse().unwrap();
+    let handle = unsafe { OpenProcess(0x0010_0000, 0, pid) };
+    let stopped = if handle.is_null() {
+        std::io::Error::last_os_error().raw_os_error() == Some(87)
+    } else {
+        let handle = unsafe { OwnedHandle::from_raw_handle(handle) };
+        unsafe { WaitForSingleObject(handle.as_raw_handle(), 1000) == 0 }
+    };
+    if !stopped {
+        let _ = Command::new("taskkill").args(["/PID", &pid.to_string(), "/T", "/F"]).output();
+    }
+    fs::remove_dir_all(dir).unwrap();
+    assert!(stopped, "grader descendant {pid} survived timeout");
+}
+
+#[test]
+fn persistent_grader_accepts_a_quoted_script_path() {
+    let dir = unique_dir("quoted");
+    let quoted_dir = dir.join("grader with spaces");
+    fs::create_dir_all(&quoted_dir).unwrap();
+    let script = quoted_dir.join("grade.py");
+    fs::write(&script, r#"import json, sys
+for line in sys.stdin:
+    data = json.loads(line)
+    print(json.dumps({'version': 1, 'results': [{'id': x['id'], 'passed': len(x['checks']), 'total': len(x['checks'])} for x in data['items']]}), flush=True)
+"#).unwrap();
+    let grader = format!("python \"{}\"", script.display());
+    let probe = write_probe(&dir);
+    let exam = write_exam(&dir);
+    let out = dir.join("out.json");
+    let result = Command::new(env!("CARGO_BIN_EXE_anvil"))
+        .args(["probe-exam", "--exam", exam.to_str().unwrap(), "--probe", &probe, "--grader", &grader,
+            "--persistent-grading", "--out", out.to_str().unwrap(), "--timeout-ms", "30000"])
+        .output().unwrap();
+    assert!(result.status.success(), "{}", String::from_utf8_lossy(&result.stderr));
+    let report = Json::parse(&fs::read_to_string(out).unwrap()).unwrap();
+    assert_eq!(report.get("checks_passed").and_then(Json::as_u64), Some(3));
+    assert_eq!(report.get("failed_probes").and_then(Json::as_u64), Some(0));
+    fs::remove_dir_all(dir).unwrap();
+}
+
+#[cfg(windows)]
+#[test]
+fn persistent_success_terminates_grader_descendant() {
+    use std::ffi::c_void;
+    use std::os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle};
+    #[link(name = "kernel32")]
+    extern "system" {
+        fn OpenProcess(access: u32, inherit: i32, pid: u32) -> *mut c_void;
+        fn WaitForSingleObject(handle: *mut c_void, timeout: u32) -> u32;
+    }
+    let dir = unique_dir("persistent-descendant-success");
+    let probe = write_probe(&dir);
+    let exam = write_exam(&dir);
+    let marker = dir.join("child.pid");
+    let script = dir.join("spawn_child.py");
+    fs::write(&script, r#"import json, os, pathlib, subprocess, sys
+for line in sys.stdin:
+    child = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(30)'])
+    pathlib.Path(os.getenv('ANVIL_TEST_MARKER')).write_text(str(child.pid), encoding='utf-8')
+    data = json.loads(line)
+    print(json.dumps({'version': 1, 'results': [{'id': x['id'], 'passed': len(x['checks']), 'total': len(x['checks'])} for x in data['items']]}), flush=True)
+"#).unwrap();
+    let grader = format!("python {}", script.display());
+    let out = dir.join("out.json");
+    let result = Command::new(env!("CARGO_BIN_EXE_anvil"))
+        .args(["probe-exam", "--exam", exam.to_str().unwrap(), "--probe", &probe, "--grader", &grader,
+            "--persistent-grading", "--out", out.to_str().unwrap(), "--timeout-ms", "30000"])
+        .env("ANVIL_TEST_MARKER", &marker).output().unwrap();
+    assert!(result.status.success(), "{}", String::from_utf8_lossy(&result.stderr));
+    let report = Json::parse(&fs::read_to_string(out).unwrap()).unwrap();
+    assert_eq!(report.get("failed_probes").and_then(Json::as_u64), Some(0));
+    let pid: u32 = fs::read_to_string(&marker).unwrap().parse().unwrap();
+    let handle = unsafe { OpenProcess(0x0010_0000, 0, pid) };
+    let stopped = if handle.is_null() {
+        std::io::Error::last_os_error().raw_os_error() == Some(87)
+    } else {
+        let handle = unsafe { OwnedHandle::from_raw_handle(handle) };
+        unsafe { WaitForSingleObject(handle.as_raw_handle(), 1000) == 0 }
+    };
+    if !stopped {
+        let _ = Command::new("taskkill").args(["/PID", &pid.to_string(), "/T", "/F"]).output();
+    }
+    fs::remove_dir_all(dir).unwrap();
+    assert!(stopped, "grader descendant {pid} survived normal shutdown");
+}
+
+#[cfg(windows)]
+#[test]
+fn persistent_grader_accepts_a_quoted_command_path() {
+    let dir = unique_dir("quoted-command");
+    let quoted_dir = dir.join("grader with spaces");
+    fs::create_dir_all(&quoted_dir).unwrap();
+    let script = quoted_dir.join("grade.py");
+    fs::write(&script, r#"import json, sys
+for line in sys.stdin:
+    data = json.loads(line)
+    print(json.dumps({'version': 1, 'results': [{'id': x['id'], 'passed': len(x['checks']), 'total': len(x['checks'])} for x in data['items']]}), flush=True)
+"#).unwrap();
+    let command = quoted_dir.join("grader.cmd");
+    fs::write(&command, "@echo off\r\npython \"%~dp0grade.py\" %*\r\n").unwrap();
+    let grader = format!("\"{}\"", command.display());
+    let probe = write_probe(&dir);
+    let exam = write_exam(&dir);
+    let out = dir.join("out.json");
+    let result = Command::new(env!("CARGO_BIN_EXE_anvil"))
+        .args(["probe-exam", "--exam", exam.to_str().unwrap(), "--probe", &probe, "--grader", &grader,
+            "--persistent-grading", "--out", out.to_str().unwrap(), "--timeout-ms", "30000"])
+        .output().unwrap();
+    assert!(result.status.success(), "{}", String::from_utf8_lossy(&result.stderr));
+    let report = Json::parse(&fs::read_to_string(out).unwrap()).unwrap();
+    assert_eq!(report.get("checks_passed").and_then(Json::as_u64), Some(3));
+    assert_eq!(report.get("failed_probes").and_then(Json::as_u64), Some(0));
+    fs::remove_dir_all(dir).unwrap();
+}
+
+#[cfg(windows)]
+#[test]
+fn persistent_exiting_grader_does_not_orphan_descendant() {
+    use std::ffi::c_void;
+    use std::os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle};
+    #[link(name = "kernel32")]
+    extern "system" {
+        fn OpenProcess(access: u32, inherit: i32, pid: u32) -> *mut c_void;
+        fn WaitForSingleObject(handle: *mut c_void, timeout: u32) -> u32;
+    }
+    let dir = unique_dir("persistent-descendant-exit");
+    let probe = write_probe(&dir);
+    let exam = write_exam(&dir);
+    let marker = dir.join("child.pid");
+    let script = dir.join("spawn_child.py");
+    fs::write(&script, r#"import json, os, pathlib, subprocess, sys
+for line in sys.stdin:
+    child = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(30)'])
+    pathlib.Path(os.getenv('ANVIL_TEST_MARKER')).write_text(str(child.pid), encoding='utf-8')
+    data = json.loads(line)
+    print(json.dumps({'version': 1, 'results': [{'id': x['id'], 'passed': len(x['checks']), 'total': len(x['checks'])} for x in data['items']]}), flush=True)
+    break
+"#).unwrap();
+    let grader = format!("python {}", script.display());
+    let out = dir.join("out.json");
+    let result = Command::new(env!("CARGO_BIN_EXE_anvil"))
+        .args(["probe-exam", "--exam", exam.to_str().unwrap(), "--probe", &probe, "--grader", &grader,
+            "--persistent-grading", "--out", out.to_str().unwrap(), "--timeout-ms", "30000"])
+        .env("ANVIL_TEST_MARKER", &marker).output().unwrap();
+    assert!(result.status.success(), "{}", String::from_utf8_lossy(&result.stderr));
+    let report = Json::parse(&fs::read_to_string(out).unwrap()).unwrap();
+    assert_eq!(report.get("failed_probes").and_then(Json::as_u64), Some(0));
+    let pid: u32 = fs::read_to_string(&marker).unwrap().parse().unwrap();
+    let handle = unsafe { OpenProcess(0x0010_0000, 0, pid) };
+    let stopped = if handle.is_null() {
+        std::io::Error::last_os_error().raw_os_error() == Some(87)
+    } else {
+        let handle = unsafe { OwnedHandle::from_raw_handle(handle) };
+        unsafe { WaitForSingleObject(handle.as_raw_handle(), 1000) == 0 }
+    };
+    if !stopped {
+        let _ = Command::new("taskkill").args(["/PID", &pid.to_string(), "/T", "/F"]).output();
+    }
+    fs::remove_dir_all(dir).unwrap();
+    assert!(stopped, "grader descendant {pid} survived an exiting grader");
+}

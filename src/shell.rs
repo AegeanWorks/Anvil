@@ -534,7 +534,7 @@ fn run_grader_batch(command: &str, pending: &[PendingGrade], timeout_ms: u64, pe
         ("items".into(), Json::Arr(items)),
     ]).to_text();
     let text = if persistent_mode {
-        if worker.is_none() { *worker = Some(PersistentGrader::start(command)); }
+        if worker.is_none() { *worker = Some(PersistentGrader::start(command, timeout_ms)); }
         worker.as_mut().unwrap().as_mut().map_err(|e| e.clone())?.request(payload, timeout_ms)?
     } else {
         let batch_command = format!("{command} --batch");
