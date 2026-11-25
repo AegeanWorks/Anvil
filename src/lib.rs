@@ -4,6 +4,7 @@
 
 pub mod analyst;
 pub mod answerkey;
+pub mod baseline;
 pub mod bench;
 pub mod gate;
 pub mod gguf;

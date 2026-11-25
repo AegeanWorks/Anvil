@@ -5,6 +5,7 @@
 use crate::analyst::{
     feedback_from_delta, feedback_text, feedback_text_with_wall, retirement_text, spec_text,
 };
+use crate::baseline::{BaselineCache, BaselineContext, BaselineExam, Fingerprint};
 use crate::bench::{
     aggregate_probe, aggregate_timings, arm_text, compare_arms, delta_json, delta_text, parse_delta,
     Arm, ExamItem, FrozenExam,
@@ -23,6 +24,7 @@ use crate::{metrics_from_json, judge, Metrics, Verdict};
 use std::collections::VecDeque;
 use std::fs;
 use std::io::{Read, Write};
+use std::path::Path;
 use std::process::{Command, Stdio};
 use std::sync::{mpsc, Arc, Mutex};
 use std::thread;
@@ -135,6 +137,56 @@ pub fn read_text(path: &str) -> Result<String, String> {
 
 fn json_from_path(path: &str) -> Result<Json, String> {
     Json::parse(&read_text(path)?)
+}
+
+fn model_fingerprint(path: &str) -> Result<String, String> {
+    let mut file = fs::File::open(path)
+        .map_err(|e| format!("Why: cannot open baseline model {path:?}: {e}. Fix: check --baseline-model."))?;
+    let mut fingerprint = Fingerprint::new();
+    let mut buffer = [0u8; 64 * 1024];
+    loop {
+        let read = file.read(&mut buffer)
+            .map_err(|e| format!("Why: cannot hash baseline model {path:?}: {e}."))?;
+        if read == 0 { break; }
+        fingerprint.update(&buffer[..read]);
+    }
+    Ok(fingerprint.finish())
+}
+
+fn write_atomic(path: &str, text: &str) -> Result<(), String> {
+    let target = Path::new(path);
+    let parent = target.parent().filter(|value| !value.as_os_str().is_empty()).unwrap_or_else(|| Path::new("."));
+    fs::create_dir_all(parent).map_err(|e| format!("Why: cannot create cache directory: {e}."))?;
+    let nonce = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
+    let temporary = parent.join(format!(".tmp_anvil_cache_{}_{}", std::process::id(), nonce));
+    let mut file = fs::File::create(&temporary).map_err(|e| format!("Why: cannot create cache temp file: {e}."))?;
+    file.write_all(text.as_bytes()).and_then(|_| file.sync_all())
+        .map_err(|e| format!("Why: cannot write cache temp file: {e}."))?;
+    drop(file);
+    if target.exists() {
+        let backup = parent.join(format!(".tmp_anvil_cache_{}.bak", std::process::id()));
+        if backup.exists() { let _ = fs::remove_file(&backup); }
+        fs::rename(target, &backup).map_err(|e| format!("Why: cannot back up old cache: {e}."))?;
+    }
+    for attempt in 0..5 {
+        match fs::rename(&temporary, target) {
+            Ok(()) => return Ok(()),
+            Err(_error) if attempt < 4 => thread::sleep(Duration::from_millis(5 * (attempt + 1))),
+            Err(error) => {
+                let _ = fs::remove_file(&temporary);
+                return Err(format!("Why: cannot replace baseline cache: {error}. Fix: check file permissions."));
+            }
+        }
+    }
+    unreachable!()
+}
+
+fn load_baseline(path: &str) -> Result<BaselineCache, String> {
+    let metadata = fs::metadata(path).map_err(|e| format!("Why: cannot stat baseline cache {path:?}: {e}."))?;
+    if metadata.len() > 16 * 1024 * 1024 {
+        return Err("Why: baseline cache exceeds 16 MiB. Fix: regenerate a smaller cache.".into());
+    }
+    BaselineCache::from_json(&json_from_path(path)?)
 }
 
 fn json_str(text: &str) -> String {
@@ -269,6 +321,13 @@ impl ProbeSource {
         match self {
             ProbeSource::Command(command) => command.clone(),
             ProbeSource::Http(_) => "rust-http".to_string(),
+        }
+    }
+
+    fn identity(&self) -> String {
+        match self {
+            ProbeSource::Command(command) => format!("command:{command}"),
+            ProbeSource::Http(probe) => format!("http:{}", probe.identity()),
         }
     }
 
@@ -619,7 +678,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
         Some("gate") => {
             // One command owns both arms and the verdict: no manual merge step,
             // no port mix-ups, and failed probes are refused rather than scored.
-            let usage = "anvil gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--grader <cmd>] [--batch-grading] [--jobs N] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--out <f>] [--timeout-ms N]";
+            let usage = "anvil gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--grader <cmd>] [--batch-grading] [--jobs N] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--baseline-model <gguf>] [--save-baseline <f> | --reuse-before <f>] [--out <f>] [--timeout-ms N]";
             let dir = require(args, "--exams", usage)?;
             let timeout_ms = flag(args, "--timeout-ms").and_then(|v| v.parse::<u64>().ok()).unwrap_or(60_000);
             let jobs = flag(args, "--jobs").and_then(|v| v.parse::<usize>().ok()).unwrap_or(1);
@@ -649,6 +708,15 @@ pub fn run(args: &[String]) -> Result<(), String> {
             if batch_grading && grader.is_none() {
                 return Err("Why: --batch-grading requires --grader. Fix: supply a batch-capable grader or omit --batch-grading.".into());
             }
+            let save_baseline = flag(args, "--save-baseline");
+            let reuse_before = flag(args, "--reuse-before");
+            if save_baseline.is_some() && reuse_before.is_some() {
+                return Err("Why: --save-baseline and --reuse-before are mutually exclusive. Fix: choose one.".into());
+            }
+            let baseline_model = flag(args, "--baseline-model");
+            if (save_baseline.is_some() || reuse_before.is_some()) && baseline_model.is_none() {
+                return Err("Why: baseline save/reuse requires --baseline-model. Fix: pass the immutable baseline GGUF path.".into());
+            }
             let out = flag(args, "--out").unwrap_or("runs/gate.json").to_string();
 
             let mut paths: Vec<std::path::PathBuf> = fs::read_dir(dir)
@@ -660,18 +728,20 @@ pub fn run(args: &[String]) -> Result<(), String> {
             if paths.is_empty() {
                 return Err("Why: no exam files found. Fix: pass a directory of per-category exam JSON files.".into());
             }
+            let exams = paths.iter().map(|path| {
+                let exam_text = fs::read_to_string(path)
+                    .map_err(|e| format!("Why: cannot read {path:?}: {e}."))?;
+                let exam = FrozenExam::from_json(&exam_text)?;
+                crate::answerkey::validate_exam(&exam)?;
+                Ok(exam)
+            }).collect::<Result<Vec<_>, String>>()?;
+            let baseline_exams = BaselineExam::from_exams(&exams);
 
             let run_arm = |source: &ProbeSource| -> Result<ProbeReport, String> {
                 let mut outcomes = Vec::new();
                 let mut items = 0usize;
                 let mut failed = 0usize;
-                for path in &paths {
-                    let exam_text = fs::read_to_string(path)
-                        .map_err(|e| format!("Why: cannot read {path:?}: {e}."))?;
-                    // Probe each exam file via a temporary path: reuse the existing
-                    // probe-exam logic by constructing an in-memory exam here.
-                    let exam = FrozenExam::from_json(&exam_text)?;
-                    crate::answerkey::validate_exam(&exam)?;
+                for exam in &exams {
                     let (probed, _wall_ms) = probe_items(&exam.items, source, jobs, timeout_ms);
                     let mut pending = Vec::with_capacity(probed.len());
                     for (item, result) in exam.items.iter().zip(probed) {
@@ -714,7 +784,51 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 })
             };
 
-            let before = run_arm(&before_source)?;
+            let baseline_context = if let Some(model_path) = baseline_model {
+                Some(BaselineContext {
+                    model_fingerprint: model_fingerprint(model_path)?,
+                    probe_identity: before_source.identity(),
+                    model_id: model.to_string(),
+                    max_tokens,
+                    timeout_ms,
+                    jobs,
+                    grader: grader.clone(),
+                    batch_grading,
+                })
+            } else { None };
+
+            let (before, baseline_source) = if let Some(cache_path) = reuse_before {
+                let context = baseline_context.as_ref()
+                    .ok_or_else(|| "Why: baseline reuse requires context. Fix: pass --baseline-model.".to_string())?;
+                let cache = load_baseline(cache_path)?;
+                cache.validate(context, &baseline_exams)?;
+                let items = cache.outcomes.len();
+                (ProbeReport {
+                    name: before_source.name(),
+                    items,
+                    failed_probes: 0,
+                    outcomes: Json::Obj(vec![("outcomes".into(), Json::Arr(cache.outcomes))]),
+                }, "cache")
+            } else {
+                let report = run_arm(&before_source)?;
+                if let Some(cache_path) = save_baseline {
+                    if report.failed_probes != 0 {
+                        return Err("Why: cannot save a baseline with failed probes. Fix: rerun the before arm cleanly.".into());
+                    }
+                    let context = baseline_context.as_ref()
+                        .ok_or_else(|| "Why: baseline save requires context. Fix: pass --baseline-model.".to_string())?;
+                    let outcomes = match &report.outcomes {
+                        Json::Obj(entries) => entries.iter().find(|(key, _)| key == "outcomes")
+                            .and_then(|(_, value)| value.as_array())
+                            .ok_or_else(|| "Why: baseline report has no outcomes array.".to_string())?
+                            .to_vec(),
+                        _ => return Err("Why: baseline report outcomes are invalid.".into()),
+                    };
+                    let cache = BaselineCache::new(context.clone(), baseline_exams.clone(), outcomes, 0);
+                    write_atomic(cache_path, &format!("{}\n", cache.to_json().to_text()))?;
+                }
+                (report, "probed")
+            };
             let after = run_arm(&after_source)?;
             let result = evaluate(&before, &after)?;
             let verdict = match result.verdict {
@@ -730,7 +844,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 ));
             }
             let text = format!(
-                "{{\"verdict\":\"{verdict}\",\"complete\":{},\"pooled_p\":{:.6},\"skipped_categories\":{},\"jobs\":{},\"items\":{},\"categories\":[{}]}}\n",
+                "{{\"verdict\":\"{verdict}\",\"baseline_source\":\"{baseline_source}\",\"complete\":{},\"pooled_p\":{:.6},\"skipped_categories\":{},\"jobs\":{},\"items\":{},\"categories\":[{}]}}\n",
                 result.complete, result.pooled_p, result.skipped_categories, jobs, before.items, rows.join(",")
             );
             perform(Effect::WriteSpec { path: out, text: text.clone() });
@@ -748,7 +862,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             println!("  judge --base <f> --candidate <f> [--control <f>]  print a verdict from saved metrics");
             println!("  run   --spec <f> --base <f> --candidate <f>       walk the saved-metrics state machine");
             println!("  probe-exam --exam <f> (--probe '<cmd>' | --probe-http <url>) [--jobs N] --out <f>   run every exam item through a bounded probe");
-            println!("  gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--jobs N] [--batch-grading]");
+            println!("  gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--jobs N] [--batch-grading] [--save-baseline <f> | --reuse-before <f>]");
             println!("  stats compare|sweep --before <f> --after <f>    per-category gates or one pooled quality-first verdict");
             println!("  bench run|compare                                before/after quality-per-second deltas");
             println!("  feedback --signals <f> --bench <f>               reweight signals from a bench verdict");

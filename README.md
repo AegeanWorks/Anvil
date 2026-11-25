@@ -27,6 +27,7 @@ Fast AI-guided manual weight editing in Rust: propose exact tensor edits, apply 
 - **Rust HTTP probe**: `probe-exam --probe-http <loopback-url>` and `gate --before-http/--after-http` use a std-only Rust client instead of spawning Python. The URL must resolve only to loopback; `--model`, `--max-tokens` and `--max-response-bytes` configure the request.
 - **Parallel HTTP probing**: `--jobs N` is supported for Rust HTTP probes only. Start llama.cpp with matching `-np N`; reports add `jobs`, `wall_elapsed_ms` and `wall_items_per_sec` while preserving item order and the legacy latency metric.
 - **Measured loop speed**: the combined Rust HTTP + batch grading + four-job path is **9.04× faster** than the original serial Python/Node loop on identical real exam items. See [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+- **Baseline reuse**: `gate --save-baseline <f> --baseline-model <gguf>` records a validated before arm; `--reuse-before <f>` skips all incumbent probes when model fingerprint, exam identity, endpoint, grader, timeout and jobs match. Repeat-gate benchmark: **1.60× faster** with identical verdicts.
 - **Weight formats**: `edit` accepts F32 (0), F16 (1), BF16 (32) and quantized Q4_0 (2), Q5_0 (4), Q5_1 (5), Q8_0 (6) 2-D tensors; the core is byte-in/byte-out and preserves the header.
 - **Evidence loop**: `feedback --signals <f> --log runs/measurements.jsonl [--wall runs/wall.json]` reweights signals from verdicts (and the wall: Unconfirmed ×0.5, Confirm ×1.1); `retire --log runs/measurements.jsonl --threshold 3` lists families with repeated rejects and no adopts; `feedback --signals <f> --bench runs/bench-delta.json` reweights the next proposal directly from a bench verdict (Adopt ×1.1, Tradeoff ×0.9, Reject ×0.5); `article --log runs/measurements.jsonl --out runs/claims.md` produces a citable claim table; `article --log ... --claims runs/claims.md --adr .aikit/decisions.md` rejects any digest or ADR that does not resolve.
 - **Precision**: quantized edits print `precision loss: dtype N max_abs_error F` and the judged measurement log carries `precision_max_abs_error` for article-writer to cite.
@@ -72,7 +73,7 @@ anvil/
 [probes/README.md](probes/README.md) has the full setup: start the local llama.cpp server, capture a 30-item arm with `probe-exam --generate --probe "python probes/llama_cpp_probe.py"`, and confirm changes with `stats compare`. Baselines for all 11 categories are recorded there. The probe is localhost-only; no API keys or network calls.
 
 ## 🧪 Tests
-Full inventory and architecture invariants: [docs/TESTS.md](docs/TESTS.md). Run `cargo +stable-x86_64-pc-windows-gnu test` (122 tests).
+Full inventory and architecture invariants: [docs/TESTS.md](docs/TESTS.md). Run `cargo +stable-x86_64-pc-windows-gnu test` (130 tests).
 
 ## 📜 License
 

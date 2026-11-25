@@ -55,6 +55,14 @@ impl HttpProbe {
         })
     }
 
+    pub fn identity(&self) -> String {
+        if self.host.contains(':') {
+            format!("http://[{}]:{}{}", self.host, self.port, self.path)
+        } else {
+            format!("http://{}:{}{}", self.host, self.port, self.path)
+        }
+    }
+
     pub fn probe(&self, prompt: &str) -> Result<ProbeAnswer, String> {
         let deadline = Instant::now() + self.timeout;
         let addresses: Vec<_> = (self.host.as_str(), self.port).to_socket_addrs()

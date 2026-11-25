@@ -4,14 +4,15 @@ Run everything with:
 ```bash
 cargo +stable-x86_64-pc-windows-gnu test
 ```
-Current result: **122 tests, 0 failed** (36 integration binaries). Behavior changes are
+Current result: **130 tests, 0 failed** (37 integration binaries). Behavior changes are
 covered by failing-first tests; the gate-delta tests first failed on the missing
 `GateResult.categories` field and the missing CLI JSON array. The probe-timeout test first
 failed because the adapter exposed no configurable timeout function. Batch-grading tests
 pin one-call execution, per-arm gate behavior, malformed-response refusal and Node parity.
 Rust HTTP tests pin loopback-only URLs, chunked parsing, timing extraction and deadlines.
 Parallel HTTP tests hold four in-flight requests, release them in reverse order and prove
-original-order output plus misuse refusal.
+original-order output plus misuse refusal. Baseline-cache tests prove zero before-arm
+invocations on reuse and fail closed on model, exam, integrity and option mismatches.
 
 ## Integration tests
 
@@ -31,6 +32,7 @@ original-order output plus misuse refusal.
 | `tests/f16.rs` | 2 | IEEE-half round-trip and dtype-1 row edit |
 | `tests/feedback.rs` | 3 | measurement logs reweight signals, article claims are citable, publication is an explicit effect |
 | `tests/full_exam.rs` | 1 | the full exam has at least 100 items per category |
+| `tests/baseline_cache.rs` | 6 | baseline reuse performs zero before probes; model/exam/integrity/option mismatches and failed baselines fail closed |
 | `tests/batch_grading.rs` | 5 | one grader call per exam/arm, ordered Node parity, malformed-batch fail-closed accounting, and required-grader validation |
 | `tests/gate.rs` | 6 | gate refuses failed probes, coverage mismatch and unpaired ids; emits a quality-first verdict; reports every category's raw counts/delta in core and CLI JSON |
 | `tests/gguf.rs` | 3 | GGUF header parse, bad magic rejection, F32 row edit preserves other rows |

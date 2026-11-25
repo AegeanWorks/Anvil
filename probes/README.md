@@ -68,6 +68,14 @@ pass `--jobs 4`. Concurrency is intentionally limited to Rust HTTP probes; comma
 serial. Reports add `jobs`, `wall_elapsed_ms` and `wall_items_per_sec` without reordering
 outcomes or changing the legacy median-latency field.
 
+### Validated baseline reuse
+
+`gate` can save the unchanged before arm with `--save-baseline runs/incumbent-baseline.json
+--baseline-model runs/adopt-plus-r144.gguf`, then skip it on later candidates with
+`--reuse-before runs/incumbent-baseline.json`. The before transport is still supplied for exact
+identity comparison but is not executed. Model fingerprint, exam identity, endpoint, grader,
+timeout, jobs and batch mode must all match; failed probes and tampered caches are refused.
+
 ## 3. Confirm a change
 
 Use a **new seed chosen by a human** (G-004), never the baseline seed, and never show it to the

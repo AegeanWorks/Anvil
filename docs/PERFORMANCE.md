@@ -27,6 +27,7 @@ surface; this benchmark measures loop latency, not unbiased model quality.
 | Four HTTP jobs, project binary rerun | 20 real model items | 513.58 ms | 266.03 ms | 1.93× |
 | Four HTTP jobs + batch grading | 10 real exam items | 740.84 ms | 428.46 ms | 1.73× |
 | Full optimized loop | 10 real exam items | 3884.38 ms | 429.61 ms | 9.04× |
+| Validated baseline reuse | 10-item repeat gate | 2311.80 ms | 1446.53 ms | 1.60× |
 
 The startup microbenchmark measured Python probe startup at **266.76 ms median/item** and Node
 grader startup at **490.68 ms median/item** under load. Those fixed costs explained most of the
@@ -59,6 +60,36 @@ anvil probe-exam --exam exam/v4-split/comprehension.json --limit 10 ^
 
 For gates, use `--before-http` and `--after-http` with matching `-np` slots on both servers.
 
+## Validated baseline reuse
+
+Save the unchanged before arm once:
+
+```
+anvil gate --exams exam/v4-split ^
+  --before-http http://127.0.0.1:8250/v1/chat/completions ^
+  --after-http http://127.0.0.1:8251/v1/chat/completions ^
+  --grader "node probes/grade_checks.mjs" --batch-grading --jobs 4 ^
+  --baseline-model runs/adopt-plus-r144.gguf ^
+  --save-baseline runs/incumbent-baseline.json --out runs/gate.json
+```
+
+Reuse it on later candidates with the same before transport, model file, grader, timeout and
+jobs:
+
+```
+anvil gate --exams exam/v4-split ^
+  --before-http http://127.0.0.1:8250/v1/chat/completions ^
+  --after-http http://127.0.0.1:8251/v1/chat/completions ^
+  --grader "node probes/grade_checks.mjs" --batch-grading --jobs 4 ^
+  --baseline-model runs/adopt-plus-r144.gguf ^
+  --reuse-before runs/incumbent-baseline.json --out runs/gate.json
+```
+
+The cache is versioned and checksummed. Reuse is refused if the model fingerprint, exact exam
+names/hashes/ordered ids/categories, endpoint, model id, max tokens, timeout, jobs, grader or
+batch mode differ; failed probes are never cached. The before command is still passed for
+identity comparison but is not executed. Gate JSON records `baseline_source: "probed" | "cache"`.
+
 ## Safety and interpretation
 
 - Default command-probe and per-item grader behavior is unchanged.
@@ -70,5 +101,5 @@ For gates, use `--before-http` and `--after-http` with matching `-np` slots on b
   completion order never changes report order.
 - `median_item_ms` and legacy `items_per_sec` keep their original latency meaning. Parallel runs
   add `jobs`, probe `wall_elapsed_ms` and `wall_items_per_sec` for honest wall throughput.
-- Model decoding now dominates. The next likely improvement is validated baseline reuse, which
-  can avoid probing an unchanged incumbent arm on repeat gates.
+- Model decoding and the candidate arm now dominate. The next likely improvement is sparse
+  GGUF patching or Rust-first grading for non-JavaScript checks.
