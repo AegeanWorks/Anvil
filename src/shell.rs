@@ -911,6 +911,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 Effect::WriteGguf { precision, .. } => Some(*precision),
                 _ => None,
             };
+            drop(mapped);
             perform(effect);
             let (flow, effect) = flow.probe_with_timeout(probe, timeout_ms)?;
             let probe_stdout = match effect {

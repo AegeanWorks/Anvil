@@ -10,6 +10,7 @@
 use crate::gguf::{f16_to_f32, f32_to_f16};
 
 pub const BLOCK: usize = 32;
+const MAX_BLOCK_BYTES: usize = 34;
 
 pub fn block_bytes(dtype: u32) -> Option<usize> {
     match dtype {
@@ -26,17 +27,23 @@ fn half(bytes: &[u8], at: usize) -> f32 {
 }
 
 pub fn dequantize_block(dtype: u32, bytes: &[u8]) -> Result<Vec<f32>, String> {
+    let mut out = [0.0; BLOCK];
+    dequantize_block_into(dtype, bytes, &mut out)?;
+    Ok(out.to_vec())
+}
+
+/// Decode into caller-owned scratch space. Arithmetic and order match the Vec API.
+pub fn dequantize_block_into(dtype: u32, bytes: &[u8], out: &mut [f32; BLOCK]) -> Result<(), String> {
     let size = block_bytes(dtype)
         .ok_or_else(|| format!("Why: dtype {dtype} is not a supported quantized block."))?;
     if bytes.len() < size {
         return Err(format!("Why: quantized block needs {size} bytes, got {}.", bytes.len()));
     }
-    let mut out = Vec::with_capacity(BLOCK);
     match dtype {
         2 => {
             let d = half(bytes, 0);
-            for j in 0..16 { out.push(((bytes[2 + j] & 0x0f) as i32 - 8) as f32 * d); }
-            for j in 0..16 { out.push(((bytes[2 + j] >> 4) as i32 - 8) as f32 * d); }
+            for j in 0..16 { out[j] = ((bytes[2 + j] & 0x0f) as i32 - 8) as f32 * d; }
+            for j in 0..16 { out[j + 16] = ((bytes[2 + j] >> 4) as i32 - 8) as f32 * d; }
         }
         6 | 7 => {
             let d = half(bytes, 0);
@@ -47,23 +54,23 @@ pub fn dequantize_block(dtype: u32, bytes: &[u8]) -> Result<Vec<f32>, String> {
             for j in 0..16 {
                 let q = (bytes[qs_at + j] & 0x0f) as u32
                     | ((((bytes[qh_at + j / 8] >> (j % 8)) & 1) as u32) << 4);
-                out.push((q as f32 - center) * d + m);
+                out[j] = (q as f32 - center) * d + m;
             }
             for j in 0..16 {
                 let q = ((bytes[qs_at + j] >> 4) & 0x0f) as u32
                     | ((((bytes[qh_at + (j + 16) / 8] >> ((j + 16) % 8)) & 1) as u32) << 4);
-                out.push((q as f32 - center) * d + m);
+                out[j + 16] = (q as f32 - center) * d + m;
             }
         }
         8 => {
             let d = half(bytes, 0);
             for i in 0..BLOCK {
-                out.push((bytes[2 + i] as i8) as f32 * d);
+                out[i] = (bytes[2 + i] as i8) as f32 * d;
             }
         }
         _ => unreachable!(),
     }
-    Ok(out)
+    Ok(())
 }
 
 fn clamp_u32(v: f32, max: u32) -> u32 {
@@ -72,22 +79,30 @@ fn clamp_u32(v: f32, max: u32) -> u32 {
 }
 
 pub fn quantize_block(dtype: u32, values: &[f32]) -> Result<Vec<u8>, String> {
+    let size = block_bytes(dtype).ok_or_else(|| format!("Why: dtype {dtype} is not supported."))?;
+    let mut out = [0u8; MAX_BLOCK_BYTES];
+    quantize_block_into(dtype, values, &mut out)?;
+    Ok(out[..size].to_vec())
+}
+
+/// Encode into caller-owned scratch space and return the encoded byte count.
+pub fn quantize_block_into(dtype: u32, values: &[f32], out: &mut [u8; MAX_BLOCK_BYTES]) -> Result<usize, String> {
     if values.len() != BLOCK {
         return Err(format!("Why: quantized block needs {BLOCK} values, got {}.", values.len()));
     }
-    let mut out = Vec::with_capacity(block_bytes(dtype).ok_or_else(|| format!("Why: dtype {dtype} is not supported."))?);
+    let size = block_bytes(dtype).ok_or_else(|| format!("Why: dtype {dtype} is not supported."))?;
     match dtype {
         2 => {
             let max_abs = values.iter().map(|v| v.abs()).fold(0.0f32, f32::max);
             let d = if max_abs == 0.0 { 0.0 } else { max_abs / 8.0 };
-            out.extend_from_slice(&f32_to_f16(d).to_le_bytes());
+            out[0..2].copy_from_slice(&f32_to_f16(d).to_le_bytes());
             let mut qs = [0u8; 16];
             for j in 0..16 {
                 let lo = clamp_u32(values[j] / d + 8.0, 15) as u8;
                 let hi = clamp_u32(values[j + 16] / d + 8.0, 15) as u8;
                 qs[j] = lo | (hi << 4);
             }
-            out.extend_from_slice(&qs);
+            out[2..18].copy_from_slice(&qs);
         }
         6 | 7 => {
             let min = values.iter().copied().fold(f32::INFINITY, f32::min);
@@ -96,8 +111,8 @@ pub fn quantize_block(dtype: u32, values: &[f32]) -> Result<Vec<u8>, String> {
             let top = if dtype == 7 { (max - m) / 31.0 } else { max.abs() / 15.0 };
             let d = if top.is_finite() && top > 0.0 { top } else { 0.0 };
             let center = if dtype == 6 { 16.0 } else { 0.0 };
-            out.extend_from_slice(&f32_to_f16(d).to_le_bytes());
-            if dtype == 7 { out.extend_from_slice(&f32_to_f16(m).to_le_bytes()); }
+            out[0..2].copy_from_slice(&f32_to_f16(d).to_le_bytes());
+            if dtype == 7 { out[2..4].copy_from_slice(&f32_to_f16(m).to_le_bytes()); }
             let mut qs = [0u8; 16];
             let mut qh = [0u8; 4];
             for j in 0..16 {
@@ -107,20 +122,21 @@ pub fn quantize_block(dtype: u32, values: &[f32]) -> Result<Vec<u8>, String> {
                 qh[j / 8] |= ((lo >> 4) as u8) << (j % 8);
                 qh[(j + 16) / 8] |= ((hi >> 4) as u8) << ((j + 16) % 8);
             }
-            out.extend_from_slice(&qs);
-            out.extend_from_slice(&qh);
+            let qs_at = if dtype == 7 { 4 } else { 2 };
+            out[qs_at..qs_at + 16].copy_from_slice(&qs);
+            out[qs_at + 16..size].copy_from_slice(&qh);
         }
         8 => {
             let max_abs = values.iter().map(|v| v.abs()).fold(0.0f32, f32::max);
             let d = if max_abs == 0.0 { 0.0 } else { max_abs / 127.0 };
-            out.extend_from_slice(&f32_to_f16(d).to_le_bytes());
-            for v in values {
+            out[0..2].copy_from_slice(&f32_to_f16(d).to_le_bytes());
+            for (i, v) in values.iter().enumerate() {
                 let q = if d == 0.0 { 0.0 } else { (v / d).round() };
                 let q = if q > 127.0 { 127 } else if q < -127.0 { -127 } else { q as i8 };
-                out.push(q as u8);
+                out[2 + i] = q as u8;
             }
         }
         _ => unreachable!(),
     }
-    Ok(out)
+    Ok(size)
 }

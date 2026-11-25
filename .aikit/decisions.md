@@ -635,3 +635,17 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Repeat gates re-probed the unchanged incumbent arm on every candidate, wasting roughly half the inference work.
 - **Decision**: Add a versioned anvil.baseline cache with dual-FNV payload integrity, exact exam name/hash/ordered-id/category matching, model-file fingerprint, probe endpoint/command identity, model id, max tokens, timeout, jobs, grader and batch-mode validation. Save only clean before arms, write atomically, and refuse failed probes, tampering or any context mismatch. The before transport remains a required identity argument but is not executed on reuse. Gate JSON records baseline_source.
 - **Consequences**: A 10-item repeat-gate benchmark measured 2311.80 ms for a full two-arm gate versus 1446.53 ms with cached baseline (1.60x), with identical verdicts and category results. CLI tests delete the original before probe and prove zero invocations on reuse; model/exam tampering and misuse fail closed. The suite now has 130 tests.
+
+### ADR-090: Parallel gate arms rejected on the CPU host
+- **Date**: 2026-11-25
+- **Status**: Accepted
+- **Context**: An opt-in implementation ran before and after HTTP arms concurrently to overlap independent model servers.
+- **Decision**: A controlled 10-item benchmark with two four-slot llama.cpp servers measured 1101.89 ms for sequential arms versus 12735.65 ms for parallel arms (0.09x). CPU and memory-bandwidth contention erased the theoretical overlap. The implementation was discarded and no flag was shipped.
+- **Consequences**: Uncached gates remain sequential by default; validated baseline reuse is the preferred repeat-gate optimization on this host. Parallel arms should only be reconsidered after measuring a hardware configuration with enough memory bandwidth and CPU headroom.
+
+### ADR-091: GGUF edit allocations reduced with exact output parity
+- **Date**: 2026-11-25
+- **Status**: Accepted
+- **Context**: Quantized editing allocated a Vec per block during dequantization, requantization and precision measurement; floating encoding allocated a Vec per scalar; Tensor::apply allocated a positions Vec per edited row or column.
+- **Decision**: Add dequantize_block_into and quantize_block_into scratch-buffer APIs beside the existing Vec APIs, reuse fixed scratch arrays in gguf editing, encode floating scalars directly into the output buffer, and iterate row/column positions without allocating. Preserve arithmetic, iteration order, validation and precision calculation exactly; release the input mapping before full-command probing.
+- **Consequences**: Scratch codecs match the Vec APIs bit-for-bit across Q4_0/Q5_0/Q5_1/Q8_0 and special f32 values. Old and new binaries produced identical SHA-256 D960EE25E40943880D6150B307F652B31CA4EBF763C6DDD23BDAB7F44ECB9F05 and identical precision output on the real incumbent. Seven alternating edit runs measured 1133.50 ms versus 1106.53 ms median (1.02x). The suite now has 131 tests.

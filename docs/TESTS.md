@@ -4,7 +4,7 @@ Run everything with:
 ```bash
 cargo +stable-x86_64-pc-windows-gnu test
 ```
-Current result: **130 tests, 0 failed** (37 integration binaries). Behavior changes are
+Current result: **131 tests, 0 failed** (37 integration binaries). Behavior changes are
 covered by failing-first tests; the gate-delta tests first failed on the missing
 `GateResult.categories` field and the missing CLI JSON array. The probe-timeout test first
 failed because the adapter exposed no configurable timeout function. Batch-grading tests
@@ -13,6 +13,8 @@ Rust HTTP tests pin loopback-only URLs, chunked parsing, timing extraction and d
 Parallel HTTP tests hold four in-flight requests, release them in reverse order and prove
 original-order output plus misuse refusal. Baseline-cache tests prove zero before-arm
 invocations on reuse and fail closed on model, exam, integrity and option mismatches.
+Quantization scratch-buffer tests prove bit-for-bit parity with the Vec codecs, including
+NaN, infinity and signed-zero inputs.
 
 ## Integration tests
 
@@ -47,7 +49,7 @@ invocations on reuse and fail closed on model, exam, integrity and option mismat
 | `tests/probe.rs` | 2 | probe stdout metrics parse and timeout travels as an effect value |
 | `tests/probe_adapter.rs` | 8 | adapter is localhost-only, startup docs exist, output shape is accepted, HTTP timeout is configurable/fail-closed, and the grader scores JS/regex/generated direct-key checks |
 | `tests/probe_resilience.rs` | 1 | a failing per-item probe scores zero but still writes a complete report |
-| `tests/quant.rs` | 5 | Q8/Q4 block behavior, Q4/Q5/Q8 round-trips, row edit isolation, and real GGUF dtype numbers |
+| `tests/quant.rs` | 6 | Q8/Q4 block behavior, Q4/Q5/Q8 round-trips, scratch-buffer bit parity including special f32 values, row edit isolation, and real GGUF dtype numbers |
 | `tests/random_seed.rs` | 2 | OS entropy draws vary and `probe-exam --random-seed` records the drawn seed |
 | `tests/real_probe.rs` | 4 | checks are evaluated from actual text, JSON/plain probe output parses, aggregation is correct, and shell timings fail closed |
 | `tests/stats.rs` | 8 | Wilson intervals, exact McNemar, Holm correction, fail-closed parsing, exact coverage, duplicates, 30-item floor, and significant-decline gate |

@@ -1,7 +1,7 @@
 //! Pure GGUF subset reader and f32 tensor editor. No I/O, no environment:
 //! the shell maps the file and passes a byte slice in.
 
-use crate::quant::{block_bytes, dequantize_block, quantize_block, BLOCK};
+use crate::quant::{block_bytes, dequantize_block_into, quantize_block_into, BLOCK};
 use crate::{EditSpec, Matrix, Tensor};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -203,9 +203,11 @@ fn edit_quantized_report(
         return Err("Why: quantized tensor data runs past the file. Fix: use a complete GGUF.".into());
     }
     let mut weights = Vec::with_capacity(total);
+    let mut decoded = [0.0f32; BLOCK];
     for i in 0..blocks {
         let at = start + i * size;
-        weights.extend(dequantize_block(info.dtype, &bytes[at..at + size])?);
+        dequantize_block_into(info.dtype, &bytes[at..at + size], &mut decoded)?;
+        weights.extend_from_slice(&decoded);
     }
     let mut tensor = Tensor::new(rows, cols, weights)?;
     let mut applied = 0;
@@ -218,14 +220,17 @@ fn edit_quantized_report(
     }
     let mut out = bytes.to_vec();
     let mut max_abs_error = 0.0f32;
+    let mut encoded = [0u8; 34];
+    let mut decoded = [0.0f32; BLOCK];
     for i in 0..blocks {
         let at = start + i * size;
         let chunk = &tensor.data()[i * BLOCK..(i + 1) * BLOCK];
-        let block = quantize_block(info.dtype, chunk)?;
-        for (before, after) in chunk.iter().zip(dequantize_block(info.dtype, &block)?.iter()) {
+        let written = quantize_block_into(info.dtype, chunk, &mut encoded)?;
+        dequantize_block_into(info.dtype, &encoded[..written], &mut decoded)?;
+        for (before, after) in chunk.iter().zip(decoded.iter()) {
             max_abs_error = max_abs_error.max((before - after).abs());
         }
-        out[at..at + size].copy_from_slice(&block);
+        out[at..at + size].copy_from_slice(&encoded[..written]);
     }
     Ok((out, PrecisionReport { dtype: info.dtype, max_abs_error }))
 }
@@ -286,13 +291,12 @@ pub fn edit_tensor_report(
     let mut out = bytes.to_vec();
     for (i, value) in tensor.data().iter().enumerate() {
         let s = start + i * width;
-        let encoded = if width == 4 {
-            value.to_le_bytes().to_vec()
+        if width == 4 {
+            out[s..s + 4].copy_from_slice(&value.to_le_bytes());
         } else {
             let half = if info.dtype == 32 { f32_to_bf16(*value) } else { f32_to_f16(*value) };
-            half.to_le_bytes().to_vec()
-        };
-        out[s..s + width].copy_from_slice(&encoded);
+            out[s..s + 2].copy_from_slice(&half.to_le_bytes());
+        }
     }
     Ok((out, PrecisionReport { dtype: info.dtype, max_abs_error: 0.0 }))
 }

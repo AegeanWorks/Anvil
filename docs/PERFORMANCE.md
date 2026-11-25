@@ -28,6 +28,7 @@ surface; this benchmark measures loop latency, not unbiased model quality.
 | Four HTTP jobs + batch grading | 10 real exam items | 740.84 ms | 428.46 ms | 1.73× |
 | Full optimized loop | 10 real exam items | 3884.38 ms | 429.61 ms | 9.04× |
 | Validated baseline reuse | 10-item repeat gate | 2311.80 ms | 1446.53 ms | 1.60× |
+| Allocation-safe GGUF edit | one-row edit, 144 MB model | 1133.50 ms | 1106.53 ms | 1.02× |
 
 The startup microbenchmark measured Python probe startup at **266.76 ms median/item** and Node
 grader startup at **490.68 ms median/item** under load. Those fixed costs explained most of the
@@ -89,6 +90,21 @@ The cache is versioned and checksummed. Reuse is refused if the model fingerprin
 names/hashes/ordered ids/categories, endpoint, model id, max tokens, timeout, jobs, grader or
 batch mode differ; failed probes are never cached. The before command is still passed for
 identity comparison but is not executed. Gate JSON records `baseline_source: "probed" | "cache"`.
+
+## GGUF edit allocations
+
+Quantized editing now reuses fixed scratch arrays instead of allocating per block, and floating
+scalars are encoded directly into the output buffer. The old and new binaries produced the same
+SHA-256 and precision report on the real incumbent. Seven alternating one-row edits measured
+1133.50 ms before versus 1106.53 ms after (1.02x). The gain is small because full-file output and
+tensor-wide requantization still dominate; sparse block patching would require an explicit
+precision-semantics change and is not treated as a behavior-preserving optimization.
+
+## Rejected experiment: parallel gate arms
+
+Running both HTTP arms concurrently sounded theoretically faster, but two four-slot CPU servers
+contended badly: 1101.89 ms sequential versus 12735.65 ms parallel (0.09x) on a 10-item gate. The
+flag was discarded. Baseline reuse is the preferred repeat-gate optimization on this host.
 
 ## Safety and interpretation
 

@@ -139,20 +139,26 @@ impl Tensor {
             }
         }
         for &i in indices {
-            let positions: Vec<usize> = match axis {
-                Axis::Row => (0..self.cols).map(|c| i * self.cols + c).collect(),
-                Axis::Col => (0..self.rows).map(|r| r * self.cols + i).collect(),
-            };
             match value {
-                Value::Zero => {
-                    for p in positions { self.data[p] = 0.0; }
-                }
-                Value::Scale(f) => {
-                    for p in positions { self.data[p] *= f; }
-                }
+                Value::Zero => match axis {
+                    Axis::Row => for c in 0..self.cols { self.data[i * self.cols + c] = 0.0; },
+                    Axis::Col => for r in 0..self.rows { self.data[r * self.cols + i] = 0.0; },
+                },
+                Value::Scale(f) => match axis {
+                    Axis::Row => for c in 0..self.cols { self.data[i * self.cols + c] *= f; },
+                    Axis::Col => for r in 0..self.rows { self.data[r * self.cols + i] *= f; },
+                },
                 Value::Mean => {
-                    let mean = positions.iter().map(|&p| self.data[p]).sum::<f32>() / positions.len() as f32;
-                    for p in positions { self.data[p] = mean; }
+                    let sum = match axis {
+                        Axis::Row => (0..self.cols).map(|c| self.data[i * self.cols + c]).sum::<f32>(),
+                        Axis::Col => (0..self.rows).map(|r| self.data[r * self.cols + i]).sum::<f32>(),
+                    };
+                    let count = if axis == Axis::Row { self.cols } else { self.rows };
+                    let mean = sum / count as f32;
+                    match axis {
+                        Axis::Row => for c in 0..self.cols { self.data[i * self.cols + c] = mean; },
+                        Axis::Col => for r in 0..self.rows { self.data[r * self.cols + i] = mean; },
+                    }
                 }
             }
         }

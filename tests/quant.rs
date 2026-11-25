@@ -1,5 +1,7 @@
 use anvil::gguf::edit_tensor;
-use anvil::quant::{block_bytes, dequantize_block, quantize_block};
+use anvil::quant::{
+    block_bytes, dequantize_block, dequantize_block_into, quantize_block, quantize_block_into,
+};
 
 const SPEC: &str = r#"{"edits":[{"layer":0,"matrix":"down_proj","axis":"row","indices":[1],"value":"zero"}]}"#;
 // Real GGUF/GGML type numbers, as written in the model file header.
@@ -53,6 +55,31 @@ fn quant_blocks_roundtrip_within_precision() {
         let tolerance = if dtype == Q4_0 { 0.6 } else { 0.25 };
         for (a, b) in source.iter().zip(back.iter()) {
             assert!((a - b).abs() < tolerance, "dtype {dtype}: {a} vs {b}");
+        }
+    }
+}
+
+#[test]
+fn scratch_codecs_match_vec_apis_bit_for_bit() {
+    let regular: Vec<f32> = (0..32).map(|i| (i as f32 - 16.0) * 0.25).collect();
+    let special = [
+        0.0, -0.0, 1.0, -1.0, f32::INFINITY, f32::NEG_INFINITY, f32::NAN,
+        0.1, -0.1, 127.0, -127.0, 1e-30, -1e-30, 1e30, -1e30, 42.0,
+        -42.0, 0.5, -0.5, 2.0, -2.0, 3.0, -3.0, 4.0, -4.0, 5.0, -5.0,
+        6.0, -6.0, 7.0, -7.0, 8.0,
+    ];
+    for dtype in [Q4_0, Q5_0, Q5_1, Q8_0] {
+        for source in [&regular[..], &special[..]] {
+            let expected = quantize_block(dtype, source).unwrap();
+            let mut scratch = [0u8; 34];
+            let written = quantize_block_into(dtype, source, &mut scratch).unwrap();
+            assert_eq!(&scratch[..written], expected.as_slice(), "dtype {dtype}");
+            let expected_values = dequantize_block(dtype, &expected).unwrap();
+            let mut scratch_values = [0.0f32; 32];
+            dequantize_block_into(dtype, &expected, &mut scratch_values).unwrap();
+            for (expected, actual) in expected_values.iter().zip(scratch_values.iter()) {
+                assert_eq!(expected.to_bits(), actual.to_bits(), "dtype {dtype}");
+            }
         }
     }
 }
