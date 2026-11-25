@@ -30,6 +30,7 @@ surface; this benchmark measures loop latency, not unbiased model quality.
 | Validated baseline reuse | 10-item repeat gate | 2311.80 ms | 1446.53 ms | 1.60× |
 | Allocation-safe GGUF edit | one-row edit, 144 MB model | 1133.50 ms | 1106.53 ms | 1.02× |
 | Fingerprint sidecar | 10-item cached gate | 1119.18 ms | 571.65 ms | 1.96× |
+| Rust-first grading | 10 real exam items | 355.84 ms | 271.14 ms | 1.31× |
 
 The startup microbenchmark measured Python probe startup at **266.76 ms median/item** and Node
 grader startup at **490.68 ms median/item** under load. Those fixed costs explained most of the
@@ -100,6 +101,16 @@ SHA-256 and precision report on the real incumbent. Seven alternating one-row ed
 1133.50 ms before versus 1106.53 ms after (1.02x). The gain is small because full-file output and
 tensor-wide requantization still dominate; sparse block patching would require an explicit
 precision-semantics change and is not treated as a behavior-preserving optimization.
+
+## Rust-first grading
+
+`--rust-grading` evaluates exact, contains, number, choice and oneOf checks in Rust with
+Node-matched semantics. Regex, jsSyntax and jsTests are split out and sent to one Node batch.
+Exact-only exams therefore start no Node process; mixed exams still start exactly one.
+Baseline caches include the grading mode, so switching modes invalidates reuse.
+
+Seven alternating real-exam runs measured 355.84 ms with Node batching versus 271.14 ms with
+Rust-first grading (1.31x), with identical outcomes and category counts.
 
 ## Model fingerprint sidecar
 

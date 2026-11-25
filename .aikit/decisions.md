@@ -656,3 +656,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Baseline cache validation re-hashed the 144MB incumbent model on every reuse. Profiling measured 723.45ms of avoidable hashing overhead.
 - **Decision**: Store a versioned fingerprint sidecar beside the baseline model. Reuse it only when file size, nanosecond mtime and platform file identity match exactly; otherwise hash the model and atomically replace the sidecar. Corrupt, malformed or unsupported sidecars fall back to hashing. Sidecar write failure never blocks a gate.
 - **Consequences**: Seven alternating cached-gate runs measured 1119.18 ms with full re-hashing versus 571.65 ms with the sidecar (1.96x), with identical verdicts and categories. Tests cover sidecar reuse, model-change invalidation and corrupt-sidecar fallback. The suite now has 133 tests.
+
+### ADR-093: Rust-first grading removes Node startup for supported checks
+- **Date**: 2026-11-25
+- **Status**: Accepted
+- **Context**: Batch grading reduced Node to one process per exam file, but exact/contains/number/choice/oneOf exams still paid that interpreter startup despite needing no JavaScript engine.
+- **Decision**: Add opt-in --rust-grading. A pure Rust grader mirrors Node semantics for supported direct and typed checks; regex, jsSyntax and jsTests are split out and sent to one Node batch fallback. Require --grader so fallback is always available, include rust_grading in baseline-cache identity, and record it in report JSON. Default grading behavior is unchanged.
+- **Consequences**: Differential tests match Node on supported forms. Exact-only exams invoke Node zero times; mixed exams invoke it once for external items only. Seven alternating real-exam runs measured 355.84 ms with Node batching versus 271.14 ms with Rust-first grading (1.31x), with identical outcomes. The suite now has 140 tests.

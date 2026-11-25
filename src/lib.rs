@@ -8,6 +8,7 @@ pub mod baseline;
 pub mod bench;
 pub mod gate;
 pub mod gguf;
+pub mod grading;
 pub mod itemgen;
 pub mod quant;
 pub mod harness;

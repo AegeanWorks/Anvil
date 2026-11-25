@@ -24,6 +24,7 @@ Fast AI-guided manual weight editing in Rust: propose exact tensor edits, apply 
 - **Analyst gate (G-002)**: `anvil propose --signals examples/signals.json` always dry-prints; writing or applying needs `ANVIL_APPROVER=human` (e.g. `apply-proposal --signals examples/signals-small.json --gguf model.gguf --tensor <name> --out edited.gguf`).
 - **Bounded probes**: `full` accepts `--timeout-ms <n>` (default 30000); the shell kills a late probe. A probe that prints `{"passed":N,"total":N,"median_tok_s":F}` feeds `full` and `harness score-probe --probe-out <file>` directly. The localhost adapter accepts `ANVIL_HTTP_TIMEOUT_S` (default 120); keep it below the shell timeout so a late HTTP request fails cleanly inside the probe budget.
 - **Batch grading**: `probe-exam` and `gate` accept `--batch-grading` with `--grader`. The grader receives one versioned JSON batch on stdin per exam file/arm and must return ordered `{id,passed,total}` results. Default per-item grading is unchanged; malformed or incomplete batches fail closed.
+- **Rust-first grading**: add `--rust-grading` to evaluate exact/contains/number/choice/oneOf checks in Rust and invoke the Node grader only for regex/JavaScript items. Supported-only exams skip Node entirely; real-exam benchmark: **1.31× faster** with identical outcomes.
 - **Rust HTTP probe**: `probe-exam --probe-http <loopback-url>` and `gate --before-http/--after-http` use a std-only Rust client instead of spawning Python. The URL must resolve only to loopback; `--model`, `--max-tokens` and `--max-response-bytes` configure the request.
 - **Parallel HTTP probing**: `--jobs N` is supported for Rust HTTP probes only. Start llama.cpp with matching `-np N`; reports add `jobs`, `wall_elapsed_ms` and `wall_items_per_sec` while preserving item order and the legacy latency metric.
 - **Measured loop speed**: the combined Rust HTTP + batch grading + four-job path is **9.04× faster** than the original serial Python/Node loop on identical real exam items. See [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
@@ -73,7 +74,7 @@ anvil/
 [probes/README.md](probes/README.md) has the full setup: start the local llama.cpp server, capture a 30-item arm with `probe-exam --generate --probe "python probes/llama_cpp_probe.py"`, and confirm changes with `stats compare`. Baselines for all 11 categories are recorded there. The probe is localhost-only; no API keys or network calls.
 
 ## 🧪 Tests
-Full inventory and architecture invariants: [docs/TESTS.md](docs/TESTS.md). Run `cargo +stable-x86_64-pc-windows-gnu test` (133 tests).
+Full inventory and architecture invariants: [docs/TESTS.md](docs/TESTS.md). Run `cargo +stable-x86_64-pc-windows-gnu test` (140 tests).
 
 ## 📜 License
 

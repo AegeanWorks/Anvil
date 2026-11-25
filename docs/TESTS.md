@@ -4,7 +4,7 @@ Run everything with:
 ```bash
 cargo +stable-x86_64-pc-windows-gnu test
 ```
-Current result: **133 tests, 0 failed** (37 integration binaries). Behavior changes are
+Current result: **140 tests, 0 failed** (39 integration binaries). Behavior changes are
 covered by failing-first tests; the gate-delta tests first failed on the missing
 `GateResult.categories` field and the missing CLI JSON array. The probe-timeout test first
 failed because the adapter exposed no configurable timeout function. Batch-grading tests
@@ -15,7 +15,8 @@ original-order output plus misuse refusal. Baseline-cache tests prove zero befor
 invocations on reuse and fail closed on model, exam, integrity and option mismatches.
 Quantization scratch-buffer tests prove bit-for-bit parity with the Vec codecs, including
 NaN, infinity and signed-zero inputs. Fingerprint-sidecar tests prove reuse, model-change
-invalidation and corrupt-sidecar fallback.
+invalidation and corrupt-sidecar fallback. Rust-grading tests prove Node parity, zero Node
+invocations for supported checks, and one batched fallback for mixed exams.
 
 ## Integration tests
 
@@ -40,6 +41,8 @@ invalidation and corrupt-sidecar fallback.
 | `tests/gate.rs` | 6 | gate refuses failed probes, coverage mismatch and unpaired ids; emits a quality-first verdict; reports every category's raw counts/delta in core and CLI JSON |
 | `tests/gguf.rs` | 3 | GGUF header parse, bad magic rejection, F32 row edit preserves other rows |
 | `tests/harness.rs` | 4 | frozen hash stability, exact-coverage regrade, metrics, and report effect |
+| `tests/grading_parity.rs` | 2 | Rust grading matches Node on supported direct/typed checks and routes regex/JavaScript externally |
+| `tests/rust_grading.rs` | 3 | supported checks skip Node entirely, mixed checks use one Node batch, and missing fallback is refused |
 | `tests/http_jobs.rs` | 3 | four simultaneous HTTP requests preserve original item order; command probes and zero jobs are refused |
 | `tests/http_probe.rs` | 2 | Rust loopback HTTP client parses chunked responses and enforces absolute deadlines |
 | `tests/itemgen.rs` | 3 | fresh items are seed-deterministic, all categories generate 30, unknown categories are empty, and every seed avoids overflow |
