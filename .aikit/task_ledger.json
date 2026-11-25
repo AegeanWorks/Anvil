@@ -1,17 +1,20 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795633423.40638,
-    "completed_head": "95985379a3d43a0b388694c00f8ccf2ffc46c18e",
-    "completed_tree": "95660238b1515e8d110c9050eafb390b8cecc45f",
-    "continuations": [],
-    "last_phase": "phase 4",
-    "lease_until": 1795640592.28217,
-    "owner": "codex:anvil",
+    "active_phase": 4,
+    "continuations": [
+      {
+        "agent": "kiro:anvil",
+        "at": 1795641674.85579,
+        "from": "codex:anvil"
+      }
+    ],
+    "last_phase": "verification",
+    "lease_until": 1795649102.01306,
+    "owner": "kiro:anvil",
     "started_by": "codex:anvil",
-    "status": "completed",
-    "task_id": "anvil-overlap-grader-start",
-    "updated_at": 1795633392.28217,
+    "status": "in_progress",
+    "task_id": "anvil-blockwise-quantized",
+    "updated_at": 1795641902.01306,
     "workspaces": [
       {
         "name": "anvil",
@@ -20,66 +23,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[1/2] Add opt-in persistent newline-delimited grading with one child per gate arm",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Remove repeated interpreter startups while keeping each exam batch small and deterministic",
-        "mitigation": "Lazy startup, bounded stdout/stderr readers, absolute per-request deadline, fail-closed poisoning, RAII child teardown, Node parity and multi-file tests, full gates and alternating benchmarks",
-        "risks": "contract: new --persistent-grading flag and protocol; dependency: grader must implement --persistent; concurrency: sequential request/response per arm; state: additive baseline-cache and report fields",
-        "why": "Per-file batch grading still starts Node 11 times per arm, while the rejected giant batch creates an expensive JavaScript-heavy payload"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "3b4d0031f11e0745e8eb407f857b3bc3e15a555eaf484fcbb2ab851c49ab458c",
-      "status": "in_progress",
-      "task_id": "anvil-persistent-grader",
-      "timestamp": 1795626380.03789,
-      "timestamp_str": "2026-11-25 20:06:20"
-    },
-    {
-      "agent": "codex:anvil",
-      "continued_from": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[1/2] Add opt-in persistent newline-delimited grading with one child per gate arm",
-      "files_affected": [],
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "3b4d0031f11e0745e8eb407f857b3bc3e15a555eaf484fcbb2ab851c49ab458c",
-      "status": "in_progress",
-      "task_id": "anvil-persistent-grader",
-      "timestamp": 1795627038.24637,
-      "timestamp_str": "2026-11-25 20:17:18",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "codex:anvil",
-      "description": "[1/2] Add opt-in persistent newline-delimited grading with one child per gate arm; existing batch tests pass, implementation pending",
-      "files_affected": [],
-      "handoff": {
-        "evidence": "cargo +stable-x86_64-pc-windows-gnu test --test batch_grading passed 5 tests",
-        "next": "add failing-first multi-file and protocol failure tests, then implement persistent process with bounded deadline and tree cleanup",
-        "state": "only ledger changed"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "2b9dc6e1cede3a34d6d8a9e6b5c3dde9e37d3023a5e8e1a23897f5329a34d847",
-      "status": "in_progress",
-      "task_id": "anvil-persistent-grader",
-      "timestamp": 1795627393.45793,
-      "timestamp_str": "2026-11-25 20:23:13",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "codex:anvil",
       "checklists": "passed",
@@ -521,6 +464,66 @@
       "task_id": "anvil-overlap-grader-start",
       "timestamp": 1795633423.40638,
       "timestamp_str": "2026-11-25 22:03:43"
+    },
+    {
+      "agent": "codex:anvil",
+      "description": "[1/1] Investigate byte-identical blockwise quantized edits for zero and scale operations",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Reduce memory traffic and latency while retaining exact output bytes and precision reporting",
+        "mitigation": "Keep full requantization and existing path for mean edits, differential tests across dtypes and edge cases, compare complete output bytes and reports, and retain only measured improvements",
+        "risks": "contract: quantization precision, ordered overlapping edits and error handling; dependency: none; concurrency: unchanged; state: output bytes and report must match exactly",
+        "why": "Quantized editing expands and re-encodes the full tensor after every sparse edit"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "1d907098f06b1ab4d3187f736ca3bbc3e2d8b78265828d5615c5cf1858bddd36",
+      "status": "in_progress",
+      "task_id": "anvil-blockwise-quantized",
+      "timestamp": 1795633526.20206,
+      "timestamp_str": "2026-11-25 22:05:26",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "kiro:anvil",
+      "continued_from": "codex:anvil",
+      "description": "Taking over expired lease; blockwise Q8 edit and quant_stream_parity tests pass, full suite green; next: measure, document, ADR, commit",
+      "files_affected": [],
+      "phase": "implementation",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "anvil-blockwise-quantized",
+      "timestamp": 1795641674.85579,
+      "timestamp_str": "2026-11-26 00:21:14",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "kiro:anvil",
+      "checklists": "passed",
+      "description": "Phase 4 passed: 5/5 gates, parity tests, 14.2x measured on 2048x2048 Q8_0; ADR-100",
+      "files_affected": [],
+      "phase": "verification",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-blockwise-quantized",
+      "timestamp": 1795641902.01306,
+      "timestamp_str": "2026-11-26 00:25:02",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ],
   "version": 1
