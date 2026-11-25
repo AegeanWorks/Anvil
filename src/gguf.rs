@@ -2,7 +2,7 @@
 //! the shell maps the file and passes a byte slice in.
 
 use crate::quant::{block_bytes, dequantize_block_into, quantize_block_into, BLOCK};
-use crate::{EditSpec, Matrix, Tensor};
+use crate::{Axis, EditSpec, Matrix, Tensor, Value};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct TensorInfo {
@@ -202,6 +202,9 @@ fn edit_quantized_report(
     if end > bytes.len() {
         return Err("Why: quantized tensor data runs past the file. Fix: use a complete GGUF.".into());
     }
+    if info.dtype == 8 && !spec.iter().any(|edit| edit.matrix() == Matrix::DownProj && edit.value() == Value::Mean) {
+        return edit_quantized_blockwise(bytes, info, spec, start, blocks, size);
+    }
     let mut weights = Vec::with_capacity(total);
     let mut decoded = [0.0f32; BLOCK];
     for i in 0..blocks {
@@ -233,6 +236,105 @@ fn edit_quantized_report(
         out[at..at + size].copy_from_slice(&encoded[..written]);
     }
     Ok((out, PrecisionReport { dtype: info.dtype, max_abs_error }))
+}
+
+// Zero and scale edits are element-local. Apply them in their original order
+// inside each decoded block. Only provably stable untouched Q8 blocks bypass
+// requantization; all other blocks preserve the reference precision report.
+fn edit_quantized_blockwise(
+    bytes: &[u8], info: &TensorInfo, spec: &EditSpec, start: usize, blocks: usize, size: usize,
+) -> Result<(Vec<u8>, PrecisionReport), String> {
+    let rows = info.dims[0];
+    let cols = info.dims[1];
+    if rows == 0 || cols == 0 {
+        return Err("Why: tensor dimensions must be positive. Fix: use a real weight shape.".into());
+    }
+    let edits: Vec<_> = spec.iter().filter(|edit| edit.matrix() == Matrix::DownProj).collect();
+    if edits.is_empty() {
+        return Err("Why: spec has no down_proj edits for this tensor. Fix: add an edit with matrix down_proj.".into());
+    }
+    for edit in &edits {
+        for &index in edit.indices() {
+            match edit.axis() {
+                Axis::Row if index >= rows => return Err(format!("Why: row {index} outside 0..{rows}. Fix: correct the edit.")),
+                Axis::Col if index >= cols => return Err(format!("Why: column {index} outside 0..{cols}. Fix: correct the edit.")),
+                _ => {}
+            }
+        }
+    }
+    let mut touched = vec![false; blocks];
+    for edit in &edits {
+        for &index in edit.indices() {
+            match edit.axis() {
+                Axis::Row => {
+                    let first = index * cols / BLOCK;
+                    let last = (index * cols + cols - 1) / BLOCK;
+                    touched[first..=last].fill(true);
+                }
+                Axis::Col if cols <= BLOCK => touched.fill(true),
+                Axis::Col => {
+                    for row in 0..rows { touched[(row * cols + index) / BLOCK] = true; }
+                }
+            }
+        }
+    }
+    let mut out = bytes.to_vec();
+    let mut maximum = 0.0f32;
+    let mut values = [0.0f32; BLOCK];
+    let mut encoded = [0u8; 34];
+    let mut decoded = [0.0f32; BLOCK];
+    for block in 0..blocks {
+        let at = start + block * size;
+        let first = block * BLOCK;
+        let last = first + BLOCK;
+        if !touched[block] && q8_canonical(&bytes[at..at + size]) {
+            continue;
+        }
+        dequantize_block_into(info.dtype, &bytes[at..at + size], &mut values)?;
+        for edit in &edits {
+            for &index in edit.indices() {
+                match edit.axis() {
+                    Axis::Row => {
+                        let row_start = index * cols;
+                        let row_end = row_start + cols;
+                        let begin = first.max(row_start);
+                        let end = last.min(row_end);
+                        if begin < end {
+                            for value in &mut values[begin - first..end - first] {
+                                match edit.value() { Value::Zero => *value = 0.0, Value::Scale(factor) => *value *= factor, Value::Mean => unreachable!() }
+                            }
+                        }
+                    }
+                    Axis::Col => {
+                        let start_col = first % cols;
+                        let offset = if index >= start_col { Some(index - start_col) } else { (cols - start_col).checked_add(index) };
+                        if let Some(mut offset) = offset {
+                            while offset < BLOCK {
+                                match edit.value() { Value::Zero => values[offset] = 0.0, Value::Scale(factor) => values[offset] *= factor, Value::Mean => unreachable!() }
+                                let Some(next) = offset.checked_add(cols) else { break };
+                                offset = next;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        let written = quantize_block_into(info.dtype, &values, &mut encoded)?;
+        dequantize_block_into(info.dtype, &encoded[..written], &mut decoded)?;
+        for (before, after) in values.iter().zip(decoded.iter()) { maximum = maximum.max((before - after).abs()); }
+        out[at..at + size].copy_from_slice(&encoded[..written]);
+    }
+    Ok((out, PrecisionReport { dtype: info.dtype, max_abs_error: maximum }))
+}
+
+// A positive normal half scale with an extremal +/-127 code and no -128
+// requantizes exactly: the derived scale and all signed codes are unchanged.
+// Subnormal, zero, negative and nonfinite scales use the full reference path.
+fn q8_canonical(block: &[u8]) -> bool {
+    let scale = u16::from_le_bytes([block[0], block[1]]);
+    (0x0400..0x7c00).contains(&scale)
+        && block[2..].iter().all(|&value| value != 128)
+        && block[2..].iter().any(|&value| value == 127 || value == 129)
 }
 
 /// Apply validated down_proj edits and return only the edited GGUF bytes.
