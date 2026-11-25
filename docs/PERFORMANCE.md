@@ -121,6 +121,9 @@ SHA-256 and precision report on the real incumbent. Seven alternating one-row ed
 tensor-wide requantization still dominate; sparse block patching would require an explicit
 precision-semantics change and is not treated as a behavior-preserving optimization.
 
+## Parallel blockwise edits and chunked output
+Zero and scale edits now run blockwise on every supported weight type, not only Q8_0. Q4_0, Q5_0 and Q5_1 requantize each block on scoped threads that write disjoint output ranges; the precision report is a max, so chunk order cannot change it. F32, F16 and BF16 edits touch only the named elements, plus the f16 values whose reference decode/encode round trip is not the identity (infinities, NaNs, subnormals). Mean edits keep the materialized path, with decode and requantize parallelized. The GGUF writer now emits 1 MiB pieces because one 68 MB WriteFile call was slower than the same bytes in pieces.
+A 2048x2048 Q8_0 tensor with two row-scale edits took 47.1 ms through the materialized reference and 3.3 ms blockwise (14.2x, 5 runs each). Measured on 8192x8192 tensors (release, two row-scale edits, 16 logical CPUs): Q4_0 edit 1132 ms to 74-102 ms, Q5_1 1482 ms to 128-171 ms, Q5_0 about 600 ms to 90-108 ms, Q8_0 121 ms to 20-30 ms. On 8192x4096 float tensors the reference took 313-655 ms and the sparse path 90-153 ms. Writing 68 MB took 343-484 ms with one write and 20-22 ms in 1 MiB pieces. Output bytes and precision reports match a materialized reference in 	ests/quant_stream_parity.rs, including every f16 bit pattern.
 ## Rust-first grading
 
 `--rust-grading` evaluates exact, contains, number, choice and oneOf checks in Rust with

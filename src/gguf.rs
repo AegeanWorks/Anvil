@@ -202,15 +202,22 @@ fn edit_quantized_report(
     if end > bytes.len() {
         return Err("Why: quantized tensor data runs past the file. Fix: use a complete GGUF.".into());
     }
-    if info.dtype == 8 && !spec.iter().any(|edit| edit.matrix() == Matrix::DownProj && edit.value() == Value::Mean) {
+    if !spec.iter().any(|edit| edit.matrix() == Matrix::DownProj && edit.value() == Value::Mean) {
         return edit_quantized_blockwise(bytes, info, spec, start, blocks, size);
     }
-    let mut weights = Vec::with_capacity(total);
-    let mut decoded = [0.0f32; BLOCK];
-    for i in 0..blocks {
-        let at = start + i * size;
-        dequantize_block_into(info.dtype, &bytes[at..at + size], &mut decoded)?;
-        weights.extend_from_slice(&decoded);
+    let dtype = info.dtype;
+    let threads = worker_count(blocks);
+    let per = (blocks + threads - 1) / threads;
+    let mut weights = vec![0.0f32; total];
+    for result in parallel_chunks(&mut weights, per * BLOCK, threads, &|i, chunk: &mut [f32]| -> Result<(), String> {
+        for (k, dst) in chunk.chunks_exact_mut(BLOCK).enumerate() {
+            let at = start + (i * per + k) * size;
+            let dst: &mut [f32; BLOCK] = dst.try_into().expect("block-sized chunk");
+            dequantize_block_into(dtype, &bytes[at..at + size], dst)?;
+        }
+        Ok(())
+    }) {
+        result?;
     }
     let mut tensor = Tensor::new(rows, cols, weights)?;
     let mut applied = 0;
@@ -222,25 +229,67 @@ fn edit_quantized_report(
         return Err("Why: spec has no down_proj edits for this tensor. Fix: add an edit with matrix down_proj.".into());
     }
     let mut out = bytes.to_vec();
+    let data = tensor.data();
     let mut max_abs_error = 0.0f32;
-    let mut encoded = [0u8; 34];
-    let mut decoded = [0.0f32; BLOCK];
-    for i in 0..blocks {
-        let at = start + i * size;
-        let chunk = &tensor.data()[i * BLOCK..(i + 1) * BLOCK];
-        let written = quantize_block_into(info.dtype, chunk, &mut encoded)?;
-        dequantize_block_into(info.dtype, &encoded[..written], &mut decoded)?;
-        for (before, after) in chunk.iter().zip(decoded.iter()) {
-            max_abs_error = max_abs_error.max((before - after).abs());
+    for result in parallel_chunks(&mut out[start..start + blocks * size], per * size, threads, &|i, chunk: &mut [u8]| -> Result<f32, String> {
+        let mut maximum = 0.0f32;
+        let mut encoded = [0u8; 34];
+        let mut decoded = [0.0f32; BLOCK];
+        for (k, dst) in chunk.chunks_exact_mut(size).enumerate() {
+            let block = i * per + k;
+            let values = &data[block * BLOCK..(block + 1) * BLOCK];
+            let written = quantize_block_into(dtype, values, &mut encoded)?;
+            dequantize_block_into(dtype, &encoded[..written], &mut decoded)?;
+            for (before, after) in values.iter().zip(decoded.iter()) {
+                maximum = maximum.max((before - after).abs());
+            }
+            dst.copy_from_slice(&encoded[..written]);
         }
-        out[at..at + size].copy_from_slice(&encoded[..written]);
+        Ok(maximum)
+    }) {
+        max_abs_error = max_abs_error.max(result?);
     }
-    Ok((out, PrecisionReport { dtype: info.dtype, max_abs_error }))
+    Ok((out, PrecisionReport { dtype, max_abs_error }))
 }
 
-// Zero and scale edits are element-local. Apply them in their original order
-// inside each decoded block. Only provably stable untouched Q8 blocks bypass
-// requantization; all other blocks preserve the reference precision report.
+const PARALLEL_MIN_BLOCKS: usize = 16_384;
+
+fn worker_count(blocks: usize) -> usize {
+    if blocks < PARALLEL_MIN_BLOCKS {
+        1
+    } else {
+        std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1).min(32)
+    }
+}
+
+// Run `work(chunk_index, chunk)` over disjoint chunks, inline when one thread
+// suffices. Results come back in chunk order.
+fn parallel_chunks<T: Send, R: Send>(
+    data: &mut [T], chunk_len: usize, threads: usize, work: &(impl Fn(usize, &mut [T]) -> R + Sync),
+) -> Vec<R> {
+    if threads <= 1 {
+        return vec![work(0, data)];
+    }
+    std::thread::scope(|scope| {
+        let handles: Vec<_> = data
+            .chunks_mut(chunk_len)
+            .enumerate()
+            .map(|(i, chunk)| scope.spawn(move || work(i, chunk)))
+            .collect();
+        handles.into_iter().map(|h| h.join().expect("edit worker panicked")).collect()
+    })
+}
+// Zero and scale edits are element-local, so each block is decoded, edited in
+// spec order, requantized and written independently. Chunks of blocks run on
+// scoped threads and write disjoint output ranges; the precision report is a
+// max, which does not depend on chunk order. Only provably stable untouched Q8
+// blocks bypass requantization, so every other block matches the reference.
+struct BlockEdit {
+    axis: Axis,
+    value: Value,
+    hits: Vec<u32>,
+}
+
 fn edit_quantized_blockwise(
     bytes: &[u8], info: &TensorInfo, spec: &EditSpec, start: usize, blocks: usize, size: usize,
 ) -> Result<(Vec<u8>, PrecisionReport), String> {
@@ -253,19 +302,12 @@ fn edit_quantized_blockwise(
     if edits.is_empty() {
         return Err("Why: spec has no down_proj edits for this tensor. Fix: add an edit with matrix down_proj.".into());
     }
-    for edit in &edits {
-        for &index in edit.indices() {
-            match edit.axis() {
-                Axis::Row if index >= rows => return Err(format!("Why: row {index} outside 0..{rows}. Fix: correct the edit.")),
-                Axis::Col if index >= cols => return Err(format!("Why: column {index} outside 0..{cols}. Fix: correct the edit.")),
-                _ => {}
-            }
-        }
-    }
+    let plan = plan_edits(&edits, rows, cols)?;
     let mut touched = vec![false; blocks];
-    for edit in &edits {
-        for &index in edit.indices() {
-            match edit.axis() {
+    for edit in &plan {
+        for (index, &times) in edit.hits.iter().enumerate() {
+            if times == 0 { continue; }
+            match edit.axis {
                 Axis::Row => {
                     let first = index * cols / BLOCK;
                     let last = (index * cols + cols - 1) / BLOCK;
@@ -277,56 +319,161 @@ fn edit_quantized_blockwise(
                 }
             }
         }
-    }
+    }    let dtype = info.dtype;
     let mut out = bytes.to_vec();
-    let mut maximum = 0.0f32;
-    let mut values = [0.0f32; BLOCK];
-    let mut encoded = [0u8; 34];
-    let mut decoded = [0.0f32; BLOCK];
-    for block in 0..blocks {
-        let at = start + block * size;
-        let first = block * BLOCK;
-        let last = first + BLOCK;
-        if !touched[block] && q8_canonical(&bytes[at..at + size]) {
-            continue;
+    let region = &mut out[start..start + blocks * size];
+    let threads = worker_count(blocks);
+    let per = (blocks + threads - 1) / threads;
+    let work = |first_block: usize, chunk: &mut [u8]| -> Result<f32, String> {
+        let mut maximum = 0.0f32;
+        let mut values = [0.0f32; BLOCK];
+        let mut encoded = [0u8; 34];
+        let mut decoded = [0.0f32; BLOCK];
+        for (k, dst) in chunk.chunks_exact_mut(size).enumerate() {
+            let block = first_block + k;
+            let at = start + block * size;
+            let src = &bytes[at..at + size];
+            if !touched[block] && dtype == 8 && q8_canonical(src) {
+                continue;
+            }
+            dequantize_block_into(dtype, src, &mut values)?;
+            if touched[block] {
+                apply_block_edits(&mut values, block * BLOCK, cols, &plan);
+            }
+            let written = quantize_block_into(dtype, &values, &mut encoded)?;
+            dequantize_block_into(dtype, &encoded[..written], &mut decoded)?;
+            for (before, after) in values.iter().zip(decoded.iter()) { maximum = maximum.max((before - after).abs()); }
+            dst.copy_from_slice(&encoded[..written]);
         }
-        dequantize_block_into(info.dtype, &bytes[at..at + size], &mut values)?;
-        for edit in &edits {
-            for &index in edit.indices() {
-                match edit.axis() {
-                    Axis::Row => {
-                        let row_start = index * cols;
-                        let row_end = row_start + cols;
-                        let begin = first.max(row_start);
-                        let end = last.min(row_end);
-                        if begin < end {
-                            for value in &mut values[begin - first..end - first] {
-                                match edit.value() { Value::Zero => *value = 0.0, Value::Scale(factor) => *value *= factor, Value::Mean => unreachable!() }
-                            }
-                        }
-                    }
-                    Axis::Col => {
-                        let start_col = first % cols;
-                        let offset = if index >= start_col { Some(index - start_col) } else { (cols - start_col).checked_add(index) };
-                        if let Some(mut offset) = offset {
-                            while offset < BLOCK {
-                                match edit.value() { Value::Zero => values[offset] = 0.0, Value::Scale(factor) => values[offset] *= factor, Value::Mean => unreachable!() }
-                                let Some(next) = offset.checked_add(cols) else { break };
-                                offset = next;
-                            }
-                        }
-                    }
+        Ok(maximum)
+    };
+    let mut maximum = 0.0f32;
+    for result in parallel_chunks(region, per * size, threads, &|i, chunk: &mut [u8]| work(i * per, chunk)) {
+        maximum = maximum.max(result?);
+    }
+    Ok((out, PrecisionReport { dtype, max_abs_error: maximum }))
+}
+
+fn apply_block_edits(values: &mut [f32; BLOCK], first: usize, cols: usize, plan: &[BlockEdit]) {
+    for edit in plan {
+        match edit.axis {
+            Axis::Row => {
+                for row in first / cols..=(first + BLOCK - 1) / cols {
+                    let times = edit.hits[row];
+                    if times == 0 { continue; }
+                    let begin = first.max(row * cols);
+                    let end = (first + BLOCK).min(row * cols + cols);
+                    for value in &mut values[begin - first..end - first] { apply_op(value, edit.value, times); }
+                }
+            }
+            Axis::Col => {
+                let mut col = first % cols;
+                for value in values.iter_mut() {
+                    let times = edit.hits[col];
+                    if times != 0 { apply_op(value, edit.value, times); }
+                    col += 1;
+                    if col == cols { col = 0; }
                 }
             }
         }
-        let written = quantize_block_into(info.dtype, &values, &mut encoded)?;
-        dequantize_block_into(info.dtype, &encoded[..written], &mut decoded)?;
-        for (before, after) in values.iter().zip(decoded.iter()) { maximum = maximum.max((before - after).abs()); }
-        out[at..at + size].copy_from_slice(&encoded[..written]);
     }
-    Ok((out, PrecisionReport { dtype: info.dtype, max_abs_error: maximum }))
+}
+// Validate edit indices in spec order, then count how often each row or column
+// is listed so element-local edits can be replayed per block or per element.
+fn plan_edits(edits: &[&crate::Edit], rows: usize, cols: usize) -> Result<Vec<BlockEdit>, String> {
+    let mut plan = Vec::with_capacity(edits.len());
+    for edit in edits {
+        for &index in edit.indices() {
+            match edit.axis() {
+                Axis::Row if index >= rows => return Err(format!("Why: row {index} outside 0..{rows}. Fix: correct the edit.")),
+                Axis::Col if index >= cols => return Err(format!("Why: column {index} outside 0..{cols}. Fix: correct the edit.")),
+                _ => {}
+            }
+        }
+        let mut hits = vec![0u32; if edit.axis() == Axis::Row { rows } else { cols }];
+        for &index in edit.indices() { hits[index] += 1; }
+        plan.push(BlockEdit { axis: edit.axis(), value: edit.value(), hits });
+    }
+    Ok(plan)
 }
 
+fn apply_op(value: &mut f32, mode: Value, times: u32) {
+    match mode {
+        Value::Zero => *value = 0.0,
+        Value::Scale(factor) => for _ in 0..times { *value *= factor },
+        Value::Mean => unreachable!(),
+    }
+}
+
+// Float tensors: only elements named by a zero or scale edit change, plus the
+// untouched f16 values that the reference decode/encode round trip rewrites
+// (infinities, NaNs and subnormals). Every other element is byte-identical.
+fn edit_float_sparse(
+    bytes: &[u8], dtype: u32, spec: &EditSpec, start: usize, rows: usize, cols: usize, width: usize,
+) -> Result<(Vec<u8>, PrecisionReport), String> {
+    if rows == 0 || cols == 0 {
+        return Err("Why: tensor dimensions must be positive. Fix: use a real weight shape.".into());
+    }
+    let edits: Vec<_> = spec.iter().filter(|edit| edit.matrix() == Matrix::DownProj).collect();
+    if edits.is_empty() {
+        return Err("Why: spec has no down_proj edits for this tensor. Fix: add an edit with matrix down_proj.".into());
+    }
+    let plan = plan_edits(&edits, rows, cols)?;
+    let mut out = bytes.to_vec();
+    if dtype == 1 {
+        let region = &mut out[start..start + rows * cols * 2];
+        let threads = if rows * cols < (1 << 22) { 1 } else { std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1).min(32) };
+        let per = ((rows * cols + threads - 1) / threads) * 2;
+        std::thread::scope(|scope| {
+            for chunk in region.chunks_mut(per) { scope.spawn(move || normalize_halves(chunk)); }
+        });
+    }
+    let mut row_has = vec![false; rows];
+    let mut col_has = vec![false; cols];
+    for edit in &plan {
+        let marks = if edit.axis == Axis::Row { &mut row_has } else { &mut col_has };
+        for (index, &times) in edit.hits.iter().enumerate() { if times != 0 { marks[index] = true; } }
+    }
+    let col_list: Vec<usize> = (0..cols).filter(|&c| col_has[c]).collect();
+    let mut element = |row: usize, col: usize| {
+        let at = start + (row * cols + col) * width;
+        let mut value = match dtype {
+            0 => f32::from_le_bytes([bytes[at], bytes[at + 1], bytes[at + 2], bytes[at + 3]]),
+            32 => bf16_to_f32(u16::from_le_bytes([bytes[at], bytes[at + 1]])),
+            _ => f16_to_f32(u16::from_le_bytes([bytes[at], bytes[at + 1]])),
+        };
+        for edit in &plan {
+            let times = edit.hits[if edit.axis == Axis::Row { row } else { col }];
+            if times != 0 { apply_op(&mut value, edit.value, times); }
+        }
+        match dtype {
+            0 => out[at..at + 4].copy_from_slice(&value.to_le_bytes()),
+            32 => out[at..at + 2].copy_from_slice(&f32_to_bf16(value).to_le_bytes()),
+            _ => out[at..at + 2].copy_from_slice(&f32_to_f16(value).to_le_bytes()),
+        }
+    };
+    for row in 0..rows {
+        if row_has[row] {
+            for col in 0..cols { element(row, col); }
+        } else {
+            for &col in &col_list { element(row, col); }
+        }
+    }
+    Ok((out, PrecisionReport { dtype, max_abs_error: 0.0 }))
+}
+
+// Rewrite exactly the f16 values whose decode/encode round trip is not the
+// identity: exponent 31 (infinity becomes NaN, NaN payloads canonicalize) and
+// subnormals. All normal values and zeros round-trip exactly.
+fn normalize_halves(chunk: &mut [u8]) {
+    for pair in chunk.chunks_exact_mut(2) {
+        let half = u16::from_le_bytes([pair[0], pair[1]]);
+        let exponent = (half >> 10) & 0x1f;
+        if exponent == 31 || (exponent == 0 && half & 0x03ff != 0) {
+            pair.copy_from_slice(&f32_to_f16(f16_to_f32(half)).to_le_bytes());
+        }
+    }
+}
 // A positive normal half scale with an extremal +/-127 code and no -128
 // requantizes exactly: the derived scale and all signed codes are unchanged.
 // Subnormal, zero, negative and nonfinite scales use the full reference path.
@@ -369,6 +516,9 @@ pub fn edit_tensor_report(
     let end = start.checked_add(count * width).ok_or_else(|| "Why: tensor offset overflow.".to_string())?;
     if end > bytes.len() {
         return Err(format!("Why: tensor {name:?} data runs past the file. Fix: use a complete GGUF."));
+    }
+    if !spec.iter().any(|edit| edit.matrix() == Matrix::DownProj && edit.value() == Value::Mean) {
+        return edit_float_sparse(bytes, info.dtype, spec, start, rows, cols, width);
     }
     let mut weights = Vec::with_capacity(count);
     for i in 0..count {

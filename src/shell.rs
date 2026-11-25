@@ -717,6 +717,16 @@ fn run_probe_with_prompt(command: &str, timeout_ms: u64, prompt: Option<&str>) -
     Ok(text)
 }
 
+/// Write a large buffer in 1 MiB pieces. On Windows one multi-megabyte
+/// WriteFile call measured 15-20x slower than the same bytes in 1 MiB writes.
+fn write_large(path: &str, bytes: &[u8]) -> std::io::Result<()> {
+    use std::io::Write;
+    let mut file = fs::File::create(path)?;
+    for piece in bytes.chunks(1 << 20) {
+        file.write_all(piece)?;
+    }
+    Ok(())
+}
 fn perform(effect: Effect) {
     perform_with_family(effect, None);
 }
@@ -725,7 +735,7 @@ fn perform_with_family(effect: Effect, family: Option<&str>) {
     match effect {
         Effect::Print(text) => println!("{text}"),
         Effect::WriteGguf { path, bytes, precision } => {
-            if let Err(e) = fs::write(&path, bytes) {
+            if let Err(e) = write_large(&path, &bytes) {
                 eprintln!("Why: cannot write {path:?}: {e}. Fix: check the output directory.");
             } else {
                 println!("Wrote edited GGUF: {path}");

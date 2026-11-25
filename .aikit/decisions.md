@@ -705,3 +705,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Starting persistent graders after probes adds startup latency; moving startup earlier can change how custom graders and probes interact.
 - **Decision**: Add --overlap-grading, requiring --persistent-grading, and prestart a needed external grader during probing. Default persistent ordering remains unchanged. Include the option in baseline cache identity and reports. The user granted approval to adjust the experimental ordering tests persistent_grader_starts_while_probe_is_running and gate_starts_each_needed_persistent_grader_before_its_probe to exercise the opt-in contract.
 - **Consequences**: Users choose the new scheduling explicitly; Rust-only selections do not start the grader. Failures remain fail-closed. Six interleaved fresh local-model runs per family matched answers and reports; real timings had substantial first-to-last drift, recorded under grader_overlap_real_summary in runs/measurements.jsonl.
+
+### ADR-100: Run weight edits blockwise on scoped threads
+- **Date**: 2026-11-26
+- **Status**: Accepted
+- **Context**: Q4/Q5 edits took 1.1-1.5 s per 40 MB because the whole tensor became f32 and was requantized serially. Float edits rewrote every element, and one large WriteFile call dominated output time.
+- **Decision**: Replay zero and scale edits per block or element in spec order. Use std scoped threads over disjoint chunks for requantization and the f16 normalization pass. Keep the materialized path for mean edits, with parallel decode and encode. Write GGUF output in 1 MiB pieces. This covers Q8_0 (14.2x on a 2048x2048 tensor: 47.1 ms to 3.3 ms), Q4_0, Q5_0, Q5_1 and floats.
+- **Consequences**: Output bytes, precision reports and error text match the materialized reference in tests/quant_stream_parity.rs, including all 65536 f16 patterns. Measured gains are recorded in docs/PERFORMANCE.md. The FNV digest of the edited file is unchanged and now dominates edit time at about 1 GB/s.
