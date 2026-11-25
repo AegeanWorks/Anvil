@@ -4,25 +4,17 @@
     "task_id": "anvil-auto-jobs",
     "last_phase": "in_progress",
     "active_phase": 5,
-    "status": "in_progress",
+    "status": "completed",
     "updated_at": 1795587046.6923084,
     "owner": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
     "lease_until": 1795594246.6923084,
     "started_by": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-    "continuations": []
+    "continuations": [],
+    "completed_at": 1795587215.8118439,
+    "completed_head": "46367b5d84016bccc6336c3b1b954ff5ca2577a7",
+    "completed_tree": "c062442c22790a6a698947ccc0ef80ad06a012c9"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[1/2] Deliver allocation optimization and record rejected parallel-arm benchmark; later milestone not applicable",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 5,
-      "status": "in_progress",
-      "task_id": "anvil-edit-allocs",
-      "timestamp": 1795574351.402478,
-      "timestamp_str": "2026-11-25 05:39:11"
-    },
     {
       "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
       "delivery": {
@@ -280,6 +272,23 @@
       "task_id": "anvil-auto-jobs",
       "timestamp": 1795587046.6923084,
       "timestamp_str": "2026-11-25 09:10:46"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-auto-jobs' completed successfully.",
+      "head": "46367b5d84016bccc6336c3b1b954ff5ca2577a7",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-auto-jobs",
+      "timestamp": 1795587215.8897653,
+      "timestamp_str": "2026-11-25 09:13:35"
     }
   ]
 }
