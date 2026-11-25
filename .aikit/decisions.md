@@ -698,3 +698,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The syntax-first grading candidate matched scores and improved isolated invalid-code grading but seven alternating real-model gates regressed from 2759.17 ms to 2976.15 ms median.
 - **Decision**: Reject and revert the syntax-first candidate. The user explicitly approved removing the new invalid_javascript_is_rejected_without_allocating_a_sandbox test and reverting the experiment on 2026-11-25.
 - **Consequences**: The grader retains its original scoring path; the separately measured Windows job cleanup proceeds. Per-run results are in runs/measurements.jsonl under syntax_first_real_extended and syntax_first_real_summary.
+
+### ADR-099: Opt in to overlapping grader startup
+- **Date**: 2026-11-25
+- **Status**: Accepted
+- **Context**: Starting persistent graders after probes adds startup latency; moving startup earlier can change how custom graders and probes interact.
+- **Decision**: Add --overlap-grading, requiring --persistent-grading, and prestart a needed external grader during probing. Default persistent ordering remains unchanged. Include the option in baseline cache identity and reports. The user granted approval to adjust the experimental ordering tests persistent_grader_starts_while_probe_is_running and gate_starts_each_needed_persistent_grader_before_its_probe to exercise the opt-in contract.
+- **Consequences**: Users choose the new scheduling explicitly; Rust-only selections do not start the grader. Failures remain fail-closed. Six interleaved fresh local-model runs per family matched answers and reports; real timings had substantial first-to-last drift, recorded under grader_overlap_real_summary in runs/measurements.jsonl.

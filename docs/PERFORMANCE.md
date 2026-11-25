@@ -153,6 +153,12 @@ a deterministic loopback mock measured 7633.51 ms with per-file batches versus 8
 one giant batch (0.93x), with identical reports. The change was reverted; a persistent process
 using the existing small per-file batches is the next candidate.
 
+## Overlapped persistent-grader startup
+
+Add `--overlap-grading` alongside `--persistent-grading` and `--grader` to start a needed grader before probing the first exam file that needs it. This overlaps interpreter initialization with probing. Use this mode only when the grader can safely start while the probe runs; default persistent grading retains the previous order. Rust-first exams with only supported checks still skip the external grader. The selected mode is part of baseline-cache identity and report JSON.
+
+Four balanced ABBA/BAAB blocks per family on fresh randomized inputs used eight items per arm and the local CPU model. For number/text checks, median gate time was **1271.94 ms before and 1181.12 ms after** (1.08x); for JavaScript checks it was **1145.55 ms and 1097.96 ms** (1.04x). Answers and reports matched within each block. First-to-last times drifted by -11.7% and -11.1% in the number/text modes, and by -14.5% and -1.1% in the JavaScript modes, so the small gains are workload- and host-dependent. Each block reused its fresh input across four balanced runs. The logged per-run evidence and seeds are in `runs/measurements.jsonl` under `overlap_abba_real_block` and `overlap_abba_real_summary`.
+
 ## Persistent grader cleanup on Windows
 
 Windows uses a job object to own the persistent grader and its descendants before the grader starts. Terminating the job avoids starting `taskkill` on the normal path; if job creation, assignment or termination fails, the existing `taskkill` fallback is used. Quoted grader paths are supported.

@@ -108,3 +108,22 @@ fn rust_grading_requires_a_fallback_grader() {
     assert!(String::from_utf8_lossy(&result.stderr).contains("requires --grader"));
     fs::remove_dir_all(dir).unwrap();
 }
+
+#[test]
+fn persistent_rust_grading_does_not_start_external_grader_for_supported_checks() {
+    let dir = unique_dir("persistent-rust-only");
+    let probe = write_probe(&dir);
+    let (grader, marker) = write_grader(&dir);
+    let exam = write_exam(&dir, false);
+    let out = dir.join("report.json");
+    let result = Command::new(env!("CARGO_BIN_EXE_anvil"))
+        .args(["probe-exam", "--exam", exam.to_str().unwrap(), "--probe", &probe, "--grader", &grader,
+            "--persistent-grading", "--overlap-grading", "--rust-grading", "--out", out.to_str().unwrap(), "--timeout-ms", "30000"])
+        .env("ANVIL_TEST_MARKER", &marker).output().unwrap();
+    assert!(result.status.success(), "{}", String::from_utf8_lossy(&result.stderr));
+    let report = Json::parse(&fs::read_to_string(out).unwrap()).unwrap();
+    assert_eq!(report.get("checks_passed").and_then(Json::as_u64), Some(2));
+    assert_eq!(report.get("failed_probes").and_then(Json::as_u64), Some(0));
+    assert!(!marker.exists(), "a Rust-only exam must not start the external grader");
+    fs::remove_dir_all(dir).unwrap();
+}

@@ -46,6 +46,7 @@ pub struct BaselineContext {
     pub grader: Option<String>,
     pub batch_grading: bool,
     pub persistent_grading: bool,
+    pub overlap_grading: bool,
     pub rust_grading: bool,
 }
 
@@ -127,6 +128,10 @@ impl BaselineCache {
             persistent_grading: match context_value.get("persistent_grading") {
                 None => false,
                 Some(value) => value.as_bool().ok_or_else(|| "Why: baseline persistent_grading must be boolean. Fix: regenerate the cache.".to_string())?,
+            },
+            overlap_grading: match context_value.get("overlap_grading") {
+                None => false,
+                Some(value) => value.as_bool().ok_or_else(|| "Why: baseline overlap_grading must be boolean. Fix: regenerate the cache.".to_string())?,
             },
             rust_grading: context_value.get("rust_grading").and_then(Json::as_bool).unwrap_or(false),
         };
@@ -210,6 +215,7 @@ fn payload_json(
             ("grader".into(), context.grader.as_ref().map(|value| Json::Str(value.clone())).unwrap_or(Json::Null)),
             ("batch_grading".into(), Json::Bool(context.batch_grading)),
             ("persistent_grading".into(), Json::Bool(context.persistent_grading)),
+            ("overlap_grading".into(), Json::Bool(context.overlap_grading)),
             ("rust_grading".into(), Json::Bool(context.rust_grading)),
         ])),
         ("exams".into(), Json::Arr(exams.iter().map(|exam| Json::Obj(vec![
@@ -247,7 +253,7 @@ mod tests {
         BaselineContext {
             model_fingerprint: "a".repeat(32), probe_identity: "http://127.0.0.1:1/".into(),
             model_id: "local".into(), max_tokens: 160, timeout_ms: 1000, jobs: 4,
-            grader: Some("node grader".into()), batch_grading: true, persistent_grading: false, rust_grading: false,
+            grader: Some("node grader".into()), batch_grading: true, persistent_grading: false, overlap_grading: false, rust_grading: false,
         }
     }
 
@@ -293,6 +299,9 @@ mod tests {
         assert!(cache.validate(&changed, &[exam()]).is_err());
         let mut changed = context();
         changed.persistent_grading = true;
+        assert!(cache.validate(&changed, &[exam()]).is_err());
+        let mut changed = context();
+        changed.overlap_grading = true;
         assert!(cache.validate(&changed, &[exam()]).is_err());
         let mut changed_exam = exam();
         changed_exam.ids[0] = "b".into();

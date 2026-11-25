@@ -522,6 +522,15 @@ fn run_command_with_input(command: &str, input: &str, timeout_ms: u64) -> Result
     String::from_utf8(out).map_err(|_| "Why: command stdout was not UTF-8. Fix: fix the command output.".to_string())
 }
 
+fn prestart_grader(
+    grader: Option<&str>, persistent: bool, rust_grading: bool,
+    items: &[ExamItem], timeout_ms: u64, worker: &mut Option<Result<PersistentGrader, String>>,
+) {
+    if !persistent || worker.is_some() || items.is_empty() { return; }
+    if rust_grading && !items.iter().any(|item| item.checks.iter().any(requires_external)) { return; }
+    if let Some(command) = grader { *worker = Some(PersistentGrader::start(command, timeout_ms)); }
+}
+
 fn run_grader_batch(command: &str, pending: &[PendingGrade], timeout_ms: u64, persistent_mode: bool, worker: &mut Option<Result<PersistentGrader, String>>) -> Result<Vec<(usize, usize)>, String> {
     if pending.is_empty() { return Ok(Vec::new()); }
     let items = pending.iter().map(|item| Json::Obj(vec![
@@ -809,7 +818,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
         Some("gate") => {
             // One command owns both arms and the verdict: no manual merge step,
             // no port mix-ups, and failed probes are refused rather than scored.
-            let usage = "anvil gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--grader <cmd>] [--batch-grading] [--persistent-grading] [--rust-grading] [--jobs N|auto] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--baseline-model <gguf>] [--save-baseline <f> | --reuse-before <f>] [--out <f>] [--timeout-ms N]";
+            let usage = "anvil gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--grader <cmd>] [--batch-grading] [--persistent-grading] [--overlap-grading] [--rust-grading] [--jobs N|auto] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--baseline-model <gguf>] [--save-baseline <f> | --reuse-before <f>] [--out <f>] [--timeout-ms N]";
             let dir = require(args, "--exams", usage)?;
             let timeout_ms = flag(args, "--timeout-ms").and_then(|v| v.parse::<u64>().ok()).unwrap_or(60_000);
             let (mut jobs, auto_jobs) = jobs_from_args(args)?;
@@ -832,6 +841,10 @@ pub fn run(args: &[String]) -> Result<(), String> {
             };
             let grader = flag(args, "--grader").map(str::to_string);
             let persistent_grading = args.iter().any(|a| a == "--persistent-grading");
+            let overlap_grading = args.iter().any(|a| a == "--overlap-grading");
+            if overlap_grading && !persistent_grading {
+                return Err("Why: --overlap-grading requires --persistent-grading. Fix: add --persistent-grading and --grader, or omit --overlap-grading.".into());
+            }
             let batch_grading = persistent_grading || args.iter().any(|a| a == "--batch-grading");
             if batch_grading && grader.is_none() {
                 return Err("Why: --batch-grading requires --grader. Fix: supply a batch-capable grader or omit --batch-grading.".into());
@@ -881,6 +894,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                     grader: grader.clone(),
                     batch_grading,
                     persistent_grading,
+                    overlap_grading,
                     rust_grading,
                 })
             } else { None };
@@ -929,6 +943,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 let mut items = 0usize;
                 let mut failed = 0usize;
                 for exam in &exams {
+                    prestart_grader(grader.as_deref(), overlap_grading, rust_grading, &exam.items, timeout_ms, &mut worker);
                     let (probed, _wall_ms) = probe_items(&exam.items, source, jobs, timeout_ms);
                     let mut pending = Vec::with_capacity(probed.len());
                     for (item, result) in exam.items.iter().zip(probed) {
@@ -1014,8 +1029,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 ));
             }
             let text = format!(
-                "{{\"verdict\":\"{verdict}\",\"baseline_source\":\"{baseline_source}\",\"rust_grading\":{},\"persistent_grading\":{},\"complete\":{},\"pooled_p\":{:.6},\"skipped_categories\":{},\"jobs\":{},\"items\":{},\"categories\":[{}]}}\n",
-                rust_grading, persistent_grading, result.complete, result.pooled_p, result.skipped_categories, jobs, before.items, rows.join(",")
+                "{{\"verdict\":\"{verdict}\",\"baseline_source\":\"{baseline_source}\",\"rust_grading\":{},\"persistent_grading\":{},\"overlap_grading\":{},\"complete\":{},\"pooled_p\":{:.6},\"skipped_categories\":{},\"jobs\":{},\"items\":{},\"categories\":[{}]}}\n",
+                rust_grading, persistent_grading, overlap_grading, result.complete, result.pooled_p, result.skipped_categories, jobs, before.items, rows.join(",")
             );
             perform(Effect::WriteSpec { path: out, text: text.clone() });
             println!("{text}");
@@ -1031,8 +1046,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
             println!("  full  ... --probe '<cmd>' --base <f> --candidate <f>  edit, probe, judge in one state walk");
             println!("  judge --base <f> --candidate <f> [--control <f>]  print a verdict from saved metrics");
             println!("  run   --spec <f> --base <f> --candidate <f>       walk the saved-metrics state machine");
-            println!("  probe-exam --exam <f> (--probe '<cmd>' | --probe-http <url>) [--jobs N|auto] [--batch-grading] [--persistent-grading] [--rust-grading] --out <f>");
-            println!("  gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--jobs N|auto] [--batch-grading] [--persistent-grading] [--rust-grading] [--save-baseline <f> | --reuse-before <f>]");
+            println!("  probe-exam --exam <f> (--probe '<cmd>' | --probe-http <url>) [--jobs N|auto] [--batch-grading] [--persistent-grading] [--overlap-grading] [--rust-grading] --out <f>");
+            println!("  gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--jobs N|auto] [--batch-grading] [--persistent-grading] [--overlap-grading] [--rust-grading] [--save-baseline <f> | --reuse-before <f>]");
             println!("  stats compare|sweep --before <f> --after <f>    per-category gates or one pooled quality-first verdict");
             println!("  bench run|compare                                before/after quality-per-second deltas");
             println!("  feedback --signals <f> --bench <f>               reweight signals from a bench verdict");
@@ -1108,7 +1123,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             Ok(())
         }
         Some("probe-exam") => {
-            let usage = "anvil probe-exam --exam <f> (--probe '<cmd>' | --probe-http <url>) --out <f> [--generate --category <c> (--seed <n> | --random-seed) [--calibrated]] [--grader 'node probes/grade_checks.mjs'] [--batch-grading] [--persistent-grading] [--rust-grading] [--jobs N|auto] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--limit N] [--timeout-ms N]";
+            let usage = "anvil probe-exam --exam <f> (--probe '<cmd>' | --probe-http <url>) --out <f> [--generate --category <c> (--seed <n> | --random-seed) [--calibrated]] [--grader 'node probes/grade_checks.mjs'] [--batch-grading] [--persistent-grading] [--overlap-grading] [--rust-grading] [--jobs N|auto] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--limit N] [--timeout-ms N]";
             let mut seed_used = 0u64;
             let exam = if flag(args, "--generate").is_some() {
                 let category = require(args, "--category", usage)?;
@@ -1151,6 +1166,10 @@ pub fn run(args: &[String]) -> Result<(), String> {
             }
             let grader = flag(args, "--grader").map(str::to_string);
             let persistent_grading = args.iter().any(|a| a == "--persistent-grading");
+            let overlap_grading = args.iter().any(|a| a == "--overlap-grading");
+            if overlap_grading && !persistent_grading {
+                return Err("Why: --overlap-grading requires --persistent-grading. Fix: add --persistent-grading and --grader, or omit --overlap-grading.".into());
+            }
             let batch_grading = persistent_grading || args.iter().any(|a| a == "--batch-grading");
             if batch_grading && grader.is_none() {
                 return Err("Why: --batch-grading requires --grader. Fix: supply a batch-capable grader or omit --batch-grading.".into());
@@ -1171,6 +1190,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 };
                 jobs = probe.auto_jobs()?.min(selected.len());
             }
+            let mut worker = None;
+            prestart_grader(grader.as_deref(), overlap_grading, rust_grading, &selected, timeout_ms, &mut worker);
             let (probed, wall_ms) = probe_items(&selected, &source, jobs, timeout_ms);
             let mut pending = Vec::with_capacity(selected.len());
             let mut failed_probes = 0usize;
@@ -1194,7 +1215,6 @@ pub fn run(args: &[String]) -> Result<(), String> {
                     duration_ms,
                 });
             }
-            let mut worker = None;
             let (grades, grader_failures) = grade_pending(
                 grader.as_deref(), batch_grading, rust_grading, &pending, timeout_ms, persistent_grading, &mut worker,
             );
@@ -1223,8 +1243,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 .collect();
             categories.sort();
             let text = format!(
-                "{{\"exam\":\"{}\",\"exam_hash\":{},\"seed\":{},\"jobs\":{},\"rust_grading\":{},\"persistent_grading\":{},\"wall_elapsed_ms\":{:.3},\"wall_items_per_sec\":{:.3},\"items\":{},\"failed_probes\":{},\"checks_passed\":{},\"checks_total\":{},\"median_tok_s\":{:.3},\"median_item_ms\":{:.3},\"items_per_sec\":{:.3},\"qualityPerSec\":{:.3},\"outcomes\":[{}],\"categories\":[{}]}}\n",
-                exam.name, exam.hash(), seed_used, jobs, rust_grading, persistent_grading, wall_ms, wall_items_per_sec, results.len(), failed_probes, passed, total, median_tok_s,
+                "{{\"exam\":\"{}\",\"exam_hash\":{},\"seed\":{},\"jobs\":{},\"rust_grading\":{},\"persistent_grading\":{},\"overlap_grading\":{},\"wall_elapsed_ms\":{:.3},\"wall_items_per_sec\":{:.3},\"items\":{},\"failed_probes\":{},\"checks_passed\":{},\"checks_total\":{},\"median_tok_s\":{:.3},\"median_item_ms\":{:.3},\"items_per_sec\":{:.3},\"qualityPerSec\":{:.3},\"outcomes\":[{}],\"categories\":[{}]}}\n",
+                exam.name, exam.hash(), seed_used, jobs, rust_grading, persistent_grading, overlap_grading, wall_ms, wall_items_per_sec, results.len(), failed_probes, passed, total, median_tok_s,
                 median_item_ms, items_per_sec, rate * median_tok_s, outcomes.join(","), categories.join(",")
             );
             perform(Effect::WriteSpec { path: out, text: text.clone() });

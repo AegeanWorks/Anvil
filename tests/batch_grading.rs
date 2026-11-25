@@ -467,3 +467,151 @@ for line in sys.stdin:
     fs::remove_dir_all(dir).unwrap();
     assert!(stopped, "grader descendant {pid} survived an exiting grader");
 }
+
+#[test]
+fn persistent_grader_starts_while_probe_is_running() {
+    let dir = unique_dir("overlap-start");
+    let marker = dir.join("grader-started");
+    let grader_script = dir.join("grader.py");
+    fs::write(&grader_script, r#"import json, os, pathlib, sys
+pathlib.Path(os.getenv('ANVIL_TEST_MARKER')).write_text('ready', encoding='utf-8')
+for line in sys.stdin:
+    data = json.loads(line)
+    print(json.dumps({'version': 1, 'results': [{'id': x['id'], 'passed': len(x['checks']), 'total': len(x['checks'])} for x in data['items']]}), flush=True)
+"#).unwrap();
+    let probe_script = dir.join("probe.py");
+    fs::write(&probe_script, r#"import os, pathlib, sys, time
+marker = pathlib.Path(os.getenv('ANVIL_TEST_MARKER'))
+deadline = time.monotonic() + 0.8
+while not marker.exists() and time.monotonic() < deadline:
+    time.sleep(0.01)
+if not marker.exists():
+    sys.exit(2)
+print('{"text":"x","tok_s":1}')
+"#).unwrap();
+    let exam = dir.join("exam.json");
+    fs::write(&exam, r#"{"name":"overlap","items":[{"id":"a","family":"coding","category":"coding","prompt":"x","checks":[{"exact":"x"}]}]}"#).unwrap();
+    let grader = format!("python {}", grader_script.display());
+    let probe = format!("python {}", probe_script.display());
+    let out = dir.join("out.json");
+    let result = Command::new(env!("CARGO_BIN_EXE_anvil"))
+        .args(["probe-exam", "--exam", exam.to_str().unwrap(), "--probe", &probe, "--grader", &grader,
+            "--persistent-grading", "--overlap-grading", "--out", out.to_str().unwrap(), "--timeout-ms", "5000"])
+        .env("ANVIL_TEST_MARKER", &marker).output().unwrap();
+    assert!(result.status.success(), "{}", String::from_utf8_lossy(&result.stderr));
+    let report = Json::parse(&fs::read_to_string(out).unwrap()).unwrap();
+    assert_eq!(report.get("failed_probes").and_then(Json::as_u64), Some(0), "{}", String::from_utf8_lossy(&result.stderr));
+    assert_eq!(report.get("checks_passed").and_then(Json::as_u64), Some(1));
+    fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn gate_starts_each_needed_persistent_grader_before_its_probe() {
+    let dir = unique_dir("gate-overlap-start");
+    let marker = dir.join("grader-started");
+    let grader_script = dir.join("grader.py");
+    fs::write(&grader_script, r#"import json, os, pathlib, sys
+pathlib.Path(os.getenv('ANVIL_TEST_MARKER')).write_text('ready', encoding='utf-8')
+for line in sys.stdin:
+    data = json.loads(line)
+    print(json.dumps({'version': 1, 'results': [{'id': x['id'], 'passed': len(x['checks']), 'total': len(x['checks'])} for x in data['items']]}), flush=True)
+"#).unwrap();
+    let probe_script = dir.join("probe.py");
+    fs::write(&probe_script, r#"import os, pathlib, sys, time
+marker = pathlib.Path(os.getenv('ANVIL_TEST_MARKER'))
+deadline = time.monotonic() + 0.8
+while not marker.exists() and time.monotonic() < deadline:
+    time.sleep(0.01)
+if not marker.exists():
+    sys.exit(2)
+marker.unlink()
+print('{"text":"x","tok_s":1}')
+"#).unwrap();
+    let exams = dir.join("exams");
+    fs::create_dir_all(&exams).unwrap();
+    fs::write(exams.join("one.json"), r#"{"name":"overlap","items":[{"id":"a","family":"coding","category":"coding","prompt":"x","checks":[{"exact":"x"}]}]}"#).unwrap();
+    let grader = format!("python {}", grader_script.display());
+    let probe = format!("python {}", probe_script.display());
+    let out = dir.join("out.json");
+    let result = Command::new(env!("CARGO_BIN_EXE_anvil"))
+        .args(["gate", "--exams", exams.to_str().unwrap(), "--before", &probe, "--after", &probe,
+            "--grader", &grader, "--persistent-grading", "--overlap-grading", "--out", out.to_str().unwrap(), "--timeout-ms", "5000"])
+        .env("ANVIL_TEST_MARKER", &marker).output().unwrap();
+    assert!(result.status.success(), "{}", String::from_utf8_lossy(&result.stderr));
+    let report = Json::parse(&fs::read_to_string(out).unwrap()).unwrap();
+    let categories = report.get("categories").and_then(Json::as_array).unwrap();
+    assert_eq!(categories[0].get("before_pass").and_then(Json::as_u64), Some(1));
+    assert_eq!(categories[0].get("after_pass").and_then(Json::as_u64), Some(1));
+    assert!(!marker.exists());
+    fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn persistent_grader_that_exits_during_probe_fails_closed() {
+    let dir = unique_dir("overlap-exit");
+    let probe = write_probe(&dir);
+    let exam = write_exam(&dir);
+    let script = dir.join("exit.py");
+    fs::write(&script, "import sys\nsys.exit(2)\n").unwrap();
+    let grader = format!("python {}", script.display());
+    let out = dir.join("out.json");
+    let result = Command::new(env!("CARGO_BIN_EXE_anvil"))
+        .args(["probe-exam", "--exam", exam.to_str().unwrap(), "--probe", &probe, "--grader", &grader,
+            "--persistent-grading", "--overlap-grading", "--out", out.to_str().unwrap(), "--timeout-ms", "5000"])
+        .output().unwrap();
+    assert!(result.status.success(), "{}", String::from_utf8_lossy(&result.stderr));
+    let report = Json::parse(&fs::read_to_string(out).unwrap()).unwrap();
+    assert_eq!(report.get("failed_probes").and_then(Json::as_u64), Some(3));
+    assert_eq!(report.get("checks_passed").and_then(Json::as_u64), Some(0));
+    fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn overlap_grading_requires_persistent_grading() {
+    let dir = unique_dir("overlap-requires");
+    let probe = write_probe(&dir);
+    let exam = write_exam(&dir);
+    let (grader, marker) = write_grader(&dir, false);
+    let result = Command::new(env!("CARGO_BIN_EXE_anvil"))
+        .args(["probe-exam", "--exam", exam.to_str().unwrap(), "--probe", &probe, "--grader", &grader,
+            "--overlap-grading", "--out", dir.join("out.json").to_str().unwrap()])
+        .env("ANVIL_TEST_MARKER", &marker).output().unwrap();
+    assert!(!result.status.success());
+    assert!(String::from_utf8_lossy(&result.stderr).contains("--overlap-grading requires --persistent-grading"));
+    assert!(!marker.exists());
+    fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn persistent_default_keeps_grader_start_after_probe() {
+    let dir = unique_dir("default-start-order");
+    let marker = dir.join("grader-started");
+    let grader_script = dir.join("grader.py");
+    fs::write(&grader_script, r#"import json, os, pathlib, sys
+pathlib.Path(os.getenv('ANVIL_TEST_MARKER')).write_text('ready', encoding='utf-8')
+for line in sys.stdin:
+    data = json.loads(line)
+    print(json.dumps({'version': 1, 'results': [{'id': x['id'], 'passed': len(x['checks']), 'total': len(x['checks'])} for x in data['items']]}), flush=True)
+"#).unwrap();
+    let probe_script = dir.join("probe.py");
+    fs::write(&probe_script, r#"import os, pathlib, sys
+if pathlib.Path(os.getenv('ANVIL_TEST_MARKER')).exists():
+    sys.exit(2)
+print('{"text":"x","tok_s":1}')
+"#).unwrap();
+    let exam = dir.join("exam.json");
+    fs::write(&exam, r#"{"name":"default","items":[{"id":"a","family":"coding","category":"coding","prompt":"x","checks":[{"exact":"x"}]}]}"#).unwrap();
+    let grader = format!("python {}", grader_script.display());
+    let probe = format!("python {}", probe_script.display());
+    let out = dir.join("out.json");
+    let result = Command::new(env!("CARGO_BIN_EXE_anvil"))
+        .args(["probe-exam", "--exam", exam.to_str().unwrap(), "--probe", &probe, "--grader", &grader,
+            "--persistent-grading", "--out", out.to_str().unwrap(), "--timeout-ms", "5000"])
+        .env("ANVIL_TEST_MARKER", &marker).output().unwrap();
+    assert!(result.status.success(), "{}", String::from_utf8_lossy(&result.stderr));
+    let report = Json::parse(&fs::read_to_string(out).unwrap()).unwrap();
+    assert_eq!(report.get("failed_probes").and_then(Json::as_u64), Some(0));
+    assert_eq!(report.get("checks_passed").and_then(Json::as_u64), Some(1));
+    assert!(marker.exists());
+    fs::remove_dir_all(dir).unwrap();
+}

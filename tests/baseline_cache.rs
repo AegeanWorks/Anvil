@@ -158,3 +158,20 @@ fn failed_baseline_is_not_saved() {
     assert!(!cache.exists());
     fs::remove_dir_all(dir).unwrap();
 }
+
+#[test]
+fn baseline_cache_rejects_different_grader_overlap_mode() {
+    let dir = unique_dir("overlap-identity");
+    let (exams, before, after, model) = write_fixture(&dir);
+    let cache = dir.join("baseline.json");
+    let first = run_gate(&exams, &before, &after, &model,
+        &["--grader", "node probes/grade_checks.mjs", "--persistent-grading", "--overlap-grading", "--save-baseline", cache.to_str().unwrap()],
+        &dir.join("first.json"));
+    assert!(first.status.success(), "{}", String::from_utf8_lossy(&first.stderr));
+    let second = run_gate(&exams, &before, &after, &model,
+        &["--grader", "node probes/grade_checks.mjs", "--persistent-grading", "--reuse-before", cache.to_str().unwrap()],
+        &dir.join("second.json"));
+    assert!(!second.status.success());
+    assert!(String::from_utf8_lossy(&second.stderr).contains("context does not match"));
+    fs::remove_dir_all(dir).unwrap();
+}
