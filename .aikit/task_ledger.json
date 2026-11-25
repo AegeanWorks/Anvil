@@ -1,6 +1,9 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795641925.39302,
+    "completed_head": "5984b5593305df0826f1b0828c199d94913ea2a6",
+    "completed_tree": "fa0a2808ccc526964c6d68c8ccbba930eeb44873",
     "continuations": [
       {
         "agent": "kiro:anvil",
@@ -12,7 +15,7 @@
     "lease_until": 1795649102.01306,
     "owner": "kiro:anvil",
     "started_by": "codex:anvil",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "anvil-blockwise-quantized",
     "updated_at": 1795641902.01306,
     "workspaces": [
@@ -23,39 +26,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "codex:anvil",
-      "checklists": "passed",
-      "description": "[1/2] Persistent grader implemented; five project gates passed and fixed-exam alternating benchmark logged",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "README.md",
-        "probes/grade_checks.mjs",
-        "src/baseline.rs",
-        "src/shell.rs",
-        "tests/batch_grading.rs",
-        "src/shell/persistent.rs"
-      ],
-      "handoff": {
-        "evidence": "five project gates passed and three fixed-exam pairs produced identical reports",
-        "next": "commit implementation and complete task"
-      },
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-persistent-grader",
-      "timestamp": 1795628056.82425,
-      "timestamp_str": "2026-11-25 20:34:16",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "codex:anvil",
       "delivery": {
@@ -524,6 +494,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "kiro:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-blockwise-quantized' completed successfully.",
+      "head": "5984b5593305df0826f1b0828c199d94913ea2a6",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-blockwise-quantized",
+      "timestamp": 1795641925.39302,
+      "timestamp_str": "2026-11-26 00:25:25"
     }
   ],
   "version": 1
