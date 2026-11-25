@@ -4,12 +4,14 @@ Run everything with:
 ```bash
 cargo +stable-x86_64-pc-windows-gnu test
 ```
-Current result: **119 tests, 0 failed** (35 integration binaries). Behavior changes are
+Current result: **122 tests, 0 failed** (36 integration binaries). Behavior changes are
 covered by failing-first tests; the gate-delta tests first failed on the missing
 `GateResult.categories` field and the missing CLI JSON array. The probe-timeout test first
 failed because the adapter exposed no configurable timeout function. Batch-grading tests
 pin one-call execution, per-arm gate behavior, malformed-response refusal and Node parity.
 Rust HTTP tests pin loopback-only URLs, chunked parsing, timing extraction and deadlines.
+Parallel HTTP tests hold four in-flight requests, release them in reverse order and prove
+original-order output plus misuse refusal.
 
 ## Integration tests
 
@@ -33,6 +35,7 @@ Rust HTTP tests pin loopback-only URLs, chunked parsing, timing extraction and d
 | `tests/gate.rs` | 6 | gate refuses failed probes, coverage mismatch and unpaired ids; emits a quality-first verdict; reports every category's raw counts/delta in core and CLI JSON |
 | `tests/gguf.rs` | 3 | GGUF header parse, bad magic rejection, F32 row edit preserves other rows |
 | `tests/harness.rs` | 4 | frozen hash stability, exact-coverage regrade, metrics, and report effect |
+| `tests/http_jobs.rs` | 3 | four simultaneous HTTP requests preserve original item order; command probes and zero jobs are refused |
 | `tests/http_probe.rs` | 2 | Rust loopback HTTP client parses chunked responses and enforces absolute deadlines |
 | `tests/itemgen.rs` | 3 | fresh items are seed-deterministic, all categories generate 30, unknown categories are empty, and every seed avoids overflow |
 | `tests/itemgen_calibrated.rs` | 3 | calibrated generation covers zero families, is deterministic with unique ids, and refuses unknown categories |

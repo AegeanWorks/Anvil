@@ -7,7 +7,7 @@ use crate::analyst::{
 };
 use crate::bench::{
     aggregate_probe, aggregate_timings, arm_text, compare_arms, delta_json, delta_text, parse_delta,
-    Arm, FrozenExam,
+    Arm, ExamItem, FrozenExam,
 };
 use crate::itemgen::{generate, generate_calibrated};
 use crate::harness::{
@@ -20,9 +20,11 @@ use crate::stats::{analyze, final_verdict, outcomes_from_json, sweep, Verdict as
 use crate::gate::{evaluate, ProbeReport};
 use crate::state::{Effect, Workflow};
 use crate::{metrics_from_json, judge, Metrics, Verdict};
+use std::collections::VecDeque;
 use std::fs;
 use std::io::{Read, Write};
 use std::process::{Command, Stdio};
+use std::sync::{mpsc, Arc, Mutex};
 use std::thread;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
@@ -282,6 +284,59 @@ impl ProbeSource {
             }
         }
     }
+}
+
+type ProbeResult = Result<(String, Option<f64>, f64), String>;
+
+fn probe_items(
+    items: &[ExamItem],
+    source: &ProbeSource,
+    jobs: usize,
+    timeout_ms: u64,
+) -> (Vec<ProbeResult>, f64) {
+    if jobs == 0 {
+        return (vec![Err("Why: --jobs must be >= 1.".into()); items.len()], 0.0);
+    }
+    if jobs > 1 && !matches!(source, ProbeSource::Http(_)) {
+        return (vec![Err("Why: --jobs > 1 requires a Rust HTTP probe. Fix: use --probe-http or --jobs 1.".into()); items.len()], 0.0);
+    }
+    let jobs = jobs.min(items.len()).max(1);
+    if jobs == 1 {
+        let wall_started = Instant::now();
+        let results = items.iter().map(|item| {
+            let started = Instant::now();
+            let result = source.run(&item.prompt, timeout_ms);
+            (result, started.elapsed().as_secs_f64() * 1000.0)
+        }).map(|(result, duration)| result.map(|(answer, speed)| (answer, speed, duration))).collect();
+        return (results, wall_started.elapsed().as_secs_f64() * 1000.0);
+    }
+
+    let queue = Arc::new(Mutex::new((0..items.len()).collect::<VecDeque<_>>()));
+    let (sender, receiver) = mpsc::channel::<(usize, ProbeResult)>();
+    let wall_started = Instant::now();
+    let results = thread::scope(|scope| {
+        for _ in 0..jobs {
+            let queue = Arc::clone(&queue);
+            let sender = sender.clone();
+            scope.spawn(move || loop {
+                let index = { queue.lock().ok().and_then(|mut queue| queue.pop_front()) };
+                let Some(index) = index else { break };
+                let started = Instant::now();
+                let result = source.run(&items[index].prompt, timeout_ms)
+                    .map(|(answer, speed)| (answer, speed, started.elapsed().as_secs_f64() * 1000.0));
+                if sender.send((index, result)).is_err() { break; }
+            });
+        }
+        drop(sender);
+        let mut slots: Vec<Option<ProbeResult>> = (0..items.len()).map(|_| None).collect();
+        for (index, result) in receiver {
+            slots[index] = Some(result);
+        }
+        slots.into_iter().map(|slot| slot.unwrap_or_else(|| {
+            Err("Why: HTTP probe worker ended without a result. Fix: rerun the exam.".into())
+        })).collect::<Vec<_>>()
+    });
+    (results, wall_started.elapsed().as_secs_f64() * 1000.0)
 }
 
 /// Run a command with bounded stdin/stdout/stderr and one absolute timeout.
@@ -564,9 +619,11 @@ pub fn run(args: &[String]) -> Result<(), String> {
         Some("gate") => {
             // One command owns both arms and the verdict: no manual merge step,
             // no port mix-ups, and failed probes are refused rather than scored.
-            let usage = "anvil gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--grader <cmd>] [--batch-grading] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--out <f>] [--timeout-ms N]";
+            let usage = "anvil gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--grader <cmd>] [--batch-grading] [--jobs N] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--out <f>] [--timeout-ms N]";
             let dir = require(args, "--exams", usage)?;
             let timeout_ms = flag(args, "--timeout-ms").and_then(|v| v.parse::<u64>().ok()).unwrap_or(60_000);
+            let jobs = flag(args, "--jobs").and_then(|v| v.parse::<usize>().ok()).unwrap_or(1);
+            if jobs == 0 { return Err("Why: --jobs must be >= 1. Fix: use 1 for serial probing.".into()); }
             let model = flag(args, "--model").unwrap_or("local");
             let max_tokens = flag(args, "--max-tokens").and_then(|v| v.parse::<u32>().ok()).unwrap_or(160);
             let max_response_bytes = flag(args, "--max-response-bytes").and_then(|v| v.parse::<usize>().ok()).unwrap_or(8 * 1024 * 1024);
@@ -585,6 +642,9 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 ProbeSource::Command(require(args, "--after", usage)?.to_string())
             };
             let grader = flag(args, "--grader").map(str::to_string);
+            if jobs > 1 && (!matches!(before_source, ProbeSource::Http(_)) || !matches!(after_source, ProbeSource::Http(_))) {
+                return Err("Why: --jobs > 1 requires --before-http and --after-http. Fix: use Rust HTTP probes or --jobs 1.".into());
+            }
             let batch_grading = args.iter().any(|a| a == "--batch-grading");
             if batch_grading && grader.is_none() {
                 return Err("Why: --batch-grading requires --grader. Fix: supply a batch-capable grader or omit --batch-grading.".into());
@@ -612,17 +672,18 @@ pub fn run(args: &[String]) -> Result<(), String> {
                     // probe-exam logic by constructing an in-memory exam here.
                     let exam = FrozenExam::from_json(&exam_text)?;
                     crate::answerkey::validate_exam(&exam)?;
-                    let mut pending = Vec::new();
-                    for item in &exam.items {
-                        let probed = source.run(&item.prompt, timeout_ms);
-                        let (answer, _speed) = match probed {
+                    let (probed, _wall_ms) = probe_items(&exam.items, source, jobs, timeout_ms);
+                    let mut pending = Vec::with_capacity(probed.len());
+                    for (item, result) in exam.items.iter().zip(probed) {
+                        let (answer, speed, duration_ms) = match result {
                             Ok(value) => value,
                             Err(why) => {
                                 failed += 1;
                                 eprintln!("Why: gate probe failed for {} on arm {}: {}", item.id, source.name(), why);
-                                (String::new(), None)
+                                (String::new(), None, 0.0)
                             }
                         };
+                        let _ = (speed, duration_ms);
                         pending.push(PendingGrade {
                             id: item.id.clone(),
                             answer,
@@ -669,8 +730,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 ));
             }
             let text = format!(
-                "{{\"verdict\":\"{verdict}\",\"complete\":{},\"pooled_p\":{:.6},\"skipped_categories\":{},\"items\":{},\"categories\":[{}]}}\n",
-                result.complete, result.pooled_p, result.skipped_categories, before.items, rows.join(",")
+                "{{\"verdict\":\"{verdict}\",\"complete\":{},\"pooled_p\":{:.6},\"skipped_categories\":{},\"jobs\":{},\"items\":{},\"categories\":[{}]}}\n",
+                result.complete, result.pooled_p, result.skipped_categories, jobs, before.items, rows.join(",")
             );
             perform(Effect::WriteSpec { path: out, text: text.clone() });
             println!("{text}");
@@ -686,8 +747,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
             println!("  full  ... --probe '<cmd>' --base <f> --candidate <f>  edit, probe, judge in one state walk");
             println!("  judge --base <f> --candidate <f> [--control <f>]  print a verdict from saved metrics");
             println!("  run   --spec <f> --base <f> --candidate <f>       walk the saved-metrics state machine");
-            println!("  probe-exam --exam <f> (--probe '<cmd>' | --probe-http <url>) --out <f>   run every exam item through a bounded probe");
-            println!("  gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--batch-grading]");
+            println!("  probe-exam --exam <f> (--probe '<cmd>' | --probe-http <url>) [--jobs N] --out <f>   run every exam item through a bounded probe");
+            println!("  gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--jobs N] [--batch-grading]");
             println!("  stats compare|sweep --before <f> --after <f>    per-category gates or one pooled quality-first verdict");
             println!("  bench run|compare                                before/after quality-per-second deltas");
             println!("  feedback --signals <f> --bench <f>               reweight signals from a bench verdict");
@@ -762,7 +823,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             Ok(())
         }
         Some("probe-exam") => {
-            let usage = "anvil probe-exam --exam <f> (--probe '<cmd>' | --probe-http <url>) --out <f> [--generate --category <c> (--seed <n> | --random-seed) [--calibrated]] [--grader 'node probes/grade_checks.mjs'] [--batch-grading] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--limit N] [--timeout-ms N]";
+            let usage = "anvil probe-exam --exam <f> (--probe '<cmd>' | --probe-http <url>) --out <f> [--generate --category <c> (--seed <n> | --random-seed) [--calibrated]] [--grader 'node probes/grade_checks.mjs'] [--batch-grading] [--jobs N] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--limit N] [--timeout-ms N]";
             let mut seed_used = 0u64;
             let exam = if flag(args, "--generate").is_some() {
                 let category = require(args, "--category", usage)?;
@@ -789,6 +850,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 FrozenExam::from_json(&read_text(path)?)?
             };
             let timeout_ms = flag(args, "--timeout-ms").and_then(|v| v.parse::<u64>().ok()).unwrap_or(10_000);
+            let jobs = flag(args, "--jobs").and_then(|v| v.parse::<usize>().ok()).unwrap_or(1);
+            if jobs == 0 { return Err("Why: --jobs must be >= 1. Fix: use 1 for serial probing.".into()); }
             let model = flag(args, "--model").unwrap_or("local");
             let max_tokens = flag(args, "--max-tokens").and_then(|v| v.parse::<u32>().ok()).unwrap_or(160);
             let max_response_bytes = flag(args, "--max-response-bytes").and_then(|v| v.parse::<usize>().ok()).unwrap_or(8 * 1024 * 1024);
@@ -799,6 +862,9 @@ pub fn run(args: &[String]) -> Result<(), String> {
             } else {
                 ProbeSource::Command(require(args, "--probe", usage)?.to_string())
             };
+            if jobs > 1 && !matches!(source, ProbeSource::Http(_)) {
+                return Err("Why: --jobs > 1 requires --probe-http. Fix: use the Rust HTTP transport or --jobs 1.".into());
+            }
             let grader = flag(args, "--grader").map(str::to_string);
             let batch_grading = args.iter().any(|a| a == "--batch-grading");
             if batch_grading && grader.is_none() {
@@ -806,13 +872,12 @@ pub fn run(args: &[String]) -> Result<(), String> {
             }
             let out = flag(args, "--out").unwrap_or("runs/real-probe.json").to_string();
             let limit = flag(args, "--limit").and_then(|v| v.parse::<usize>().ok()).unwrap_or(exam.items.len());
-            let mut pending = Vec::new();
+            let selected: Vec<ExamItem> = exam.items.iter().take(limit).cloned().collect();
+            let (probed, wall_ms) = probe_items(&selected, &source, jobs, timeout_ms);
+            let mut pending = Vec::with_capacity(selected.len());
             let mut failed_probes = 0usize;
-            for item in exam.items.iter().take(limit) {
-                let started = Instant::now();
-                let probed = source.run(&item.prompt, timeout_ms);
-                let duration_ms = started.elapsed().as_secs_f64() * 1000.0;
-                let (answer, speed) = match probed {
+            for (item, result) in selected.iter().zip(probed) {
+                let (answer, speed, duration_ms) = match result {
                     Ok(value) => value,
                     Err(why) => {
                         // One unanswerable item (timeout, context overflow, dead
@@ -820,7 +885,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                         // zero and is counted in the report so it cannot be hidden.
                         eprintln!("Why: probe failed for item {}: {why}", item.id);
                         failed_probes += 1;
-                        (String::new(), None)
+                        (String::new(), None, 0.0)
                     }
                 };
                 pending.push(PendingGrade {
@@ -838,7 +903,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             let mut results = Vec::new();
             let mut outcomes = Vec::new();
             let mut per_category: std::collections::HashMap<&str, (usize, usize)> = std::collections::HashMap::new();
-            for ((item, probed), checks) in exam.items.iter().take(limit).zip(&pending).zip(grades) {
+            for ((item, probed), checks) in selected.iter().zip(&pending).zip(grades) {
                 let entry = per_category.entry(&item.category).or_insert((0, 0));
                 entry.0 += checks.0;
                 entry.1 += checks.1;
@@ -853,13 +918,14 @@ pub fn run(args: &[String]) -> Result<(), String> {
             let (passed, total, median_tok_s) = aggregate_probe(&results);
             let (median_item_ms, items_per_sec) = aggregate_timings(&durations_ms);
             let rate = if total == 0 { 0.0 } else { passed as f64 / total as f64 };
+            let wall_items_per_sec = if wall_ms > 0.0 { results.len() as f64 * 1000.0 / wall_ms } else { 0.0 };
             let mut categories: Vec<String> = per_category.iter()
                 .map(|(name, (p, t))| format!("{{\"category\":\"{name}\",\"passed\":{p},\"total\":{t}}}"))
                 .collect();
             categories.sort();
             let text = format!(
-                "{{\"exam\":\"{}\",\"exam_hash\":{},\"seed\":{},\"items\":{},\"failed_probes\":{},\"checks_passed\":{},\"checks_total\":{},\"median_tok_s\":{:.3},\"median_item_ms\":{:.3},\"items_per_sec\":{:.3},\"qualityPerSec\":{:.3},\"outcomes\":[{}],\"categories\":[{}]}}\n",
-                exam.name, exam.hash(), seed_used, results.len(), failed_probes, passed, total, median_tok_s,
+                "{{\"exam\":\"{}\",\"exam_hash\":{},\"seed\":{},\"jobs\":{},\"wall_elapsed_ms\":{:.3},\"wall_items_per_sec\":{:.3},\"items\":{},\"failed_probes\":{},\"checks_passed\":{},\"checks_total\":{},\"median_tok_s\":{:.3},\"median_item_ms\":{:.3},\"items_per_sec\":{:.3},\"qualityPerSec\":{:.3},\"outcomes\":[{}],\"categories\":[{}]}}\n",
+                exam.name, exam.hash(), seed_used, jobs, wall_ms, wall_items_per_sec, results.len(), failed_probes, passed, total, median_tok_s,
                 median_item_ms, items_per_sec, rate * median_tok_s, outcomes.join(","), categories.join(",")
             );
             perform(Effect::WriteSpec { path: out, text: text.clone() });

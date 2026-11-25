@@ -63,6 +63,11 @@ anvil probe-exam --exam exam/v4-split/coding.json ^
 loopback addresses. The client enforces one absolute deadline, bounds response size, supports
 Content-Length and chunked bodies, and preserves the `{text,tok_s}` contract.
 
+For parallel probing, start llama.cpp with matching slots (for example `-np 4 -c 4096`) and
+pass `--jobs 4`. Concurrency is intentionally limited to Rust HTTP probes; command probes stay
+serial. Reports add `jobs`, `wall_elapsed_ms` and `wall_items_per_sec` without reordering
+outcomes or changing the legacy median-latency field.
+
 ## 3. Confirm a change
 
 Use a **new seed chosen by a human** (G-004), never the baseline seed, and never show it to the

@@ -5,53 +5,13 @@
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "in_progress",
-    "updated_at": 1795566377.0489333,
+    "updated_at": 1795567284.558773,
     "owner": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-    "lease_until": 1795573577.0489333,
+    "lease_until": 1795574484.558773,
     "started_by": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
     "continuations": []
   },
   "checkpoints": [
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "checklists": "passed",
-      "description": "[1/3] Layer-1 column Tradeoff p=0.149613 but slower 0.814x; rejected at screen; measurement logged, ADR-082 and docs written; Phase 4 passed 5/5 gates and 108/108 tests; checklists: passed",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-layer1-column-wave",
-      "timestamp": 1795551516.6058805,
-      "timestamp_str": "2026-11-24 23:18:36"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[1/3] Deliver screen rejection; later milestones not applicable",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 5,
-      "status": "in_progress",
-      "task_id": "anvil-layer1-column-wave",
-      "timestamp": 1795551520.6417706,
-      "timestamp_str": "2026-11-24 23:18:40"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'anvil-layer1-column-wave' completed successfully.",
-      "head": "967a3e638f36d5359c1a4fc83352a8590d2863f3",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-layer1-column-wave",
-      "timestamp": 1795551550.4807086,
-      "timestamp_str": "2026-11-24 23:19:10"
-    },
     {
       "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
       "description": "[1/3] Build and screen mild column scaling on blk.0.ffn_up",
@@ -275,6 +235,40 @@
       "task_id": "anvil-experiment-speed",
       "timestamp": 1795566377.0489333,
       "timestamp_str": "2026-11-25 03:26:17"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "description": "[3/4] Add slots-aware bounded concurrency for Rust HTTP probes with deterministic ordering and wall throughput metadata",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "anvil-experiment-speed",
+      "timestamp": 1795567032.588804,
+      "timestamp_str": "2026-11-25 03:37:12"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "checklists": "passed",
+      "description": "[3/4] Parallel Rust HTTP shipped; four-slot benchmark 513.58ms -> 266.03ms (1.93x), graded 1.73x; 122/122 tests and 5/5 gates pass; checklists: passed",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-experiment-speed",
+      "timestamp": 1795567280.7900891,
+      "timestamp_str": "2026-11-25 03:41:20"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "description": "[3/4] Commit concurrency milestone before final end-to-end verification",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 5,
+      "status": "in_progress",
+      "task_id": "anvil-experiment-speed",
+      "timestamp": 1795567284.558773,
+      "timestamp_str": "2026-11-25 03:41:24"
     }
   ]
 }
