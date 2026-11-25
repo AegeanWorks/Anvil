@@ -600,3 +600,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: The final FFN tensor was tested with the same bounded 0.5 column scale on columns 0-15 of blk.0.ffn_gate.
 - **Decision**: The five-family screen returned quality Tradeoff, pooled p=0.479888: public-code +9.5pp, comprehension +3.1pp and code-repo +2.9pp, but bugfix-long -5.7pp broke the 5pp floor and bugfix-repo -4.8pp. The interleaved speed sample was only 1.017x, below the 5% noise floor. Not adopted; no full gate is justified.
 - **Consequences**: The incumbent stays. Mild ffn_gate column scaling is not a quality-speed improvement, completing the FFN tensor comparison. The cycle is logged with tensor name, spec digest, manifest hash, precision error 0.004921, category metrics, speed ratio and host context.
+
+### ADR-085: Batch grading removes per-item Node startup
+- **Date**: 2026-11-25
+- **Status**: Accepted
+- **Context**: Probe and gate paths spawned one Node grader process per item. A deterministic 20-item benchmark measured 15137.82 ms with the current grader versus 1251.47 ms without grading, making interpreter startup the dominant avoidable cost.
+- **Decision**: Add opt-in --batch-grading to probe-exam and gate. The shell probes first, then sends one versioned JSON batch on stdin to <grader> --batch per exam file/arm. The shipped grader preserves single-mode behavior and returns ordered id/passed/total results. Rust validates version, count, order, ids and per-item totals; malformed batches fail closed and increment failed_probes. Gate grader failures now count as failures instead of silently scoring zero. Default per-item grading remains unchanged.
+- **Consequences**: Process count drops from N to 1 per exam file/arm. The isolated 20-item batch grader measured 131.11 ms, and all 113 tests pass, including one-call, parity, malformed-response and per-arm gate tests. Long exams no longer pay Node startup per item; custom graders must opt into the batch protocol.

@@ -1,0 +1,183 @@
+use anvil::json::Json;
+use std::fs;
+use std::io::Write;
+use std::process::{Command, Stdio};
+use std::time::{SystemTime, UNIX_EPOCH};
+
+fn unique_dir(label: &str) -> std::path::PathBuf {
+    let nonce = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
+    let dir = std::env::temp_dir().join(format!("anvil-batch-{label}-{}-{nonce}", std::process::id()));
+    fs::create_dir_all(&dir).unwrap();
+    dir
+}
+
+fn write_probe(dir: &std::path::Path) -> String {
+    #[cfg(windows)]
+    let (name, body) = ("probe.cmd", "@echo {\"text\":\"x\",\"tok_s\":1}\r\n");
+    #[cfg(not(windows))]
+    let (name, body) = ("probe.sh", "#!/bin/sh\nprintf '%s\\n' '{\"text\":\"x\",\"tok_s\":1}'\n");
+    let path = dir.join(name);
+    fs::write(&path, body).unwrap();
+    #[cfg(not(windows))]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        fs::set_permissions(&path, fs::Permissions::from_mode(0o755)).unwrap();
+    }
+    path.display().to_string()
+}
+
+fn write_grader(dir: &std::path::Path, malformed: bool) -> (String, std::path::PathBuf) {
+    let path = dir.join("grader.py");
+    let marker = dir.join("grader-calls.txt");
+    let short = if malformed { "results[:2]" } else { "results" };
+    let script = format!(
+        r#"import json, os, pathlib, sys
+marker = pathlib.Path(os.environ["ANVIL_TEST_MARKER"])
+with marker.open("a", encoding="utf-8") as handle:
+    handle.write("call\n")
+if "--batch" in sys.argv:
+    payload = json.load(sys.stdin)
+    results = [{{"id": item["id"], "passed": 1, "total": len(item["checks"])}} for item in payload["items"]]
+    print(json.dumps({{"version": 1, "results": {short}}}))
+else:
+    payload = json.loads(os.environ["ANVIL_GRADE_JSON"])
+    print(json.dumps({{"passed": 1, "total": len(payload["checks"])}}))
+"#
+    );
+    fs::write(&path, script).unwrap();
+    (format!("python {}", path.display()), marker)
+}
+
+fn write_exam(dir: &std::path::Path) -> std::path::PathBuf {
+    let path = dir.join("exam.json");
+    fs::write(
+        &path,
+        r#"{"name":"batch-tiny","items":[
+            {"id":"a","family":"coding","category":"coding","prompt":"x","checks":[{"exact":"x"}]},
+            {"id":"b","family":"coding","category":"coding","prompt":"x","checks":[{"exact":"x"}]},
+            {"id":"c","family":"coding","category":"coding","prompt":"x","checks":[{"exact":"x"}]}
+        ]}"#,
+    )
+    .unwrap();
+    path
+}
+
+#[test]
+fn probe_exam_batch_grading_invokes_grader_once() {
+    let dir = unique_dir("probe");
+    let probe = write_probe(&dir);
+    let (grader, marker) = write_grader(&dir, false);
+    let exam = write_exam(&dir);
+    let out = dir.join("report.json");
+    let result = Command::new(env!("CARGO_BIN_EXE_anvil"))
+        .args([
+            "probe-exam", "--exam", exam.to_str().unwrap(),
+            "--probe", &probe, "--grader", &grader, "--batch-grading",
+            "--out", out.to_str().unwrap(), "--timeout-ms", "30000",
+        ])
+        .env("ANVIL_TEST_MARKER", &marker)
+        .output()
+        .unwrap();
+    assert!(result.status.success(), "{}", String::from_utf8_lossy(&result.stderr));
+    assert_eq!(fs::read_to_string(&marker).unwrap().lines().count(), 1);
+    let report = Json::parse(&fs::read_to_string(&out).unwrap()).unwrap();
+    assert_eq!(report.get("items").and_then(Json::as_u64), Some(3));
+    assert_eq!(report.get("checks_passed").and_then(Json::as_u64), Some(3));
+    assert_eq!(report.get("failed_probes").and_then(Json::as_u64), Some(0));
+    fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn gate_batch_grading_invokes_grader_once_per_arm() {
+    let dir = unique_dir("gate");
+    let probe = write_probe(&dir);
+    let (grader, marker) = write_grader(&dir, false);
+    let exam = write_exam(&dir);
+    let exams = dir.join("exams");
+    fs::create_dir_all(&exams).unwrap();
+    fs::copy(&exam, exams.join("exam.json")).unwrap();
+    let out = dir.join("gate.json");
+    let result = Command::new(env!("CARGO_BIN_EXE_anvil"))
+        .args([
+            "gate", "--exams", exams.to_str().unwrap(),
+            "--before", &probe, "--after", &probe, "--grader", &grader,
+            "--batch-grading", "--out", out.to_str().unwrap(), "--timeout-ms", "30000",
+        ])
+        .env("ANVIL_TEST_MARKER", &marker)
+        .output()
+        .unwrap();
+    assert!(result.status.success(), "{}", String::from_utf8_lossy(&result.stderr));
+    assert_eq!(fs::read_to_string(&marker).unwrap().lines().count(), 2);
+    let report = Json::parse(&fs::read_to_string(&out).unwrap()).unwrap();
+    assert_eq!(report.get("items").and_then(Json::as_u64), Some(3));
+    fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn malformed_batch_response_fails_closed() {
+    let dir = unique_dir("malformed");
+    let probe = write_probe(&dir);
+    let (grader, marker) = write_grader(&dir, true);
+    let exam = write_exam(&dir);
+    let out = dir.join("report.json");
+    let result = Command::new(env!("CARGO_BIN_EXE_anvil"))
+        .args([
+            "probe-exam", "--exam", exam.to_str().unwrap(),
+            "--probe", &probe, "--grader", &grader, "--batch-grading",
+            "--out", out.to_str().unwrap(), "--timeout-ms", "30000",
+        ])
+        .env("ANVIL_TEST_MARKER", &marker)
+        .output()
+        .unwrap();
+    assert!(result.status.success(), "{}", String::from_utf8_lossy(&result.stderr));
+    let report = Json::parse(&fs::read_to_string(&out).unwrap()).unwrap();
+    assert_eq!(report.get("failed_probes").and_then(Json::as_u64), Some(3));
+    assert_eq!(report.get("checks_passed").and_then(Json::as_u64), Some(0));
+    fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn batch_grading_requires_a_grader() {
+    let dir = unique_dir("requires");
+    let probe = write_probe(&dir);
+    let exam = write_exam(&dir);
+    let result = Command::new(env!("CARGO_BIN_EXE_anvil"))
+        .args([
+            "probe-exam", "--exam", exam.to_str().unwrap(), "--probe", &probe,
+            "--batch-grading", "--out", dir.join("report.json").to_str().unwrap(),
+        ])
+        .output()
+        .unwrap();
+    assert!(!result.status.success());
+    assert!(String::from_utf8_lossy(&result.stderr).contains("requires --grader"));
+    fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn shipped_node_batch_matches_single_results() {
+    let items = r#"{"version":1,"items":[
+        {"id":"a","answer":" X ","checks":[{"exact":"x"}]},
+        {"id":"b","answer":"value 42","checks":[{"number":42,"tol":0.001}]},
+        {"id":"c","answer":"function f(x){ return x*2; }","checks":[{"jsTests":{"entry":"f","cases":[{"args":[3],"expect":6}]}}]},
+        {"id":"d","answer":"abc123","checks":[{"regex":"\\d+"}]},
+        {"id":"e","answer":"blue","checks":[{"oneOf":["red","blue"]}]}
+    ]}"#;
+    let mut child = Command::new("node")
+        .args(["probes/grade_checks.mjs", "--batch"])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .expect("node must be installed");
+    child.stdin.take().unwrap().write_all(items.as_bytes()).unwrap();
+    let output = child.wait_with_output().unwrap();
+    assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+    let root = Json::parse(&String::from_utf8_lossy(&output.stdout)).unwrap();
+    let rows = root.get("results").and_then(Json::as_array).unwrap();
+    assert_eq!(rows.len(), 5);
+    for (index, row) in rows.iter().enumerate() {
+        assert_eq!(row.get("id").and_then(Json::as_str), Some(["a", "b", "c", "d", "e"][index]));
+        assert_eq!(row.get("passed").and_then(Json::as_u64), Some(1));
+        assert_eq!(row.get("total").and_then(Json::as_u64), Some(1));
+    }
+}

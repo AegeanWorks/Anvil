@@ -30,6 +30,23 @@ The probe reads the item from `ANVIL_PROMPT`, POSTs it to the localhost server, 
 `{"text":"...","tok_s":N}`. Each category produces 30 items — the floor required by
 `anvil stats compare`.
 
+### Batch grading
+
+For exams that need the Node grader, add `--batch-grading`:
+
+```
+anvil probe-exam --exam exam/v4-split/coding.json --probe probes/probe_inc.cmd ^
+  --grader "node probes/grade_checks.mjs" --batch-grading ^
+  --out runs/coding.json --timeout-ms 300000
+```
+
+`gate` accepts the same flag and runs one grader process per exam file per arm. The batch
+protocol is stdin/stdout JSON: request `{"version":1,"items":[{"id","answer","checks"}]}`;
+response `{"version":1,"results":[{"id","passed","total"}]}`. Result order and ids must match
+the request exactly, and every total must equal that item's check count. Invalid batches fail
+closed and are counted as grader failures. Omitting the flag preserves one grader process per
+item for custom graders.
+
 ## 3. Confirm a change
 
 Use a **new seed chosen by a human** (G-004), never the baseline seed, and never show it to the

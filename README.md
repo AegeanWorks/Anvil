@@ -23,6 +23,7 @@ Fast AI-guided manual weight editing in Rust: propose exact tensor edits, apply 
 - **Measurement log (G-001)**: every judged cycle appends to `runs/measurements.jsonl`; article claims cite those lines.
 - **Analyst gate (G-002)**: `anvil propose --signals examples/signals.json` always dry-prints; writing or applying needs `ANVIL_APPROVER=human` (e.g. `apply-proposal --signals examples/signals-small.json --gguf model.gguf --tensor <name> --out edited.gguf`).
 - **Bounded probes**: `full` accepts `--timeout-ms <n>` (default 30000); the shell kills a late probe. A probe that prints `{"passed":N,"total":N,"median_tok_s":F}` feeds `full` and `harness score-probe --probe-out <file>` directly. The localhost adapter accepts `ANVIL_HTTP_TIMEOUT_S` (default 120); keep it below the shell timeout so a late HTTP request fails cleanly inside the probe budget.
+- **Batch grading**: `probe-exam` and `gate` accept `--batch-grading` with `--grader`. The grader receives one versioned JSON batch on stdin per exam file/arm and must return ordered `{id,passed,total}` results. Default per-item grading is unchanged; malformed or incomplete batches fail closed.
 - **Weight formats**: `edit` accepts F32 (0), F16 (1), BF16 (32) and quantized Q4_0 (2), Q5_0 (4), Q5_1 (5), Q8_0 (6) 2-D tensors; the core is byte-in/byte-out and preserves the header.
 - **Evidence loop**: `feedback --signals <f> --log runs/measurements.jsonl [--wall runs/wall.json]` reweights signals from verdicts (and the wall: Unconfirmed ×0.5, Confirm ×1.1); `retire --log runs/measurements.jsonl --threshold 3` lists families with repeated rejects and no adopts; `feedback --signals <f> --bench runs/bench-delta.json` reweights the next proposal directly from a bench verdict (Adopt ×1.1, Tradeoff ×0.9, Reject ×0.5); `article --log runs/measurements.jsonl --out runs/claims.md` produces a citable claim table; `article --log ... --claims runs/claims.md --adr .aikit/decisions.md` rejects any digest or ADR that does not resolve.
 - **Precision**: quantized edits print `precision loss: dtype N max_abs_error F` and the judged measurement log carries `precision_max_abs_error` for article-writer to cite.
@@ -68,7 +69,7 @@ anvil/
 [probes/README.md](probes/README.md) has the full setup: start the local llama.cpp server, capture a 30-item arm with `probe-exam --generate --probe "python probes/llama_cpp_probe.py"`, and confirm changes with `stats compare`. Baselines for all 11 categories are recorded there. The probe is localhost-only; no API keys or network calls.
 
 ## 🧪 Tests
-Full inventory and architecture invariants: [docs/TESTS.md](docs/TESTS.md). Run `cargo +stable-x86_64-pc-windows-gnu test` (108 tests).
+Full inventory and architecture invariants: [docs/TESTS.md](docs/TESTS.md). Run `cargo +stable-x86_64-pc-windows-gnu test` (113 tests).
 
 ## 📜 License
 

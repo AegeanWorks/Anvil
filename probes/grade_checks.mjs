@@ -1,11 +1,8 @@
 // Local grader for the check types the pure Rust core cannot score.
-// Reads one JSON object from ANVIL_GRADE_JSON: {answer, checks[]}.
-// Prints {"passed":N,"total":M}. No network, no external APIs.
+// Single mode: ANVIL_GRADE_JSON={answer,checks[]} -> {passed,total}.
+// Batch mode: --batch, stdin={version:1,items:[{id,answer,checks[]}]}
+//              -> {version:1,results:[{id,passed,total,error?}]}.
 import vm from 'node:vm';
-
-const payload = JSON.parse(process.env.ANVIL_GRADE_JSON || '{}');
-const answer = String(payload.answer ?? '');
-const checks = Array.isArray(payload.checks) ? payload.checks : [];
 
 function codeOf(text) {
   const blocks = [...text.matchAll(/```(?:js|javascript)?\s*([\s\S]*?)```/gi)].map((m) => m[1]);
@@ -17,8 +14,6 @@ function lastNumber(text) {
   return matches && matches.length ? Number(matches[matches.length - 1]) : null;
 }
 
-// ModelDuck's scorer normalizes case and surrounding whitespace before exact
-// comparison; matching that keeps anvil's grades comparable with saved baselines.
 function normalized(text) {
   return String(text ?? '').trim().toLowerCase();
 }
@@ -48,9 +43,7 @@ function jsTests(check, code) {
 
 const DIRECT_KEYS = ['exact', 'contains', 'number', 'choice', 'oneOf', 'regex', 'jsSyntax', 'jsTests'];
 
-function evaluate(check) {
-  // Frozen items use {"type":"contains","value":"..."}; generated items use
-  // {"contains":"..."}. Support both so one grader serves both exam surfaces.
+function evaluate(check, answer) {
   const direct = DIRECT_KEYS.find((key) => Object.prototype.hasOwnProperty.call(check, key));
   const kind = direct || check.type;
   const value = direct ? check[direct] : check.value;
@@ -78,8 +71,6 @@ function evaluate(check) {
     case 'jsSyntax':
       try { new vm.Script(codeOf(answer)); return true; } catch { return false; }
     case 'jsTests': {
-      // Direct-key form nests the spec: {"jsTests":{entry,cases}}.
-      // Typed form keeps it flat: {"type":"jsTests","entry":...,"cases":...}.
       const spec = direct && value && typeof value === 'object' ? value : check;
       return jsTests(spec, codeOf(answer));
     }
@@ -88,5 +79,42 @@ function evaluate(check) {
   }
 }
 
-const passed = checks.filter(evaluate).length;
-process.stdout.write(JSON.stringify({ passed, total: checks.length }));
+function score(answer, checks) {
+  const text = String(answer ?? '');
+  const list = Array.isArray(checks) ? checks : [];
+  const passed = list.filter((check) => {
+    try { return evaluate(check, text); } catch { return false; }
+  }).length;
+  return { passed, total: list.length };
+}
+
+if (process.argv.includes('--batch')) {
+  let raw = '';
+  process.stdin.setEncoding('utf8');
+  process.stdin.on('data', (chunk) => { raw += chunk; });
+  process.stdin.on('end', () => {
+    try {
+      const payload = JSON.parse(raw);
+      if (payload.version !== 1 || !Array.isArray(payload.items)) {
+        throw new Error('batch envelope requires version:1 and items[]');
+      }
+      const results = payload.items.map((item) => {
+        if (!item || typeof item.id !== 'string' || !Array.isArray(item.checks)) {
+          throw new Error('batch item requires string id and checks[]');
+        }
+        try {
+          return { id: item.id, ...score(item.answer, item.checks) };
+        } catch (error) {
+          return { id: item.id, passed: 0, total: item.checks.length, error: { code: 'item_error', message: String(error.message ?? error) } };
+        }
+      });
+      process.stdout.write(JSON.stringify({ version: 1, results }));
+    } catch (error) {
+      process.stderr.write(`Why: invalid grader batch: ${error.message}\n`);
+      process.exitCode = 2;
+    }
+  });
+} else {
+  const payload = JSON.parse(process.env.ANVIL_GRADE_JSON || '{}');
+  process.stdout.write(JSON.stringify(score(payload.answer, payload.checks)));
+}

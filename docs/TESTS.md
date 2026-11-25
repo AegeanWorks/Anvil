@@ -4,10 +4,11 @@ Run everything with:
 ```bash
 cargo +stable-x86_64-pc-windows-gnu test
 ```
-Current result: **108 tests, 0 failed** (33 integration binaries). Behavior changes are
+Current result: **113 tests, 0 failed** (34 integration binaries). Behavior changes are
 covered by failing-first tests; the gate-delta tests first failed on the missing
 `GateResult.categories` field and the missing CLI JSON array. The probe-timeout test first
-failed because the adapter exposed no configurable timeout function.
+failed because the adapter exposed no configurable timeout function. Batch-grading tests
+pin one-call execution, per-arm gate behavior, malformed-response refusal and Node parity.
 
 ## Integration tests
 
@@ -27,6 +28,7 @@ failed because the adapter exposed no configurable timeout function.
 | `tests/f16.rs` | 2 | IEEE-half round-trip and dtype-1 row edit |
 | `tests/feedback.rs` | 3 | measurement logs reweight signals, article claims are citable, publication is an explicit effect |
 | `tests/full_exam.rs` | 1 | the full exam has at least 100 items per category |
+| `tests/batch_grading.rs` | 5 | one grader call per exam/arm, ordered Node parity, malformed-batch fail-closed accounting, and required-grader validation |
 | `tests/gate.rs` | 6 | gate refuses failed probes, coverage mismatch and unpaired ids; emits a quality-first verdict; reports every category's raw counts/delta in core and CLI JSON |
 | `tests/gguf.rs` | 3 | GGUF header parse, bad magic rejection, F32 row edit preserves other rows |
 | `tests/harness.rs` | 4 | frozen hash stability, exact-coverage regrade, metrics, and report effect |

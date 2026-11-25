@@ -21,8 +21,7 @@ use crate::gate::{evaluate, ProbeReport};
 use crate::state::{Effect, Workflow};
 use crate::{metrics_from_json, judge, Metrics, Verdict};
 use std::fs;
-#[cfg(not(windows))]
-use std::io::Read;
+use std::io::{Read, Write};
 use std::process::{Command, Stdio};
 use std::thread;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
@@ -233,6 +232,172 @@ fn run_grader(command: &str, answer: &str, checks: &[Json]) -> Result<(usize, us
     Ok((passed as usize, total as usize))
 }
 
+#[derive(Clone)]
+struct PendingGrade {
+    id: String,
+    answer: String,
+    checks: Vec<Json>,
+    speed: Option<f64>,
+    duration_ms: f64,
+}
+
+fn shell_command(command: &str) -> Command {
+    if cfg!(windows) {
+        let mut process = Command::new("cmd");
+        process.args(["/C", command]);
+        process
+    } else {
+        let mut process = Command::new("sh");
+        process.args(["-c", command]);
+        process
+    }
+}
+
+/// Run a command with bounded stdin/stdout/stderr and one absolute timeout.
+/// Pipes are drained concurrently so a verbose child cannot deadlock the parent.
+fn run_command_with_input(command: &str, input: &str, timeout_ms: u64) -> Result<String, String> {
+    let mut process = shell_command(command)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .map_err(|e| format!("Why: command could not start: {e}. Fix: check the command."))?;
+    let mut stdin = process.stdin.take()
+        .ok_or_else(|| "Why: command stdin was unavailable.".to_string())?;
+    let mut stdout = process.stdout.take()
+        .ok_or_else(|| "Why: command stdout was unavailable.".to_string())?;
+    let mut stderr = process.stderr.take()
+        .ok_or_else(|| "Why: command stderr was unavailable.".to_string())?;
+    let input = input.to_string();
+    let writer = thread::spawn(move || { let _ = stdin.write_all(input.as_bytes()); });
+    let out_reader = thread::spawn(move || {
+        let mut bytes = Vec::new();
+        stdout.read_to_end(&mut bytes).map(|_| bytes).unwrap_or_default()
+    });
+    let err_reader = thread::spawn(move || {
+        let mut bytes = Vec::new();
+        stderr.read_to_end(&mut bytes).map(|_| bytes).unwrap_or_default()
+    });
+    let started = Instant::now();
+    let status = loop {
+        match process.try_wait() {
+            Ok(Some(status)) => break status,
+            Ok(None) if started.elapsed() < Duration::from_millis(timeout_ms) => {
+                thread::sleep(Duration::from_millis(5));
+            }
+            Ok(None) => {
+                let _ = process.kill();
+                let _ = process.wait();
+                let _ = writer.join();
+                let _ = out_reader.join();
+                let _ = err_reader.join();
+                return Err(format!(
+                    "Why: command exceeded the {timeout_ms}ms timeout. Fix: raise the timeout or check the command."
+                ));
+            }
+            Err(error) => {
+                let _ = process.kill();
+                let _ = process.wait();
+                let _ = writer.join();
+                let _ = out_reader.join();
+                let _ = err_reader.join();
+                return Err(format!("Why: command status failed: {error}. Fix: inspect the command."));
+            }
+        }
+    };
+    let _ = writer.join();
+    let out = out_reader.join().unwrap_or_default();
+    let err = err_reader.join().unwrap_or_default();
+    if !status.success() {
+        return Err(format!(
+            "Why: command failed: {}. Fix: check the command.",
+            String::from_utf8_lossy(&err).trim()
+        ));
+    }
+    String::from_utf8(out).map_err(|_| "Why: command stdout was not UTF-8. Fix: fix the command output.".to_string())
+}
+
+fn run_grader_batch(command: &str, pending: &[PendingGrade], timeout_ms: u64) -> Result<Vec<(usize, usize)>, String> {
+    if pending.is_empty() { return Ok(Vec::new()); }
+    let items = pending.iter().map(|item| Json::Obj(vec![
+        ("id".into(), Json::Str(item.id.clone())),
+        ("answer".into(), Json::Str(item.answer.clone())),
+        ("checks".into(), Json::Arr(item.checks.clone())),
+    ])).collect();
+    let payload = Json::Obj(vec![
+        ("version".into(), Json::Int(1)),
+        ("items".into(), Json::Arr(items)),
+    ]).to_text();
+    let batch_command = format!("{command} --batch");
+    let text = run_command_with_input(&batch_command, &payload, timeout_ms)?;
+    let root = Json::parse(text.trim())?;
+    if root.get("version").and_then(|v| v.as_u64()) != Some(1) {
+        return Err("Why: grader batch returned unsupported version. Fix: use a version-1 batch grader.".into());
+    }
+    let rows = root.get("results").and_then(|v| v.as_array())
+        .ok_or_else(|| "Why: grader batch returned no results array.".to_string())?;
+    if rows.len() != pending.len() {
+        return Err(format!(
+            "Why: grader batch returned {} results for {} items. Fix: fix the batch grader.",
+            rows.len(), pending.len()
+        ));
+    }
+    let mut counts = Vec::with_capacity(rows.len());
+    for (index, (row, item)) in rows.iter().zip(pending).enumerate() {
+        if row.get("id").and_then(|v| v.as_str()) != Some(item.id.as_str()) {
+            return Err(format!(
+                "Why: grader batch result {index} id does not match item {}. Fix: preserve input order and ids.",
+                item.id
+            ));
+        }
+        let passed = row.get("passed").and_then(|v| v.as_u64())
+            .ok_or_else(|| format!("Why: grader batch result {index} has no integer passed count."))? as usize;
+        let total = row.get("total").and_then(|v| v.as_u64())
+            .ok_or_else(|| format!("Why: grader batch result {index} has no integer total count."))? as usize;
+        if total != item.checks.len() || passed > total {
+            return Err(format!(
+                "Why: grader batch result {index} has invalid counts {passed}/{total} for {} checks (item {}). Fix: fix the batch grader.",
+                item.checks.len(), item.id
+            ));
+        }
+        counts.push((passed, total));
+    }
+    Ok(counts)
+}
+
+fn grade_pending(
+    grader: Option<&str>,
+    batch: bool,
+    pending: &[PendingGrade],
+    timeout_ms: u64,
+) -> (Vec<(usize, usize)>, usize) {
+    let Some(command) = grader else {
+        return (pending.iter().map(|item| evaluate_checks(&item.checks, &item.answer)).collect(), 0);
+    };
+    if batch {
+        return match run_grader_batch(command, pending, timeout_ms) {
+            Ok(counts) => (counts, 0),
+            Err(why) => {
+                eprintln!("Why: batch grader failed: {why}");
+                (pending.iter().map(|item| (0, item.checks.len())).collect(), pending.len())
+            }
+        };
+    }
+    let mut counts = Vec::with_capacity(pending.len());
+    let mut failed = 0;
+    for item in pending {
+        match run_grader(command, &item.answer, &item.checks) {
+            Ok(value) => counts.push(value),
+            Err(why) => {
+                eprintln!("Why: grader failed for item {}: {why}", item.id);
+                failed += 1;
+                counts.push((0, item.checks.len()));
+            }
+        }
+    }
+    (counts, failed)
+}
+
 fn run_probe(command: &str, timeout_ms: u64) -> Result<String, String> {
     run_probe_with_prompt(command, timeout_ms, None)
 }
@@ -368,11 +533,15 @@ pub fn run(args: &[String]) -> Result<(), String> {
         Some("gate") => {
             // One command owns both arms and the verdict: no manual merge step,
             // no port mix-ups, and failed probes are refused rather than scored.
-            let usage = "anvil gate --exams <dir> --before <cmd> --after <cmd> [--grader <cmd>] [--out <f>] [--timeout-ms N]";
+            let usage = "anvil gate --exams <dir> --before <cmd> --after <cmd> [--grader <cmd>] [--batch-grading] [--out <f>] [--timeout-ms N]";
             let dir = require(args, "--exams", usage)?;
             let before_cmd = require(args, "--before", usage)?.to_string();
             let after_cmd = require(args, "--after", usage)?.to_string();
             let grader = flag(args, "--grader").map(str::to_string);
+            let batch_grading = args.iter().any(|a| a == "--batch-grading");
+            if batch_grading && grader.is_none() {
+                return Err("Why: --batch-grading requires --grader. Fix: supply a batch-capable grader or omit --batch-grading.".into());
+            }
             let out = flag(args, "--out").unwrap_or("runs/gate.json").to_string();
             let timeout_ms = flag(args, "--timeout-ms").and_then(|v| v.parse::<u64>().ok()).unwrap_or(60_000);
 
@@ -397,6 +566,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                     // probe-exam logic by constructing an in-memory exam here.
                     let exam = FrozenExam::from_json(&exam_text)?;
                     crate::answerkey::validate_exam(&exam)?;
+                    let mut pending = Vec::new();
                     for item in &exam.items {
                         let stdout = match run_probe_with_prompt(command, timeout_ms, Some(&item.prompt)) {
                             Ok(s) => s,
@@ -407,10 +577,19 @@ pub fn run(args: &[String]) -> Result<(), String> {
                             }
                         };
                         let (answer, _speed) = parse_probe_output(&stdout).unwrap_or((String::new(), None));
-                        let checks = match &grader {
-                            Some(g) => run_grader(g, &answer, &item.checks).unwrap_or((0, item.checks.len())),
-                            None => evaluate_checks(&item.checks, &answer),
-                        };
+                        pending.push(PendingGrade {
+                            id: item.id.clone(),
+                            answer,
+                            checks: item.checks.clone(),
+                            speed: None,
+                            duration_ms: 0.0,
+                        });
+                    }
+                    let (grades, grader_failures) = grade_pending(
+                        grader.as_deref(), batch_grading, &pending, timeout_ms,
+                    );
+                    failed += grader_failures;
+                    for (item, checks) in exam.items.iter().zip(grades) {
                         let passed = checks.1 > 0 && checks.0 == checks.1;
                         outcomes.push(Json::Obj(vec![
                             ("id".into(), Json::Str(item.id.clone())),
@@ -536,7 +715,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             Ok(())
         }
         Some("probe-exam") => {
-            let usage = "anvil probe-exam --exam <f> --probe '<cmd>' --out <f> [--generate --category <c> (--seed <n> | --random-seed) [--calibrated]] [--grader 'node probes/grade_checks.mjs'] [--limit N] [--timeout-ms N]";
+            let usage = "anvil probe-exam --exam <f> --probe '<cmd>' --out <f> [--generate --category <c> (--seed <n> | --random-seed) [--calibrated]] [--grader 'node probes/grade_checks.mjs'] [--batch-grading] [--limit N] [--timeout-ms N]";
             let mut seed_used = 0u64;
             let exam = if flag(args, "--generate").is_some() {
                 let category = require(args, "--category", usage)?;
@@ -564,19 +743,20 @@ pub fn run(args: &[String]) -> Result<(), String> {
             };
             let probe = require(args, "--probe", usage)?.to_string();
             let grader = flag(args, "--grader").map(str::to_string);
+            let batch_grading = args.iter().any(|a| a == "--batch-grading");
+            if batch_grading && grader.is_none() {
+                return Err("Why: --batch-grading requires --grader. Fix: supply a batch-capable grader or omit --batch-grading.".into());
+            }
             let out = flag(args, "--out").unwrap_or("runs/real-probe.json").to_string();
             let timeout_ms = flag(args, "--timeout-ms").and_then(|v| v.parse::<u64>().ok()).unwrap_or(10_000);
             let limit = flag(args, "--limit").and_then(|v| v.parse::<usize>().ok()).unwrap_or(exam.items.len());
-            let mut results = Vec::new();
-            let mut outcomes = Vec::new();
-            let mut durations_ms = Vec::new();
+            let mut pending = Vec::new();
             let mut failed_probes = 0usize;
-            let mut per_category: std::collections::HashMap<&str, (usize, usize)> = std::collections::HashMap::new();
             for item in exam.items.iter().take(limit) {
                 let started = Instant::now();
                 let probed = run_probe_with_prompt(&probe, timeout_ms, Some(&item.prompt))
                     .and_then(|stdout| parse_probe_output(&stdout));
-                durations_ms.push(started.elapsed().as_secs_f64() * 1000.0);
+                let duration_ms = started.elapsed().as_secs_f64() * 1000.0;
                 let (answer, speed) = match probed {
                     Ok(value) => value,
                     Err(why) => {
@@ -588,17 +768,22 @@ pub fn run(args: &[String]) -> Result<(), String> {
                         (String::new(), None)
                     }
                 };
-                let checks = match &grader {
-                    Some(command) => match run_grader(command, &answer, &item.checks) {
-                        Ok(counts) => counts,
-                        Err(why) => {
-                            eprintln!("Why: grader failed for item {}: {why}", item.id);
-                            failed_probes += 1;
-                            (0, item.checks.len())
-                        }
-                    },
-                    None => evaluate_checks(&item.checks, &answer),
-                };
+                pending.push(PendingGrade {
+                    id: item.id.clone(),
+                    answer,
+                    checks: item.checks.clone(),
+                    speed,
+                    duration_ms,
+                });
+            }
+            let (grades, grader_failures) = grade_pending(
+                grader.as_deref(), batch_grading, &pending, timeout_ms,
+            );
+            failed_probes += grader_failures;
+            let mut results = Vec::new();
+            let mut outcomes = Vec::new();
+            let mut per_category: std::collections::HashMap<&str, (usize, usize)> = std::collections::HashMap::new();
+            for ((item, probed), checks) in exam.items.iter().take(limit).zip(&pending).zip(grades) {
                 let entry = per_category.entry(&item.category).or_insert((0, 0));
                 entry.0 += checks.0;
                 entry.1 += checks.1;
@@ -607,8 +792,9 @@ pub fn run(args: &[String]) -> Result<(), String> {
                     "{{\"id\":{},\"category\":{},\"passed\":{}}}",
                     json_str(&item.id), json_str(&item.category), passed
                 ));
-                results.push((checks.0, checks.1, speed));
+                results.push((checks.0, checks.1, probed.speed));
             }
+            let durations_ms: Vec<f64> = pending.iter().map(|item| item.duration_ms).collect();
             let (passed, total, median_tok_s) = aggregate_probe(&results);
             let (median_item_ms, items_per_sec) = aggregate_timings(&durations_ms);
             let rate = if total == 0 { 0.0 } else { passed as f64 / total as f64 };
