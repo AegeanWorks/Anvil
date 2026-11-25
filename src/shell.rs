@@ -192,12 +192,26 @@ fn model_fingerprint(path: &str) -> Result<String, String> {
     let mut file = fs::File::open(path)
         .map_err(|e| format!("Why: cannot open baseline model {path:?}: {e}. Fix: check --baseline-model."))?;
     let mut fingerprint = Fingerprint::new();
-    let mut buffer = [0u8; 64 * 1024];
-    loop {
-        let read = file.read(&mut buffer)
-            .map_err(|e| format!("Why: cannot hash baseline model {path:?}: {e}."))?;
-        if read == 0 { break; }
-        fingerprint.update(&buffer[..read]);
+    // Read ahead on a second thread so disk reads overlap the serial hash chain.
+    let (sender, receiver) = std::sync::mpsc::sync_channel::<std::io::Result<Vec<u8>>>(4);
+    let reader = thread::spawn(move || loop {
+        let mut buffer = vec![0u8; 1 << 20];
+        match file.read(&mut buffer) {
+            Ok(0) => break,
+            Ok(read) => { buffer.truncate(read); if sender.send(Ok(buffer)).is_err() { break; } }
+            Err(error) => { let _ = sender.send(Err(error)); break; }
+        }
+    });
+    let mut failure = None;
+    for chunk in receiver {
+        match chunk {
+            Ok(bytes) => fingerprint.update(&bytes),
+            Err(error) => { failure = Some(error); break; }
+        }
+    }
+    let _ = reader.join();
+    if let Some(error) = failure {
+        return Err(format!("Why: cannot hash baseline model {path:?}: {error}."));
     }
     let value = fingerprint.finish();
     let sidecar_json = Json::Obj(vec![

@@ -63,40 +63,66 @@ impl Json {
     /// Deterministic text form for passing parsed values across an I/O edge.
     /// Pure: the caller decides where the text goes.
     pub fn to_text(&self) -> String {
+        let mut out = String::new();
+        self.write_text(&mut out);
+        out
+    }
+
+    fn write_text(&self, out: &mut String) {
+        use std::fmt::Write;
         match self {
-            Json::Null => "null".to_string(),
-            Json::Bool(value) => value.to_string(),
-            Json::Int(value) => value.to_string(),
-            Json::Num(value) => format!("{value:?}"),
-            Json::Str(value) => {
-                let mut out = String::with_capacity(value.len() + 2);
-                out.push('"');
-                for c in value.chars() {
-                    match c {
-                        '"' => out.push_str("\\\""),
-                        '\\' => out.push_str("\\\\"),
-                        '\n' => out.push_str("\\n"),
-                        '\r' => out.push_str("\\r"),
-                        '\t' => out.push_str("\\t"),
-                        c if (c as u32) < 0x20 => out.push_str(&format!("\\u{:04x}", c as u32)),
-                        c => out.push(c),
-                    }
+            Json::Null => out.push_str("null"),
+            Json::Bool(value) => out.push_str(if *value { "true" } else { "false" }),
+            Json::Int(value) => { let _ = write!(out, "{value}"); }
+            Json::Num(value) => { let _ = write!(out, "{value:?}"); }
+            Json::Str(value) => write_string(out, value),
+            Json::Arr(items) => {
+                out.push('[');
+                for (i, item) in items.iter().enumerate() {
+                    if i > 0 { out.push(','); }
+                    item.write_text(out);
                 }
-                out.push('"');
-                out
+                out.push(']');
             }
-            Json::Arr(items) => format!("[{}]", items.iter().map(Json::to_text).collect::<Vec<_>>().join(",")),
-            Json::Obj(entries) => format!(
-                "{{{}}}",
-                entries.iter()
-                    .map(|(key, value)| format!("{}:{}", Json::Str(key.clone()).to_text(), value.to_text()))
-                    .collect::<Vec<_>>()
-                    .join(",")
-            ),
+            Json::Obj(entries) => {
+                out.push('{');
+                for (i, (key, value)) in entries.iter().enumerate() {
+                    if i > 0 { out.push(','); }
+                    write_string(out, key);
+                    out.push(':');
+                    value.write_text(out);
+                }
+                out.push('}');
+            }
         }
     }
 }
 
+fn write_string(out: &mut String, value: &str) {
+    out.push('"');
+    let mut plain = 0;
+    for (at, c) in value.char_indices() {
+        let escape = match c {
+            '"' => "\\\"",
+            '\\' => "\\\\",
+            '\n' => "\\n",
+            '\r' => "\\r",
+            '\t' => "\\t",
+            c if (c as u32) < 0x20 => {
+                out.push_str(&value[plain..at]);
+                out.push_str(&format!("\\u{:04x}", c as u32));
+                plain = at + 1;
+                continue;
+            }
+            _ => continue,
+        };
+        out.push_str(&value[plain..at]);
+        out.push_str(escape);
+        plain = at + c.len_utf8();
+    }
+    out.push_str(&value[plain..]);
+    out.push('"');
+}
 struct Parser<'a> {
     bytes: &'a [u8],
     pos: usize,
@@ -150,9 +176,15 @@ impl<'a> Parser<'a> {
     fn string(&mut self) -> Result<String, String> {
         self.eat(b'"')?;
         let mut out: Vec<u8> = Vec::new();
-        while let Some(b) = self.peek() {
-            self.pos += 1;
-            match b {
+        loop {
+            let rest = &self.bytes[self.pos..];
+            let run = rest.iter().position(|&b| b == b'"' || b == b'\\' || b < 0x20);
+            let Some(run) = run else {
+                return Err("Why: unterminated JSON string. Fix: add the closing quote.".into());
+            };
+            out.extend_from_slice(&rest[..run]); // UTF-8 bytes are preserved and decoded at close
+            self.pos += run + 1;
+            match rest[run] {
                 b'"' => {
                     return String::from_utf8(out)
                         .map_err(|_| "Why: JSON string is not valid UTF-8.".to_string());
@@ -170,13 +202,10 @@ impl<'a> Parser<'a> {
                         _ => return Err(format!("Why: unsupported JSON escape \\{}. Fix: use a simple escape.", esc as char)),
                     }
                 }
-                b if b < 0x20 => return Err("Why: control byte in JSON string. Fix: escape it.".into()),
-                other => out.push(other), // UTF-8 bytes are preserved and decoded at close
+                _ => return Err("Why: control byte in JSON string. Fix: escape it.".into()),
             }
         }
-        Err("Why: unterminated JSON string. Fix: add the closing quote.".into())
     }
-
     fn number(&mut self) -> Result<Json, String> {
         let start = self.pos;
         while matches!(self.peek(), Some(b'-' | b'+' | b'.' | b'e' | b'E' | b'0'..=b'9')) {

@@ -712,3 +712,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Q4/Q5 edits took 1.1-1.5 s per 40 MB because the whole tensor became f32 and was requantized serially. Float edits rewrote every element, and one large WriteFile call dominated output time.
 - **Decision**: Replay zero and scale edits per block or element in spec order. Use std scoped threads over disjoint chunks for requantization and the f16 normalization pass. Keep the materialized path for mean edits, with parallel decode and encode. Write GGUF output in 1 MiB pieces. This covers Q8_0 (14.2x on a 2048x2048 tensor: 47.1 ms to 3.3 ms), Q4_0, Q5_0, Q5_1 and floats.
 - **Consequences**: Output bytes, precision reports and error text match the materialized reference in tests/quant_stream_parity.rs, including all 65536 f16 patterns. Measured gains are recorded in docs/PERFORMANCE.md. The FNV digest of the edited file is unchanged and now dominates edit time at about 1 GB/s.
+
+### ADR-101: Speed up JSON text and overlap fingerprint reads
+- **Date**: 2026-11-26
+- **Status**: Accepted
+- **Context**: JSON serialization built nested strings (25 ms for 698 KB) and the first model fingerprint alternated 64 KB reads with hashing.
+- **Decision**: Serialize into one buffer, bulk-copy plain string runs in the reader, and read model files on a second thread in 1 MiB pieces feeding the same in-order hash. Reject a finer child-poll interval because it measured no gain.
+- **Consequences**: JSON text and error wording are unchanged and pinned by tests/json_text.rs. Fingerprint values and sidecars stay compatible. Measured gains are in docs/PERFORMANCE.md.
