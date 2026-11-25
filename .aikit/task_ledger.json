@@ -1,6 +1,9 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795628087.61268,
+    "completed_head": "4d3dd4a6e63c0ea214425adec8c767fb7d59e9d4",
+    "completed_tree": "ee43536797217b39c2e34d09f0f217b2f1390490",
     "continuations": [
       {
         "agent": "codex:anvil",
@@ -12,7 +15,7 @@
     "lease_until": 1795635256.82425,
     "owner": "codex:anvil",
     "started_by": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "anvil-persistent-grader",
     "updated_at": 1795628056.82425,
     "workspaces": [
@@ -23,17 +26,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[1/3] Deliver Rust-first grading, parity tests and performance evidence; later milestones not applicable",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 5,
-      "status": "in_progress",
-      "task_id": "anvil-rust-grading",
-      "timestamp": 1795582734.4083805,
-      "timestamp_str": "2026-11-25 07:58:54"
-    },
     {
       "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
       "delivery": {
@@ -332,6 +324,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "codex:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-persistent-grader' completed successfully.",
+      "head": "4d3dd4a6e63c0ea214425adec8c767fb7d59e9d4",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-persistent-grader",
+      "timestamp": 1795628087.61268,
+      "timestamp_str": "2026-11-25 20:34:47"
     }
   ],
   "version": 1
