@@ -4,7 +4,7 @@ Run everything with:
 ```bash
 cargo +stable-x86_64-pc-windows-gnu test
 ```
-Current result: **140 tests, 0 failed** (39 integration binaries). Behavior changes are
+Current result: **153 tests, 0 failed** (40 integration binaries). Behavior changes are
 covered by failing-first tests; the gate-delta tests first failed on the missing
 `GateResult.categories` field and the missing CLI JSON array. The probe-timeout test first
 failed because the adapter exposed no configurable timeout function. Batch-grading tests
@@ -16,7 +16,9 @@ invocations on reuse and fail closed on model, exam, integrity and option mismat
 Quantization scratch-buffer tests prove bit-for-bit parity with the Vec codecs, including
 NaN, infinity and signed-zero inputs. Fingerprint-sidecar tests prove reuse, model-change
 invalidation and corrupt-sidecar fallback. Rust-grading tests prove Node parity, zero Node
-invocations for supported checks, and one batched fallback for mixed exams.
+invocations for supported checks, and one batched fallback for mixed exams. Auto-jobs tests
+prove slot discovery, item-count capping, endpoint deduplication, smaller-arm selection and
+fail-closed metadata/transport validation.
 
 ## Integration tests
 
@@ -43,6 +45,7 @@ invocations for supported checks, and one batched fallback for mixed exams.
 | `tests/harness.rs` | 4 | frozen hash stability, exact-coverage regrade, metrics, and report effect |
 | `tests/grading_parity.rs` | 2 | Rust grading matches Node on supported direct/typed checks and routes regex/JavaScript externally |
 | `tests/rust_grading.rs` | 3 | supported checks skip Node entirely, mixed checks use one Node batch, and missing fallback is refused |
+| `tests/auto_jobs.rs` | 10 | auto jobs read/cap llama.cpp slots, cap by items, deduplicate identical gate endpoints, use the smaller arm count, refuse invalid/empty/command inputs, bound metadata, and reuse baselines without contacting the incumbent |
 | `tests/http_jobs.rs` | 3 | four simultaneous HTTP requests preserve original item order; command probes and zero jobs are refused |
 | `tests/http_probe.rs` | 2 | Rust loopback HTTP client parses chunked responses and enforces absolute deadlines |
 | `tests/itemgen.rs` | 3 | fresh items are seed-deterministic, all categories generate 30, unknown categories are empty, and every seed avoids overflow |
@@ -81,7 +84,8 @@ invocations for supported checks, and one batched fallback for mixed exams.
 - Functional core: no `std::fs`, `std::env`, `std::process`, `std::time`, `std::net` in
   `lib.rs`, `json.rs`, `state.rs`, `gguf.rs`, `quant.rs`, `harness.rs`, `analyst.rs`, `bench.rs`,
   `itemgen.rs`, `stats.rs`, `gate.rs`.
-- Imperative shell: all process spawning, mmap, file writes and clock reads live in `shell.rs`.
+- Imperative shell: all process spawning, mmap, file writes, clock reads and network I/O live in
+  `shell/`; the functional core stays I/O-free.
 - State machine: `Draft → Parsed → Validated → … → Reported → Walled/Published`; illegal
   transitions are typed errors and are tested.
 - Priority (G-003): quality regression rejects, quality gain adopts even if slower, and speed

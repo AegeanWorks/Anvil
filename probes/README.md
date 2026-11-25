@@ -63,10 +63,13 @@ anvil probe-exam --exam exam/v4-split/coding.json ^
 loopback addresses. The client enforces one absolute deadline, bounds response size, supports
 Content-Length and chunked bodies, and preserves the `{text,tok_s}` contract.
 
-For parallel probing, start llama.cpp with matching slots (for example `-np 4 -c 4096`) and
-pass `--jobs 4`. Concurrency is intentionally limited to Rust HTTP probes; command probes stay
-serial. Reports add `jobs`, `wall_elapsed_ms` and `wall_items_per_sec` without reordering
-outcomes or changing the legacy median-latency field.
+For parallel probing, start llama.cpp with the desired slots (for example `-np 4 -c 4096`) and
+pass `--jobs 4`, or pass `--jobs auto` to read `total_slots` from `/props`. Auto mode requires
+a positive integer, caps workers at 64 and the item count, and uses the smaller count when gate
+endpoints differ.
+Concurrency is intentionally limited to Rust HTTP probes; command probes stay serial. Reports
+add `jobs`, `wall_elapsed_ms` and `wall_items_per_sec` without reordering outcomes or changing
+the legacy median-latency field.
 
 ### Validated baseline reuse
 
@@ -75,6 +78,9 @@ outcomes or changing the legacy median-latency field.
 `--reuse-before runs/incumbent-baseline.json`. The before transport is still supplied for exact
 identity comparison but is not executed. Model fingerprint, exam identity, endpoint, grader,
 timeout, jobs and batch mode must all match; failed probes and tampered caches are refused.
+With `--jobs auto`, the cache stores the effective numeric slot count after metadata discovery.
+Reuse keeps the incumbent offline: its cached jobs value is used and only the candidate endpoint
+is queried for current slot metadata.
 
 ## 3. Confirm a change
 

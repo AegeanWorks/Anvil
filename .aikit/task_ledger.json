@@ -1,72 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-combined-benchmark",
+    "task_id": "anvil-auto-jobs",
     "last_phase": "in_progress",
     "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795583228.8132942,
+    "status": "in_progress",
+    "updated_at": 1795587046.6923084,
     "owner": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-    "lease_until": 1795590428.8132942,
+    "lease_until": 1795594246.6923084,
     "started_by": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-    "continuations": [],
-    "completed_without_impact_assessment": true,
-    "completed_at": 1795583293.0901883,
-    "completed_head": "0a4dadf832f4f3ff40d218c6af7089d33db468da",
-    "completed_tree": "963c66213c37c72d48c8ee4e026bb22f94ad1058"
+    "continuations": []
   },
   "checkpoints": [
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "Task 'anvil-parallel-arms' abandoned: Parallel arms benchmark regressed to 0.09x from CPU contention; implementation discarded, no project files changed",
-      "phase": "abandoned",
-      "phase_num": 3,
-      "status": "abandoned",
-      "task_id": "anvil-parallel-arms",
-      "timestamp": 1795573135.4760268,
-      "timestamp_str": "2026-11-25 05:18:55"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[1/2] Remove GGUF edit allocation hotspots while preserving exact bytes and precision reports",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Faster edit-test iteration with no change to model bytes, precision reports or edit semantics",
-        "mitigation": "Add scratch-buffer APIs beside existing Vec APIs, preserve arithmetic and iteration order, golden-byte and precision-bit tests, benchmark old versus new binaries",
-        "risks": "contract: internal codec helpers only; dependency: std-only; concurrency: none; state: no schema change",
-        "why": "A one-row edit on the 144MB incumbent still takes 1.72s median because quantization allocates per block and floating encoding allocates per scalar"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "453935767330c9ea5ce1b94701155abc830a9330b241268629ff094845740692",
-      "status": "in_progress",
-      "task_id": "anvil-edit-allocs",
-      "timestamp": 1795573492.3560815,
-      "timestamp_str": "2026-11-25 05:24:52"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[1/2] Implement reusable quant scratch buffers and allocation-free scalar encoding",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "anvil-edit-allocs",
-      "timestamp": 1795573510.7568648,
-      "timestamp_str": "2026-11-25 05:25:10"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "checklists": "passed",
-      "description": "[1/2] Allocation-safe GGUF edit shipped; exact SHA/precision parity; 1133.50ms -> 1106.53ms (1.02x); 131/131 tests and 5/5 gates pass; checklists: passed",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-edit-allocs",
-      "timestamp": 1795574346.5429566,
-      "timestamp_str": "2026-11-25 05:39:06"
-    },
     {
       "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
       "description": "[1/2] Deliver allocation optimization and record rejected parallel-arm benchmark; later milestone not applicable",
@@ -283,6 +228,58 @@
       "task_id": "anvil-combined-benchmark",
       "timestamp": 1795583293.299815,
       "timestamp_str": "2026-11-25 08:08:13"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "description": "[1/2] Add --jobs auto using llama.cpp slot metadata",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Automatically use available inference slots while keeping command probes serial and preserving deterministic output",
+        "mitigation": "Loopback-only bounded GET, require HTTP transport, fail closed on missing/invalid slot metadata, default unchanged, mock-server tests and real 1-vs-auto benchmark",
+        "risks": "contract: --jobs accepts auto; dependency: llama.cpp /props metadata; concurrency: worker count derived from server; state: effective jobs already stored in cache context",
+        "why": "HTTP gates default to one worker even when llama.cpp is serving four slots, leaving measured parallel speedup unused unless the caller remembers --jobs 4"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "c35d331f5673c52bcbb30a30a488fac9953d667d6820d5e65d03996400c54ae9",
+      "status": "in_progress",
+      "task_id": "anvil-auto-jobs",
+      "timestamp": 1795584379.2475245,
+      "timestamp_str": "2026-11-25 08:26:19"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "description": "[1/2] Implement bounded /props slot discovery and effective worker selection",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "anvil-auto-jobs",
+      "timestamp": 1795584418.4957757,
+      "timestamp_str": "2026-11-25 08:26:58"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "checklists": "passed",
+      "description": "[1/2] Auto HTTP jobs shipped; generated exam 2454.87ms -> 1129.97ms (2.17x) with identical report fields; 153/153 tests and 5/5 gates pass; checklists: passed",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-auto-jobs",
+      "timestamp": 1795587018.3135638,
+      "timestamp_str": "2026-11-25 09:10:18"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "description": "[1/2] Deliver auto HTTP jobs, boundary tests and performance evidence; later milestone not applicable",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 5,
+      "status": "in_progress",
+      "task_id": "anvil-auto-jobs",
+      "timestamp": 1795587046.6923084,
+      "timestamp_str": "2026-11-25 09:10:46"
     }
   ]
 }

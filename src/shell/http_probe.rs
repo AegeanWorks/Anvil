@@ -4,10 +4,12 @@
 use crate::json::Json;
 use std::collections::BTreeMap;
 use std::io::{Read, Write};
-use std::net::{TcpStream, ToSocketAddrs};
+use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr, TcpStream};
 use std::time::{Duration, Instant};
 
 const MAX_HEADER_BYTES: usize = 64 * 1024;
+const MAX_PROPS_BYTES: usize = 256 * 1024;
+const MAX_AUTO_JOBS: usize = 64;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct ProbeAnswer {
@@ -65,30 +67,11 @@ impl HttpProbe {
 
     pub fn probe(&self, prompt: &str) -> Result<ProbeAnswer, String> {
         let deadline = Instant::now() + self.timeout;
-        let addresses: Vec<_> = (self.host.as_str(), self.port).to_socket_addrs()
-            .map_err(|e| format!("Why: local inference address resolution failed: {e}. Fix: use a loopback URL."))?
-            .collect();
-        if addresses.is_empty() {
-            return Err("Why: local inference host resolved to no addresses. Fix: check localhost.".into());
-        }
-        if addresses.iter().any(|address| !address.ip().is_loopback()) {
-            return Err("Why: local inference host resolved outside loopback. Fix: use 127.0.0.1 or [::1].".into());
-        }
-        let mut stream = TcpStream::connect(addresses[0])
-            .map_err(|e| format!("Why: local inference connection failed: {e}. Fix: check the llama.cpp server."))?;
-        stream.set_read_timeout(Some(remaining(deadline)?))
-            .map_err(|e| format!("Why: could not set HTTP read timeout: {e}."))?;
-        stream.set_write_timeout(Some(remaining(deadline)?))
-            .map_err(|e| format!("Why: could not set HTTP write timeout: {e}."))?;
+        let mut stream = self.connect(deadline)?;
         let body = request_body(&self.model, prompt, self.max_tokens);
-        let host_header = if self.host.contains(':') {
-            format!("[{}]:{}", self.host, self.port)
-        } else {
-            format!("{}:{}", self.host, self.port)
-        };
         let request = format!(
             "POST {} HTTP/1.1\r\nHost: {}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
-            self.path, host_header, body.len(), body
+            self.path, self.host_header(), body.len(), body
         );
         stream.write_all(request.as_bytes())
             .map_err(|e| format!("Why: local inference request failed: {e}. Fix: check the server."))?;
@@ -99,6 +82,82 @@ impl HttpProbe {
             .map_err(|_| "Why: local inference response was not UTF-8. Fix: check the server.")?;
         parse_completion(&text)
     }
+
+    /// Discover llama.cpp's configured parallel slots with one bounded loopback GET.
+    pub fn auto_jobs(&self) -> Result<usize, String> {
+        let deadline = Instant::now() + self.timeout;
+        let mut stream = self.connect(deadline)?;
+        let request = format!(
+            "GET /props HTTP/1.1\r\nHost: {}\r\nAccept: application/json\r\nConnection: close\r\n\r\n",
+            self.host_header()
+        );
+        stream.write_all(request.as_bytes())
+            .map_err(|e| format!("Why: could not request llama.cpp slot metadata: {e}. Fix: check the server."))?;
+        stream.flush().map_err(|e| format!("Why: could not flush slot metadata request: {e}."))?;
+        let raw = read_response(&mut stream, deadline, MAX_PROPS_BYTES)?;
+        let body = parse_http_response(&raw)?;
+        let text = String::from_utf8(body)
+            .map_err(|_| "Why: llama.cpp slot metadata was not UTF-8. Fix: check the server.".to_string())?;
+        let root = Json::parse(&text)
+            .map_err(|e| format!("Why: could not parse llama.cpp slot metadata: {e}. Fix: check the server."))?;
+        parse_slot_count(&root)
+    }
+
+    fn connect(&self, deadline: Instant) -> Result<TcpStream, String> {
+        let mut last_error = None;
+        for address in loopback_addresses(&self.host, self.port)? {
+            let timeout = remaining(deadline)?;
+            match TcpStream::connect_timeout(&address, timeout) {
+                Ok(stream) => {
+                    stream.set_read_timeout(Some(remaining(deadline)?))
+                        .map_err(|e| format!("Why: could not set HTTP read timeout: {e}."))?;
+                    stream.set_write_timeout(Some(remaining(deadline)?))
+                        .map_err(|e| format!("Why: could not set HTTP write timeout: {e}."))?;
+                    return Ok(stream);
+                }
+                Err(error) => {
+                    if matches!(error.kind(), std::io::ErrorKind::TimedOut | std::io::ErrorKind::WouldBlock) {
+                        return Err("Why: local inference exceeded its HTTP timeout. Fix: raise --timeout-ms or check the server.".into());
+                    }
+                    last_error = Some(error);
+                }
+            }
+        }
+        Err(format!(
+            "Why: local inference connection failed: {}. Fix: check the llama.cpp server.",
+            last_error.map(|error| error.to_string()).unwrap_or_else(|| "no loopback address".into())
+        ))
+    }
+
+    fn host_header(&self) -> String {
+        if self.host.contains(':') {
+            format!("[{}]:{}", self.host, self.port)
+        } else {
+            format!("{}:{}", self.host, self.port)
+        }
+    }
+}
+
+fn parse_slot_count(root: &Json) -> Result<usize, String> {
+    match root.get("total_slots") {
+        Some(Json::Int(value)) if *value > 0 => Ok((*value).min(MAX_AUTO_JOBS as i128) as usize),
+        _ => Err("Why: llama.cpp /props has no positive integer total_slots. Fix: use a llama.cpp server or pass --jobs N.".into()),
+    }
+}
+
+fn loopback_addresses(host: &str, port: u16) -> Result<Vec<SocketAddr>, String> {
+    if host == "localhost" {
+        return Ok(vec![
+            SocketAddr::new(IpAddr::V4(Ipv4Addr::LOCALHOST), port),
+            SocketAddr::new(IpAddr::V6(Ipv6Addr::LOCALHOST), port),
+        ]);
+    }
+    let ip = host.parse::<IpAddr>()
+        .map_err(|_| "Why: local inference host is not an IP address. Fix: use 127.0.0.1, localhost or [::1].".to_string())?;
+    if !ip.is_loopback() {
+        return Err("Why: local inference host is outside loopback. Fix: use 127.0.0.1, localhost or [::1].".into());
+    }
+    Ok(vec![SocketAddr::new(ip, port)])
 }
 
 fn remaining(deadline: Instant) -> Result<Duration, String> {
@@ -311,6 +370,25 @@ mod tests {
         for bad in ["https://127.0.0.1", "http://example.com", "http://user@127.0.0.1", "http://127.0.0.1:0"] {
             assert!(parse_loopback_url(bad).is_err(), "{bad}");
         }
+    }
+
+    #[test]
+    fn slot_count_caps_large_servers_and_requires_integer_literals() {
+        assert_eq!(parse_slot_count(&Json::parse(r#"{"total_slots":65}"#).unwrap()).unwrap(), 64);
+        assert_eq!(parse_slot_count(&Json::parse(r#"{"total_slots":4}"#).unwrap()).unwrap(), 4);
+        for text in [r#"{"total_slots":0}"#, r#"{"total_slots":4.0}"#, r#"{"total_slots":-1}"#] {
+            assert!(parse_slot_count(&Json::parse(text).unwrap()).is_err(), "{text}");
+        }
+    }
+
+    #[test]
+    fn localhost_uses_only_bounded_loopback_addresses() {
+        let addresses = loopback_addresses("localhost", 8080).unwrap();
+        assert_eq!(addresses.len(), 2);
+        assert!(addresses.iter().all(|address| address.ip().is_loopback()));
+        assert_eq!(loopback_addresses("127.0.0.1", 8080).unwrap()[0].port(), 8080);
+        assert_eq!(loopback_addresses("::1", 8080).unwrap()[0].port(), 8080);
+        assert!(loopback_addresses("example.com", 8080).is_err());
     }
 
     #[test]

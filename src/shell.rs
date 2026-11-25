@@ -759,6 +759,16 @@ fn require<'a>(args: &'a [String], name: &'a str, usage: &str) -> Result<&'a str
     flag(args, name).ok_or_else(|| format!("Why: {name} is required. Fix: {usage}"))
 }
 
+fn jobs_from_args(args: &[String]) -> Result<(usize, bool), String> {
+    let Some(value) = flag(args, "--jobs") else { return Ok((1, false)) };
+    if value == "auto" { return Ok((1, true)); }
+    let jobs = value.parse::<usize>().unwrap_or(1);
+    if jobs == 0 {
+        return Err("Why: --jobs must be >= 1. Fix: use 1 for serial probing or auto for llama.cpp slots.".into());
+    }
+    Ok((jobs, false))
+}
+
 fn metrics(path: &str) -> Result<Metrics, String> {
     metrics_from_json(&json_from_path(path)?)
 }
@@ -784,11 +794,10 @@ pub fn run(args: &[String]) -> Result<(), String> {
         Some("gate") => {
             // One command owns both arms and the verdict: no manual merge step,
             // no port mix-ups, and failed probes are refused rather than scored.
-            let usage = "anvil gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--grader <cmd>] [--batch-grading] [--rust-grading] [--jobs N] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--baseline-model <gguf>] [--save-baseline <f> | --reuse-before <f>] [--out <f>] [--timeout-ms N]";
+            let usage = "anvil gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--grader <cmd>] [--batch-grading] [--rust-grading] [--jobs N|auto] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--baseline-model <gguf>] [--save-baseline <f> | --reuse-before <f>] [--out <f>] [--timeout-ms N]";
             let dir = require(args, "--exams", usage)?;
             let timeout_ms = flag(args, "--timeout-ms").and_then(|v| v.parse::<u64>().ok()).unwrap_or(60_000);
-            let jobs = flag(args, "--jobs").and_then(|v| v.parse::<usize>().ok()).unwrap_or(1);
-            if jobs == 0 { return Err("Why: --jobs must be >= 1. Fix: use 1 for serial probing.".into()); }
+            let (mut jobs, auto_jobs) = jobs_from_args(args)?;
             let model = flag(args, "--model").unwrap_or("local");
             let max_tokens = flag(args, "--max-tokens").and_then(|v| v.parse::<u32>().ok()).unwrap_or(160);
             let max_response_bytes = flag(args, "--max-response-bytes").and_then(|v| v.parse::<usize>().ok()).unwrap_or(8 * 1024 * 1024);
@@ -807,9 +816,6 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 ProbeSource::Command(require(args, "--after", usage)?.to_string())
             };
             let grader = flag(args, "--grader").map(str::to_string);
-            if jobs > 1 && (!matches!(before_source, ProbeSource::Http(_)) || !matches!(after_source, ProbeSource::Http(_))) {
-                return Err("Why: --jobs > 1 requires --before-http and --after-http. Fix: use Rust HTTP probes or --jobs 1.".into());
-            }
             let batch_grading = args.iter().any(|a| a == "--batch-grading");
             if batch_grading && grader.is_none() {
                 return Err("Why: --batch-grading requires --grader. Fix: supply a batch-capable grader or omit --batch-grading.".into());
@@ -827,6 +833,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             if (save_baseline.is_some() || reuse_before.is_some()) && baseline_model.is_none() {
                 return Err("Why: baseline save/reuse requires --baseline-model. Fix: pass the immutable baseline GGUF path.".into());
             }
+            let reused_cache = reuse_before.map(load_baseline).transpose()?;
             let out = flag(args, "--out").unwrap_or("runs/gate.json").to_string();
 
             let mut paths: Vec<std::path::PathBuf> = fs::read_dir(dir)
@@ -846,6 +853,58 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 Ok(exam)
             }).collect::<Result<Vec<_>, String>>()?;
             let baseline_exams = BaselineExam::from_exams(&exams);
+            let total_items = exams.iter().map(|exam| exam.items.len()).sum::<usize>();
+            let mut baseline_context = if let Some(model_path) = baseline_model {
+                Some(BaselineContext {
+                    model_fingerprint: model_fingerprint(model_path)?,
+                    probe_identity: before_source.identity(),
+                    model_id: model.to_string(),
+                    max_tokens,
+                    timeout_ms,
+                    jobs,
+                    grader: grader.clone(),
+                    batch_grading,
+                    rust_grading,
+                })
+            } else { None };
+            if let (Some(context), Some(cache)) = (baseline_context.as_mut(), &reused_cache) {
+                if auto_jobs { context.jobs = cache.context.jobs; }
+                cache.validate(context, &baseline_exams)?;
+            }
+            if auto_jobs {
+                if !matches!(before_source, ProbeSource::Http(_)) || !matches!(after_source, ProbeSource::Http(_)) {
+                    return Err("Why: --jobs auto requires --before-http and --after-http. Fix: use Rust HTTP probes or pass --jobs 1.".into());
+                }
+                if total_items == 0 {
+                    return Err("Why: --jobs auto requires at least one exam item. Fix: use a non-empty exam or pass --jobs 1.".into());
+                }
+                let before_slots = if let Some(cache) = &reused_cache {
+                    cache.context.jobs
+                } else {
+                    match &before_source {
+                        ProbeSource::Http(probe) => probe.auto_jobs()?,
+                        ProbeSource::Command(_) => unreachable!(),
+                    }
+                };
+                let after_slots = if reused_cache.is_none() && before_source.identity() == after_source.identity() {
+                    before_slots
+                } else {
+                    match &after_source {
+                        ProbeSource::Http(probe) => probe.auto_jobs()?,
+                        ProbeSource::Command(_) => unreachable!(),
+                    }
+                };
+                jobs = before_slots.min(after_slots).min(total_items);
+                if let Some(context) = baseline_context.as_mut() {
+                    context.jobs = jobs;
+                    if let Some(cache) = &reused_cache {
+                        cache.validate(context, &baseline_exams)?;
+                    }
+                }
+            }
+            if jobs > 1 && (!matches!(before_source, ProbeSource::Http(_)) || !matches!(after_source, ProbeSource::Http(_))) {
+                return Err("Why: --jobs > 1 requires --before-http and --after-http. Fix: use Rust HTTP probes or --jobs 1.".into());
+            }
 
             let run_arm = |source: &ProbeSource| -> Result<ProbeReport, String> {
                 let mut outcomes = Vec::new();
@@ -894,25 +953,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 })
             };
 
-            let baseline_context = if let Some(model_path) = baseline_model {
-                Some(BaselineContext {
-                    model_fingerprint: model_fingerprint(model_path)?,
-                    probe_identity: before_source.identity(),
-                    model_id: model.to_string(),
-                    max_tokens,
-                    timeout_ms,
-                    jobs,
-                    grader: grader.clone(),
-                    batch_grading,
-                    rust_grading,
-                })
-            } else { None };
-
-            let (before, baseline_source) = if let Some(cache_path) = reuse_before {
-                let context = baseline_context.as_ref()
-                    .ok_or_else(|| "Why: baseline reuse requires context. Fix: pass --baseline-model.".to_string())?;
-                let cache = load_baseline(cache_path)?;
-                cache.validate(context, &baseline_exams)?;
+            let (before, baseline_source) = if let Some(cache) = reused_cache {
                 let items = cache.outcomes.len();
                 (ProbeReport {
                     name: before_source.name(),
@@ -972,8 +1013,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
             println!("  full  ... --probe '<cmd>' --base <f> --candidate <f>  edit, probe, judge in one state walk");
             println!("  judge --base <f> --candidate <f> [--control <f>]  print a verdict from saved metrics");
             println!("  run   --spec <f> --base <f> --candidate <f>       walk the saved-metrics state machine");
-            println!("  probe-exam --exam <f> (--probe '<cmd>' | --probe-http <url>) [--jobs N] [--batch-grading] [--rust-grading] --out <f>");
-            println!("  gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--jobs N] [--batch-grading] [--rust-grading] [--save-baseline <f> | --reuse-before <f>]");
+            println!("  probe-exam --exam <f> (--probe '<cmd>' | --probe-http <url>) [--jobs N|auto] [--batch-grading] [--rust-grading] --out <f>");
+            println!("  gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--jobs N|auto] [--batch-grading] [--rust-grading] [--save-baseline <f> | --reuse-before <f>]");
             println!("  stats compare|sweep --before <f> --after <f>    per-category gates or one pooled quality-first verdict");
             println!("  bench run|compare                                before/after quality-per-second deltas");
             println!("  feedback --signals <f> --bench <f>               reweight signals from a bench verdict");
@@ -1049,7 +1090,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             Ok(())
         }
         Some("probe-exam") => {
-            let usage = "anvil probe-exam --exam <f> (--probe '<cmd>' | --probe-http <url>) --out <f> [--generate --category <c> (--seed <n> | --random-seed) [--calibrated]] [--grader 'node probes/grade_checks.mjs'] [--batch-grading] [--rust-grading] [--jobs N] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--limit N] [--timeout-ms N]";
+            let usage = "anvil probe-exam --exam <f> (--probe '<cmd>' | --probe-http <url>) --out <f> [--generate --category <c> (--seed <n> | --random-seed) [--calibrated]] [--grader 'node probes/grade_checks.mjs'] [--batch-grading] [--rust-grading] [--jobs N|auto] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--limit N] [--timeout-ms N]";
             let mut seed_used = 0u64;
             let exam = if flag(args, "--generate").is_some() {
                 let category = require(args, "--category", usage)?;
@@ -1076,8 +1117,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 FrozenExam::from_json(&read_text(path)?)?
             };
             let timeout_ms = flag(args, "--timeout-ms").and_then(|v| v.parse::<u64>().ok()).unwrap_or(10_000);
-            let jobs = flag(args, "--jobs").and_then(|v| v.parse::<usize>().ok()).unwrap_or(1);
-            if jobs == 0 { return Err("Why: --jobs must be >= 1. Fix: use 1 for serial probing.".into()); }
+            let (mut jobs, auto_jobs) = jobs_from_args(args)?;
             let model = flag(args, "--model").unwrap_or("local");
             let max_tokens = flag(args, "--max-tokens").and_then(|v| v.parse::<u32>().ok()).unwrap_or(160);
             let max_response_bytes = flag(args, "--max-response-bytes").and_then(|v| v.parse::<usize>().ok()).unwrap_or(8 * 1024 * 1024);
@@ -1103,6 +1143,15 @@ pub fn run(args: &[String]) -> Result<(), String> {
             let out = flag(args, "--out").unwrap_or("runs/real-probe.json").to_string();
             let limit = flag(args, "--limit").and_then(|v| v.parse::<usize>().ok()).unwrap_or(exam.items.len());
             let selected: Vec<ExamItem> = exam.items.iter().take(limit).cloned().collect();
+            if auto_jobs {
+                if selected.is_empty() {
+                    return Err("Why: --jobs auto requires at least one selected exam item. Fix: use a non-empty exam or a positive --limit.".into());
+                }
+                let ProbeSource::Http(probe) = &source else {
+                    return Err("Why: --jobs auto requires --probe-http. Fix: use the Rust HTTP transport or pass --jobs 1.".into());
+                };
+                jobs = probe.auto_jobs()?.min(selected.len());
+            }
             let (probed, wall_ms) = probe_items(&selected, &source, jobs, timeout_ms);
             let mut pending = Vec::with_capacity(selected.len());
             let mut failed_probes = 0usize;
@@ -1547,6 +1596,15 @@ mod tests {
         fs::write(&path, b"model-v1").unwrap();
         let text_path = path.to_str().unwrap().to_string();
         (dir, text_path)
+    }
+
+    #[test]
+    fn jobs_parser_preserves_legacy_fallback_and_adds_auto() {
+        assert_eq!(jobs_from_args(&[]).unwrap(), (1, false));
+        assert_eq!(jobs_from_args(&["--jobs".into(), "4".into()]).unwrap(), (4, false));
+        assert_eq!(jobs_from_args(&["--jobs".into(), "auto".into()]).unwrap(), (1, true));
+        assert_eq!(jobs_from_args(&["--jobs".into(), "invalid".into()]).unwrap(), (1, false));
+        assert!(jobs_from_args(&["--jobs".into(), "0".into()]).is_err());
     }
 
     #[test]

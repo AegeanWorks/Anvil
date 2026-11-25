@@ -32,6 +32,7 @@ surface; this benchmark measures loop latency, not unbiased model quality.
 | Allocation-safe GGUF edit | one-row edit, 144 MB model | 1133.50 ms | 1106.53 ms | 1.02× |
 | Fingerprint sidecar | 10-item cached gate | 1119.18 ms | 571.65 ms | 1.96× |
 | Rust-first grading | 10 real exam items | 355.84 ms | 271.14 ms | 1.31× |
+| Automatic HTTP jobs | 30 generated comprehension items | 2454.87 ms | 1129.97 ms | 2.17× |
 
 The startup microbenchmark measured Python probe startup at **266.76 ms median/item** and Node
 grader startup at **490.68 ms median/item** under load. Those fixed costs explained most of the
@@ -58,11 +59,28 @@ Optimized path:
 ```
 anvil probe-exam --exam exam/v4-split/comprehension.json --limit 10 ^
   --probe-http http://127.0.0.1:8280/v1/chat/completions ^
-  --grader "node probes/grade_checks.mjs" --batch-grading --jobs 4 ^
+  --grader "node probes/grade_checks.mjs" --batch-grading --jobs auto ^
   --out runs/new-loop.json --timeout-ms 300000
 ```
 
-For gates, use `--before-http` and `--after-http` with matching `-np` slots on both servers.
+For gates, use `--before-http` and `--after-http`. `--jobs auto` reads each llama.cpp server's
+configured slots; when the endpoints differ, the smaller count is used for both arms.
+
+## Automatic HTTP jobs
+
+`--jobs auto` replaces a manually repeated `-np N` value with one bounded loopback `GET /props`.
+Anvil requires a positive integer `total_slots`, caps workers at 64 and the item count, and
+fails closed on missing/invalid metadata. Identical gate endpoints are queried once; differing
+arms use the smaller slot count. Command probes still require an explicit serial `--jobs 1`.
+The report records the effective numeric `jobs` value, which is also part of baseline-cache
+identity.
+
+Nine alternating runs on 30 comprehension items generated from OS entropy seed
+`1908871907820483098` measured 2454.87 ms with `--jobs 1` versus 1129.97 ms with `--jobs auto`
+(2.17x). Outcomes, categories, passed/total checks and failed-probe counts were identical.
+Per-item median latency rose from 75.91 ms to 136.56 ms under contention, while wall throughput
+improved; the legacy latency metric is intentionally unchanged. This generated single-family
+run is a tuning measurement, not an unbiased model-quality claim.
 
 ## Validated baseline reuse
 
@@ -145,4 +163,4 @@ flag was discarded. Baseline reuse is the preferred repeat-gate optimization on 
 - `median_item_ms` and legacy `items_per_sec` keep their original latency meaning. Parallel runs
   add `jobs`, probe `wall_elapsed_ms` and `wall_items_per_sec` for honest wall throughput.
 - Model decoding and the candidate arm now dominate. The next likely improvement is sparse
-  GGUF patching or Rust-first grading for non-JavaScript checks.
+  GGUF patching or a persistent batch grader across exam files.
