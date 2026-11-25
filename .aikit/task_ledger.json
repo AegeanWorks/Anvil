@@ -4,26 +4,17 @@
     "task_id": "anvil-edit-allocs",
     "last_phase": "in_progress",
     "active_phase": 5,
-    "status": "in_progress",
+    "status": "completed",
     "updated_at": 1795574351.402478,
     "owner": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
     "lease_until": 1795581551.402478,
     "started_by": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-    "continuations": []
+    "continuations": [],
+    "completed_at": 1795574426.9587069,
+    "completed_head": "f19f5956b44919643075368166942aab5cf56711",
+    "completed_tree": "27d9a62143be1959913609963a74f13365086f2a"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "checklists": "passed",
-      "description": "[2/4] Rust HTTP probe shipped; real-server benchmark 4400.16ms -> 563.75ms (7.81x) with identical outcomes; 119/119 tests and 5/5 gates pass; checklists: passed",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-experiment-speed",
-      "timestamp": 1795566372.854406,
-      "timestamp_str": "2026-11-25 03:26:12"
-    },
     {
       "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
       "description": "[2/4] Commit Rust HTTP milestone before concurrency work",
@@ -268,6 +259,23 @@
       "task_id": "anvil-edit-allocs",
       "timestamp": 1795574351.402478,
       "timestamp_str": "2026-11-25 05:39:11"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-edit-allocs' completed successfully.",
+      "head": "f19f5956b44919643075368166942aab5cf56711",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-edit-allocs",
+      "timestamp": 1795574427.3454423,
+      "timestamp_str": "2026-11-25 05:40:27"
     }
   ]
 }
