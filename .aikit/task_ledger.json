@@ -4,26 +4,17 @@
     "task_id": "anvil-fingerprint-cache",
     "last_phase": "in_progress",
     "active_phase": 5,
-    "status": "in_progress",
+    "status": "completed",
     "updated_at": 1795575012.8614917,
     "owner": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
     "lease_until": 1795582212.8614917,
     "started_by": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-    "continuations": []
+    "continuations": [],
+    "completed_at": 1795575077.2835376,
+    "completed_head": "248385d3e45df3bb688c10bbc87c5c3948e0260d",
+    "completed_tree": "8ea3d8b6cbda83960e9853e94936b3a91a78ac54"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "checklists": "passed",
-      "description": "[4/4] Final real-exam benchmark 3884.38ms -> 429.61ms (9.04x) with identical outcomes; performance docs and ADR-088 written; 122/122 tests and 5/5 gates pass; checklists: passed",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-experiment-speed",
-      "timestamp": 1795567413.593351,
-      "timestamp_str": "2026-11-25 03:43:33"
-    },
     {
       "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
       "description": "[4/4] Deliver performance documentation and final benchmark evidence",
@@ -280,6 +271,23 @@
       "task_id": "anvil-fingerprint-cache",
       "timestamp": 1795575012.8614917,
       "timestamp_str": "2026-11-25 05:50:12"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-fingerprint-cache' completed successfully.",
+      "head": "248385d3e45df3bb688c10bbc87c5c3948e0260d",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-fingerprint-cache",
+      "timestamp": 1795575077.357109,
+      "timestamp_str": "2026-11-25 05:51:17"
     }
   ]
 }
