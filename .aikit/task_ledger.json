@@ -4,25 +4,18 @@
     "task_id": "anvil-combined-benchmark",
     "last_phase": "in_progress",
     "active_phase": 5,
-    "status": "in_progress",
+    "status": "completed",
     "updated_at": 1795583228.8132942,
     "owner": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
     "lease_until": 1795590428.8132942,
     "started_by": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-    "continuations": []
+    "continuations": [],
+    "completed_without_impact_assessment": true,
+    "completed_at": 1795583293.0901883,
+    "completed_head": "0a4dadf832f4f3ff40d218c6af7089d33db468da",
+    "completed_tree": "963c66213c37c72d48c8ee4e026bb22f94ad1058"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[1/2] Implement parallel-arm orchestration and simultaneous-start regression test",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "anvil-parallel-arms",
-      "timestamp": 1795572787.3120074,
-      "timestamp_str": "2026-11-25 05:13:07"
-    },
     {
       "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
       "description": "Task 'anvil-parallel-arms' abandoned: Parallel arms benchmark regressed to 0.09x from CPU contention; implementation discarded, no project files changed",
@@ -273,6 +266,23 @@
       "task_id": "anvil-combined-benchmark",
       "timestamp": 1795583228.8132942,
       "timestamp_str": "2026-11-25 08:07:08"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'anvil-combined-benchmark' completed successfully.",
+      "head": "0a4dadf832f4f3ff40d218c6af7089d33db468da",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-combined-benchmark",
+      "timestamp": 1795583293.299815,
+      "timestamp_str": "2026-11-25 08:08:13"
     }
   ]
 }
