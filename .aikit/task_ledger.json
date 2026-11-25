@@ -1,112 +1,19 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795642955.22556,
-    "completed_head": "b5cba314e89a1751a9e9f9a4b6245785e42188fc",
-    "completed_tree": "67b03258f07261218533e7eb96e00bf6a4800476",
+    "completed_at": 1795644196.77856,
+    "completed_head": "dc747794014a91ccacff58e22e77559e4b4e4a5a",
+    "completed_tree": "0d9a1b35860e7fbda598d039feb31cc5bb859fd7",
     "continuations": [],
     "last_phase": "verification",
-    "lease_until": 1795650152.94817,
+    "lease_until": 1795651385.23947,
     "owner": "kiro:anvil",
     "started_by": "kiro:anvil",
     "status": "completed",
-    "task_id": "anvil-parallel-requant",
-    "updated_at": 1795642952.94817
+    "task_id": "anvil-shell-latency",
+    "updated_at": 1795644185.23947
   },
   "checkpoints": [
-    {
-      "agent": "codex:anvil",
-      "description": "[1/1] Use owned Windows job objects for persistent grader tree cleanup with a safe fallback",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Reduce Windows gate latency while retaining process-tree teardown",
-        "mitigation": "Bootstrap child only after job assignment, fallback to taskkill on failure, explicit job and process-tree tests, full gates and randomized paired benchmarks",
-        "risks": "contract: grader protocol and timeouts; dependency: native Windows APIs only; concurrency: job assignment before child creation; state: no persistent schema changes",
-        "why": "taskkill startup dominates short persistent-grader gates and an owned job terminated a child tree faster in a prototype"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "034a6659e19eddc0a145c7b8492418882f8f6658b17098e4b485c90a4a1dd795",
-      "status": "in_progress",
-      "task_id": "anvil-fast-grader-cleanup",
-      "timestamp": 1795630441.36623,
-      "timestamp_str": "2026-11-25 21:14:01",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "codex:anvil",
-      "checklists": "passed",
-      "description": "Windows job cleanup and full gates passed; syntax-first candidate separately regressed on real model, awaiting test-removal approval",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "README.md",
-        "docs/PERFORMANCE.md",
-        "probes/grade_checks.mjs",
-        "src/shell.rs",
-        "src/shell/persistent.rs",
-        "tests/batch_grading.rs",
-        "tests/probe_adapter.rs",
-        "src/shell/persistent/job.rs"
-      ],
-      "handoff": {
-        "evidence": "real-model job cleanup 1113.58ms to 1058.35ms across seven paired runs with identical answers and reports",
-        "next": "await approval to remove the new syntax-first test and revert that rejected candidate, record rejection ADR, rerun gates, then commit job cleanup"
-      },
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-fast-grader-cleanup",
-      "timestamp": 1795631085.42221,
-      "timestamp_str": "2026-11-25 21:24:45",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "codex:anvil",
-      "description": "Documented the seven-pair real-model benchmark drift; Windows job cleanup implementation remains ready for final verification after test-removal approval",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "README.md",
-        "docs/PERFORMANCE.md",
-        "probes/grade_checks.mjs",
-        "src/shell.rs",
-        "src/shell/persistent.rs",
-        "tests/batch_grading.rs",
-        "tests/probe_adapter.rs",
-        "src/shell/persistent/job.rs"
-      ],
-      "handoff": {
-        "evidence": "1113.58ms versus 1058.35ms, seven pairs, identical answers and reports, first-to-last drift minus 4 percent in each mode",
-        "next": "await approval to remove invalid_javascript_is_rejected_without_allocating_a_sandbox and revert syntax-first candidate, append ADR naming approval, rerun project gates, then commit Windows job cleanup"
-      },
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "anvil-fast-grader-cleanup",
-      "timestamp": 1795631151.69038,
-      "timestamp_str": "2026-11-25 21:25:51",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "codex:anvil",
       "checklists": "passed",
@@ -481,6 +388,53 @@
       "task_id": "anvil-parallel-requant",
       "timestamp": 1795642955.22556,
       "timestamp_str": "2026-11-26 00:42:35"
+    },
+    {
+      "agent": "kiro:anvil",
+      "description": "[1/1] Faster JSON text, child-poll backoff and overlapped model fingerprint reads",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Lower per-command and per-item overhead with identical outputs",
+        "mitigation": "Tests pin JSON text and error wording, fingerprint equality checked against the serial reader, full suite stays green",
+        "risks": "contract: JSON text bytes, error wording and fingerprint values must not change; dependency: std only; concurrency: reader thread feeds the same in-order hash; state: sidecar format unchanged",
+        "why": "JSON to_text was 5-25 ms per 700 KB, child polling added up to 5 ms per probe and model fingerprint reads were serial with hashing"
+      },
+      "phase": "planning",
+      "phase_num": 2,
+      "plan_digest": "ce7456eca1eb6b1101e6af56892d4536da640a824dd5cbbc4f19cf375698077e",
+      "status": "in_progress",
+      "task_id": "anvil-shell-latency",
+      "timestamp": 1795643688.40401,
+      "timestamp_str": "2026-11-26 00:54:48"
+    },
+    {
+      "agent": "kiro:anvil",
+      "checklists": "passed",
+      "description": "Phase 4 passed: 5/5 gates; JSON to_text 25->1.2 ms, parse 5.0->3.1 ms on 698 KB; fingerprint read overlap; poll change rejected; ADR-101",
+      "files_affected": [],
+      "phase": "verification",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-shell-latency",
+      "timestamp": 1795644185.23947,
+      "timestamp_str": "2026-11-26 01:03:05"
+    },
+    {
+      "agent": "kiro:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-shell-latency' completed successfully.",
+      "head": "dc747794014a91ccacff58e22e77559e4b4e4a5a",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-shell-latency",
+      "timestamp": 1795644196.77856,
+      "timestamp_str": "2026-11-26 01:03:16"
     }
   ],
   "version": 1
