@@ -27,6 +27,7 @@ surface; this benchmark measures loop latency, not unbiased model quality.
 | Four HTTP jobs, project binary rerun | 20 real model items | 513.58 ms | 266.03 ms | 1.93× |
 | Four HTTP jobs + batch grading | 10 real exam items | 740.84 ms | 428.46 ms | 1.73× |
 | Full optimized loop | 10 real exam items | 3884.38 ms | 429.61 ms | 9.04× |
+| Fully optimized cached gate | 10-item repeat gate | 2311.80 ms | 486.76 ms | 4.75× |
 | Validated baseline reuse | 10-item repeat gate | 2311.80 ms | 1446.53 ms | 1.60× |
 | Allocation-safe GGUF edit | one-row edit, 144 MB model | 1133.50 ms | 1106.53 ms | 1.02× |
 | Fingerprint sidecar | 10-item cached gate | 1119.18 ms | 571.65 ms | 1.96× |
@@ -110,7 +111,10 @@ Exact-only exams therefore start no Node process; mixed exams still start exactl
 Baseline caches include the grading mode, so switching modes invalidates reuse.
 
 Seven alternating real-exam runs measured 355.84 ms with Node batching versus 271.14 ms with
-Rust-first grading (1.31x), with identical outcomes and category counts.
+Rust-first grading (1.31x), with identical outcomes and category counts. In the fully cached
+gate, the same change measured 683.10 ms versus 486.76 ms (1.40x). Combining baseline reuse,
+the fingerprint sidecar and Rust grading reduces the original 2311.80 ms repeat gate to
+486.76 ms (4.75x).
 
 ## Model fingerprint sidecar
 

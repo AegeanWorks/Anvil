@@ -1,66 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-rust-grading",
+    "task_id": "anvil-combined-benchmark",
     "last_phase": "in_progress",
     "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795582734.4083803,
+    "status": "in_progress",
+    "updated_at": 1795583228.8132942,
     "owner": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-    "lease_until": 1795589934.4083803,
+    "lease_until": 1795590428.8132942,
     "started_by": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-    "continuations": [],
-    "completed_at": 1795583043.606482,
-    "completed_head": "aa585bd889a95416f8fddf2a0da2613b0d2b93d1",
-    "completed_tree": "76b8725fc84be7794081069b3cb20cc61680325a"
+    "continuations": []
   },
   "checkpoints": [
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[1/3] Deliver baseline cache, benchmark and documentation; later milestones not applicable",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 5,
-      "status": "in_progress",
-      "task_id": "anvil-baseline-cache",
-      "timestamp": 1795572604.8408003,
-      "timestamp_str": "2026-11-25 05:10:04"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'anvil-baseline-cache' completed successfully.",
-      "head": "368c7e7f0857f201ce12b86d20c2ce2897a68fe2",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-baseline-cache",
-      "timestamp": 1795572684.6797652,
-      "timestamp_str": "2026-11-25 05:11:24"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[1/2] Add opt-in concurrent before/after arms for HTTP gates and verify wall-time improvement",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Overlap both inference arms to reduce first-run and baseline-save gate latency",
-        "mitigation": "Restrict to Rust HTTP probes, preserve deterministic per-arm ordering and fail-closed counts, require healthy independent servers, test simultaneous start, benchmark against sequential arms",
-        "risks": "contract: new --parallel-arms flag and output field; dependency: std-only; concurrency: two bounded worker pools and grader processes; state: no cache schema change",
-        "why": "Uncached gates still run the entire before arm before starting the after arm despite independent model servers"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "7328823ea73e4a8e3cbdfde461793bbb3e4559281d7b7d5c2807878ec3a11589",
-      "status": "in_progress",
-      "task_id": "anvil-parallel-arms",
-      "timestamp": 1795572777.6767488,
-      "timestamp_str": "2026-11-25 05:12:57"
-    },
     {
       "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
       "description": "[1/2] Implement parallel-arm orchestration and simultaneous-start regression test",
@@ -288,6 +239,40 @@
       "task_id": "anvil-rust-grading",
       "timestamp": 1795583043.798251,
       "timestamp_str": "2026-11-25 08:04:03"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "description": "Record the fully optimized cached-gate benchmark in living performance documentation",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "anvil-combined-benchmark",
+      "timestamp": 1795583130.632441,
+      "timestamp_str": "2026-11-25 08:05:30"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "checklists": "passed",
+      "description": "Combined cached-gate benchmark recorded: 2311.80ms -> 486.76ms (4.75x); 140/140 tests and 5/5 gates pass; checklists: passed",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-combined-benchmark",
+      "timestamp": 1795583224.4038231,
+      "timestamp_str": "2026-11-25 08:07:04"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "description": "Deliver combined repeat-gate performance evidence",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 5,
+      "status": "in_progress",
+      "task_id": "anvil-combined-benchmark",
+      "timestamp": 1795583228.8132942,
+      "timestamp_str": "2026-11-25 08:07:08"
     }
   ]
 }
