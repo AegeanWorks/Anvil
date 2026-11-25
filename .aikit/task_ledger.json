@@ -1,72 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "anvil-up-column-wave",
+    "task_id": "anvil-gate-column-wave",
     "last_phase": "in_progress",
     "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795553014.4056344,
+    "status": "in_progress",
+    "updated_at": 1795565076.2749507,
     "owner": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-    "lease_until": 1795560214.4056344,
+    "lease_until": 1795572276.2749507,
     "started_by": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-    "continuations": [],
-    "completed_at": 1795553085.9310622,
-    "completed_head": "7e4cdd23b0db7c6dadf58f7b350f0118f4b311de",
-    "completed_tree": "642f1d620b0504a2986f8a5441b6bd746d310193"
+    "continuations": []
   },
   "checkpoints": [
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[1/3] Build and screen columns 32-47 scale 0.5 on blk.0.ffn_down",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Continue a controlled column-block search with identical magnitude, tensor and screen",
-        "mitigation": "Use port 8270, health-check and smoke-probe, require zero failed probes, screen five families, and require full-gate plus fresh OS-drawn independent surfaces before adoption",
-        "risks": "contract: one new probe wrapper; dependency: existing local inference stack; concurrency: one new localhost server plus incumbent; state: ignored GGUF/reports and tracked wrapper/docs/ADR",
-        "why": "Columns 16-31 produced a large generated-template bugfix gain but failed cross-surface confirmation; the next block tests whether another column range has a more transferable profile"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "4dbdf55611f02fd572e948372d08cbce5e5b6dc09e8143533d06a8f260b81cf5",
-      "status": "in_progress",
-      "task_id": "anvil-column32-wave",
-      "timestamp": 1795547704.9194045,
-      "timestamp_str": "2026-11-24 22:15:04"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[1/3] Create columns 32-47 candidate, wrapper and detached server on port 8270",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "anvil-column32-wave",
-      "timestamp": 1795547708.4708252,
-      "timestamp_str": "2026-11-24 22:15:08"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "checklists": "passed",
-      "description": "[1/3] Columns 32-47 Tradeoff p=0.671811 but slower 0.866x; rejected at screen; measurement logged, ADR-080 and docs written; Phase 4 passed 5/5 gates and 108/108 tests; checklists: passed",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-column32-wave",
-      "timestamp": 1795548734.1214275,
-      "timestamp_str": "2026-11-24 22:32:14"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[1/3] Deliver screen rejection; later milestones not applicable",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 5,
-      "status": "in_progress",
-      "task_id": "anvil-column32-wave",
-      "timestamp": 1795548738.9616356,
-      "timestamp_str": "2026-11-24 22:32:18"
-    },
     {
       "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
       "delivery": {
@@ -290,6 +235,58 @@
       "task_id": "anvil-up-column-wave",
       "timestamp": 1795553086.02374,
       "timestamp_str": "2026-11-24 23:44:46"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "description": "[1/3] Build and screen mild column scaling on blk.0.ffn_gate",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Complete the bounded FFN tensor comparison with the same column mechanism",
+        "mitigation": "Use port 8278, health-check and smoke-probe, require zero failed probes, screen five families, and require full-gate plus fresh OS-drawn independent surfaces before adoption",
+        "risks": "contract: one new probe wrapper; dependency: existing local inference stack; concurrency: one new localhost server plus incumbent; state: ignored GGUF/reports and tracked wrapper/docs/ADR",
+        "why": "ffn_up mild column scaling was neutral but slower; ffn_gate is the remaining FFN tensor and has only destructive row-zero history"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "d284a7bd895f23a58c8774d6d9892b8a69639127c9d39663af75cd005b6287f8",
+      "status": "in_progress",
+      "task_id": "anvil-gate-column-wave",
+      "timestamp": 1795553209.623499,
+      "timestamp_str": "2026-11-24 23:46:49"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "description": "[1/3] Create ffn_gate column candidate, wrapper and detached server on port 8278",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "anvil-gate-column-wave",
+      "timestamp": 1795553227.393086,
+      "timestamp_str": "2026-11-24 23:47:07"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "checklists": "passed",
+      "description": "[1/3] ffn_gate columns Tradeoff p=0.479888 with floor break and speed 1.017x; rejected; measurement logged, ADR-084 and docs written; Phase 4 passed 5/5 gates and 108/108 tests; checklists: passed",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-gate-column-wave",
+      "timestamp": 1795565069.2696226,
+      "timestamp_str": "2026-11-25 03:04:29"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "description": "[1/3] Deliver screen rejection; later milestones not applicable",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 5,
+      "status": "in_progress",
+      "task_id": "anvil-gate-column-wave",
+      "timestamp": 1795565076.2749507,
+      "timestamp_str": "2026-11-25 03:04:36"
     }
   ]
 }

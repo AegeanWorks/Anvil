@@ -593,3 +593,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Prior ffn_up work used destructive row zeros; this wave tested a bounded 0.5 scale on columns 0-15 of blk.0.ffn_up.
 - **Decision**: The five-family screen returned quality Tradeoff, pooled p=0.065245: public-code +6.7pp, code-repo +4.8pp and comprehension +3.8pp, with bugfix-repo -1.9pp and bugfix-long -2.9pp. The interleaved speed sample was slower, 1279.2 -> 1315.6 ms (0.972x). With no significant quality gain, G-003 rejects the candidate at screening.
 - **Consequences**: The incumbent stays. Mild ffn_up column scaling avoids the catastrophic row-zero collapse but is not a quality-speed improvement. The cycle is logged with tensor name, spec digest, manifest hash, precision error 0.003153, category metrics, speed ratio and host context.
+
+### ADR-084: ffn_gate column edit rejected on floor and speed
+- **Date**: 2026-11-25
+- **Status**: Accepted
+- **Context**: The final FFN tensor was tested with the same bounded 0.5 column scale on columns 0-15 of blk.0.ffn_gate.
+- **Decision**: The five-family screen returned quality Tradeoff, pooled p=0.479888: public-code +9.5pp, comprehension +3.1pp and code-repo +2.9pp, but bugfix-long -5.7pp broke the 5pp floor and bugfix-repo -4.8pp. The interleaved speed sample was only 1.017x, below the 5% noise floor. Not adopted; no full gate is justified.
+- **Consequences**: The incumbent stays. Mild ffn_gate column scaling is not a quality-speed improvement, completing the FFN tensor comparison. The cycle is logged with tensor name, spec digest, manifest hash, precision error 0.004921, category metrics, speed ratio and host context.
