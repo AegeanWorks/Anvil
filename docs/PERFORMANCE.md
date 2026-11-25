@@ -1,0 +1,74 @@
+# Anvil experiment-loop performance
+
+Measured on **2026-11-25** on Windows with an Intel Core i5-14400F, the GNU Rust toolchain,
+and the incumbent `SmolLM2-135M-Instruct-Q8_0` model served by llama.cpp on CPU. The parallel
+server used `-np 4 -t 8 -c 4096`; the original server configuration used one slot.
+
+## Headline result
+
+On 10 identical curated comprehension items, with the same Node grader and zero failed probes:
+
+| path | median wall time |
+|---|---:|
+| Original: Python probe process per item + Node grader process per item | 3884.38 ms |
+| Optimized: Rust HTTP + one batch grader + 4 concurrent requests | 429.61 ms |
+| **Speedup** | **9.04×** |
+
+Outcomes, category counts, passed checks and totals were identical. The fixed exam is a tuning
+surface; this benchmark measures loop latency, not unbiased model quality.
+
+## Component measurements
+
+| change | workload | before | after | speedup |
+|---|---|---:|---:|---:|
+| Batch grading | 20 short-answer items, fake probe | 4641.52 ms | 737.78 ms | 6.29× |
+| Rust HTTP transport | 20 real model items | 4400.16 ms | 563.75 ms | 7.81× |
+| Four HTTP jobs | 20 real model items | 525.28 ms | 236.03 ms | 2.23× |
+| Four HTTP jobs, project binary rerun | 20 real model items | 513.58 ms | 266.03 ms | 1.93× |
+| Four HTTP jobs + batch grading | 10 real exam items | 740.84 ms | 428.46 ms | 1.73× |
+| Full optimized loop | 10 real exam items | 3884.38 ms | 429.61 ms | 9.04× |
+
+The startup microbenchmark measured Python probe startup at **266.76 ms median/item** and Node
+grader startup at **490.68 ms median/item** under load. Those fixed costs explained most of the
+short-answer penalty.
+
+## Reproduce
+
+Start a four-slot local server:
+
+```
+llama-server.exe -m runs/adopt-plus-r144.gguf --host 127.0.0.1 --port 8280 -np 4 -t 8 -c 4096
+```
+
+Original path:
+
+```
+anvil probe-exam --exam exam/v4-split/comprehension.json --limit 10 ^
+  --probe probes/probe_inc.cmd --grader "node probes/grade_checks.mjs" ^
+  --out runs/old-loop.json --timeout-ms 300000
+```
+
+Optimized path:
+
+```
+anvil probe-exam --exam exam/v4-split/comprehension.json --limit 10 ^
+  --probe-http http://127.0.0.1:8280/v1/chat/completions ^
+  --grader "node probes/grade_checks.mjs" --batch-grading --jobs 4 ^
+  --out runs/new-loop.json --timeout-ms 300000
+```
+
+For gates, use `--before-http` and `--after-http` with matching `-np` slots on both servers.
+
+## Safety and interpretation
+
+- Default command-probe and per-item grader behavior is unchanged.
+- `--batch-grading` validates version, result count, order, ids and per-item totals; malformed
+  batches fail closed and increment `failed_probes`.
+- Rust HTTP accepts only URLs that resolve exclusively to loopback and enforces one absolute
+  deadline with bounded responses.
+- `--jobs > 1` is allowed only for Rust HTTP probes. Results are stored by original index, so
+  completion order never changes report order.
+- `median_item_ms` and legacy `items_per_sec` keep their original latency meaning. Parallel runs
+  add `jobs`, probe `wall_elapsed_ms` and `wall_items_per_sec` for honest wall throughput.
+- Model decoding now dominates. The next likely improvement is validated baseline reuse, which
+  can avoid probing an unchanged incumbent arm on repeat gates.
