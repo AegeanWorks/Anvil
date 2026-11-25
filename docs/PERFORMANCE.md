@@ -145,6 +145,14 @@ to hashing, and a read-only model directory never blocks a gate.
 Seven alternating cached-gate runs measured 1119.18 ms with full re-hashing versus 571.65 ms
 with the sidecar (1.96x), with identical verdicts and categories.
 
+## Rejected experiment: one giant grader batch
+
+Flattening all 11 exam files into one batch per arm reduced Node processes from 22 to 2, but
+the JavaScript-heavy payload erased the startup saving. Seven alternating full-exam runs against
+a deterministic loopback mock measured 7633.51 ms with per-file batches versus 8231.91 ms with
+one giant batch (0.93x), with identical reports. The change was reverted; a persistent process
+using the existing small per-file batches is the next candidate.
+
 ## Rejected experiment: parallel gate arms
 
 Running both HTTP arms concurrently sounded theoretically faster, but two four-slot CPU servers
