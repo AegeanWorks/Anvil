@@ -47,6 +47,22 @@ the request exactly, and every total must equal that item's check count. Invalid
 closed and are counted as grader failures. Omitting the flag preserves one grader process per
 item for custom graders.
 
+### Rust-native HTTP probe
+
+The Python adapter remains supported, but local llama.cpp can now be probed without spawning
+an interpreter per item:
+
+```
+anvil probe-exam --exam exam/v4-split/coding.json ^
+  --probe-http http://127.0.0.1:8089/v1/chat/completions ^
+  --grader "node probes/grade_checks.mjs" --batch-grading ^
+  --out runs/coding.json --timeout-ms 300000
+```
+
+`gate` accepts `--before-http` and `--after-http`. URLs must be HTTP and resolve only to
+loopback addresses. The client enforces one absolute deadline, bounds response size, supports
+Content-Length and chunked bodies, and preserves the `{text,tok_s}` contract.
+
 ## 3. Confirm a change
 
 Use a **new seed chosen by a human** (G-004), never the baseline seed, and never show it to the

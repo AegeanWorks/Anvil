@@ -26,6 +26,9 @@ use std::process::{Command, Stdio};
 use std::thread;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
+pub mod http_probe;
+use http_probe::HttpProbe;
+
 #[cfg(windows)]
 mod mmap {
     #![allow(non_snake_case, dead_code)]
@@ -250,6 +253,34 @@ fn shell_command(command: &str) -> Command {
         let mut process = Command::new("sh");
         process.args(["-c", command]);
         process
+    }
+}
+
+#[derive(Clone)]
+enum ProbeSource {
+    Command(String),
+    Http(HttpProbe),
+}
+
+impl ProbeSource {
+    fn name(&self) -> String {
+        match self {
+            ProbeSource::Command(command) => command.clone(),
+            ProbeSource::Http(_) => "rust-http".to_string(),
+        }
+    }
+
+    fn run(&self, prompt: &str, timeout_ms: u64) -> Result<(String, Option<f64>), String> {
+        match self {
+            ProbeSource::Command(command) => {
+                let stdout = run_probe_with_prompt(command, timeout_ms, Some(prompt))?;
+                parse_probe_output(&stdout)
+            }
+            ProbeSource::Http(probe) => {
+                let answer = probe.probe(prompt)?;
+                Ok((answer.text, Some(answer.tok_s)))
+            }
+        }
     }
 }
 
@@ -533,17 +564,32 @@ pub fn run(args: &[String]) -> Result<(), String> {
         Some("gate") => {
             // One command owns both arms and the verdict: no manual merge step,
             // no port mix-ups, and failed probes are refused rather than scored.
-            let usage = "anvil gate --exams <dir> --before <cmd> --after <cmd> [--grader <cmd>] [--batch-grading] [--out <f>] [--timeout-ms N]";
+            let usage = "anvil gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--grader <cmd>] [--batch-grading] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--out <f>] [--timeout-ms N]";
             let dir = require(args, "--exams", usage)?;
-            let before_cmd = require(args, "--before", usage)?.to_string();
-            let after_cmd = require(args, "--after", usage)?.to_string();
+            let timeout_ms = flag(args, "--timeout-ms").and_then(|v| v.parse::<u64>().ok()).unwrap_or(60_000);
+            let model = flag(args, "--model").unwrap_or("local");
+            let max_tokens = flag(args, "--max-tokens").and_then(|v| v.parse::<u32>().ok()).unwrap_or(160);
+            let max_response_bytes = flag(args, "--max-response-bytes").and_then(|v| v.parse::<usize>().ok()).unwrap_or(8 * 1024 * 1024);
+            let before_source = if flag(args, "--before").is_some() && flag(args, "--before-http").is_some() {
+                return Err("Why: --before and --before-http are mutually exclusive. Fix: choose one probe transport.".into());
+            } else if let Some(url) = flag(args, "--before-http") {
+                ProbeSource::Http(HttpProbe::new(url, model, max_tokens, timeout_ms, max_response_bytes)?)
+            } else {
+                ProbeSource::Command(require(args, "--before", usage)?.to_string())
+            };
+            let after_source = if flag(args, "--after").is_some() && flag(args, "--after-http").is_some() {
+                return Err("Why: --after and --after-http are mutually exclusive. Fix: choose one probe transport.".into());
+            } else if let Some(url) = flag(args, "--after-http") {
+                ProbeSource::Http(HttpProbe::new(url, model, max_tokens, timeout_ms, max_response_bytes)?)
+            } else {
+                ProbeSource::Command(require(args, "--after", usage)?.to_string())
+            };
             let grader = flag(args, "--grader").map(str::to_string);
             let batch_grading = args.iter().any(|a| a == "--batch-grading");
             if batch_grading && grader.is_none() {
                 return Err("Why: --batch-grading requires --grader. Fix: supply a batch-capable grader or omit --batch-grading.".into());
             }
             let out = flag(args, "--out").unwrap_or("runs/gate.json").to_string();
-            let timeout_ms = flag(args, "--timeout-ms").and_then(|v| v.parse::<u64>().ok()).unwrap_or(60_000);
 
             let mut paths: Vec<std::path::PathBuf> = fs::read_dir(dir)
                 .map_err(|e| format!("Why: cannot read exam dir {dir:?}: {e}. Fix: check the path."))?
@@ -555,7 +601,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 return Err("Why: no exam files found. Fix: pass a directory of per-category exam JSON files.".into());
             }
 
-            let run_arm = |command: &str| -> Result<ProbeReport, String> {
+            let run_arm = |source: &ProbeSource| -> Result<ProbeReport, String> {
                 let mut outcomes = Vec::new();
                 let mut items = 0usize;
                 let mut failed = 0usize;
@@ -568,15 +614,15 @@ pub fn run(args: &[String]) -> Result<(), String> {
                     crate::answerkey::validate_exam(&exam)?;
                     let mut pending = Vec::new();
                     for item in &exam.items {
-                        let stdout = match run_probe_with_prompt(command, timeout_ms, Some(&item.prompt)) {
-                            Ok(s) => s,
+                        let probed = source.run(&item.prompt, timeout_ms);
+                        let (answer, _speed) = match probed {
+                            Ok(value) => value,
                             Err(why) => {
                                 failed += 1;
-                                eprintln!("Why: gate probe failed for {} on arm {}: {}", item.id, command, why);
-                                String::new()
+                                eprintln!("Why: gate probe failed for {} on arm {}: {}", item.id, source.name(), why);
+                                (String::new(), None)
                             }
                         };
-                        let (answer, _speed) = parse_probe_output(&stdout).unwrap_or((String::new(), None));
                         pending.push(PendingGrade {
                             id: item.id.clone(),
                             answer,
@@ -600,15 +646,15 @@ pub fn run(args: &[String]) -> Result<(), String> {
                     }
                 }
                 Ok(ProbeReport {
-                    name: command.to_string(),
+                    name: source.name(),
                     items,
                     failed_probes: failed,
                     outcomes: Json::Obj(vec![("outcomes".into(), Json::Arr(outcomes))]),
                 })
             };
 
-            let before = run_arm(&before_cmd)?;
-            let after = run_arm(&after_cmd)?;
+            let before = run_arm(&before_source)?;
+            let after = run_arm(&after_source)?;
             let result = evaluate(&before, &after)?;
             let verdict = match result.verdict {
                 crate::stats::Verdict::Adopt => "Adopt",
@@ -640,7 +686,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
             println!("  full  ... --probe '<cmd>' --base <f> --candidate <f>  edit, probe, judge in one state walk");
             println!("  judge --base <f> --candidate <f> [--control <f>]  print a verdict from saved metrics");
             println!("  run   --spec <f> --base <f> --candidate <f>       walk the saved-metrics state machine");
-            println!("  probe-exam --exam <f> --probe '<cmd>' --out <f>   run every exam item through a bounded probe");
+            println!("  probe-exam --exam <f> (--probe '<cmd>' | --probe-http <url>) --out <f>   run every exam item through a bounded probe");
+            println!("  gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--batch-grading]");
             println!("  stats compare|sweep --before <f> --after <f>    per-category gates or one pooled quality-first verdict");
             println!("  bench run|compare                                before/after quality-per-second deltas");
             println!("  feedback --signals <f> --bench <f>               reweight signals from a bench verdict");
@@ -715,7 +762,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             Ok(())
         }
         Some("probe-exam") => {
-            let usage = "anvil probe-exam --exam <f> --probe '<cmd>' --out <f> [--generate --category <c> (--seed <n> | --random-seed) [--calibrated]] [--grader 'node probes/grade_checks.mjs'] [--batch-grading] [--limit N] [--timeout-ms N]";
+            let usage = "anvil probe-exam --exam <f> (--probe '<cmd>' | --probe-http <url>) --out <f> [--generate --category <c> (--seed <n> | --random-seed) [--calibrated]] [--grader 'node probes/grade_checks.mjs'] [--batch-grading] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--limit N] [--timeout-ms N]";
             let mut seed_used = 0u64;
             let exam = if flag(args, "--generate").is_some() {
                 let category = require(args, "--category", usage)?;
@@ -741,21 +788,29 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 let path = require(args, "--exam", usage)?;
                 FrozenExam::from_json(&read_text(path)?)?
             };
-            let probe = require(args, "--probe", usage)?.to_string();
+            let timeout_ms = flag(args, "--timeout-ms").and_then(|v| v.parse::<u64>().ok()).unwrap_or(10_000);
+            let model = flag(args, "--model").unwrap_or("local");
+            let max_tokens = flag(args, "--max-tokens").and_then(|v| v.parse::<u32>().ok()).unwrap_or(160);
+            let max_response_bytes = flag(args, "--max-response-bytes").and_then(|v| v.parse::<usize>().ok()).unwrap_or(8 * 1024 * 1024);
+            let source = if flag(args, "--probe").is_some() && flag(args, "--probe-http").is_some() {
+                return Err("Why: --probe and --probe-http are mutually exclusive. Fix: choose one probe transport.".into());
+            } else if let Some(url) = flag(args, "--probe-http") {
+                ProbeSource::Http(HttpProbe::new(url, model, max_tokens, timeout_ms, max_response_bytes)?)
+            } else {
+                ProbeSource::Command(require(args, "--probe", usage)?.to_string())
+            };
             let grader = flag(args, "--grader").map(str::to_string);
             let batch_grading = args.iter().any(|a| a == "--batch-grading");
             if batch_grading && grader.is_none() {
                 return Err("Why: --batch-grading requires --grader. Fix: supply a batch-capable grader or omit --batch-grading.".into());
             }
             let out = flag(args, "--out").unwrap_or("runs/real-probe.json").to_string();
-            let timeout_ms = flag(args, "--timeout-ms").and_then(|v| v.parse::<u64>().ok()).unwrap_or(10_000);
             let limit = flag(args, "--limit").and_then(|v| v.parse::<usize>().ok()).unwrap_or(exam.items.len());
             let mut pending = Vec::new();
             let mut failed_probes = 0usize;
             for item in exam.items.iter().take(limit) {
                 let started = Instant::now();
-                let probed = run_probe_with_prompt(&probe, timeout_ms, Some(&item.prompt))
-                    .and_then(|stdout| parse_probe_output(&stdout));
+                let probed = source.run(&item.prompt, timeout_ms);
                 let duration_ms = started.elapsed().as_secs_f64() * 1000.0;
                 let (answer, speed) = match probed {
                     Ok(value) => value,
