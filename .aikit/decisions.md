@@ -677,3 +677,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Gate batch grading still started one Node process per exam file per arm. Flattening all 11 files into one batch promised 22-to-2 process reduction but created a large JavaScript-heavy payload.
 - **Decision**: Revert gate-wide flattening. Seven alternating full-exam mock-server runs measured 7633.51 ms with per-file batches versus 8231.91 ms with one giant batch (0.93x), despite identical reports. Keep the version-1 per-file batch protocol and pursue a persistent small-batch process instead.
 - **Consequences**: No production behavior changes. The rejected run is logged with a correction marking it Reject; performance docs record the negative result. Existing 153-test behavior remains intact.
+
+### ADR-096: Add opt-in persistent batch grading
+- **Date**: 2026-11-25
+- **Status**: Accepted
+- **Context**: Per-file batch grading repeatedly starts a grader; a giant batch was slower.
+- **Decision**: Use newline-delimited version-1 batch requests over one lazy grader process per arm when --persistent-grading is selected, fail closed on protocol errors and deadlines, and include the mode in cache identity.
+- **Consequences**: Existing grading modes remain available; persistent graders must implement --persistent and each process is terminated after its arm.

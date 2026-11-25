@@ -31,6 +31,8 @@ use std::sync::{mpsc, Arc, Mutex};
 use std::thread;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
+mod persistent;
+use persistent::PersistentGrader;
 pub mod http_probe;
 use http_probe::HttpProbe;
 
@@ -520,7 +522,7 @@ fn run_command_with_input(command: &str, input: &str, timeout_ms: u64) -> Result
     String::from_utf8(out).map_err(|_| "Why: command stdout was not UTF-8. Fix: fix the command output.".to_string())
 }
 
-fn run_grader_batch(command: &str, pending: &[PendingGrade], timeout_ms: u64) -> Result<Vec<(usize, usize)>, String> {
+fn run_grader_batch(command: &str, pending: &[PendingGrade], timeout_ms: u64, persistent_mode: bool, worker: &mut Option<Result<PersistentGrader, String>>) -> Result<Vec<(usize, usize)>, String> {
     if pending.is_empty() { return Ok(Vec::new()); }
     let items = pending.iter().map(|item| Json::Obj(vec![
         ("id".into(), Json::Str(item.id.clone())),
@@ -531,8 +533,19 @@ fn run_grader_batch(command: &str, pending: &[PendingGrade], timeout_ms: u64) ->
         ("version".into(), Json::Int(1)),
         ("items".into(), Json::Arr(items)),
     ]).to_text();
-    let batch_command = format!("{command} --batch");
-    let text = run_command_with_input(&batch_command, &payload, timeout_ms)?;
+    let text = if persistent_mode {
+        if worker.is_none() { *worker = Some(PersistentGrader::start(command)); }
+        worker.as_mut().unwrap().as_mut().map_err(|e| e.clone())?.request(payload, timeout_ms)?
+    } else {
+        let batch_command = format!("{command} --batch");
+        run_command_with_input(&batch_command, &payload, timeout_ms)?
+    };
+    let result = validate_batch(&text, pending);
+    if result.is_err() { if let Some(Ok(child)) = worker.as_mut() { child.poison(); } }
+    result
+}
+
+fn validate_batch(text: &str, pending: &[PendingGrade]) -> Result<Vec<(usize, usize)>, String> {
     let root = Json::parse(text.trim())?;
     if root.get("version").and_then(|v| v.as_u64()) != Some(1) {
         return Err("Why: grader batch returned unsupported version. Fix: use a version-1 batch grader.".into());
@@ -574,6 +587,8 @@ fn grade_pending(
     rust_grading: bool,
     pending: &[PendingGrade],
     timeout_ms: u64,
+    persistent_mode: bool,
+    worker: &mut Option<Result<PersistentGrader, String>>,
 ) -> (Vec<(usize, usize)>, usize) {
     let Some(command) = grader else {
         let counts = if rust_grading {
@@ -596,7 +611,7 @@ fn grade_pending(
         if external_indices.is_empty() { return (counts, 0); }
         let external: Vec<PendingGrade> = external_indices.iter().map(|&index| pending[index].clone()).collect();
         if batch {
-            return match run_grader_batch(command, &external, timeout_ms) {
+            return match run_grader_batch(command, &external, timeout_ms, persistent_mode, worker) {
                 Ok(external_counts) => {
                     for (&index, value) in external_indices.iter().zip(external_counts) {
                         counts[index] = value;
@@ -626,7 +641,7 @@ fn grade_pending(
         return (counts, failed);
     }
     if batch {
-        return match run_grader_batch(command, pending, timeout_ms) {
+        return match run_grader_batch(command, pending, timeout_ms, persistent_mode, worker) {
             Ok(counts) => (counts, 0),
             Err(why) => {
                 eprintln!("Why: batch grader failed: {why}");
@@ -794,7 +809,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
         Some("gate") => {
             // One command owns both arms and the verdict: no manual merge step,
             // no port mix-ups, and failed probes are refused rather than scored.
-            let usage = "anvil gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--grader <cmd>] [--batch-grading] [--rust-grading] [--jobs N|auto] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--baseline-model <gguf>] [--save-baseline <f> | --reuse-before <f>] [--out <f>] [--timeout-ms N]";
+            let usage = "anvil gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--grader <cmd>] [--batch-grading] [--persistent-grading] [--rust-grading] [--jobs N|auto] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--baseline-model <gguf>] [--save-baseline <f> | --reuse-before <f>] [--out <f>] [--timeout-ms N]";
             let dir = require(args, "--exams", usage)?;
             let timeout_ms = flag(args, "--timeout-ms").and_then(|v| v.parse::<u64>().ok()).unwrap_or(60_000);
             let (mut jobs, auto_jobs) = jobs_from_args(args)?;
@@ -816,7 +831,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 ProbeSource::Command(require(args, "--after", usage)?.to_string())
             };
             let grader = flag(args, "--grader").map(str::to_string);
-            let batch_grading = args.iter().any(|a| a == "--batch-grading");
+            let persistent_grading = args.iter().any(|a| a == "--persistent-grading");
+            let batch_grading = persistent_grading || args.iter().any(|a| a == "--batch-grading");
             if batch_grading && grader.is_none() {
                 return Err("Why: --batch-grading requires --grader. Fix: supply a batch-capable grader or omit --batch-grading.".into());
             }
@@ -864,6 +880,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                     jobs,
                     grader: grader.clone(),
                     batch_grading,
+                    persistent_grading,
                     rust_grading,
                 })
             } else { None };
@@ -908,6 +925,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
 
             let run_arm = |source: &ProbeSource| -> Result<ProbeReport, String> {
                 let mut outcomes = Vec::new();
+                let mut worker = None;
                 let mut items = 0usize;
                 let mut failed = 0usize;
                 for exam in &exams {
@@ -932,7 +950,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                         });
                     }
                     let (grades, grader_failures) = grade_pending(
-                        grader.as_deref(), batch_grading, rust_grading, &pending, timeout_ms,
+                        grader.as_deref(), batch_grading, rust_grading, &pending, timeout_ms, persistent_grading, &mut worker,
                     );
                     failed += grader_failures;
                     for (item, checks) in exam.items.iter().zip(grades) {
@@ -996,8 +1014,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 ));
             }
             let text = format!(
-                "{{\"verdict\":\"{verdict}\",\"baseline_source\":\"{baseline_source}\",\"rust_grading\":{},\"complete\":{},\"pooled_p\":{:.6},\"skipped_categories\":{},\"jobs\":{},\"items\":{},\"categories\":[{}]}}\n",
-                rust_grading, result.complete, result.pooled_p, result.skipped_categories, jobs, before.items, rows.join(",")
+                "{{\"verdict\":\"{verdict}\",\"baseline_source\":\"{baseline_source}\",\"rust_grading\":{},\"persistent_grading\":{},\"complete\":{},\"pooled_p\":{:.6},\"skipped_categories\":{},\"jobs\":{},\"items\":{},\"categories\":[{}]}}\n",
+                rust_grading, persistent_grading, result.complete, result.pooled_p, result.skipped_categories, jobs, before.items, rows.join(",")
             );
             perform(Effect::WriteSpec { path: out, text: text.clone() });
             println!("{text}");
@@ -1013,8 +1031,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
             println!("  full  ... --probe '<cmd>' --base <f> --candidate <f>  edit, probe, judge in one state walk");
             println!("  judge --base <f> --candidate <f> [--control <f>]  print a verdict from saved metrics");
             println!("  run   --spec <f> --base <f> --candidate <f>       walk the saved-metrics state machine");
-            println!("  probe-exam --exam <f> (--probe '<cmd>' | --probe-http <url>) [--jobs N|auto] [--batch-grading] [--rust-grading] --out <f>");
-            println!("  gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--jobs N|auto] [--batch-grading] [--rust-grading] [--save-baseline <f> | --reuse-before <f>]");
+            println!("  probe-exam --exam <f> (--probe '<cmd>' | --probe-http <url>) [--jobs N|auto] [--batch-grading] [--persistent-grading] [--rust-grading] --out <f>");
+            println!("  gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--jobs N|auto] [--batch-grading] [--persistent-grading] [--rust-grading] [--save-baseline <f> | --reuse-before <f>]");
             println!("  stats compare|sweep --before <f> --after <f>    per-category gates or one pooled quality-first verdict");
             println!("  bench run|compare                                before/after quality-per-second deltas");
             println!("  feedback --signals <f> --bench <f>               reweight signals from a bench verdict");
@@ -1090,7 +1108,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             Ok(())
         }
         Some("probe-exam") => {
-            let usage = "anvil probe-exam --exam <f> (--probe '<cmd>' | --probe-http <url>) --out <f> [--generate --category <c> (--seed <n> | --random-seed) [--calibrated]] [--grader 'node probes/grade_checks.mjs'] [--batch-grading] [--rust-grading] [--jobs N|auto] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--limit N] [--timeout-ms N]";
+            let usage = "anvil probe-exam --exam <f> (--probe '<cmd>' | --probe-http <url>) --out <f> [--generate --category <c> (--seed <n> | --random-seed) [--calibrated]] [--grader 'node probes/grade_checks.mjs'] [--batch-grading] [--persistent-grading] [--rust-grading] [--jobs N|auto] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--limit N] [--timeout-ms N]";
             let mut seed_used = 0u64;
             let exam = if flag(args, "--generate").is_some() {
                 let category = require(args, "--category", usage)?;
@@ -1132,7 +1150,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 return Err("Why: --jobs > 1 requires --probe-http. Fix: use the Rust HTTP transport or --jobs 1.".into());
             }
             let grader = flag(args, "--grader").map(str::to_string);
-            let batch_grading = args.iter().any(|a| a == "--batch-grading");
+            let persistent_grading = args.iter().any(|a| a == "--persistent-grading");
+            let batch_grading = persistent_grading || args.iter().any(|a| a == "--batch-grading");
             if batch_grading && grader.is_none() {
                 return Err("Why: --batch-grading requires --grader. Fix: supply a batch-capable grader or omit --batch-grading.".into());
             }
@@ -1175,8 +1194,9 @@ pub fn run(args: &[String]) -> Result<(), String> {
                     duration_ms,
                 });
             }
+            let mut worker = None;
             let (grades, grader_failures) = grade_pending(
-                grader.as_deref(), batch_grading, rust_grading, &pending, timeout_ms,
+                grader.as_deref(), batch_grading, rust_grading, &pending, timeout_ms, persistent_grading, &mut worker,
             );
             failed_probes += grader_failures;
             let mut results = Vec::new();
@@ -1203,8 +1223,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 .collect();
             categories.sort();
             let text = format!(
-                "{{\"exam\":\"{}\",\"exam_hash\":{},\"seed\":{},\"jobs\":{},\"rust_grading\":{},\"wall_elapsed_ms\":{:.3},\"wall_items_per_sec\":{:.3},\"items\":{},\"failed_probes\":{},\"checks_passed\":{},\"checks_total\":{},\"median_tok_s\":{:.3},\"median_item_ms\":{:.3},\"items_per_sec\":{:.3},\"qualityPerSec\":{:.3},\"outcomes\":[{}],\"categories\":[{}]}}\n",
-                exam.name, exam.hash(), seed_used, jobs, rust_grading, wall_ms, wall_items_per_sec, results.len(), failed_probes, passed, total, median_tok_s,
+                "{{\"exam\":\"{}\",\"exam_hash\":{},\"seed\":{},\"jobs\":{},\"rust_grading\":{},\"persistent_grading\":{},\"wall_elapsed_ms\":{:.3},\"wall_items_per_sec\":{:.3},\"items\":{},\"failed_probes\":{},\"checks_passed\":{},\"checks_total\":{},\"median_tok_s\":{:.3},\"median_item_ms\":{:.3},\"items_per_sec\":{:.3},\"qualityPerSec\":{:.3},\"outcomes\":[{}],\"categories\":[{}]}}\n",
+                exam.name, exam.hash(), seed_used, jobs, rust_grading, persistent_grading, wall_ms, wall_items_per_sec, results.len(), failed_probes, passed, total, median_tok_s,
                 median_item_ms, items_per_sec, rate * median_tok_s, outcomes.join(","), categories.join(",")
             );
             perform(Effect::WriteSpec { path: out, text: text.clone() });

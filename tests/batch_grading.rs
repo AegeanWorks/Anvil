@@ -181,3 +181,99 @@ fn shipped_node_batch_matches_single_results() {
         assert_eq!(row.get("total").and_then(Json::as_u64), Some(1));
     }
 }
+
+#[test]
+fn persistent_gate_reuses_one_grader_per_arm_across_exam_files() {
+    let dir = unique_dir("persistent");
+    let probe = write_probe(&dir);
+    let exam = write_exam(&dir);
+    let exams = dir.join("exams");
+    fs::create_dir_all(&exams).unwrap();
+    fs::copy(&exam, exams.join("one.json")).unwrap();
+    let second = fs::read_to_string(&exam).unwrap().replace("batch-tiny", "batch-second").replace("\"a\"", "\"d\"").replace("\"b\"", "\"e\"").replace("\"c\"", "\"f\"");
+    fs::write(exams.join("two.json"), second).unwrap();
+    let marker = dir.join("starts.txt");
+    let script = dir.join("persistent.py");
+    fs::write(&script, r#"import json, os, pathlib, sys
+with pathlib.Path(os.environ['ANVIL_TEST_MARKER']).open('a', encoding='utf-8') as f:
+    f.write('start\n')
+for line in sys.stdin:
+    p = json.loads(line)
+    print(json.dumps({'version': 1, 'results': [{'id': x['id'], 'passed': len(x['checks']), 'total': len(x['checks'])} for x in p['items']]}), flush=True)
+"#).unwrap();
+    let grader = format!("python {}", script.display());
+    let result = Command::new(env!("CARGO_BIN_EXE_anvil"))
+        .args(["gate", "--exams", exams.to_str().unwrap(), "--before", &probe, "--after", &probe,
+            "--grader", &grader, "--persistent-grading", "--out", dir.join("report.json").to_str().unwrap(), "--timeout-ms", "30000"])
+        .env("ANVIL_TEST_MARKER", &marker).output().unwrap();
+    assert!(result.status.success(), "{}", String::from_utf8_lossy(&result.stderr));
+    assert_eq!(fs::read_to_string(&marker).unwrap().lines().count(), 2);
+    let report = Json::parse(&fs::read_to_string(dir.join("report.json")).unwrap()).unwrap();
+    assert_eq!(report.get("items").and_then(Json::as_u64), Some(6));
+    let categories = report.get("categories").and_then(Json::as_array).unwrap();
+    assert_eq!(categories[0].get("before_pass").and_then(Json::as_u64), Some(6));
+    assert_eq!(categories[0].get("after_pass").and_then(Json::as_u64), Some(6));
+    fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn persistent_node_handles_multiple_requests() {
+    use std::io::{BufRead, BufReader};
+    let mut child = Command::new("node").args(["probes/grade_checks.mjs", "--persistent"])
+        .stdin(Stdio::piped()).stdout(Stdio::piped()).spawn().unwrap();
+    let mut input = child.stdin.take().unwrap();
+    let mut output = BufReader::new(child.stdout.take().unwrap());
+    for (id, answer, expected) in [("a", "x", 1), ("b", "z", 0)] {
+        writeln!(input, "{{\"version\":1,\"items\":[{{\"id\":\"{id}\",\"answer\":\"{answer}\",\"checks\":[{{\"exact\":\"x\"}}]}}]}}").unwrap();
+        input.flush().unwrap();
+        let mut line = String::new();
+        output.read_line(&mut line).unwrap();
+        let result = Json::parse(&line).unwrap();
+        let rows = result.get("results").and_then(Json::as_array).unwrap();
+        assert_eq!(rows[0].get("id").and_then(Json::as_str), Some(id));
+        assert_eq!(rows[0].get("passed").and_then(Json::as_u64), Some(expected));
+    }
+    drop(input);
+    assert!(child.wait().unwrap().success());
+}
+
+#[test]
+fn persistent_malformed_response_fails_closed() {
+    let dir = unique_dir("persistent-bad");
+    let probe = write_probe(&dir);
+    let exam = write_exam(&dir);
+    let script = dir.join("bad.py");
+    fs::write(&script, "import sys\nfor line in sys.stdin:\n print('{bad', flush=True)\n").unwrap();
+    let grader = format!("python {}", script.display());
+    let out = dir.join("out.json");
+    let result = Command::new(env!("CARGO_BIN_EXE_anvil"))
+        .args(["probe-exam", "--exam", exam.to_str().unwrap(), "--probe", &probe, "--grader", &grader,
+            "--persistent-grading", "--out", out.to_str().unwrap(), "--timeout-ms", "30000"])
+        .output().unwrap();
+    assert!(result.status.success(), "{}", String::from_utf8_lossy(&result.stderr));
+    let report = Json::parse(&fs::read_to_string(out).unwrap()).unwrap();
+    assert_eq!(report.get("failed_probes").and_then(Json::as_u64), Some(3));
+    assert_eq!(report.get("checks_passed").and_then(Json::as_u64), Some(0));
+    fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn persistent_timeout_fails_closed() {
+    let dir = unique_dir("persistent-timeout");
+    let probe = write_probe(&dir);
+    let exam = write_exam(&dir);
+    let script = dir.join("hang.py");
+    fs::write(&script, "import sys, time\nfor line in sys.stdin:\n time.sleep(10)\n").unwrap();
+    let grader = format!("python {}", script.display());
+    let out = dir.join("out.json");
+    let started = std::time::Instant::now();
+    let result = Command::new(env!("CARGO_BIN_EXE_anvil"))
+        .args(["probe-exam", "--exam", exam.to_str().unwrap(), "--probe", &probe, "--grader", &grader,
+            "--persistent-grading", "--out", out.to_str().unwrap(), "--timeout-ms", "500"])
+        .output().unwrap();
+    assert!(result.status.success(), "{}", String::from_utf8_lossy(&result.stderr));
+    assert!(started.elapsed().as_secs() < 5);
+    let report = Json::parse(&fs::read_to_string(out).unwrap()).unwrap();
+    assert_eq!(report.get("failed_probes").and_then(Json::as_u64), Some(3));
+    fs::remove_dir_all(dir).unwrap();
+}

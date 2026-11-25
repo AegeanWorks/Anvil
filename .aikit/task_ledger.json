@@ -1,78 +1,28 @@
 {
-  "version": 1,
   "active_task": {
-    "task_id": "anvil-gate-wide-batch",
-    "last_phase": "in_progress",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795600300.1380773,
-    "owner": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-    "lease_until": 1795607500.1380773,
+    "active_phase": 4,
+    "continuations": [
+      {
+        "agent": "codex:anvil",
+        "at": 1795627038.24637,
+        "from": "opencode:ses_df1cd281affejuKIFV7CbMPhSs"
+      }
+    ],
+    "last_phase": "phase 4",
+    "lease_until": 1795635256.82425,
+    "owner": "codex:anvil",
     "started_by": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-    "continuations": [],
-    "completed_at": 1795602252.4131265,
-    "completed_head": "799997dfbc09c70559f33b396ab8f4829de004aa",
-    "completed_tree": "1acb43d47f17eab0fa46807527302a1677acdda7"
+    "status": "in_progress",
+    "task_id": "anvil-persistent-grader",
+    "updated_at": 1795628056.82425,
+    "workspaces": [
+      {
+        "name": "anvil",
+        "path": "projects/anvil"
+      }
+    ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'anvil-fingerprint-cache' completed successfully.",
-      "head": "248385d3e45df3bb688c10bbc87c5c3948e0260d",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-fingerprint-cache",
-      "timestamp": 1795575077.357109,
-      "timestamp_str": "2026-11-25 05:51:17"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[1/3] Add opt-in Rust-first grading with Node fallback only for JavaScript and regex checks",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Remove interpreter startup from exact/contains/number/choice/oneOf exams while preserving Node semantics and JS support",
-        "mitigation": "Differential Node-vs-Rust tests, mixed-item fallback tests, zero-invocation proof, cache invalidation on grading-mode change, full project gates and benchmark",
-        "risks": "contract: new --rust-grading flag and cache context field; dependency: std-only plus existing Node fallback; concurrency: none; state: additive baseline context",
-        "why": "Cached gates still pay one Node startup per exam file even when every check is simple enough for Rust"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "aaa1fcfcde860b793cc372030f6240a01affb88aecbae058fc1e2695cb09d668",
-      "status": "in_progress",
-      "task_id": "anvil-rust-grading",
-      "timestamp": 1795581961.6981096,
-      "timestamp_str": "2026-11-25 07:46:01"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "description": "[1/3] Implement pure Rust grading parity and split pending grades between Rust and Node",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "anvil-rust-grading",
-      "timestamp": 1795581968.8738804,
-      "timestamp_str": "2026-11-25 07:46:08"
-    },
-    {
-      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
-      "checklists": "passed",
-      "description": "[1/3] Rust-first grading shipped; real exam 355.84ms -> 271.14ms (1.31x) with identical outcomes; 140/140 tests and 5/5 gates pass; checklists: passed",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-rust-grading",
-      "timestamp": 1795582719.0195272,
-      "timestamp_str": "2026-11-25 07:58:39"
-    },
     {
       "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
       "description": "[1/3] Deliver Rust-first grading, parity tests and performance evidence; later milestones not applicable",
@@ -289,6 +239,100 @@
       "task_id": "anvil-gate-wide-batch",
       "timestamp": 1795602252.7088149,
       "timestamp_str": "2026-11-25 13:24:12"
+    },
+    {
+      "agent": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "description": "[1/2] Add opt-in persistent newline-delimited grading with one child per gate arm",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Remove repeated interpreter startups while keeping each exam batch small and deterministic",
+        "mitigation": "Lazy startup, bounded stdout/stderr readers, absolute per-request deadline, fail-closed poisoning, RAII child teardown, Node parity and multi-file tests, full gates and alternating benchmarks",
+        "risks": "contract: new --persistent-grading flag and protocol; dependency: grader must implement --persistent; concurrency: sequential request/response per arm; state: additive baseline-cache and report fields",
+        "why": "Per-file batch grading still starts Node 11 times per arm, while the rejected giant batch creates an expensive JavaScript-heavy payload"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "3b4d0031f11e0745e8eb407f857b3bc3e15a555eaf484fcbb2ab851c49ab458c",
+      "status": "in_progress",
+      "task_id": "anvil-persistent-grader",
+      "timestamp": 1795626380.03789,
+      "timestamp_str": "2026-11-25 20:06:20"
+    },
+    {
+      "agent": "codex:anvil",
+      "continued_from": "opencode:ses_df1cd281affejuKIFV7CbMPhSs",
+      "description": "[1/2] Add opt-in persistent newline-delimited grading with one child per gate arm",
+      "files_affected": [],
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "3b4d0031f11e0745e8eb407f857b3bc3e15a555eaf484fcbb2ab851c49ab458c",
+      "status": "in_progress",
+      "task_id": "anvil-persistent-grader",
+      "timestamp": 1795627038.24637,
+      "timestamp_str": "2026-11-25 20:17:18",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "codex:anvil",
+      "description": "[1/2] Add opt-in persistent newline-delimited grading with one child per gate arm; existing batch tests pass, implementation pending",
+      "files_affected": [],
+      "handoff": {
+        "evidence": "cargo +stable-x86_64-pc-windows-gnu test --test batch_grading passed 5 tests",
+        "next": "add failing-first multi-file and protocol failure tests, then implement persistent process with bounded deadline and tree cleanup",
+        "state": "only ledger changed"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "2b9dc6e1cede3a34d6d8a9e6b5c3dde9e37d3023a5e8e1a23897f5329a34d847",
+      "status": "in_progress",
+      "task_id": "anvil-persistent-grader",
+      "timestamp": 1795627393.45793,
+      "timestamp_str": "2026-11-25 20:23:13",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "codex:anvil",
+      "checklists": "passed",
+      "description": "[1/2] Persistent grader implemented; five project gates passed and fixed-exam alternating benchmark logged",
+      "files_affected": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/task_ledger.json",
+        ".aikit/task_ledger_archive.jsonl",
+        "README.md",
+        "probes/grade_checks.mjs",
+        "src/baseline.rs",
+        "src/shell.rs",
+        "tests/batch_grading.rs",
+        "src/shell/persistent.rs"
+      ],
+      "handoff": {
+        "evidence": "five project gates passed and three fixed-exam pairs produced identical reports",
+        "next": "commit implementation and complete task"
+      },
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-persistent-grader",
+      "timestamp": 1795628056.82425,
+      "timestamp_str": "2026-11-25 20:34:16",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
-  ]
+  ],
+  "version": 1
 }

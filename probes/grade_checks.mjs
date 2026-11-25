@@ -88,31 +88,29 @@ function score(answer, checks) {
   return { passed, total: list.length };
 }
 
-if (process.argv.includes('--batch')) {
+function batch(payload) {
+  if (payload.version !== 1 || !Array.isArray(payload.items)) throw new Error('batch envelope requires version:1 and items[]');
+  const results = payload.items.map((item) => {
+    if (!item || typeof item.id !== 'string' || !Array.isArray(item.checks)) throw new Error('batch item requires string id and checks[]');
+    return { id: item.id, ...score(item.answer, item.checks) };
+  });
+  return { version: 1, results };
+}
+
+if (process.argv.includes('--persistent')) {
+  const readline = await import('node:readline');
+  const lines = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
+  for await (const line of lines) {
+    try { process.stdout.write(JSON.stringify(batch(JSON.parse(line))) + '\n'); }
+    catch (error) { process.stderr.write(`Why: invalid grader batch: ${error.message}\n`); process.exitCode = 2; break; }
+  }
+} else if (process.argv.includes('--batch')) {
   let raw = '';
   process.stdin.setEncoding('utf8');
   process.stdin.on('data', (chunk) => { raw += chunk; });
   process.stdin.on('end', () => {
-    try {
-      const payload = JSON.parse(raw);
-      if (payload.version !== 1 || !Array.isArray(payload.items)) {
-        throw new Error('batch envelope requires version:1 and items[]');
-      }
-      const results = payload.items.map((item) => {
-        if (!item || typeof item.id !== 'string' || !Array.isArray(item.checks)) {
-          throw new Error('batch item requires string id and checks[]');
-        }
-        try {
-          return { id: item.id, ...score(item.answer, item.checks) };
-        } catch (error) {
-          return { id: item.id, passed: 0, total: item.checks.length, error: { code: 'item_error', message: String(error.message ?? error) } };
-        }
-      });
-      process.stdout.write(JSON.stringify({ version: 1, results }));
-    } catch (error) {
-      process.stderr.write(`Why: invalid grader batch: ${error.message}\n`);
-      process.exitCode = 2;
-    }
+    try { process.stdout.write(JSON.stringify(batch(JSON.parse(raw)))); }
+    catch (error) { process.stderr.write(`Why: invalid grader batch: ${error.message}\n`); process.exitCode = 2; }
   });
 } else {
   const payload = JSON.parse(process.env.ANVIL_GRADE_JSON || '{}');

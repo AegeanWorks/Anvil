@@ -45,6 +45,7 @@ pub struct BaselineContext {
     pub jobs: usize,
     pub grader: Option<String>,
     pub batch_grading: bool,
+    pub persistent_grading: bool,
     pub rust_grading: bool,
 }
 
@@ -123,6 +124,10 @@ impl BaselineCache {
             grader: context_value.get("grader").and_then(Json::as_str).map(str::to_string),
             batch_grading: context_value.get("batch_grading").and_then(Json::as_bool)
                 .ok_or_else(|| "Why: baseline context has no boolean batch_grading.".to_string())?,
+            persistent_grading: match context_value.get("persistent_grading") {
+                None => false,
+                Some(value) => value.as_bool().ok_or_else(|| "Why: baseline persistent_grading must be boolean. Fix: regenerate the cache.".to_string())?,
+            },
             rust_grading: context_value.get("rust_grading").and_then(Json::as_bool).unwrap_or(false),
         };
         let exams = root.get("exams").and_then(Json::as_array)
@@ -204,6 +209,7 @@ fn payload_json(
             ("jobs".into(), Json::Int(context.jobs as i128)),
             ("grader".into(), context.grader.as_ref().map(|value| Json::Str(value.clone())).unwrap_or(Json::Null)),
             ("batch_grading".into(), Json::Bool(context.batch_grading)),
+            ("persistent_grading".into(), Json::Bool(context.persistent_grading)),
             ("rust_grading".into(), Json::Bool(context.rust_grading)),
         ])),
         ("exams".into(), Json::Arr(exams.iter().map(|exam| Json::Obj(vec![
@@ -241,7 +247,7 @@ mod tests {
         BaselineContext {
             model_fingerprint: "a".repeat(32), probe_identity: "http://127.0.0.1:1/".into(),
             model_id: "local".into(), max_tokens: 160, timeout_ms: 1000, jobs: 4,
-            grader: Some("node grader".into()), batch_grading: true, rust_grading: false,
+            grader: Some("node grader".into()), batch_grading: true, persistent_grading: false, rust_grading: false,
         }
     }
 
@@ -284,6 +290,9 @@ mod tests {
         assert!(cache.validate(&changed, &[exam()]).is_err());
         let mut changed = context();
         changed.rust_grading = true;
+        assert!(cache.validate(&changed, &[exam()]).is_err());
+        let mut changed = context();
+        changed.persistent_grading = true;
         assert!(cache.validate(&changed, &[exam()]).is_err());
         let mut changed_exam = exam();
         changed_exam.ids[0] = "b".into();
