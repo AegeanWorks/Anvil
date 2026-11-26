@@ -191,6 +191,30 @@ pub fn f32_to_bf16(value: f32) -> u16 {
     (bits >> 16) as u16
 }
 
+/// The matrix a GGUF tensor name denotes, by suffix. Names anvil does not
+/// recognize keep the historical down_proj channel so synthetic test tensors
+/// and older single-matrix specs keep working.
+pub fn matrix_for_tensor(name: &str) -> Matrix {
+    if name.ends_with("ffn_gate.weight") {
+        Matrix::GateProj
+    } else if name.ends_with("ffn_up.weight") {
+        Matrix::UpProj
+    } else if name.ends_with("attn_output.weight") {
+        Matrix::OProj
+    } else {
+        Matrix::DownProj
+    }
+}
+
+pub fn matrix_label(matrix: Matrix) -> &'static str {
+    match matrix {
+        Matrix::DownProj => "down_proj",
+        Matrix::GateProj => "gate_proj",
+        Matrix::UpProj => "up_proj",
+        Matrix::OProj => "o_proj",
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct PrecisionReport {
     pub dtype: u32,
@@ -198,7 +222,7 @@ pub struct PrecisionReport {
 }
 
 fn edit_quantized_report(
-    bytes: &[u8], info: &TensorInfo, spec: &EditSpec, data_offset: usize,
+    bytes: &[u8], info: &TensorInfo, spec: &EditSpec, data_offset: usize, matrix: Matrix,
 ) -> Result<(TensorPatch, PrecisionReport), String> {
     let size = block_bytes(info.dtype).ok_or_else(|| "Why: unsupported quantized dtype.".to_string())?;
     if info.dims.len() != 2 {
@@ -216,8 +240,8 @@ fn edit_quantized_report(
     if end > bytes.len() {
         return Err("Why: quantized tensor data runs past the file. Fix: use a complete GGUF.".into());
     }
-    if !spec.iter().any(|edit| edit.matrix() == Matrix::DownProj && edit.value() == Value::Mean) {
-        return edit_quantized_blockwise(bytes, info, spec, start, blocks, size);
+    if !spec.iter().any(|edit| edit.matrix() == matrix && edit.value() == Value::Mean) {
+        return edit_quantized_blockwise(bytes, info, spec, start, blocks, size, matrix);
     }
     let dtype = info.dtype;
     let threads = worker_count(blocks);
@@ -235,12 +259,13 @@ fn edit_quantized_report(
     }
     let mut tensor = Tensor::new(rows, cols, weights)?;
     let mut applied = 0;
-    for edit in spec.iter().filter(|e| e.matrix() == Matrix::DownProj) {
+    for edit in spec.iter().filter(|e| e.matrix() == matrix) {
         tensor.apply(edit.axis(), edit.indices(), edit.value())?;
         applied += 1;
     }
     if applied == 0 {
-        return Err("Why: spec has no down_proj edits for this tensor. Fix: add an edit with matrix down_proj.".into());
+        let label = matrix_label(matrix);
+        return Err(format!("Why: spec has no {label} edits for this tensor. Fix: add an edit with matrix {label}."));
     }
     let mut out = bytes[start..start + blocks * size].to_vec();
     let data = tensor.data();
@@ -305,16 +330,17 @@ struct BlockEdit {
 }
 
 fn edit_quantized_blockwise(
-    bytes: &[u8], info: &TensorInfo, spec: &EditSpec, start: usize, blocks: usize, size: usize,
+    bytes: &[u8], info: &TensorInfo, spec: &EditSpec, start: usize, blocks: usize, size: usize, matrix: Matrix,
 ) -> Result<(TensorPatch, PrecisionReport), String> {
     let rows = info.dims[0];
     let cols = info.dims[1];
     if rows == 0 || cols == 0 {
         return Err("Why: tensor dimensions must be positive. Fix: use a real weight shape.".into());
     }
-    let edits: Vec<_> = spec.iter().filter(|edit| edit.matrix() == Matrix::DownProj).collect();
+    let edits: Vec<_> = spec.iter().filter(|edit| edit.matrix() == matrix).collect();
     if edits.is_empty() {
-        return Err("Why: spec has no down_proj edits for this tensor. Fix: add an edit with matrix down_proj.".into());
+        let label = matrix_label(matrix);
+        return Err(format!("Why: spec has no {label} edits for this tensor. Fix: add an edit with matrix {label}."));
     }
     let plan = plan_edits(&edits, rows, cols)?;
     let mut touched = vec![false; blocks];
@@ -423,14 +449,15 @@ fn apply_op(value: &mut f32, mode: Value, times: u32) {
 // untouched f16 values that the reference decode/encode round trip rewrites
 // (infinities, NaNs and subnormals). Every other element is byte-identical.
 fn edit_float_sparse(
-    bytes: &[u8], dtype: u32, spec: &EditSpec, start: usize, rows: usize, cols: usize, width: usize,
+    bytes: &[u8], dtype: u32, spec: &EditSpec, start: usize, rows: usize, cols: usize, width: usize, matrix: Matrix,
 ) -> Result<(TensorPatch, PrecisionReport), String> {
     if rows == 0 || cols == 0 {
         return Err("Why: tensor dimensions must be positive. Fix: use a real weight shape.".into());
     }
-    let edits: Vec<_> = spec.iter().filter(|edit| edit.matrix() == Matrix::DownProj).collect();
+    let edits: Vec<_> = spec.iter().filter(|edit| edit.matrix() == matrix).collect();
     if edits.is_empty() {
-        return Err("Why: spec has no down_proj edits for this tensor. Fix: add an edit with matrix down_proj.".into());
+        let label = matrix_label(matrix);
+        return Err(format!("Why: spec has no {label} edits for this tensor. Fix: add an edit with matrix {label}."));
     }
     let plan = plan_edits(&edits, rows, cols)?;
     let mut out = bytes[start..start + rows * cols * width].to_vec();
@@ -545,8 +572,9 @@ pub fn edit_tensor_patch(
     let info = gguf.tensor(name).ok_or_else(|| {
         format!("Why: GGUF has no tensor {name:?}. Fix: check the tensor name.")
     })?;
+    let matrix = matrix_for_tensor(name);
     if matches!(info.dtype, 2 | 6 | 7 | 8) {
-        return edit_quantized_report(bytes, info, spec, gguf.data_offset);
+        return edit_quantized_report(bytes, info, spec, gguf.data_offset, matrix);
     }
     let width = match info.dtype {
         0 => 4,
@@ -564,8 +592,8 @@ pub fn edit_tensor_patch(
     if end > bytes.len() {
         return Err(format!("Why: tensor {name:?} data runs past the file. Fix: use a complete GGUF."));
     }
-    if !spec.iter().any(|edit| edit.matrix() == Matrix::DownProj && edit.value() == Value::Mean) {
-        return edit_float_sparse(bytes, info.dtype, spec, start, rows, cols, width);
+    if !spec.iter().any(|edit| edit.matrix() == matrix && edit.value() == Value::Mean) {
+        return edit_float_sparse(bytes, info.dtype, spec, start, rows, cols, width, matrix);
     }
     let mut weights = Vec::with_capacity(count);
     for i in 0..count {
@@ -580,12 +608,13 @@ pub fn edit_tensor_patch(
     }
     let mut tensor = Tensor::new(rows, cols, weights)?;
     let mut applied = 0;
-    for edit in spec.iter().filter(|e| e.matrix() == Matrix::DownProj) {
+    for edit in spec.iter().filter(|e| e.matrix() == matrix) {
         tensor.apply(edit.axis(), edit.indices(), edit.value())?;
         applied += 1;
     }
     if applied == 0 {
-        return Err("Why: spec has no down_proj edits for this tensor. Fix: add an edit with matrix down_proj.".into());
+        let label = matrix_label(matrix);
+        return Err(format!("Why: spec has no {label} edits for this tensor. Fix: add an edit with matrix {label}."));
     }
     let mut out = bytes[start..end].to_vec();
     for (i, value) in tensor.data().iter().enumerate() {

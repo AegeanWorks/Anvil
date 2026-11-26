@@ -210,6 +210,34 @@ fresh OS-seeded confirmation (G-004), and screen evidence is not an adoption ver
 
 The replay pipeline and per-run lines are in `runs/measurements.jsonl` (`fast_screen`).
 
+## Serving configuration for screen runs
+
+Screen servers are launched by `runs/wave11/lib.ps1` (`Start-Llama`). Two settings were measured
+on 2026-11-26 with the incumbent (`runs/adopt-plus-r144.gguf`, 144 MB) and a 40-item calibrated
+bugfix exam at four jobs/slots, ABBA-ordered so host drift cancels:
+
+| setting | median tok/s | median item latency | aggregate throughput |
+|---|---:|---:|---:|
+| `-t 4` (historical default) | 118.4 | 595 ms | 7.74 items/s |
+| `-t 6` | 126.7 | 566 ms | — |
+| `-t 8` (adopted) | 131.6 | 548 ms | 7.77 items/s |
+| `-t 10` | 131.8 (20-item runs) | 534 ms | — |
+| 8 slots at `-t 8` | 88.3 (per request) | 797 ms | 7.77 items/s |
+
+Eight threads raise decode throughput by about 11% and cut item latency by about 8% versus four
+threads, and leaving eight of the sixteen logical processors free keeps the grader and the OS
+responsive. Eight slots do not raise aggregate throughput at all (7.77 versus 7.74 items/s) while
+they nearly double per-item latency, so the server keeps four slots: the 144 MB model is not
+bandwidth-bound at this batch size, and extra sequences only queue. Full-gate wall time is
+host-load dominated on a shared machine (the same AA gate measured 213.6 s, 298.2 s and 439.3 s
+at different times), so only the interleaved 40-item comparisons are used for the decision.
+
+The same six identical 40-item runs score 0, 0, 0, 0, 0 and 5 passed items: temperature 0 with
+four-slot continuous batching is not bit-deterministic per item, a 12.5pp swing on one item. That
+is why the screen floor is a filter and adoption still requires a fresh OS-seeded confirmation
+(`runs/wave11/confirm.ps1`). An AA gate on the full v4 exam scored 654-657 of 655 cached before
+passes across three runs, a 0.3pp swing, consistent with per-item noise.
+
 ## Safety and interpretation
 
 - Default command-probe and per-item grader behavior is unchanged.

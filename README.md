@@ -21,6 +21,7 @@ Fast AI-guided manual weight editing in Rust: propose exact tensor edits, apply 
   cargo +stable-x86_64-pc-windows-gnu run -- harness regrade --items examples/items.json --manifest runs/manifest.json --gens examples/gens.json --speed 10
   ```
 - **Measurement log (G-001)**: every judged cycle appends to `runs/measurements.jsonl`; article claims cite those lines.
+- **Matrix channel**: an edit's `matrix` must match the tensor, and the tensor name decides the channel: `*.ffn_down.weight` wants `down_proj`, `*.ffn_up.weight` wants `up_proj`, `*.ffn_gate.weight` wants `gate_proj` and `*.attn_output.weight` wants `o_proj`; an unrecognized name keeps the historical `down_proj` channel so older specs and synthetic fixtures still work. A spec whose matrix does not match the tensor is refused with an error that names the tensor's matrix (ADR-110).
 - **Analyst gate (G-002)**: `anvil propose --signals examples/signals.json` always dry-prints; writing or applying needs `ANVIL_APPROVER=human` (e.g. `apply-proposal --signals examples/signals-small.json --gguf model.gguf --tensor <name> --out edited.gguf`).
 - **Bounded probes**: `full` accepts `--timeout-ms <n>` (default 30000); the shell kills a late probe. A probe that prints `{"passed":N,"total":N,"median_tok_s":F}` feeds `full` and `harness score-probe --probe-out <file>` directly. The localhost adapter accepts `ANVIL_HTTP_TIMEOUT_S` (default 120); keep it below the shell timeout so a late HTTP request fails cleanly inside the probe budget.
 - **Batch grading**: `probe-exam` and `gate` accept `--batch-grading` with `--grader`. The grader receives one versioned JSON batch on stdin per exam file/arm and must return ordered `{id,passed,total}` results. Default per-item grading is unchanged; malformed or incomplete batches fail closed.
@@ -77,7 +78,7 @@ anvil/
 [probes/README.md](probes/README.md) has the full setup: start the local llama.cpp server, capture a 30-item arm with `probe-exam --generate --probe "python probes/llama_cpp_probe.py"`, and confirm changes with `stats compare`. Baselines for all 11 categories are recorded there. The probe is localhost-only; no API keys or network calls.
 
 ## 🧪 Tests
-Full inventory and architecture invariants: [docs/TESTS.md](docs/TESTS.md). Run `cargo +stable-x86_64-pc-windows-gnu test` (188 tests).
+Full inventory and architecture invariants: [docs/TESTS.md](docs/TESTS.md). Run `cargo +stable-x86_64-pc-windows-gnu test` (192 tests).
 
 ## 📜 License
 
