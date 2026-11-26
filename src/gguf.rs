@@ -62,6 +62,13 @@ impl<'a> Cursor<'a> {
         String::from_utf8(b.to_vec()).map_err(|_| "Why: GGUF key/tensor name is not UTF-8.".into())
     }
 
+    // Same checks as string(), without allocating the skipped value.
+    fn skip_string(&mut self) -> Result<(), String> {
+        let n = self.u64()? as usize;
+        let b = self.take(n)?;
+        std::str::from_utf8(b).map(|_| ()).map_err(|_| "Why: GGUF key/tensor name is not UTF-8.".into())
+    }
+
     fn skip_value(&mut self, kind: u32) -> Result<(), String> {
         match kind {
             0 | 7 => { self.u8()?; }
@@ -69,11 +76,18 @@ impl<'a> Cursor<'a> {
             2 | 3 => { self.u16()?; }
             4 | 5 | 6 => { self.u32()?; }
             10 | 11 | 12 => { self.u64()?; }
-            8 => { self.string()?; }
+            8 => { self.skip_string()?; }
             9 => {
                 let element = self.u32()?;
                 let count = self.u64()?;
-                for _ in 0..count { self.skip_value(element)?; }
+                let width = match element { 0 | 1 | 7 => 1, 2 | 3 => 2, 4 | 5 | 6 => 4, 10 | 11 | 12 => 8, _ => 0 };
+                let total = (count as usize).checked_mul(width).filter(|_| count <= usize::MAX as u64);
+                match total {
+                    // Fixed-width arrays that fit are skipped in one step; a short or
+                    // other array falls back to per-element skipping for identical errors.
+                    Some(total) if width > 0 && self.bytes.len() - self.pos >= total => { self.take(total)?; }
+                    _ => for _ in 0..count { self.skip_value(element)?; },
+                }
             }
             other => return Err(format!("Why: unsupported GGUF metadata type {other}. Fix: use a standard GGUF file.")),
         }
@@ -91,7 +105,7 @@ pub fn parse(bytes: &[u8]) -> Result<Gguf, String> {
     let tensor_count = c.u64()?;
     let kv_count = c.u64()?;
     for _ in 0..kv_count {
-        let _key = c.string()?;
+        c.skip_string()?;
         let kind = c.u32()?;
         c.skip_value(kind)?;
     }

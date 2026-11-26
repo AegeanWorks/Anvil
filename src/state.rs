@@ -16,8 +16,8 @@ pub enum Workflow {
     Parsed { spec: EditSpec },
     Validated { spec: EditSpec },
     Applied { spec: EditSpec, digest: u64 },
-    Edited { spec: EditSpec, digest: u64, gguf_digest: u64 },
-    Probed { spec: EditSpec, digest: u64, gguf_digest: u64 },
+    Edited { spec: EditSpec, digest: u64 },
+    Probed { spec: EditSpec, digest: u64 },
     Measured { spec: EditSpec, digest: u64, candidate: Metrics, controls: Vec<Metrics> },
     Judged { spec: EditSpec, digest: u64, metrics: Metrics, verdict: Verdict },
     Reported { spec: EditSpec, digest: u64, verdict: Verdict },
@@ -132,10 +132,9 @@ impl Workflow {
         match self {
             Self::Validated { spec } => {
                 let (edited, precision) = edit_tensor_report(bytes, tensor, &spec)?;
-                let gguf_digest = digest_bytes(&edited);
                 let digest = digest_of(&spec);
                 let effect = Effect::WriteGguf { path: out_path, bytes: edited, precision };
-                Ok((Self::Edited { spec, digest, gguf_digest }, effect))
+                Ok((Self::Edited { spec, digest }, effect))
             }
             other => Err(format!("Why: cannot edit from {}. Fix: validate first.", other.state_name())),
         }
@@ -203,9 +202,9 @@ impl Workflow {
             return Err("Why: probe timeout must be positive. Fix: pass --timeout-ms >= 1.".into());
         }
         match self {
-            Self::Edited { spec, digest, gguf_digest } => {
+            Self::Edited { spec, digest } => {
                 let effect = Effect::RunProbe { command, timeout_ms };
-                Ok((Self::Probed { spec, digest, gguf_digest }, effect))
+                Ok((Self::Probed { spec, digest }, effect))
             }
             other => Err(format!("Why: cannot probe from {}. Fix: edit first.", other.state_name())),
         }

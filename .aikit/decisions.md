@@ -719,3 +719,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: JSON serialization built nested strings (25 ms for 698 KB) and the first model fingerprint alternated 64 KB reads with hashing.
 - **Decision**: Serialize into one buffer, bulk-copy plain string runs in the reader, and read model files on a second thread in 1 MiB pieces feeding the same in-order hash. Reject a finer child-poll interval because it measured no gain.
 - **Consequences**: JSON text and error wording are unchanged and pinned by tests/json_text.rs. Fingerprint values and sidecars stay compatible. Measured gains are in docs/PERFORMANCE.md.
+
+### ADR-102: Drop the unread edited-file digest and skip GGUF metadata without allocation
+- **Date**: 2026-11-26
+- **Status**: Accepted
+- **Context**: Workflow::edit hashed every output byte into gguf_digest, which no code, test, report or log reads; on a 145 MB model this cost more than the edit. The GGUF reader also built a String for every skipped metadata value.
+- **Decision**: Remove gguf_digest from Workflow::Edited and Workflow::Probed. Skip metadata strings with in-place UTF-8 validation and fixed-width arrays in one bounds-checked step, falling back to the per-element loop when the input is short. Reject a parallel input copy that measured no reliable gain.
+- **Consequences**: Output files are byte-identical; real edit time fell from 374-803 ms to 190-272 ms. Library users matching gguf_digest must drop that field; if an output digest is needed later it should be computed where it is reported. Parse errors keep their text, pinned by tests/gguf_metadata.rs.
