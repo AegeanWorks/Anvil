@@ -1,92 +1,19 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795672108.48344,
-    "completed_head": "43d94c9215d324c3f3d813d63d43507880c9df5d",
-    "completed_tree": "e9cf8c6ce0855bac828e9e57f48a9c7e202c3352",
+    "completed_at": 1795673598.28178,
+    "completed_head": "a71538b63123bd2f3ba7a1c208d033ced6c0f563",
+    "completed_tree": "7fc98fd120b6598b62887e37e9b52a529422194c",
     "continuations": [],
     "last_phase": "verification",
-    "lease_until": 1795679042.29835,
+    "lease_until": 1795680758.04401,
     "owner": "kiro:anvil",
     "started_by": "kiro:anvil",
     "status": "completed",
-    "task_id": "anvil-edit-io",
-    "updated_at": 1795671842.29835
+    "task_id": "anvil-patch-write",
+    "updated_at": 1795673558.04401
   },
   "checkpoints": [
-    {
-      "agent": "codex:anvil",
-      "checklists": "passed",
-      "description": "Forced Windows fallback probes passed for normal response, hang and premature exit with descendant cleanup; syntax test approval remains pending",
-      "files_affected": [],
-      "handoff": {
-        "evidence": "forced_fallback_integration_probe and forced_fallback_failure_probe passed using temporary copies that force job creation failure",
-        "next": "await approval to remove invalid_javascript_is_rejected_without_allocating_a_sandbox and revert rejected syntax-first candidate, append ADR naming approval, rerun gates and commit Windows cleanup"
-      },
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-fast-grader-cleanup",
-      "timestamp": 1795631573.11991,
-      "timestamp_str": "2026-11-25 21:32:53",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "codex:anvil",
-      "checklists": "passed",
-      "description": "Windows job cleanup verified; user-approved rejected syntax test removal recorded in ADR-098; all five gates passed",
-      "files_affected": [
-        ".aikit/codebase_map.md",
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "README.md",
-        "docs/PERFORMANCE.md",
-        "src/shell.rs",
-        "src/shell/persistent.rs",
-        "tests/batch_grading.rs",
-        "tests/probe_adapter.rs",
-        "src/shell/persistent/job.rs"
-      ],
-      "handoff": {
-        "evidence": "real-model median 1113.58ms to 1058.35ms across seven pairs, equal answers and reports",
-        "next": "commit the verified Windows cleanup and deliver the task"
-      },
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-fast-grader-cleanup",
-      "timestamp": 1795632424.6206,
-      "timestamp_str": "2026-11-25 21:47:04",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "codex:anvil",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'anvil-fast-grader-cleanup' completed successfully.",
-      "head": "3c850eaacbfd09fb1f8faed618921372ec0aa9d0",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-fast-grader-cleanup",
-      "timestamp": 1795632465.6065,
-      "timestamp_str": "2026-11-25 21:47:45"
-    },
     {
       "agent": "codex:anvil",
       "description": "[1/1] Start needed persistent graders while exam probes run",
@@ -402,6 +329,53 @@
       "task_id": "anvil-edit-io",
       "timestamp": 1795672108.48344,
       "timestamp_str": "2026-11-26 08:48:28"
+    },
+    {
+      "agent": "kiro:anvil",
+      "description": "[1/1] Return only the edited tensor region from the core and write unchanged bytes straight from the mapped model",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Edit, full and harness edit paths skip a full-file copy and its allocation; memory use drops by the model size",
+        "mitigation": "Keep edit_tensor_report as patch plus splice so all existing parity tests cover the patch path; add a test that splicing the patch equals the report; compare real output hashes old vs new",
+        "risks": "contract: Effect::WriteGguf carries a patch instead of full bytes; edit_tensor and edit_tensor_report must stay byte-identical; dependency: none; concurrency: none; state: output files must be identical",
+        "why": "After ADR-102 a 0.9 MB tensor edit on a 145 MB model still copies the whole file into memory before writing it"
+      },
+      "phase": "planning",
+      "phase_num": 2,
+      "plan_digest": "b4b5c2f7f45031078456a89ccfcd5b7ec41d1eff1b376f7877c325aa1ae9f773",
+      "status": "in_progress",
+      "task_id": "anvil-patch-write",
+      "timestamp": 1795672614.12442,
+      "timestamp_str": "2026-11-26 08:56:54"
+    },
+    {
+      "agent": "kiro:anvil",
+      "checklists": "passed",
+      "description": "Phase 4 passed: 5/5 gates; real edit min 363->285 ms, median 744->583 ms, peak memory 281->144 MB, 30 identical outputs; ADR-103",
+      "files_affected": [],
+      "phase": "verification",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-patch-write",
+      "timestamp": 1795673558.04401,
+      "timestamp_str": "2026-11-26 09:12:38"
+    },
+    {
+      "agent": "kiro:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-patch-write' completed successfully.",
+      "head": "a71538b63123bd2f3ba7a1c208d033ced6c0f563",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-patch-write",
+      "timestamp": 1795673598.28178,
+      "timestamp_str": "2026-11-26 09:13:18"
     }
   ],
   "version": 1
