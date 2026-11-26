@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795722494.52359,
+    "completed_head": "42b74093355a8f76d7303b1ff7657df358ef0b99",
+    "completed_tree": "8013d875ba5726b3140767b37e54d0fd642de1b3",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1795729621.0021,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "anvil-gate-early-exit",
     "updated_at": 1795722421.0021,
     "workspaces": [
@@ -17,24 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kiro:anvil",
-      "description": "[1/1] Skip GGUF metadata without allocation and drop the unread whole-file gguf_digest",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Shorter real edit and full runs with identical output files",
-        "mitigation": "Grep proves no reader of gguf_digest; parse fallback to element-wise skipping on short input keeps error text; tests pin invalid UTF-8 and truncation errors; compare output file hashes old vs new",
-        "risks": "contract: Workflow::Edited/Probed lose an unread field; parse errors must stay identical; dependency: none; concurrency: none; state: output bytes unchanged",
-        "why": "On a real 145 MB model a 0.9 MB tensor edit spent 300-600 ms hashing the output for a value nothing reads and 8-51 ms allocating every vocab string"
-      },
-      "phase": "planning",
-      "phase_num": 2,
-      "plan_digest": "f4bf52768a6693d7b1eabf67b6c7589d8e5405dd148ff1130b90b9138e412852",
-      "status": "in_progress",
-      "task_id": "anvil-edit-io",
-      "timestamp": 1795671620.9533,
-      "timestamp_str": "2026-11-26 08:40:20"
-    },
     {
       "agent": "kiro:anvil",
       "checklists": "passed",
@@ -355,6 +340,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-gate-early-exit' completed successfully.",
+      "head": "42b74093355a8f76d7303b1ff7657df358ef0b99",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-gate-early-exit",
+      "timestamp": 1795722494.52359,
+      "timestamp_str": "2026-11-26 22:48:14"
     }
   ],
   "version": 1
