@@ -1179,7 +1179,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
         Some("probe-exam") => {
             let usage = "anvil probe-exam --exam <f> (--probe '<cmd>' | --probe-http <url>) --out <f> [--generate --category <c> (--seed <n> | --random-seed) [--calibrated]] [--grader 'node probes/grade_checks.mjs'] [--batch-grading] [--persistent-grading] [--overlap-grading] [--rust-grading] [--jobs N|auto] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--limit N] [--timeout-ms N]";
             let mut seed_used = 0u64;
-            let exam = if flag(args, "--generate").is_some() {
+            let exam = if args.iter().any(|a| a == "--generate") {
                 let category = require(args, "--category", usage)?;
                 let seed = if args.iter().any(|a| a == "--random-seed") {
                     os_random_u64()?
@@ -1189,7 +1189,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 };
                 seed_used = seed;
                 let count = flag(args, "--count").and_then(|v| v.parse::<usize>().ok()).unwrap_or(30);
-                let items = if flag(args, "--calibrated").is_some() {
+                let items = if args.iter().any(|a| a == "--calibrated") {
                     generate_calibrated(category, seed, count)
                 } else {
                     generate(category, seed, count)
@@ -1197,7 +1197,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 if items.is_empty() {
                     return Err(format!("Why: no generator for category {category:?}. Fix: use a listed category."));
                 }
-                let profile = if flag(args, "--calibrated").is_some() { "calibrated" } else { "fresh" };
+                let profile = if args.iter().any(|a| a == "--calibrated") { "calibrated" } else { "fresh" };
                 FrozenExam { name: format!("{profile}-{category}-{seed}"), items }
             } else {
                 let path = require(args, "--exam", usage)?;
@@ -1379,7 +1379,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             let usage = "anvil bench run --exam exam/frozen-v1.json --probe '<cmd>' --tag before | compare --before <f> --after <f>";
             match args.get(1).map(String::as_str) {
                 Some("run") => {
-                    let exam = if flag(args, "--generate").is_some() {
+                    let exam = if args.iter().any(|a| a == "--generate") {
                         let category = require(args, "--category", usage)?;
                         let seed = require(args, "--seed", usage)?.parse::<u64>()
                             .map_err(|_| "Why: --seed must be a non-negative integer.".to_string())?;
