@@ -26,6 +26,16 @@ fn write_exam(dir: &std::path::Path, file: &str, category: &str, prefix: &str, c
     fs::write(dir.join(file), format!("{{\"name\":\"{category}\",\"items\":[{items}]}}")).unwrap();
 }
 
+fn write_mixed_exam(dir: &std::path::Path, file: &str, count: usize) {
+    let mut items = Vec::new();
+    for index in 0..count {
+        items.push(format!("{{\"id\":\"a{index}\",\"family\":\"coding\",\"category\":\"alpha\",\"prompt\":\"a{index}\",\"checks\":[{{\"exact\":\"ok\"}}]}}"));
+        items.push(format!("{{\"id\":\"b{index}\",\"family\":\"coding\",\"category\":\"beta\",\"prompt\":\"b{index}\",\"checks\":[{{\"exact\":\"ok\"}}]}}"));
+    }
+    fs::write(dir.join(file), format!("{{\"name\":\"mixed\",\"items\":[{}]}}", items.join(","))).unwrap();
+}
+
+
 fn read_request(stream: &mut std::net::TcpStream) -> String {
     let mut request = Vec::new();
     let mut buffer = [0u8; 1024];
@@ -202,6 +212,55 @@ fn a_non_negative_or_malformed_floor_is_refused() {
         let stderr = String::from_utf8_lossy(&output.stderr);
         assert!(stderr.contains("--stop-on-floor"), "{floor}: {stderr}");
     }
+    fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn a_mixed_file_trips_on_its_failing_category() {
+    // One exam file holds two families: alpha passes and beta fails. A blended
+    // file delta would be -50pp and would not reach a -60pp floor, so the stop
+    // must be evaluated per category like the complete gate's floor.
+    let dir = unique_dir("mixed");
+    write_mixed_exam(&dir, "1-mixed.json", 2);
+    write_exam(&dir, "2-tail.json", "gamma", "c", 2);
+    let before_listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    let after_listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    let before_port = before_listener.local_addr().unwrap().port();
+    let after_port = after_listener.local_addr().unwrap().port();
+    let before_stop = Arc::new(AtomicBool::new(false));
+    let after_stop = Arc::new(AtomicBool::new(false));
+    let before = serve(before_listener, all_ok, Arc::clone(&before_stop));
+    let after = serve(after_listener, alpha_ok, Arc::clone(&after_stop));
+    let report_path = dir.join("gate.json");
+    let output = Command::new(env!("CARGO_BIN_EXE_anvil"))
+        .args([
+            "gate", "--exams", dir.to_str().unwrap(),
+            "--before-http", &format!("http://127.0.0.1:{before_port}/v1/chat/completions"),
+            "--after-http", &format!("http://127.0.0.1:{after_port}/v1/chat/completions"),
+            "--jobs", "2", "--stop-on-floor", "-60",
+            "--out", report_path.to_str().unwrap(), "--timeout-ms", "5000",
+        ])
+        .output()
+        .unwrap();
+    before_stop.store(true, Ordering::SeqCst);
+    after_stop.store(true, Ordering::SeqCst);
+    let before_prompts = before.join().unwrap();
+    let after_prompts = after.join().unwrap();
+    assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+    let report = Json::parse(&fs::read_to_string(&report_path).unwrap()).unwrap();
+    assert_eq!(report.get("stopped_early").and_then(Json::as_bool), Some(true), "{report:?}");
+    assert_eq!(report.get("stop_exam").and_then(Json::as_str), Some("mixed"));
+    assert_eq!(report.get("stop_category").and_then(Json::as_str), Some("beta"));
+    assert_eq!(report.get("stop_n").and_then(Json::as_u64), Some(2));
+    assert_eq!(report.get("stop_before_pass").and_then(Json::as_u64), Some(2));
+    assert_eq!(report.get("stop_after_pass").and_then(Json::as_u64), Some(0));
+    assert_eq!(report.get("stop_delta_pp").and_then(Json::as_f64), Some(-100.0));
+    assert_eq!(report.get("skipped_exams").and_then(Json::as_u64), Some(1));
+    assert_eq!(report.get("items").and_then(Json::as_u64), Some(4));
+    assert_eq!(before_prompts.len(), 6);
+    let mut after_prompts = after_prompts;
+    after_prompts.sort();
+    assert_eq!(after_prompts, vec!["a0", "a1", "b0", "b1"], "the tail file was never probed");
     fs::remove_dir_all(&dir).unwrap();
 }
 

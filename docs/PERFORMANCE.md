@@ -183,7 +183,7 @@ flag was discarded. Baseline reuse is the preferred repeat-gate optimization on 
 ## Gate early stop on a screen floor
 
 `gate --stop-on-floor <pp>` stops the after arm after the first exam file whose observed family
-falls at or below the floor. The before arm and every file before the stop run exactly as in a
+falls at or below the floor; inside a file that holds several families the floor is evaluated per family, matching the complete gate. The before arm and every file before the stop run exactly as in a
 complete gate, so the verdict a screen would have reached is unchanged; only the tail is skipped.
 
 Measured 2026-11-26 on the real incumbent (`runs/adopt-plus-r144.gguf`, `exam/v4-split`, 1239

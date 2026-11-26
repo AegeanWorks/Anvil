@@ -4,7 +4,7 @@ Run everything with:
 ```bash
 cargo +stable-x86_64-pc-windows-gnu test
 ```
-Current result: **187 tests, 0 failed** (46 integration binaries). Behavior changes are
+Current result: **188 tests, 0 failed** (46 integration binaries). Behavior changes are
 covered by failing-first tests; the gate-delta tests first failed on the missing
 `GateResult.categories` field and the missing CLI JSON array. The probe-timeout test first
 failed because the adapter exposed no configurable timeout function. Batch-grading tests
@@ -41,7 +41,7 @@ fail-closed metadata/transport validation.
 | `tests/baseline_cache.rs` | 6 | baseline reuse performs zero before probes; model/exam/integrity/option mismatches and failed baselines fail closed |
 | `tests/batch_grading.rs` | 5 | one grader call per exam/arm, ordered Node parity, malformed-batch fail-closed accounting, and required-grader validation |
 | `tests/gate.rs` | 6 | gate refuses failed probes, coverage mismatch and unpaired ids; emits a quality-first verdict; reports every category's raw counts/delta in core and CLI JSON |
-| `tests/gate_early_exit.rs` | 3 | a floor violation stops the after arm before the tail file is probed and reports an explicit incomplete stop; a lower floor runs every file; a non-negative or malformed floor is refused |
+| `tests/gate_early_exit.rs` | 4 | a floor violation stops the after arm before the tail file is probed and reports an explicit incomplete stop; a lower floor runs every file; a non-negative or malformed floor is refused; a mixed-category file trips on its failing family |
 | `tests/gguf.rs` | 3 | GGUF header parse, bad magic rejection, F32 row edit preserves other rows |
 | `tests/harness.rs` | 4 | frozen hash stability, exact-coverage regrade, metrics, and report effect |
 | `tests/grading_parity.rs` | 2 | Rust grading matches Node on supported direct/typed checks and routes regex/JavaScript externally |

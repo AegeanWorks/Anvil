@@ -1048,14 +1048,15 @@ pub fn run(args: &[String]) -> Result<(), String> {
                         grader.as_deref(), batch_grading, rust_grading, &pending, timeout_ms, persistent_grading, &mut worker,
                     );
                     failed += grader_failures;
-                    let mut exam_before_pass = 0usize;
-                    let mut exam_after_pass = 0usize;
+                    let mut exam_counts: std::collections::BTreeMap<String, (usize, usize, usize)> = std::collections::BTreeMap::new();
                     for (item, checks) in exam.items.iter().zip(grades) {
                         let passed = checks.1 > 0 && checks.0 == checks.1;
+                        let entry = exam_counts.entry(item.category.clone()).or_insert((0, 0, 0));
+                        entry.0 += 1;
                         if let Some((index, _)) = stop {
-                            if index.get(&item.id).copied().unwrap_or(false) { exam_before_pass += 1; }
+                            if index.get(&item.id).copied().unwrap_or(false) { entry.1 += 1; }
                         }
-                        if passed { exam_after_pass += 1; }
+                        if passed { entry.2 += 1; }
                         outcomes.push(Json::Obj(vec![
                             ("id".into(), Json::Str(item.id.clone())),
                             ("category".into(), Json::Str(item.category.clone())),
@@ -1064,17 +1065,24 @@ pub fn run(args: &[String]) -> Result<(), String> {
                         items += 1;
                     }
                     if let Some((_, floor)) = stop {
-                        let n = exam.items.len();
-                        let delta_pp = if n == 0 { 0.0 } else {
-                            100.0 * (exam_after_pass as f64 - exam_before_pass as f64) / n as f64
-                        };
-                        if delta_pp <= floor {
+                        // A gate file may hold several families; the complete
+                        // gate applies its floor per family, so the stop must
+                        // trip on the failing family rather than a blend.
+                        let tripped = exam_counts.iter()
+                            .filter(|(_, (n, _, _))| *n > 0)
+                            .map(|(category, (n, before, after))| {
+                                (category, *n, *before, *after,
+                                 100.0 * (*after as f64 - *before as f64) / *n as f64)
+                            })
+                            .filter(|(_, _, _, _, delta)| *delta <= floor)
+                            .min_by(|a, b| a.4.partial_cmp(&b.4).unwrap_or(std::cmp::Ordering::Equal));
+                        if let Some((category, n, before_pass, after_pass, delta_pp)) = tripped {
                             early = Some(EarlyStop {
                                 exam: exam.name.clone(),
-                                category: exam.items.first().map(|item| item.category.clone()).unwrap_or_default(),
+                                category: category.clone(),
                                 n,
-                                before_pass: exam_before_pass,
-                                after_pass: exam_after_pass,
+                                before_pass,
+                                after_pass,
                                 delta_pp,
                                 skipped_exams: exams.len() - exam_index - 1,
                             });
