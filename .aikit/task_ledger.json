@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795727190.20106,
+    "completed_head": "1cc9c610f3637a2be3f071d981cbcaf08d6516f9",
+    "completed_tree": "29d859f324a9daaf3dc624e4e30689e235c38156",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1795734307.55117,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "anvil-gate-stop-mixed",
     "updated_at": 1795727107.55117,
     "workspaces": [
@@ -17,24 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kiro:anvil",
-      "description": "[1/1] Return only the edited tensor region from the core and write unchanged bytes straight from the mapped model",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Edit, full and harness edit paths skip a full-file copy and its allocation; memory use drops by the model size",
-        "mitigation": "Keep edit_tensor_report as patch plus splice so all existing parity tests cover the patch path; add a test that splicing the patch equals the report; compare real output hashes old vs new",
-        "risks": "contract: Effect::WriteGguf carries a patch instead of full bytes; edit_tensor and edit_tensor_report must stay byte-identical; dependency: none; concurrency: none; state: output files must be identical",
-        "why": "After ADR-102 a 0.9 MB tensor edit on a 145 MB model still copies the whole file into memory before writing it"
-      },
-      "phase": "planning",
-      "phase_num": 2,
-      "plan_digest": "b4b5c2f7f45031078456a89ccfcd5b7ec41d1eff1b376f7877c325aa1ae9f773",
-      "status": "in_progress",
-      "task_id": "anvil-patch-write",
-      "timestamp": 1795672614.12442,
-      "timestamp_str": "2026-11-26 08:56:54"
-    },
     {
       "agent": "kiro:anvil",
       "checklists": "passed",
@@ -374,6 +359,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-gate-stop-mixed' completed successfully.",
+      "head": "1cc9c610f3637a2be3f071d981cbcaf08d6516f9",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-gate-stop-mixed",
+      "timestamp": 1795727190.20106,
+      "timestamp_str": "2026-11-27 00:06:30"
     }
   ],
   "version": 1
