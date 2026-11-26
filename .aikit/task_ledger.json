@@ -1,159 +1,19 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795673598.28178,
-    "completed_head": "a71538b63123bd2f3ba7a1c208d033ced6c0f563",
-    "completed_tree": "7fc98fd120b6598b62887e37e9b52a529422194c",
+    "completed_at": 1795698594.73818,
+    "completed_head": "01a9eedc66ea0afcbe895813af123cf02529720a",
+    "completed_tree": "66b64da3c1ef353ee57bbb7c558a5ab1fbd22227",
     "continuations": [],
     "last_phase": "verification",
-    "lease_until": 1795680758.04401,
+    "lease_until": 1795705792.05481,
     "owner": "kiro:anvil",
     "started_by": "kiro:anvil",
     "status": "completed",
-    "task_id": "anvil-patch-write",
-    "updated_at": 1795673558.04401
+    "task_id": "anvil-edit-wave11",
+    "updated_at": 1795698592.05481
   },
   "checkpoints": [
-    {
-      "agent": "codex:anvil",
-      "description": "[1/1] Start needed persistent graders while exam probes run",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Overlap existing grader startup with inference and reduce gate and probe wall time",
-        "mitigation": "Keep startup scoped to the first batch needing the external grader, preserve no-grader and Rust-only paths, use synchronized ordering and failure tests, compare unchanged scores and timing across random surfaces and real inference",
-        "risks": "contract: custom graders start earlier; dependency: none; concurrency: startup can overlap probes; state: worker failures and baseline cache must retain fail-closed behavior",
-        "why": "The grader currently starts only after the first exam file has finished probing, leaving interpreter initialization on the critical path"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "6e1a78ce76218e20630f0a2bf629fdf6bd98a5a1a67d31fbf6c6e7445d446cd1",
-      "status": "in_progress",
-      "task_id": "anvil-overlap-grader-start",
-      "timestamp": 1795632598.86783,
-      "timestamp_str": "2026-11-25 21:49:58",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "codex:anvil",
-      "description": "[1/1] Add opt-in overlapping startup for needed persistent graders",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Opt-in overlap hides startup latency behind inference while keeping existing startup ordering available",
-        "mitigation": "Require persistent mode, retain existing default ordering, fail closed, test ordering and cache mismatches, compare scores and interleaved real-model measurements",
-        "risks": "contract: explicit new mode and cache identity; dependency: none; concurrency: grader starts during probes; state: additive validated cache and report fields",
-        "why": "Persistent grader initialization is on the critical path after probes complete"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "a94b5d28cd839500c7fbcdc40f2b32a6554a25be491fd6d6efcf932d2bd30d5e",
-      "status": "in_progress",
-      "task_id": "anvil-overlap-grader-start",
-      "timestamp": 1795632990.72411,
-      "timestamp_str": "2026-11-25 21:56:30",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "codex:anvil",
-      "checklists": "passed",
-      "description": "Opt-in overlapped persistent startup verified with balanced real-model comparisons and all five project gates",
-      "files_affected": [
-        ".aikit/decisions.md",
-        ".aikit/task_ledger.json",
-        ".aikit/task_ledger_archive.jsonl",
-        "README.md",
-        "docs/PERFORMANCE.md",
-        "src/baseline.rs",
-        "src/shell.rs",
-        "tests/baseline_cache.rs",
-        "tests/batch_grading.rs",
-        "tests/rust_grading.rs"
-      ],
-      "handoff": {
-        "evidence": "balanced local-model blocks measured 1271.94ms to 1181.12ms for number and text, 1145.55ms to 1097.96ms for JavaScript, with matching answers and reports and documented drift",
-        "next": "commit and deliver overlapped startup"
-      },
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-overlap-grader-start",
-      "timestamp": 1795633392.28217,
-      "timestamp_str": "2026-11-25 22:03:12",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "codex:anvil",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'anvil-overlap-grader-start' completed successfully.",
-      "head": "95985379a3d43a0b388694c00f8ccf2ffc46c18e",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-overlap-grader-start",
-      "timestamp": 1795633423.40638,
-      "timestamp_str": "2026-11-25 22:03:43"
-    },
-    {
-      "agent": "codex:anvil",
-      "description": "[1/1] Investigate byte-identical blockwise quantized edits for zero and scale operations",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Reduce memory traffic and latency while retaining exact output bytes and precision reporting",
-        "mitigation": "Keep full requantization and existing path for mean edits, differential tests across dtypes and edge cases, compare complete output bytes and reports, and retain only measured improvements",
-        "risks": "contract: quantization precision, ordered overlapping edits and error handling; dependency: none; concurrency: unchanged; state: output bytes and report must match exactly",
-        "why": "Quantized editing expands and re-encodes the full tensor after every sparse edit"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "1d907098f06b1ab4d3187f736ca3bbc3e2d8b78265828d5615c5cf1858bddd36",
-      "status": "in_progress",
-      "task_id": "anvil-blockwise-quantized",
-      "timestamp": 1795633526.20206,
-      "timestamp_str": "2026-11-25 22:05:26",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "kiro:anvil",
-      "continued_from": "codex:anvil",
-      "description": "Taking over expired lease; blockwise Q8 edit and quant_stream_parity tests pass, full suite green; next: measure, document, ADR, commit",
-      "files_affected": [],
-      "phase": "implementation",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "anvil-blockwise-quantized",
-      "timestamp": 1795641674.85579,
-      "timestamp_str": "2026-11-26 00:21:14",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "kiro:anvil",
       "checklists": "passed",
@@ -376,6 +236,86 @@
       "task_id": "anvil-patch-write",
       "timestamp": 1795673598.28178,
       "timestamp_str": "2026-11-26 09:13:18"
+    },
+    {
+      "agent": "kiro:anvil",
+      "description": "[1/2] Fast screen loop (cached incumbent baseline, 4-slot servers, Rust HTTP + Rust grading); [2/2] screen untried layer-0 ffn_down row blocks and other bounded edits on top of r144, full gate and fresh confirmation for survivors",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A quality-first improvement over the incumbent, or logged evidence that the tested regions do not help",
+        "mitigation": "Same transport and settings for both arms, cached baseline validated by fingerprint, fail-closed gates, fresh OS-seeded confirmation before any adoption, every judged cycle logged",
+        "risks": "contract: no code change; quality evidence must follow G-001..G-004; dependency: local llama-server; concurrency: extra CPU servers on new ports, port 8250 untouched; state: runs/ artifacts and measurement log only",
+        "why": "User asked for autonomous model editing to improve the incumbent runs/adopt-plus-r144.gguf"
+      },
+      "phase": "planning",
+      "phase_num": 2,
+      "plan_digest": "8ee9b5c81824ee65c5173448d2fdbb5cef808b8d3ca7d672ee38b6a9741b1655",
+      "status": "in_progress",
+      "task_id": "anvil-edit-wave11",
+      "timestamp": 1795674004.9173,
+      "timestamp_str": "2026-11-26 09:20:04"
+    },
+    {
+      "agent": "kiro:anvil",
+      "description": "Milestone 1 done: A/A screen identical (300/550), baseline cached in runs/wave11; sweep of 85 layer-0 ffn_down 16-row zero blocks (176-1535) running via runs/wave11/screen.ps1, results in runs/wave11/results.jsonl; resume by rerunning the script (skips done candidates)",
+      "files_affected": [],
+      "phase": "implementation",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "anvil-edit-wave11",
+      "timestamp": 1795676052.64645,
+      "timestamp_str": "2026-11-26 09:54:12"
+    },
+    {
+      "agent": "kiro:anvil",
+      "description": "Screens done (109 candidates). Finalists A=stack-608-615+1392-1407-zero 300->372/550 worst +0.8pp, B=stack-608-615+224-239-zero 366/550; next: full v4 gate (runs/wave11/full_gate.ps1) then fresh OS-seeded confirmation (confirm.ps1)",
+      "files_affected": [],
+      "phase": "implementation",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "anvil-edit-wave11",
+      "timestamp": 1795690161.92752,
+      "timestamp_str": "2026-11-26 13:49:21"
+    },
+    {
+      "agent": "kiro:anvil",
+      "description": "Full v4 gates on 24 kept candidates; fresh OS-seeded confirmation rejected both finalists (A: gen bugfix-repo/code-repo -16.7, cal bugfix -100, context -96.7; 640-655-s05: cal bugfix -100). Running transfer tuning screen (runs/wave11/transfer.ps1) on all kept candidates across 16 fresh-surface families",
+      "files_affected": [],
+      "phase": "implementation",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "anvil-edit-wave11",
+      "timestamp": 1795695788.8691,
+      "timestamp_str": "2026-11-26 15:23:08"
+    },
+    {
+      "agent": "kiro:anvil",
+      "checklists": "passed",
+      "description": "Wave 11 finished: 109 screens, 24 full gates, 24 transfer screens, 3 fresh confirmations; no adoption (ADR-104); incumbent unchanged; 5/5 gates",
+      "files_affected": [],
+      "phase": "verification",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-edit-wave11",
+      "timestamp": 1795698592.05481,
+      "timestamp_str": "2026-11-26 16:09:52"
+    },
+    {
+      "agent": "kiro:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-edit-wave11' completed successfully.",
+      "head": "01a9eedc66ea0afcbe895813af123cf02529720a",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-edit-wave11",
+      "timestamp": 1795698594.73818,
+      "timestamp_str": "2026-11-26 16:09:54"
     }
   ],
   "version": 1
