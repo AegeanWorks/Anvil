@@ -180,6 +180,36 @@ Running both HTTP arms concurrently sounded theoretically faster, but two four-s
 contended badly: 1101.89 ms sequential versus 12735.65 ms parallel (0.09x) on a 10-item gate. The
 flag was discarded. Baseline reuse is the preferred repeat-gate optimization on this host.
 
+## Gate early stop on a screen floor
+
+`gate --stop-on-floor <pp>` stops the after arm after the first exam file whose observed family
+falls at or below the floor. The before arm and every file before the stop run exactly as in a
+complete gate, so the verdict a screen would have reached is unchanged; only the tail is skipped.
+
+Measured 2026-11-26 on the real incumbent (`runs/adopt-plus-r144.gguf`, `exam/v4-split`, 1239
+items, cached 4-job baseline, Rust grading and persistent grading), replaying wave-12 candidates:
+
+| candidate | stop | items probed | candidate wall time | decision |
+|---|---|---|---:|---:|
+| `l1-rows624-639-zero` | bugfix-repo at -12.381pp | 210 | 63.34 s | Reject |
+| `l1-rows880-895-zero` | bugfix-repo at -6.667pp | 210 | 44.74 s | Reject |
+| `l1-rows320-335-zero` | none (complete gate) | 1239 | 211.40 s | Advance, 655 -> 667 |
+| `l1-rows0-15-zero` | none (complete gate) | 1239 | 187.08 s | Advance, no family at the floor |
+
+The first two rows would have probed all 1239 items and reached the same Reject; the stop cut
+~83% of the gate probes and about two thirds of the candidate's wall time. A complete candidate
+run with the four-job cached baseline costs ~190-215 s on this host, so the saving is the tail of
+the exam directory.
+
+The same replay also measured run-to-run noise at the 5pp floor: `l1-rows0-15-zero` scored context
+-5.714pp (58 -> 56 of 105) during wave 12 and -3.810pp (58 -> 54) in the replay, on the same model,
+exam and transport. Temperature 0 is not bit-deterministic per item under continuous batching, so
+a family within a few items of the floor can flip. The stop threshold is therefore a screen
+filter that reaches the same decision as the complete gate on the same run; adoption still needs
+fresh OS-seeded confirmation (G-004), and screen evidence is not an adoption verdict.
+
+The replay pipeline and per-run lines are in `runs/measurements.jsonl` (`fast_screen`).
+
 ## Safety and interpretation
 
 - Default command-probe and per-item grader behavior is unchanged.

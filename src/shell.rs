@@ -372,6 +372,18 @@ struct PendingGrade {
     duration_ms: f64,
 }
 
+/// A full gate that abandoned its remaining exam files because one observed
+/// family already fell below the screen floor.
+struct EarlyStop {
+    exam: String,
+    category: String,
+    n: usize,
+    before_pass: usize,
+    after_pass: usize,
+    delta_pp: f64,
+    skipped_exams: usize,
+}
+
 fn shell_command(command: &str) -> Command {
     if cfg!(windows) {
         let mut process = Command::new("cmd");
@@ -872,10 +884,21 @@ pub fn run(args: &[String]) -> Result<(), String> {
         Some("gate") => {
             // One command owns both arms and the verdict: no manual merge step,
             // no port mix-ups, and failed probes are refused rather than scored.
-            let usage = "anvil gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--grader <cmd>] [--batch-grading] [--persistent-grading] [--overlap-grading] [--rust-grading] [--jobs N|auto] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--baseline-model <gguf>] [--save-baseline <f> | --reuse-before <f>] [--out <f>] [--timeout-ms N]";
+            let usage = "anvil gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--grader <cmd>] [--batch-grading] [--persistent-grading] [--overlap-grading] [--rust-grading] [--jobs N|auto] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--baseline-model <gguf>] [--save-baseline <f> | --reuse-before <f>] [--stop-on-floor <pp>] [--out <f>] [--timeout-ms N]";
             let dir = require(args, "--exams", usage)?;
             let timeout_ms = flag(args, "--timeout-ms").and_then(|v| v.parse::<u64>().ok()).unwrap_or(60_000);
             let (mut jobs, auto_jobs) = jobs_from_args(args)?;
+            let stop_on_floor = match flag(args, "--stop-on-floor") {
+                Some(value) => {
+                    let floor = value.parse::<f64>()
+                        .map_err(|_| "Why: --stop-on-floor must be a number. Fix: pass a negative percentage like -5.".to_string())?;
+                    if !floor.is_finite() || floor >= 0.0 {
+                        return Err("Why: --stop-on-floor must be a finite negative percentage. Fix: pass a value like -5.".into());
+                    }
+                    Some(floor)
+                }
+                None => None,
+            };
             let model = flag(args, "--model").unwrap_or("local");
             let max_tokens = flag(args, "--max-tokens").and_then(|v| v.parse::<u32>().ok()).unwrap_or(160);
             let max_response_bytes = flag(args, "--max-response-bytes").and_then(|v| v.parse::<usize>().ok()).unwrap_or(8 * 1024 * 1024);
@@ -991,12 +1014,15 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 return Err("Why: --jobs > 1 requires --before-http and --after-http. Fix: use Rust HTTP probes or --jobs 1.".into());
             }
 
-            let run_arm = |source: &ProbeSource| -> Result<ProbeReport, String> {
+            let run_arm = |source: &ProbeSource,
+                           stop: Option<(&std::collections::HashMap<String, bool>, f64)>|
+             -> Result<(ProbeReport, Option<EarlyStop>), String> {
                 let mut outcomes = Vec::new();
                 let mut worker = None;
                 let mut items = 0usize;
                 let mut failed = 0usize;
-                for exam in &exams {
+                let mut early = None;
+                for (exam_index, exam) in exams.iter().enumerate() {
                     prestart_grader(grader.as_deref(), overlap_grading, rust_grading, &exam.items, timeout_ms, &mut worker);
                     let (probed, _wall_ms) = probe_items(&exam.items, source, jobs, timeout_ms);
                     let mut pending = Vec::with_capacity(probed.len());
@@ -1022,8 +1048,14 @@ pub fn run(args: &[String]) -> Result<(), String> {
                         grader.as_deref(), batch_grading, rust_grading, &pending, timeout_ms, persistent_grading, &mut worker,
                     );
                     failed += grader_failures;
+                    let mut exam_before_pass = 0usize;
+                    let mut exam_after_pass = 0usize;
                     for (item, checks) in exam.items.iter().zip(grades) {
                         let passed = checks.1 > 0 && checks.0 == checks.1;
+                        if let Some((index, _)) = stop {
+                            if index.get(&item.id).copied().unwrap_or(false) { exam_before_pass += 1; }
+                        }
+                        if passed { exam_after_pass += 1; }
                         outcomes.push(Json::Obj(vec![
                             ("id".into(), Json::Str(item.id.clone())),
                             ("category".into(), Json::Str(item.category.clone())),
@@ -1031,13 +1063,31 @@ pub fn run(args: &[String]) -> Result<(), String> {
                         ]));
                         items += 1;
                     }
+                    if let Some((_, floor)) = stop {
+                        let n = exam.items.len();
+                        let delta_pp = if n == 0 { 0.0 } else {
+                            100.0 * (exam_after_pass as f64 - exam_before_pass as f64) / n as f64
+                        };
+                        if delta_pp <= floor {
+                            early = Some(EarlyStop {
+                                exam: exam.name.clone(),
+                                category: exam.items.first().map(|item| item.category.clone()).unwrap_or_default(),
+                                n,
+                                before_pass: exam_before_pass,
+                                after_pass: exam_after_pass,
+                                delta_pp,
+                                skipped_exams: exams.len() - exam_index - 1,
+                            });
+                            break;
+                        }
+                    }
                 }
-                Ok(ProbeReport {
+                Ok((ProbeReport {
                     name: source.name(),
                     items,
                     failed_probes: failed,
                     outcomes: Json::Obj(vec![("outcomes".into(), Json::Arr(outcomes))]),
-                })
+                }, early))
             };
 
             let (before, baseline_source) = if let Some(cache) = reused_cache {
@@ -1049,7 +1099,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                     outcomes: Json::Obj(vec![("outcomes".into(), Json::Arr(cache.outcomes))]),
                 }, "cache")
             } else {
-                let report = run_arm(&before_source)?;
+                let (report, _) = run_arm(&before_source, None)?;
                 if let Some(cache_path) = save_baseline {
                     if report.failed_probes != 0 {
                         return Err("Why: cannot save a baseline with failed probes. Fix: rerun the before arm cleanly.".into());
@@ -1068,7 +1118,39 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 }
                 (report, "probed")
             };
-            let after = run_arm(&after_source)?;
+            let before_index: std::collections::HashMap<String, bool> =
+                crate::stats::outcomes_from_json_value(&before.outcomes)?
+                    .into_iter().map(|outcome| (outcome.id, outcome.passed)).collect();
+            let (after, early) = run_arm(&after_source, stop_on_floor.map(|floor| (&before_index, floor)))?;
+            if let Some(stop) = early {
+                // A screen stop is evidence that the observed family fell below
+                // the floor, not a verdict from a complete run: report which
+                // family stopped it, what was observed, and how much was skipped.
+                let observed = crate::stats::outcomes_from_json_value(&after.outcomes)?;
+                let mut groups: std::collections::BTreeMap<String, (usize, usize, usize)> = std::collections::BTreeMap::new();
+                for outcome in &observed {
+                    let entry = groups.entry(outcome.category.clone()).or_insert((0, 0, 0));
+                    entry.0 += 1;
+                    if before_index.get(&outcome.id).copied().unwrap_or(false) { entry.1 += 1; }
+                    if outcome.passed { entry.2 += 1; }
+                }
+                let rows = groups.iter().map(|(category, (n, before_pass, after_pass))| {
+                    let delta = 100.0 * (*after_pass as f64 - *before_pass as f64) / *n as f64;
+                    format!(
+                        "{{\"category\":{},\"n\":{n},\"before_pass\":{before_pass},\"after_pass\":{after_pass},\"delta_pp\":{delta:.3}}}",
+                        json_str(category)
+                    )
+                }).collect::<Vec<_>>().join(",");
+                let text = format!(
+                    "{{\"verdict\":\"Incomplete\",\"baseline_source\":\"{baseline_source}\",\"stopped_early\":true,\"stop_exam\":{},\"stop_category\":{},\"stop_delta_pp\":{:.3},\"stop_before_pass\":{},\"stop_after_pass\":{},\"stop_n\":{},\"rust_grading\":{},\"persistent_grading\":{},\"overlap_grading\":{},\"complete\":false,\"pooled_p\":null,\"skipped_exams\":{},\"jobs\":{},\"items\":{},\"categories\":[{}]}}\n",
+                    json_str(&stop.exam), json_str(&stop.category), stop.delta_pp, stop.before_pass,
+                    stop.after_pass, stop.n, rust_grading, persistent_grading, overlap_grading,
+                    stop.skipped_exams, jobs, after.items, rows
+                );
+                perform(Effect::WriteSpec { path: out, text: text.clone() });
+                println!("{text}");
+                return Ok(());
+            }
             let result = evaluate(&before, &after)?;
             let verdict = match result.verdict {
                 crate::stats::Verdict::Adopt => "Adopt",
@@ -1083,7 +1165,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 ));
             }
             let text = format!(
-                "{{\"verdict\":\"{verdict}\",\"baseline_source\":\"{baseline_source}\",\"rust_grading\":{},\"persistent_grading\":{},\"overlap_grading\":{},\"complete\":{},\"pooled_p\":{:.6},\"skipped_categories\":{},\"jobs\":{},\"items\":{},\"categories\":[{}]}}\n",
+                "{{\"verdict\":\"{verdict}\",\"baseline_source\":\"{baseline_source}\",\"stopped_early\":false,\"rust_grading\":{},\"persistent_grading\":{},\"overlap_grading\":{},\"complete\":{},\"pooled_p\":{:.6},\"skipped_categories\":{},\"jobs\":{},\"items\":{},\"categories\":[{}]}}\n",
                 rust_grading, persistent_grading, overlap_grading, result.complete, result.pooled_p, result.skipped_categories, jobs, before.items, rows.join(",")
             );
             perform(Effect::WriteSpec { path: out, text: text.clone() });
