@@ -3,7 +3,7 @@
 
 use crate::{
     analyst::propose,
-    gguf::{edit_tensor_report, PrecisionReport},
+    gguf::{edit_tensor_patch, PrecisionReport, TensorPatch},
     harness::Report,
     judge, json::Json, spec_from_json, EditSpec, Metrics, Verdict,
 };
@@ -28,7 +28,9 @@ pub enum Workflow {
 #[derive(Clone, Debug, PartialEq)]
 pub enum Effect {
     Print(String),
-    WriteGguf { path: String, bytes: Vec<u8>, precision: PrecisionReport },
+    /// Only the edited tensor travels; the shell copies every other byte
+    /// from the source model it already holds.
+    WriteGguf { path: String, patch: TensorPatch, precision: PrecisionReport },
     RunProbe { command: String, timeout_ms: u64 },
     WriteReport { path: String, text: String, log_line: String },
     WriteSpec { path: String, text: String },
@@ -131,9 +133,9 @@ impl Workflow {
     pub fn edit(self, bytes: &[u8], tensor: &str, out_path: String) -> Result<(Self, Effect), String> {
         match self {
             Self::Validated { spec } => {
-                let (edited, precision) = edit_tensor_report(bytes, tensor, &spec)?;
+                let (patch, precision) = edit_tensor_patch(bytes, tensor, &spec)?;
                 let digest = digest_of(&spec);
-                let effect = Effect::WriteGguf { path: out_path, bytes: edited, precision };
+                let effect = Effect::WriteGguf { path: out_path, patch, precision };
                 Ok((Self::Edited { spec, digest }, effect))
             }
             other => Err(format!("Why: cannot edit from {}. Fix: validate first.", other.state_name())),

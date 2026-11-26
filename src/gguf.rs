@@ -199,7 +199,7 @@ pub struct PrecisionReport {
 
 fn edit_quantized_report(
     bytes: &[u8], info: &TensorInfo, spec: &EditSpec, data_offset: usize,
-) -> Result<(Vec<u8>, PrecisionReport), String> {
+) -> Result<(TensorPatch, PrecisionReport), String> {
     let size = block_bytes(info.dtype).ok_or_else(|| "Why: unsupported quantized dtype.".to_string())?;
     if info.dims.len() != 2 {
         return Err("Why: quantized tensor is not 2-D. Fix: select a matrix weight.".into());
@@ -242,10 +242,10 @@ fn edit_quantized_report(
     if applied == 0 {
         return Err("Why: spec has no down_proj edits for this tensor. Fix: add an edit with matrix down_proj.".into());
     }
-    let mut out = bytes.to_vec();
+    let mut out = bytes[start..start + blocks * size].to_vec();
     let data = tensor.data();
     let mut max_abs_error = 0.0f32;
-    for result in parallel_chunks(&mut out[start..start + blocks * size], per * size, threads, &|i, chunk: &mut [u8]| -> Result<f32, String> {
+    for result in parallel_chunks(&mut out, per * size, threads, &|i, chunk: &mut [u8]| -> Result<f32, String> {
         let mut maximum = 0.0f32;
         let mut encoded = [0u8; 34];
         let mut decoded = [0.0f32; BLOCK];
@@ -263,7 +263,7 @@ fn edit_quantized_report(
     }) {
         max_abs_error = max_abs_error.max(result?);
     }
-    Ok((out, PrecisionReport { dtype, max_abs_error }))
+    Ok((TensorPatch { offset: start, bytes: out }, PrecisionReport { dtype, max_abs_error }))
 }
 
 const PARALLEL_MIN_BLOCKS: usize = 16_384;
@@ -306,7 +306,7 @@ struct BlockEdit {
 
 fn edit_quantized_blockwise(
     bytes: &[u8], info: &TensorInfo, spec: &EditSpec, start: usize, blocks: usize, size: usize,
-) -> Result<(Vec<u8>, PrecisionReport), String> {
+) -> Result<(TensorPatch, PrecisionReport), String> {
     let rows = info.dims[0];
     let cols = info.dims[1];
     if rows == 0 || cols == 0 {
@@ -334,8 +334,8 @@ fn edit_quantized_blockwise(
             }
         }
     }    let dtype = info.dtype;
-    let mut out = bytes.to_vec();
-    let region = &mut out[start..start + blocks * size];
+    let mut out = bytes[start..start + blocks * size].to_vec();
+    let region = &mut out[..];
     let threads = worker_count(blocks);
     let per = (blocks + threads - 1) / threads;
     let work = |first_block: usize, chunk: &mut [u8]| -> Result<f32, String> {
@@ -365,7 +365,7 @@ fn edit_quantized_blockwise(
     for result in parallel_chunks(region, per * size, threads, &|i, chunk: &mut [u8]| work(i * per, chunk)) {
         maximum = maximum.max(result?);
     }
-    Ok((out, PrecisionReport { dtype, max_abs_error: maximum }))
+    Ok((TensorPatch { offset: start, bytes: out }, PrecisionReport { dtype, max_abs_error: maximum }))
 }
 
 fn apply_block_edits(values: &mut [f32; BLOCK], first: usize, cols: usize, plan: &[BlockEdit]) {
@@ -424,7 +424,7 @@ fn apply_op(value: &mut f32, mode: Value, times: u32) {
 // (infinities, NaNs and subnormals). Every other element is byte-identical.
 fn edit_float_sparse(
     bytes: &[u8], dtype: u32, spec: &EditSpec, start: usize, rows: usize, cols: usize, width: usize,
-) -> Result<(Vec<u8>, PrecisionReport), String> {
+) -> Result<(TensorPatch, PrecisionReport), String> {
     if rows == 0 || cols == 0 {
         return Err("Why: tensor dimensions must be positive. Fix: use a real weight shape.".into());
     }
@@ -433,9 +433,9 @@ fn edit_float_sparse(
         return Err("Why: spec has no down_proj edits for this tensor. Fix: add an edit with matrix down_proj.".into());
     }
     let plan = plan_edits(&edits, rows, cols)?;
-    let mut out = bytes.to_vec();
+    let mut out = bytes[start..start + rows * cols * width].to_vec();
     if dtype == 1 {
-        let region = &mut out[start..start + rows * cols * 2];
+        let region = &mut out[..];
         let threads = if rows * cols < (1 << 22) { 1 } else { std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1).min(32) };
         let per = ((rows * cols + threads - 1) / threads) * 2;
         std::thread::scope(|scope| {
@@ -460,10 +460,11 @@ fn edit_float_sparse(
             let times = edit.hits[if edit.axis == Axis::Row { row } else { col }];
             if times != 0 { apply_op(&mut value, edit.value, times); }
         }
+        let local = at - start;
         match dtype {
-            0 => out[at..at + 4].copy_from_slice(&value.to_le_bytes()),
-            32 => out[at..at + 2].copy_from_slice(&f32_to_bf16(value).to_le_bytes()),
-            _ => out[at..at + 2].copy_from_slice(&f32_to_f16(value).to_le_bytes()),
+            0 => out[local..local + 4].copy_from_slice(&value.to_le_bytes()),
+            32 => out[local..local + 2].copy_from_slice(&f32_to_bf16(value).to_le_bytes()),
+            _ => out[local..local + 2].copy_from_slice(&f32_to_f16(value).to_le_bytes()),
         }
     };
     for row in 0..rows {
@@ -473,7 +474,7 @@ fn edit_float_sparse(
             for &col in &col_list { element(row, col); }
         }
     }
-    Ok((out, PrecisionReport { dtype, max_abs_error: 0.0 }))
+    Ok((TensorPatch { offset: start, bytes: out }, PrecisionReport { dtype, max_abs_error: 0.0 }))
 }
 
 // Rewrite exactly the f16 values whose decode/encode round trip is not the
@@ -508,6 +509,38 @@ pub fn edit_tensor(bytes: &[u8], name: &str, spec: &EditSpec) -> Result<Vec<u8>,
 pub fn edit_tensor_report(
     bytes: &[u8], name: &str, spec: &EditSpec,
 ) -> Result<(Vec<u8>, PrecisionReport), String> {
+    let (patch, precision) = edit_tensor_patch(bytes, name, spec)?;
+    Ok((patch.apply_to(bytes), precision))
+}
+
+/// The edited tensor bytes and where they go. Every byte outside
+/// `offset..offset + bytes.len()` is unchanged, so a writer can copy the rest
+/// straight from the source instead of building a full edited file in memory.
+#[derive(Clone, PartialEq, Eq)]
+pub struct TensorPatch {
+    pub offset: usize,
+    pub bytes: Vec<u8>,
+}
+
+impl TensorPatch {
+    /// The full edited file: source bytes with the tensor region replaced.
+    pub fn apply_to(&self, source: &[u8]) -> Vec<u8> {
+        let mut out = source.to_vec();
+        out[self.offset..self.offset + self.bytes.len()].copy_from_slice(&self.bytes);
+        out
+    }
+}
+
+impl std::fmt::Debug for TensorPatch {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "TensorPatch {{ offset: {}, len: {} }}", self.offset, self.bytes.len())
+    }
+}
+
+/// Edit one tensor and return only its new bytes with a precision report.
+pub fn edit_tensor_patch(
+    bytes: &[u8], name: &str, spec: &EditSpec,
+) -> Result<(TensorPatch, PrecisionReport), String> {
     let gguf = parse(bytes)?;
     let info = gguf.tensor(name).ok_or_else(|| {
         format!("Why: GGUF has no tensor {name:?}. Fix: check the tensor name.")
@@ -554,9 +587,9 @@ pub fn edit_tensor_report(
     if applied == 0 {
         return Err("Why: spec has no down_proj edits for this tensor. Fix: add an edit with matrix down_proj.".into());
     }
-    let mut out = bytes.to_vec();
+    let mut out = bytes[start..end].to_vec();
     for (i, value) in tensor.data().iter().enumerate() {
-        let s = start + i * width;
+        let s = i * width;
         if width == 4 {
             out[s..s + 4].copy_from_slice(&value.to_le_bytes());
         } else {
@@ -564,5 +597,5 @@ pub fn edit_tensor_report(
             out[s..s + 2].copy_from_slice(&half.to_le_bytes());
         }
     }
-    Ok((out, PrecisionReport { dtype: info.dtype, max_abs_error: 0.0 }))
+    Ok((TensorPatch { offset: start, bytes: out }, PrecisionReport { dtype: info.dtype, max_abs_error: 0.0 }))
 }

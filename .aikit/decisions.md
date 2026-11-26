@@ -726,3 +726,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: Workflow::edit hashed every output byte into gguf_digest, which no code, test, report or log reads; on a 145 MB model this cost more than the edit. The GGUF reader also built a String for every skipped metadata value.
 - **Decision**: Remove gguf_digest from Workflow::Edited and Workflow::Probed. Skip metadata strings with in-place UTF-8 validation and fixed-width arrays in one bounds-checked step, falling back to the per-element loop when the input is short. Reject a parallel input copy that measured no reliable gain.
 - **Consequences**: Output files are byte-identical; real edit time fell from 374-803 ms to 190-272 ms. Library users matching gguf_digest must drop that field; if an output digest is needed later it should be computed where it is reported. Parse errors keep their text, pinned by tests/gguf_metadata.rs.
+
+### ADR-103: Return a tensor patch and write unchanged bytes from the source map
+- **Date**: 2026-11-26
+- **Status**: Accepted
+- **Context**: After ADR-102 an edit still copied the whole model into memory, changed one tensor and wrote the copy.
+- **Decision**: Add gguf::edit_tensor_patch and TensorPatch; Effect::WriteGguf carries the patch instead of full bytes. The shell writes prefix, patch and suffix from the mapped source. If the output is the source file, it builds the full file, releases the map and then writes. edit_tensor and edit_tensor_report keep their signatures and results by splicing the patch.
+- **Consequences**: Output files are identical; peak memory halves and real edits are faster (docs/PERFORMANCE.md). Library code matching Effect::WriteGguf { bytes } must use patch.apply_to(source). edit and apply-proposal can now write in place, as full already could. tests/edit_cli.rs covers new-file and in-place output.

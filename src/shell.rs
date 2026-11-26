@@ -733,11 +733,13 @@ fn run_probe_with_prompt(command: &str, timeout_ms: u64, prompt: Option<&str>) -
 
 /// Write a large buffer in 1 MiB pieces. On Windows one multi-megabyte
 /// WriteFile call measured 15-20x slower than the same bytes in 1 MiB writes.
-fn write_large(path: &str, bytes: &[u8]) -> std::io::Result<()> {
+fn write_large(path: &str, parts: &[&[u8]]) -> std::io::Result<()> {
     use std::io::Write;
     let mut file = fs::File::create(path)?;
-    for piece in bytes.chunks(1 << 20) {
-        file.write_all(piece)?;
+    for part in parts {
+        for piece in part.chunks(1 << 20) {
+            file.write_all(piece)?;
+        }
     }
     Ok(())
 }
@@ -745,16 +747,44 @@ fn perform(effect: Effect) {
     perform_with_family(effect, None);
 }
 
+/// Perform an edit effect against the mapped source model, then release it.
+/// Unchanged bytes are written straight from the source. When the output is
+/// the source file itself, the edited file is built first and the map is
+/// released before writing, so the input can be replaced in place.
+fn perform_edit(effect: Effect, source: mmap::Mmap, source_path: &str) {
+    let Effect::WriteGguf { path, patch, precision } = effect else {
+        drop(source);
+        return perform(effect);
+    };
+    let same_file = match (fs::canonicalize(source_path), fs::canonicalize(&path)) {
+        (Ok(a), Ok(b)) => a == b,
+        _ => false,
+    };
+    let written = if same_file {
+        let full = patch.apply_to(source.as_slice());
+        drop(source);
+        write_large(&path, &[&full])
+    } else {
+        let bytes = source.as_slice();
+        let end = patch.offset + patch.bytes.len();
+        let result = write_large(&path, &[&bytes[..patch.offset], &patch.bytes, &bytes[end..]]);
+        drop(source);
+        result
+    };
+    match written {
+        Err(e) => eprintln!("Why: cannot write {path:?}: {e}. Fix: check the output directory."),
+        Ok(()) => {
+            println!("Wrote edited GGUF: {path}");
+            println!("precision loss: dtype {} max_abs_error {:.6}", precision.dtype, precision.max_abs_error);
+        }
+    }
+}
+
 fn perform_with_family(effect: Effect, family: Option<&str>) {
     match effect {
         Effect::Print(text) => println!("{text}"),
-        Effect::WriteGguf { path, bytes, precision } => {
-            if let Err(e) = write_large(&path, &bytes) {
-                eprintln!("Why: cannot write {path:?}: {e}. Fix: check the output directory.");
-            } else {
-                println!("Wrote edited GGUF: {path}");
-                println!("precision loss: dtype {} max_abs_error {:.6}", precision.dtype, precision.max_abs_error);
-            }
+        Effect::WriteGguf { path, .. } => {
+            eprintln!("Why: the GGUF edit for {path:?} reached the generic writer without its source model. Fix: report this as an anvil bug.");
         }
         Effect::WriteWall { path, text } => {
             if let Some(parent) = std::path::Path::new(&path).parent() {
@@ -1098,14 +1128,15 @@ pub fn run(args: &[String]) -> Result<(), String> {
             let mapped = mmap::Mmap::open(gguf)?;
             let (flow, effect) = Workflow::start(spec_text)
                 .parse()?.validate(30)?.edit(mapped.as_slice(), tensor, out)?;
-            perform(effect);
+            perform_edit(effect, mapped, gguf);
             println!("state: {}", flow.state_name());
             Ok(())
         }
         Some("full") => {
             let usage = "anvil full --spec <f> --gguf <f> --tensor <n> --out <f> --probe '<cmd>' --base <f> --candidate <f>";
             let spec_text = read_text(require(args, "--spec", usage)?)?;
-            let mapped = mmap::Mmap::open(require(args, "--gguf", usage)?)?;
+            let gguf = require(args, "--gguf", usage)?;
+            let mapped = mmap::Mmap::open(gguf)?;
             let tensor = require(args, "--tensor", usage)?;
             let out = require(args, "--out", usage)?.to_string();
             let probe = require(args, "--probe", usage)?.to_string();
@@ -1120,8 +1151,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 Effect::WriteGguf { precision, .. } => Some(*precision),
                 _ => None,
             };
-            drop(mapped);
-            perform(effect);
+            perform_edit(effect, mapped, gguf);
             let (flow, effect) = flow.probe_with_timeout(probe, timeout_ms)?;
             let probe_stdout = match effect {
                 Effect::RunProbe { command, timeout_ms } => {
@@ -1518,13 +1548,14 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 return Err("Why: an analyst proposal cannot be applied without human approval. Fix: set ANVIL_APPROVER=human for this one run.".into());
             }
             let text = read_text(require(args, "--signals", usage)?)?;
-            let mapped = mmap::Mmap::open(require(args, "--gguf", usage)?)?;
+            let gguf = require(args, "--gguf", usage)?;
+            let mapped = mmap::Mmap::open(gguf)?;
             let tensor = require(args, "--tensor", usage)?;
             let out = require(args, "--out", usage)?.to_string();
             let (flow, effect) = Workflow::from_analyst(text)?
                 .approve(&approval)?.validate(30)?
                 .edit(mapped.as_slice(), tensor, out)?;
-            perform(effect);
+            perform_edit(effect, mapped, gguf);
             println!("state: {}", flow.state_name());
             Ok(())
         }
