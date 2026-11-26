@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795735840.24211,
+    "completed_head": "e77534cf21b55a6b089e99adadea5dc264a0da17",
+    "completed_tree": "90a088526b709839d21f04d4e71359bd3e0459e0",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1795742974.03032,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "anvil-matrix-channel",
     "updated_at": 1795735774.03032,
     "workspaces": [
@@ -17,17 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kiro:anvil",
-      "description": "Milestone 1 done: A/A screen identical (300/550), baseline cached in runs/wave11; sweep of 85 layer-0 ffn_down 16-row zero blocks (176-1535) running via runs/wave11/screen.ps1, results in runs/wave11/results.jsonl; resume by rerunning the script (skips done candidates)",
-      "files_affected": [],
-      "phase": "implementation",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "anvil-edit-wave11",
-      "timestamp": 1795676052.64645,
-      "timestamp_str": "2026-11-26 09:54:12"
-    },
     {
       "agent": "kiro:anvil",
       "description": "Screens done (109 candidates). Finalists A=stack-608-615+1392-1407-zero 300->372/550 worst +0.8pp, B=stack-608-615+224-239-zero 366/550; next: full v4 gate (runs/wave11/full_gate.ps1) then fresh OS-seeded confirmation (confirm.ps1)",
@@ -403,6 +395,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-matrix-channel' completed successfully.",
+      "head": "e77534cf21b55a6b089e99adadea5dc264a0da17",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-matrix-channel",
+      "timestamp": 1795735840.24211,
+      "timestamp_str": "2026-11-27 02:30:40"
     }
   ],
   "version": 1
