@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795742758.02762,
-    "completed_head": "15b6fe69c14aacaa0fc1ed47b389ff7795dc252a",
-    "completed_tree": "54ea90b3dd6368f812fe273779102f70d737e6d5",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795749882.38217,
+    "lease_until": 1795768074.90069,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "completed",
-    "task_id": "anvil-deterministic-evidence",
-    "updated_at": 1795742682.38217,
+    "status": "in_progress",
+    "task_id": "anvil-calibrated-headroom",
+    "updated_at": 1795760874.90069,
     "workspaces": [
       {
         "name": "anvil",
@@ -20,36 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kiro:anvil",
-      "description": "[1/2] Robust staged screen (runs/wave12/robust.ps1: fragility, full v4, 14 tuning families, 5pp floor everywhere) and adoption rules (decide.ps1), validated on two known wave-11 rejects; [2/2] screen milder 608-611/736-751 scales and all 96 layer-1 ffn_down 16-row zero blocks, confirm survivors with fresh OS seeds",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Candidates are judged on every family and surface before confirmation; rules are enforced by script",
-        "mitigation": "Validate the pipeline on known outcomes first; port guard and fail-closed builds; tuning seeds never used as confirmation; every judged cycle logged",
-        "risks": "contract: no code change; evidence must follow G-001..G-004; dependency: local llama-server; concurrency: ports 8270/8271 only, 8250 untouched; state: runs/ artifacts and measurement log",
-        "why": "ADR-104: the five-family screen overfit and adoption rules were applied by hand"
-      },
-      "phase": "planning",
-      "phase_num": 2,
-      "plan_digest": "145fed6d6098d03a10b46cc9ee1bb9fd39517936e297bff110b5a90bf0f73753",
-      "status": "in_progress",
-      "task_id": "anvil-edit-wave12",
-      "timestamp": 1795705187.43285,
-      "timestamp_str": "2026-11-26 17:59:47"
-    },
-    {
-      "agent": "kiro:anvil",
-      "checklists": "passed",
-      "description": "Pipeline validation exposed a CLI bug: trailing --calibrated/--generate ignored; fixed with failing-first tests/switch_flags.rs (ADR-105), 5/5 gates; affected wave-12 lines voided",
-      "files_affected": [],
-      "phase": "verification",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-edit-wave12",
-      "timestamp": 1795705404.33722,
-      "timestamp_str": "2026-11-26 18:03:24"
-    },
     {
       "agent": "kilo",
       "continued_from": "kiro:anvil",
@@ -453,6 +420,57 @@
       "task_id": "anvil-deterministic-evidence",
       "timestamp": 1795742758.02762,
       "timestamp_str": "2026-11-27 04:25:58"
+    },
+    {
+      "agent": "kilo:anvil",
+      "description": "[1/2] Rebuild the calibrated surface so every adoption family has measured headroom (calibrated-v3), with functional jsTests coding checks; [2/2] regenerate baselines deterministically, document ADR-114, gate, commit, deliver",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The adoption surface can now detect improvement and regression in both directions; baselines match deterministic arms",
+        "mitigation": "Every task shape was selected by measured pass rate with the real scoring semantics; reproducibility re-measured; previous baselines preserved; ADR records the break",
+        "risks": "contract: calibrated items change, so historical cal-family comparability is broken and baselines are regenerated; dependency: jsTests coding checks need the Node grader; concurrency: none; state: previous baselines kept as inc-cal-*-v2.json",
+        "why": "Four of five calibrated families sat at a ceiling or floor, so a candidate could not move them and one-item flips looked like 100pp deltas; wave-13's rejection rested on the only family with headroom"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "9ed81d836c80f15eb8863bcb2a56c89be95dd06b87838c95d6ba3f1e075fd2a2",
+      "status": "in_progress",
+      "task_id": "anvil-calibrated-headroom",
+      "timestamp": 1795760601.66968,
+      "timestamp_str": "2026-11-27 09:23:21",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "Phase 4 passed: 5/5 gates, 203 tests. Calibrated-v3 surface: reasoning 14, recall 15, context 5, comprehension 9, bugfix 17, coding 28 of 30, deterministic arms; repeat measured +/-1 item of 30. ADR-114; baselines regenerated, previous kept as -v2",
+      "files_affected": [
+        "src/itemgen.rs",
+        "tests/instrument.rs",
+        "tests/grader_bugfix.rs",
+        "README.md",
+        "docs/TESTS.md",
+        "docs/PERFORMANCE.md",
+        ".aikit/decisions.md",
+        ".aikit/codebase_map.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-calibrated-headroom",
+      "timestamp": 1795760874.90069,
+      "timestamp_str": "2026-11-27 09:27:54",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ],
   "version": 1
