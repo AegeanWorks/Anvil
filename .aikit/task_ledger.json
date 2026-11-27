@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795775380.13193,
-    "completed_head": "708da33ec21d59fb0fa6efb9871edecb0e9f3ef1",
-    "completed_tree": "f14a458b43fa0c5f6b87bd6c0f7611fa320ac7c3",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795782449.22651,
+    "lease_until": 1795787681.2045,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "completed",
-    "task_id": "anvil-pipeline-tracked",
-    "updated_at": 1795775249.22651,
+    "status": "in_progress",
+    "task_id": "anvil-generated-surface",
+    "updated_at": 1795780481.2045,
     "workspaces": [
       {
         "name": "anvil",
@@ -20,47 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'anvil-matrix-channel' completed successfully.",
-      "head": "e77534cf21b55a6b089e99adadea5dc264a0da17",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-matrix-channel",
-      "timestamp": 1795735840.24211,
-      "timestamp_str": "2026-11-27 02:30:40"
-    },
-    {
-      "agent": "kilo:anvil",
-      "description": "[1/3] Add --deterministic to probe-exam and gate, and measured nondeterminism; [2/3] refuse degenerate exams and make calibrated items distinct with a spacing-insensitive code check; [3/3] docs, gates, commit, deliver, and a sequential re-confirmation of the wave-13 survivor",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Adoption evidence becomes reproducible; a repeated item can no longer masquerade as a family; screens stay fast",
-        "mitigation": "Failing-first tests pin the mode, the guard, the normalized check and distinct items; the previous sweep files are kept and the sequential re-run is logged beside them",
-        "risks": "contract: concurrent probing results are no longer valid as adoption evidence, and a concurrent baseline cache cannot be reused deterministically; dependency: none; concurrency: --deterministic forces jobs=1; state: calibrated baselines regenerated with originals kept",
-        "why": "Wave-13's confirmation rejected its survivor on a family whose sign flipped between concurrent and sequential arms; the calibrated bugfix set was 30 copies of one prompt, so a single flip moved a whole family"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "63a406cfe719bea19026e6f16bb14c7a82fd816f3866a4d3796cf11051ff2223",
-      "status": "in_progress",
-      "task_id": "anvil-deterministic-evidence",
-      "timestamp": 1795742263.46015,
-      "timestamp_str": "2026-11-27 04:17:43",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "kilo:anvil",
       "checklists": "passed",
@@ -449,6 +405,56 @@
       "task_id": "anvil-pipeline-tracked",
       "timestamp": 1795775380.13193,
       "timestamp_str": "2026-11-27 13:29:40"
+    },
+    {
+      "agent": "kilo:anvil",
+      "description": "[1/1] Rebuild the generated exam families as distinct, functionally graded tasks after the degenerate-exam guard refused the wave-14 confirmation; measure headroom and void the earlier generated-surface evidence",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Every generated family is now a distinct task; six of eleven sit in an informative band and the ceilings still detect regressions; the confirmation can run again",
+        "mitigation": "Failing-first tests pin distinct prompts per category, varying graded arguments, functional code checks and normalized bugfix checks; measured headroom recorded for every family",
+        "risks": "contract: generated prompts and checks change, so prior gen* evidence is void and the wave-14 confirmation must be re-run; dependency: jsTests needs the Node grader; concurrency: none; state: baselines for generated families were never cached",
+        "why": "bugfix and bugfix-long were one prompt repeated 30 times, bugfix-repo varied only an inert label, public-code was graded by contains return (true of any code), and coding/code-long text checks rejected correct code; the confirmation surface could not validate a candidate and the earlier gen* evidence was an artifact"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "c54384db99c48f43b3175bf9debefcf15df2e339fc8a156ff87f50d1540e2a2f",
+      "status": "in_progress",
+      "task_id": "anvil-generated-surface",
+      "timestamp": 1795780389.30279,
+      "timestamp_str": "2026-11-27 14:53:09",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "Phase 4 passed: 5/5 gates, 208 tests. Generated families rebuilt: six of eleven in band (reasoning 8, recall 15, context 8, bugfix-long 16, bugfix-repo 11, code-repo 11 of 30), four at ceiling, comprehension near floor; earlier gen* evidence voided in a measurements line and ADR-120",
+      "files_affected": [
+        "src/itemgen.rs",
+        "tests/instrument.rs",
+        "README.md",
+        "docs/TESTS.md",
+        "docs/PERFORMANCE.md",
+        ".aikit/decisions.md",
+        ".aikit/codebase_map.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-generated-surface",
+      "timestamp": 1795780481.2045,
+      "timestamp_str": "2026-11-27 14:54:41",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ],
   "version": 1
