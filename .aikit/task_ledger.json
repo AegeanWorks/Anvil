@@ -28,30 +28,6 @@
   "checkpoints": [
     {
       "agent": "kilo:anvil",
-      "description": "[1/1] A screen must survive an infrastructure failure: retry the candidate once, record a fast_screen_infra_error line, continue; trip a circuit breaker after three consecutive failures",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A transient timeout costs one retry instead of the whole run; a dead host still stops loudly with a clear reason",
-        "mitigation": "Both paths exercised against an imposter server on the candidate port: one failure records INFRA and exits 0, three consecutive failures trip the breaker and exit 1",
-        "risks": "contract: screen scripts only, no product code; dependency: none; concurrency: a retried candidate reloads its server on the same port; state: new measurement kind fast_screen_infra_error",
-        "why": "The wave-14 screen aborted after 3 of 19 candidates on one probe HTTP timeout while another project saturated the host, losing the remaining candidates for a fault unrelated to the models"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "a9eddbfc9d5abff52a95dd141441b2cb0efb31434654dc936c3481fd84153eba",
-      "status": "in_progress",
-      "task_id": "anvil-screen-resilience",
-      "timestamp": 1795764257.38014,
-      "timestamp_str": "2026-11-27 10:24:17",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:anvil",
       "checklists": "passed",
       "description": "Phase 4 passed: 5/5 gates, 204 tests (no product code changed). Both resilience paths exercised against an imposter server: one failure -> RETRY then INFRA then exit 0; three consecutive -> breaker with clear reason and exit 1. ADR-117, screen_resilience_check logged",
       "files_affected": [
@@ -464,6 +440,17 @@
       "task_id": "confirm-early-stop",
       "timestamp": 1795820754.48116,
       "timestamp_str": "2026-11-28 02:05:54"
+    },
+    {
+      "agent": "kilo:anvil",
+      "chore": true,
+      "description": "Record ADR-123: the fresh confirmation surface rejects the adopted model (positive control)",
+      "phase": "chore",
+      "phase_num": 1,
+      "status": "completed",
+      "task_id": "chore-1795823353",
+      "timestamp": 1795823353.9064,
+      "timestamp_str": "2026-11-28 02:49:13"
     }
   ],
   "version": 1
