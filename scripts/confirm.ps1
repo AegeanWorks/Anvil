@@ -7,10 +7,18 @@ param(
     [Parameter(Mandatory = $true)][string]$Name,
     [string]$Wave = 'wave14',
     # Prompt to switch the mode when the candidate was kept by another wave.
-    [switch]$AllowConcurrent
+    [switch]$AllowConcurrent,
+    # A fresh family at or below this delta (pp) already makes decide.ps1 reject,
+    # so the rest of the run cannot change the verdict and is skipped (same logic
+    # as the gate's --stop-on-floor, ADR-107). -NoEarlyStop measures every family.
+    [double]$StopOnFloor = -5.0,
+    [switch]$NoEarlyStop
 )
 . "$PSScriptRoot\lib.ps1"
 Set-Location $Root
+if (-not $NoEarlyStop -and $StopOnFloor -gt -5.0) {
+    throw "-StopOnFloor $StopOnFloor would stop before decide.ps1's -5pp rejection rule; use -5 or lower, or -NoEarlyStop"
+}
 $model = Join-Path $Root ("runs\{0}\keep-{1}.gguf" -f $Wave, $Name)
 if (-not (Test-Path $model)) { throw "missing $model; rebuild it from its spec chain first (scripts/rebuild.ps1)" }
 $dir = Join-Path $Root ("runs\{0}\confirm-{1}" -f $Wave, $Name)
@@ -34,6 +42,7 @@ function Arm([string]$Surface, [string]$Category, [string]$ArmName, [string]$See
 $inc = $null
 $cand = $null
 $summary = @()
+$stopped = $null
 try {
     $inc = Start-Llama $Incumbent $IncumbentPort
     $cand = Start-Llama $model $CandidatePort
@@ -56,6 +65,29 @@ try {
                 $timing[$armName] += [double]$reports[$armName].median_item_ms
             }
             $index += 1
+            $n = @($reports.before.outcomes).Count
+            $delta = [math]::Round(100.0 * (@($reports.after.outcomes | Where-Object { $_.passed }).Count -
+                    @($reports.before.outcomes | Where-Object { $_.passed }).Count) / $n, 3)
+            if (-not $NoEarlyStop -and $delta -le $StopOnFloor) {
+                $stopped = [ordered]@{ surface = $surface; category = $category; delta_pp = $delta; floor_pp = $StopOnFloor }
+                break
+            }
+        }
+        if ($stopped) {
+            # Partial evidence: complete=false so decide.ps1 can never read it as a pass,
+            # and its category row carries the delta that decide.ps1 rejects on.
+            $other = if ($surface -eq 'gen') { 'cal' } else { 'gen' }
+            $partial = [ordered]@{ verdict = 'Incomplete'; quality_verdict = 'Incomplete'; complete = $false; stopped_early = $true
+                stop_category = $stopped.category; stop_delta_pp = $stopped.delta_pp; categories = @(@{ category = $stopped.category; n = 30; delta_pp = $stopped.delta_pp }) }
+            $skipped = [ordered]@{ verdict = 'Incomplete'; quality_verdict = 'Incomplete'; complete = $false; stopped_early = $true; categories = @() }
+            $partial | ConvertTo-Json -Depth 5 -Compress | Set-Content (Join-Path $dir "$surface-sweep.json") -Encoding ascii
+            if (-not (Test-Path (Join-Path $dir "$other-sweep.json")) -or $surface -eq 'gen') {
+                $skipped | ConvertTo-Json -Depth 5 -Compress | Set-Content (Join-Path $dir "$other-sweep.json") -Encoding ascii
+            }
+            Write-Measurement ([ordered]@{ kind = 'fresh_confirmation_stopped'; candidate = $Name; surface = $surface; deterministic = (-not $AllowConcurrent)
+                seeds = $seeds; stop = $stopped; host = 'windows'; ts = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() })
+            $summary += "$surface : stopped early at $($stopped.category) $($stopped.delta_pp)pp"
+            break
         }
         foreach ($armName in 'before', 'after') {
             @{ outcomes = $merged[$armName] } | ConvertTo-Json -Depth 5 -Compress | Set-Content (Join-Path $dir "$surface-$armName-merged.json") -Encoding ascii

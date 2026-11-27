@@ -1,17 +1,20 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795794042.46053,
-    "completed_head": "51290a3fd05ba12a1dd22c67e1e7fe628f609d8b",
-    "completed_tree": "65e41f9479bfc5989d00e4113eb0923bd3337514",
-    "continuations": [],
+    "active_phase": 4,
+    "continuations": [
+      {
+        "agent": "kilo:anvil",
+        "at": 1795819425.19173,
+        "from": "antigravity"
+      }
+    ],
     "last_phase": "phase 4",
-    "lease_until": 1795801155.20035,
+    "lease_until": 1795827733.62578,
     "owner": "kilo:anvil",
-    "started_by": "kilo:anvil",
-    "status": "completed",
-    "task_id": "anvil-exam-integrity",
-    "updated_at": 1795793955.20035,
+    "started_by": "antigravity",
+    "status": "in_progress",
+    "task_id": "confirm-early-stop",
+    "updated_at": 1795820533.62578,
     "workspaces": [
       {
         "name": "anvil",
@@ -20,73 +23,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'anvil-calibrated-headroom' completed successfully.",
-      "head": "0ee47e500685e4b70364b7e7aee76dbe532e30ce",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-calibrated-headroom",
-      "timestamp": 1795760939.25773,
-      "timestamp_str": "2026-11-27 09:28:59"
-    },
-    {
-      "agent": "kilo:anvil",
-      "description": "[1/1] Move the degenerate-exam check into one helper and apply it in gate as well as probe-exam, with a failing-first gate test",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Both evidence paths reject the same degenerate exam with the same explanation; a refused gate writes no report",
-        "mitigation": "The check runs after each file validates and before any probe; small exams under eight items are exempt; v4 files have distinct prompts",
-        "risks": "contract: gate now refuses a file it used to probe, which is the intent; dependency: none; concurrency: none; state: none",
-        "why": "gate produces adoption evidence but accepted a mostly-repeated exam file, so a fake family could reach the surface that decides adoption"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "3afaf1496d5da7c04719d50e56166e18d5a7ddd971d41c8fe5ed9f70c3c54c3b",
-      "status": "in_progress",
-      "task_id": "anvil-gate-guard",
-      "timestamp": 1795761969.52355,
-      "timestamp_str": "2026-11-27 09:46:09",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "Phase 4 passed: 5/5 gates, 204 tests. The gate-refuses-degenerate-exam test failed first (directory probed) and passes after; ADR-115 (batch size does not change quality, default kept) and ADR-116 (gate guard)",
-      "files_affected": [
-        "src/shell.rs",
-        "tests/degenerate_exam.rs",
-        "README.md",
-        "docs/TESTS.md",
-        "docs/PERFORMANCE.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-gate-guard",
-      "timestamp": 1795762021.95744,
-      "timestamp_str": "2026-11-27 09:47:01",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "kilo:anvil",
       "delivery": {
@@ -454,6 +390,77 @@
       "task_id": "anvil-exam-integrity",
       "timestamp": 1795794042.46053,
       "timestamp_str": "2026-11-27 18:40:42"
+    },
+    {
+      "agent": "antigravity",
+      "description": "[1/1] confirm.ps1 stops a candidate as soon as one fresh family reaches the -5pp floor that decide.ps1 already rejects on; verdict identical, tail skipped (same logic as ADR-107)",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Failing candidates cost a fraction of a full confirmation; passing candidates unchanged",
+        "mitigation": "Stopped sweep is complete:false with stopped_early, decide.ps1 rejects it; finally block still stops both servers; -NoEarlyStop restores full runs",
+        "risks": "contract: decide.ps1 reads sweep files; state: partial sweep files must not read as a pass; dependency: none; concurrency: servers must still be stopped",
+        "why": "A confirmation takes about 6 minutes and most candidates fail on a floor family; the rest of the run cannot change that verdict"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "38ca5a8db825a3f02e3dca73c37fef853c28cfc80332059ca18ffa18b52c0b8d",
+      "status": "in_progress",
+      "task_id": "confirm-early-stop",
+      "timestamp": 1795817214.65648,
+      "timestamp_str": "2026-11-28 01:06:54",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "continued_from": "antigravity",
+      "description": "Take over confirm-early-stop from antigravity: the early-stop implementation and real-run evidence are present; verify it, record ADR-122, run Phase 4 gates, complete and commit",
+      "files_affected": [],
+      "handoff": {
+        "evidence": "fresh_confirmation_stopped lines in runs/measurements.jsonl show early stop firing at -6.667pp",
+        "failed": "none",
+        "next": "inspect confirm.ps1 early-stop path and decide.ps1 expectations, then run aikit check anvil",
+        "open": "scale92 confirmation left partial at gen-bugfix-repo-before",
+        "state": "confirm.ps1 and README modified uncommitted, ADR-122 absent, phase-4 evidence absent"
+      },
+      "phase": "implementation",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "confirm-early-stop",
+      "timestamp": 1795819425.19173,
+      "timestamp_str": "2026-11-28 01:43:45",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "Phase 4 passed: 5/5 gates, 209 tests (no product code changed). Early stop verified against real wave-15 runs: three candidates stopped at a -6.667pp family and each decided Reject, while a full run (uphalf8-scale98) measured Adopt on the calibrated surface and decided on its own evidence; the floor guard refuses -StopOnFloor above -5.0; PowerShell parse check clean. ADR-122",
+      "files_affected": [
+        "scripts/confirm.ps1",
+        "README.md",
+        ".aikit/decisions.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "confirm-early-stop",
+      "timestamp": 1795820533.62578,
+      "timestamp_str": "2026-11-28 02:02:13",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ],
   "version": 1
