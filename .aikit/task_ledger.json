@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795764547.00191,
-    "completed_head": "e34d7fefca41b677e0f2de785d9c034e72609fdd",
-    "completed_tree": "853868ea24ab38f34bc5f88c2da81cf529ac7a05",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795771631.76271,
+    "lease_until": 1795782449.22651,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "completed",
-    "task_id": "anvil-screen-resilience",
-    "updated_at": 1795764431.76271,
+    "status": "in_progress",
+    "task_id": "anvil-pipeline-tracked",
+    "updated_at": 1795775249.22651,
     "workspaces": [
       {
         "name": "anvil",
@@ -20,120 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "description": "[1/1] Make gate --stop-on-floor evaluate the floor per category inside each exam file, so a mixed-category file trips on the failing family instead of a blended delta",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The stop rule mirrors the complete gate's per-family floor for every admissible exam layout",
-        "mitigation": "Failing-first test with a mixed file in gate_early_exit; rerun the three existing early-exit tests and the complete wave-12 survivor replay",
-        "risks": "contract: single-category files keep the same stop result; mixed files now stop on the failing category; dependency: none; concurrency: same; state: report fields unchanged",
-        "why": "gate reads any directory of exam files; exam/v4-split is one category per file, but a multi-category file would blend families in the stop check and could mask or invent a floor violation"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "9fe024536532ea845ca33632da453c5b14595e9a60cc065dbd398d9c2a71d1fd",
-      "status": "in_progress",
-      "task_id": "anvil-gate-stop-mixed",
-      "timestamp": 1795722788.85986,
-      "timestamp_str": "2026-11-26 22:53:08",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "Phase 4 passed: 5/5 gates, 188 tests. The floor is now evaluated per category inside each exam file; the mixed-file test failed first (tail file probed, stop reported gamma) and passes after the fix. ADR-108",
-      "files_affected": [
-        "src/shell.rs",
-        "tests/gate_early_exit.rs",
-        "README.md",
-        "docs/PERFORMANCE.md",
-        "docs/TESTS.md",
-        ".aikit/decisions.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-gate-stop-mixed",
-      "timestamp": 1795727107.55117,
-      "timestamp_str": "2026-11-27 00:05:07",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:anvil",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'anvil-gate-stop-mixed' completed successfully.",
-      "head": "1cc9c610f3637a2be3f071d981cbcaf08d6516f9",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-gate-stop-mixed",
-      "timestamp": 1795727190.20106,
-      "timestamp_str": "2026-11-27 00:06:30"
-    },
-    {
-      "agent": "kilo:anvil",
-      "description": "[1/2] The GGUF edit path derives the expected matrix from the tensor name (ffn_down/ffn_up/ffn_gate/attn_output) and refuses a mismatch by naming it; unknown names keep down_proj. [2/2] Regression tests, docs, gates, delivery, and the wave-13 screen that this unblocks",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The manual-edit channel can address the whole MLP and attention-output matrices; the wave-13 family now runs",
-        "mitigation": "tests/matrix_channel.rs pins the mapping, up/gate/o edits and the mismatch error; existing f16/quant specs use an unrecognized tensor name and stay on the down_proj default",
-        "risks": "contract: older specs and synthetic fixtures must keep working through the down_proj default; dependency: none; concurrency: none; state: none",
-        "why": "The wave-13 screen died because every ffn_up candidate was refused with 'spec has no down_proj edits', although up/gate/o proj were valid spec matrices; the search could only touch one projection"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "450e621d3c4ad9d4a8cc5fb9ec7bc7d27473f95c2b27c24914dd762c39c8a9fb",
-      "status": "in_progress",
-      "task_id": "anvil-matrix-channel",
-      "timestamp": 1795733466.4394,
-      "timestamp_str": "2026-11-27 01:51:06",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "Phase 4 passes hygiene/guidelines/secrets/evidence and the full suite except the known load-sensitive tests/batch_grading persistent_timeout_terminates_grader_descendant, which fails only while the concurrent wave-13 confirm holds the CPU and passes on an idle host; rerun pending. ADR-110, tests/matrix_channel.rs 4/4 with a red proof, 192 tests",
-      "files_affected": [
-        "src/gguf.rs",
-        "tests/matrix_channel.rs",
-        "README.md",
-        "docs/TESTS.md",
-        ".aikit/decisions.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-matrix-channel",
-      "timestamp": 1795734838.39326,
-      "timestamp_str": "2026-11-27 02:13:58",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "kilo:anvil",
       "checklists": "passed",
@@ -468,6 +351,113 @@
       "task_id": "anvil-screen-resilience",
       "timestamp": 1795764547.00191,
       "timestamp_str": "2026-11-27 10:29:07"
+    },
+    {
+      "agent": "kilo:anvil",
+      "description": "[1/1] decide.ps1 refuses a confirmation whose arms are not deterministic, so concurrent evidence cannot reach an adoption decision",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The adoption path enforces the evidence rule instead of relying on the confirmation script being correct",
+        "mitigation": "Arm filter excludes -merged.json summaries; both directions exercised on real confirmation data from wave 13",
+        "risks": "contract: decide refuses confirmations recorded before --deterministic existed unless -AllowConcurrent is passed; dependency: none; concurrency: none; state: none",
+        "why": "ADR-112 established that concurrent arms flip items, but decide.ps1 still accepted any confirmation, so an operator or script could pass concurrent sweeps and adopt on noise"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "4bbc91072efd4e0c33de185659732bcc59abf170d4e671453a721b5a8aaf7fdc",
+      "status": "in_progress",
+      "task_id": "anvil-decide-deterministic",
+      "timestamp": 1795766320.27884,
+      "timestamp_str": "2026-11-27 10:58:40",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "Phase 4 passed: 5/5 gates, 204 tests. decide.ps1 refuses a confirmation with any non-deterministic arm; verified in both directions on real wave-13 data (flipped arm -> '1 of 32 arms', all-deterministic -> reason absent). ADR-118",
+      "files_affected": [
+        "runs/wave12/decide.ps1",
+        ".aikit/decisions.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-decide-deterministic",
+      "timestamp": 1795766439.51582,
+      "timestamp_str": "2026-11-27 11:00:39",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "description": "[1/1] Track the reusable measurement pipeline in scripts/ with env overrides; the deterministic-evidence guard from anvil-decide-deterministic ships here as scripts/decide.ps1",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The pipeline is versioned and reviewable; decide.ps1 refuses non-deterministic confirmations from a tracked file",
+        "mitigation": "Rebuild reproduces a kept model bit-for-bit; decide reproduces the wave-13 verdict in both determinism directions; lib resolves all paths and ports",
+        "risks": "contract: docs point at scripts/ and the old runs/ copies stop being canonical; dependency: none; concurrency: the running wave-14 screen uses the older copy and is untouched; state: none",
+        "why": "Every ADR cited PowerShell scripts in git-ignored runs/, so no verdict was reproducible and edits were unreviewable; the scripts also hard-coded one machine's server path. The decide guard needed a tracked home, so both land together"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "1121fa7ffbb4d84fa19dd7b70a7d2d9aa509ca97036c4edb9874e3943d56ff02",
+      "status": "in_progress",
+      "task_id": "anvil-pipeline-tracked",
+      "timestamp": 1795767766.77556,
+      "timestamp_str": "2026-11-27 11:22:46",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "description": "Superseded by 'anvil-pipeline-tracked' without --complete or --reset",
+      "phase": "superseded",
+      "phase_num": 4,
+      "status": "superseded",
+      "task_id": "anvil-decide-deterministic",
+      "timestamp": 1795767766.77556,
+      "timestamp_str": "2026-11-27 11:22:46"
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "Phase 4 passed: 5/5 gates, 204 tests. scripts/ pipeline tracked and smoke-verified (exact Q0/Q1 replay of l1-up-scale97-rows160-175); rebuild reproduces a kept model bit-for-bit; decide reproduces the wave-13 verdict and filters to fast_screen lines only. ADR-119 incl. the batch_grading timing-test best-of-two fix",
+      "files_affected": [
+        "scripts/lib.ps1",
+        "scripts/screen.ps1",
+        "scripts/confirm.ps1",
+        "scripts/decide.ps1",
+        "scripts/rebuild.ps1",
+        "tests/batch_grading.rs",
+        "README.md",
+        "docs/PERFORMANCE.md",
+        ".aikit/decisions.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-pipeline-tracked",
+      "timestamp": 1795775249.22651,
+      "timestamp_str": "2026-11-27 13:27:29",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ],
   "version": 1
