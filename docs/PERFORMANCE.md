@@ -316,6 +316,29 @@ code-long 28/30, bugfix 28/30, bugfix-long 16/30, bugfix-repo 11/30, public-code
 sits near its floor. The earlier generated-surface numbers are void: `bugfix` and `bugfix-long` were
 one prompt repeated 30 times, and the old `public-code` check accepted almost any code answer.
 
+## Instrument controls and the fixed-v4 exam repair
+
+Three waves of "no gain" verdicts are only meaningful if the instrument can detect a change at all,
+so two controls were run on the corrected surface (ADR-121). Every exam file under `exam/v4-split`
+was first audited for repeated prompts: `comprehension.json` held 130 items but only 62 distinct
+prompts, `reasoning.json` two duplicates, and `coding.json` carried the wrong family label. After
+the repair every file is 100% distinct (1244 items, 1244 distinct).
+
+| control | edit | v4 before | v4 after | decision |
+|---|---|---:|---:|---|
+| null | one row of `blk.1.ffn_up` scaled by 1.0 | 654 | 654 | Reject (tie) |
+| negative | 16 rows of `blk.1.ffn_down` zeroed | 654 | 647 | Reject (loss) |
+
+The control rows were measured on the first repaired surface, whose baseline scored 654. The two duplicate reasoning tasks were then rewritten as genuinely distinct tasks (45% of 20 and 35% of 40 rather than an inert variant label), which changed the reasoning baseline from 47 to 45 correct and moved the whole surface to 652. The controls were not re-run on the final surface: a null edit that measures exactly zero and a degraded model that loses seven points on a 1244-item exam are properties of the instrument, not of the two rewritten items.
+
+The null control is the important one: an unchanged model measured exactly zero change, with ten of
+eleven families identical, so the instrument invents no gain. The screen rule requires a gain to
+advance, so rejecting a tie is correct behaviour rather than a false positive. The negative control
+lost 7 points and was rejected, so real harm is detected; the loss spread over four families
+(bugfix-long −4.762pp, bugfix-repo −4.762pp, context −3.810pp, smaller drops elsewhere), which is
+why the v4 total must stay in the decision alongside the per-family floor. An AA gate on the
+corrected exams scores 652 before and 651 after with ten of eleven families flat, so run-to-run noise on the full surface is one item.
+
 ## Safety and interpretation
 
 - Default command-probe and per-item grader behavior is unchanged.

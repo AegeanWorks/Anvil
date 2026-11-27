@@ -4,7 +4,7 @@ Run everything with:
 ```bash
 cargo +stable-x86_64-pc-windows-gnu test
 ```
-Current result: **208 tests, 0 failed** (51 integration binaries). Behavior changes are
+Current result: **209 tests, 0 failed** (51 integration binaries). Behavior changes are
 covered by failing-first tests; the gate-delta tests first failed on the missing
 `GateResult.categories` field and the missing CLI JSON array. The probe-timeout test first
 failed because the adapter exposed no configurable timeout function. Batch-grading tests
@@ -60,7 +60,7 @@ fail-closed metadata/transport validation.
 | `tests/matrix_channel.rs` | 4 | tensor names map to their matrix channel, up/gate/o row edits change only the selected rows, and a mismatched matrix is refused with the tensor's matrix named |
 | `tests/deterministic_mode.rs` | 3 | `--deterministic` records jobs=1 and the mode, keeps one request in flight, and refuses a concurrent job count |
 | `tests/degenerate_exam.rs` | 4 | an exam of repeated prompts is refused before probing by probe-exam and by gate, a varied exam passes, and a small repeated exam is allowed |
-| `tests/instrument.rs` | 8 | every calibrated and generated category produces distinct prompts, generated bugfix arguments vary, generated code checks are functional, and the normalized contains check stays in Rust |
+| `tests/instrument.rs` | 9 | every calibrated, generated and fixed-v4 exam file has distinct prompts, generated bugfix arguments vary, generated code checks are functional, and the normalized contains check stays in Rust |
 | `tests/grader_bugfix.rs` | 1 | the Rust grader scores the calibrated bugfix fix (`items[0]`) and refuses the copied bug |
 | `tests/quant.rs` | 6 | Q8/Q4 block behavior, Q4/Q5/Q8 round-trips, scratch-buffer bit parity including special f32 values, row edit isolation, and real GGUF dtype numbers |
 | `tests/random_seed.rs` | 2 | OS entropy draws vary and `probe-exam --random-seed` records the drawn seed |

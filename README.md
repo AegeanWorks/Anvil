@@ -81,7 +81,7 @@ anvil/
 [probes/README.md](probes/README.md) has the full setup: start the local llama.cpp server, capture a 30-item arm with `probe-exam --generate --probe "python probes/llama_cpp_probe.py"`, and confirm changes with `stats compare`. Baselines for all 11 categories are recorded there. The probe is localhost-only; no API keys or network calls.
 
 ## 🧪 Tests
-Full inventory and architecture invariants: [docs/TESTS.md](docs/TESTS.md). Run `cargo +stable-x86_64-pc-windows-gnu test` (208 tests).
+Full inventory and architecture invariants: [docs/TESTS.md](docs/TESTS.md). Run `cargo +stable-x86_64-pc-windows-gnu test` (209 tests).
 
 ## 📜 License
 

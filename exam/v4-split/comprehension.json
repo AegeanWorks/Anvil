@@ -1,1 +1,1705 @@
-{"name": "v4-comprehension", "items": [{"id": "q-comprehension-000", "family": "comprehension", "category": "comprehension", "pattern": "time", "prompt": "The train departs at 1 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 1, "tol": 0.001}]}, {"id": "q-comprehension-001", "family": "comprehension", "category": "comprehension", "pattern": "time", "prompt": "The train departs at 2 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 2, "tol": 0.001}]}, {"id": "q-comprehension-002", "family": "comprehension", "category": "comprehension", "pattern": "time", "prompt": "The train departs at 3 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 3, "tol": 0.001}]}, {"id": "q-comprehension-003", "family": "comprehension", "category": "comprehension", "pattern": "time", "prompt": "The train departs at 4 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 4, "tol": 0.001}]}, {"id": "q-comprehension-004", "family": "comprehension", "category": "comprehension", "pattern": "time", "prompt": "The train departs at 5 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 5, "tol": 0.001}]}, {"id": "q-comprehension-005", "family": "comprehension", "category": "comprehension", "pattern": "time", "prompt": "The train departs at 6 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 6, "tol": 0.001}]}, {"id": "q-comprehension-006", "family": "comprehension", "category": "comprehension", "pattern": "time", "prompt": "The train departs at 7 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 7, "tol": 0.001}]}, {"id": "q-comprehension-007", "family": "comprehension", "category": "comprehension", "pattern": "time", "prompt": "The train departs at 8 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 8, "tol": 0.001}]}, {"id": "q-comprehension-008", "family": "comprehension", "category": "comprehension", "pattern": "time", "prompt": "The train departs at 9 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 9, "tol": 0.001}]}, {"id": "q-comprehension-009", "family": "comprehension", "category": "comprehension", "pattern": "time", "prompt": "The train departs at 10 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 10, "tol": 0.001}]}, {"id": "q-comprehension-010", "family": "comprehension", "category": "comprehension", "pattern": "time", "prompt": "The train departs at 11 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 11, "tol": 0.001}]}, {"id": "q-comprehension-011", "family": "comprehension", "category": "comprehension", "pattern": "time", "prompt": "The train departs at 12 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 12, "tol": 0.001}]}, {"id": "q-comprehension-012", "family": "comprehension", "category": "comprehension", "pattern": "time", "prompt": "The train departs at 1 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 1, "tol": 0.001}]}, {"id": "q-comprehension-013", "family": "comprehension", "category": "comprehension", "pattern": "time", "prompt": "The train departs at 2 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 2, "tol": 0.001}]}, {"id": "q-comprehension-014", "family": "comprehension", "category": "comprehension", "pattern": "time", "prompt": "The train departs at 3 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 3, "tol": 0.001}]}, {"id": "q-comprehension-015", "family": "comprehension", "category": "comprehension", "pattern": "time", "prompt": "The train departs at 4 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 4, "tol": 0.001}]}, {"id": "q-comprehension-016", "family": "comprehension", "category": "comprehension", "pattern": "time", "prompt": "The train departs at 5 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 5, "tol": 0.001}]}, {"id": "q-comprehension-017", "family": "comprehension", "category": "comprehension", "pattern": "time", "prompt": "The train departs at 6 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 6, "tol": 0.001}]}, {"id": "q-comprehension-018", "family": "comprehension", "category": "comprehension", "pattern": "time", "prompt": "The train departs at 7 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 7, "tol": 0.001}]}, {"id": "q-comprehension-019", "family": "comprehension", "category": "comprehension", "pattern": "time", "prompt": "The train departs at 8 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 8, "tol": 0.001}]}, {"id": "q-comprehension-020", "family": "comprehension", "category": "comprehension", "pattern": "time", "prompt": "The train departs at 9 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 9, "tol": 0.001}]}, {"id": "q-comprehension-021", "family": "comprehension", "category": "comprehension", "pattern": "time", "prompt": "The train departs at 10 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 10, "tol": 0.001}]}, {"id": "q-comprehension-022", "family": "comprehension", "category": "comprehension", "pattern": "time", "prompt": "The train departs at 11 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 11, "tol": 0.001}]}, {"id": "q-comprehension-023", "family": "comprehension", "category": "comprehension", "pattern": "time", "prompt": "The train departs at 12 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 12, "tol": 0.001}]}, {"id": "q-comprehension-024", "family": "comprehension", "category": "comprehension", "pattern": "time", "prompt": "The train departs at 1 o'clock.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 1, "tol": 0.001}]}, {"id": "q-comprehension-025", "family": "comprehension", "category": "comprehension", "pattern": "time_extra", "prompt": "The train departs at 1 o'clock and arrives two hours later.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 1, "tol": 0.001}]}, {"id": "q-comprehension-026", "family": "comprehension", "category": "comprehension", "pattern": "time_extra", "prompt": "The train departs at 2 o'clock and arrives two hours later.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 2, "tol": 0.001}]}, {"id": "q-comprehension-027", "family": "comprehension", "category": "comprehension", "pattern": "time_extra", "prompt": "The train departs at 3 o'clock and arrives two hours later.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 3, "tol": 0.001}]}, {"id": "q-comprehension-028", "family": "comprehension", "category": "comprehension", "pattern": "time_extra", "prompt": "The train departs at 4 o'clock and arrives two hours later.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 4, "tol": 0.001}]}, {"id": "q-comprehension-029", "family": "comprehension", "category": "comprehension", "pattern": "time_extra", "prompt": "The train departs at 5 o'clock and arrives two hours later.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 5, "tol": 0.001}]}, {"id": "q-comprehension-030", "family": "comprehension", "category": "comprehension", "pattern": "time_extra", "prompt": "The train departs at 6 o'clock and arrives two hours later.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 6, "tol": 0.001}]}, {"id": "q-comprehension-031", "family": "comprehension", "category": "comprehension", "pattern": "time_extra", "prompt": "The train departs at 7 o'clock and arrives two hours later.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 7, "tol": 0.001}]}, {"id": "q-comprehension-032", "family": "comprehension", "category": "comprehension", "pattern": "time_extra", "prompt": "The train departs at 8 o'clock and arrives two hours later.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 8, "tol": 0.001}]}, {"id": "q-comprehension-033", "family": "comprehension", "category": "comprehension", "pattern": "time_extra", "prompt": "The train departs at 9 o'clock and arrives two hours later.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 9, "tol": 0.001}]}, {"id": "q-comprehension-034", "family": "comprehension", "category": "comprehension", "pattern": "time_extra", "prompt": "The train departs at 10 o'clock and arrives two hours later.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 10, "tol": 0.001}]}, {"id": "q-comprehension-035", "family": "comprehension", "category": "comprehension", "pattern": "time_extra", "prompt": "The train departs at 11 o'clock and arrives two hours later.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 11, "tol": 0.001}]}, {"id": "q-comprehension-036", "family": "comprehension", "category": "comprehension", "pattern": "time_extra", "prompt": "The train departs at 12 o'clock and arrives two hours later.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 12, "tol": 0.001}]}, {"id": "q-comprehension-037", "family": "comprehension", "category": "comprehension", "pattern": "time_extra", "prompt": "The train departs at 1 o'clock and arrives two hours later.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 1, "tol": 0.001}]}, {"id": "q-comprehension-038", "family": "comprehension", "category": "comprehension", "pattern": "time_extra", "prompt": "The train departs at 2 o'clock and arrives two hours later.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 2, "tol": 0.001}]}, {"id": "q-comprehension-039", "family": "comprehension", "category": "comprehension", "pattern": "time_extra", "prompt": "The train departs at 3 o'clock and arrives two hours later.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 3, "tol": 0.001}]}, {"id": "q-comprehension-040", "family": "comprehension", "category": "comprehension", "pattern": "time_extra", "prompt": "The train departs at 4 o'clock and arrives two hours later.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 4, "tol": 0.001}]}, {"id": "q-comprehension-041", "family": "comprehension", "category": "comprehension", "pattern": "time_extra", "prompt": "The train departs at 5 o'clock and arrives two hours later.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 5, "tol": 0.001}]}, {"id": "q-comprehension-042", "family": "comprehension", "category": "comprehension", "pattern": "time_extra", "prompt": "The train departs at 6 o'clock and arrives two hours later.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 6, "tol": 0.001}]}, {"id": "q-comprehension-043", "family": "comprehension", "category": "comprehension", "pattern": "time_extra", "prompt": "The train departs at 7 o'clock and arrives two hours later.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 7, "tol": 0.001}]}, {"id": "q-comprehension-044", "family": "comprehension", "category": "comprehension", "pattern": "time_extra", "prompt": "The train departs at 8 o'clock and arrives two hours later.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 8, "tol": 0.001}]}, {"id": "q-comprehension-045", "family": "comprehension", "category": "comprehension", "pattern": "time_extra", "prompt": "The train departs at 9 o'clock and arrives two hours later.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 9, "tol": 0.001}]}, {"id": "q-comprehension-046", "family": "comprehension", "category": "comprehension", "pattern": "time_extra", "prompt": "The train departs at 10 o'clock and arrives two hours later.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 10, "tol": 0.001}]}, {"id": "q-comprehension-047", "family": "comprehension", "category": "comprehension", "pattern": "time_extra", "prompt": "The train departs at 11 o'clock and arrives two hours later.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 11, "tol": 0.001}]}, {"id": "q-comprehension-048", "family": "comprehension", "category": "comprehension", "pattern": "time_extra", "prompt": "The train departs at 12 o'clock and arrives two hours later.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 12, "tol": 0.001}]}, {"id": "q-comprehension-049", "family": "comprehension", "category": "comprehension", "pattern": "time_extra", "prompt": "The train departs at 1 o'clock and arrives two hours later.\nQuestion: At what hour does the train depart? Reply with only the number.", "checks": [{"number": 1, "tol": 0.001}]}, {"id": "q-comprehension-050", "family": "comprehension", "category": "comprehension", "pattern": "negation", "prompt": "The duck never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.", "checks": [{"exact": "no"}]}, {"id": "q-comprehension-051", "family": "comprehension", "category": "comprehension", "pattern": "negation", "prompt": "The heron never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.", "checks": [{"exact": "no"}]}, {"id": "q-comprehension-052", "family": "comprehension", "category": "comprehension", "pattern": "negation", "prompt": "The swan never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.", "checks": [{"exact": "no"}]}, {"id": "q-comprehension-053", "family": "comprehension", "category": "comprehension", "pattern": "negation", "prompt": "The goose never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.", "checks": [{"exact": "no"}]}, {"id": "q-comprehension-054", "family": "comprehension", "category": "comprehension", "pattern": "negation", "prompt": "The duck never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.", "checks": [{"exact": "no"}]}, {"id": "q-comprehension-055", "family": "comprehension", "category": "comprehension", "pattern": "negation", "prompt": "The heron never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.", "checks": [{"exact": "no"}]}, {"id": "q-comprehension-056", "family": "comprehension", "category": "comprehension", "pattern": "negation", "prompt": "The swan never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.", "checks": [{"exact": "no"}]}, {"id": "q-comprehension-057", "family": "comprehension", "category": "comprehension", "pattern": "negation", "prompt": "The goose never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.", "checks": [{"exact": "no"}]}, {"id": "q-comprehension-058", "family": "comprehension", "category": "comprehension", "pattern": "negation", "prompt": "The duck never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.", "checks": [{"exact": "no"}]}, {"id": "q-comprehension-059", "family": "comprehension", "category": "comprehension", "pattern": "negation", "prompt": "The heron never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.", "checks": [{"exact": "no"}]}, {"id": "q-comprehension-060", "family": "comprehension", "category": "comprehension", "pattern": "negation", "prompt": "The swan never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.", "checks": [{"exact": "no"}]}, {"id": "q-comprehension-061", "family": "comprehension", "category": "comprehension", "pattern": "negation", "prompt": "The goose never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.", "checks": [{"exact": "no"}]}, {"id": "q-comprehension-062", "family": "comprehension", "category": "comprehension", "pattern": "negation", "prompt": "The duck never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.", "checks": [{"exact": "no"}]}, {"id": "q-comprehension-063", "family": "comprehension", "category": "comprehension", "pattern": "negation", "prompt": "The heron never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.", "checks": [{"exact": "no"}]}, {"id": "q-comprehension-064", "family": "comprehension", "category": "comprehension", "pattern": "negation", "prompt": "The swan never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.", "checks": [{"exact": "no"}]}, {"id": "q-comprehension-065", "family": "comprehension", "category": "comprehension", "pattern": "negation", "prompt": "The goose never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.", "checks": [{"exact": "no"}]}, {"id": "q-comprehension-066", "family": "comprehension", "category": "comprehension", "pattern": "negation", "prompt": "The duck never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.", "checks": [{"exact": "no"}]}, {"id": "q-comprehension-067", "family": "comprehension", "category": "comprehension", "pattern": "negation", "prompt": "The heron never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.", "checks": [{"exact": "no"}]}, {"id": "q-comprehension-068", "family": "comprehension", "category": "comprehension", "pattern": "negation", "prompt": "The swan never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.", "checks": [{"exact": "no"}]}, {"id": "q-comprehension-069", "family": "comprehension", "category": "comprehension", "pattern": "negation", "prompt": "The goose never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.", "checks": [{"exact": "no"}]}, {"id": "q-comprehension-070", "family": "comprehension", "category": "comprehension", "pattern": "negation", "prompt": "The duck never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.", "checks": [{"exact": "no"}]}, {"id": "q-comprehension-071", "family": "comprehension", "category": "comprehension", "pattern": "negation", "prompt": "The heron never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.", "checks": [{"exact": "no"}]}, {"id": "q-comprehension-072", "family": "comprehension", "category": "comprehension", "pattern": "negation", "prompt": "The swan never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.", "checks": [{"exact": "no"}]}, {"id": "q-comprehension-073", "family": "comprehension", "category": "comprehension", "pattern": "negation", "prompt": "The goose never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.", "checks": [{"exact": "no"}]}, {"id": "q-comprehension-074", "family": "comprehension", "category": "comprehension", "pattern": "negation", "prompt": "The duck never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.", "checks": [{"exact": "no"}]}, {"id": "q-comprehension-075", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 2 apples. Ben has 3 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 5, "tol": 0.001}]}, {"id": "q-comprehension-076", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 3 apples. Ben has 4 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 7, "tol": 0.001}]}, {"id": "q-comprehension-077", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 4 apples. Ben has 5 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 9, "tol": 0.001}]}, {"id": "q-comprehension-078", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 5 apples. Ben has 6 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 11, "tol": 0.001}]}, {"id": "q-comprehension-079", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 6 apples. Ben has 7 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 13, "tol": 0.001}]}, {"id": "q-comprehension-080", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 7 apples. Ben has 3 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 10, "tol": 0.001}]}, {"id": "q-comprehension-081", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 8 apples. Ben has 4 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 12, "tol": 0.001}]}, {"id": "q-comprehension-082", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 9 apples. Ben has 5 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 14, "tol": 0.001}]}, {"id": "q-comprehension-083", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 2 apples. Ben has 6 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 8, "tol": 0.001}]}, {"id": "q-comprehension-084", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 3 apples. Ben has 7 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 10, "tol": 0.001}]}, {"id": "q-comprehension-085", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 4 apples. Ben has 3 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 7, "tol": 0.001}]}, {"id": "q-comprehension-086", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 5 apples. Ben has 4 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 9, "tol": 0.001}]}, {"id": "q-comprehension-087", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 6 apples. Ben has 5 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 11, "tol": 0.001}]}, {"id": "q-comprehension-088", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 7 apples. Ben has 6 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 13, "tol": 0.001}]}, {"id": "q-comprehension-089", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 8 apples. Ben has 7 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 15, "tol": 0.001}]}, {"id": "q-comprehension-090", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 9 apples. Ben has 3 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 12, "tol": 0.001}]}, {"id": "q-comprehension-091", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 2 apples. Ben has 4 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 6, "tol": 0.001}]}, {"id": "q-comprehension-092", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 3 apples. Ben has 5 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 8, "tol": 0.001}]}, {"id": "q-comprehension-093", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 4 apples. Ben has 6 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 10, "tol": 0.001}]}, {"id": "q-comprehension-094", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 5 apples. Ben has 7 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 12, "tol": 0.001}]}, {"id": "q-comprehension-095", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 6 apples. Ben has 3 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 9, "tol": 0.001}]}, {"id": "q-comprehension-096", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 7 apples. Ben has 4 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 11, "tol": 0.001}]}, {"id": "q-comprehension-097", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 8 apples. Ben has 5 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 13, "tol": 0.001}]}, {"id": "q-comprehension-098", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 9 apples. Ben has 6 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 15, "tol": 0.001}]}, {"id": "q-comprehension-099", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 2 apples. Ben has 7 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 9, "tol": 0.001}]}, {"id": "q-comprehension-100", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 3 apples. Ben has 3 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 6, "tol": 0.001}]}, {"id": "q-comprehension-101", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 4 apples. Ben has 4 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 8, "tol": 0.001}]}, {"id": "q-comprehension-102", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 5 apples. Ben has 5 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 10, "tol": 0.001}]}, {"id": "q-comprehension-103", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 6 apples. Ben has 6 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 12, "tol": 0.001}]}, {"id": "q-comprehension-104", "family": "comprehension", "category": "comprehension", "pattern": "twometer", "prompt": "Anna has 7 apples. Ben has 7 more apples than Anna.\nQuestion: How many apples does Ben have? Reply with only the number.", "checks": [{"number": 14, "tol": 0.001}]}, {"id": "q-comprehension-105", "family": "comprehension", "category": "comprehension", "pattern": "colour", "prompt": "The parcel delivered at noon was wrapped in red paper.\nQuestion: What colour paper wrapped the parcel? Reply with only the colour.", "checks": [{"exact": "red"}]}, {"id": "q-comprehension-106", "family": "comprehension", "category": "comprehension", "pattern": "colour", "prompt": "The parcel delivered at noon was wrapped in blue paper.\nQuestion: What colour paper wrapped the parcel? Reply with only the colour.", "checks": [{"exact": "blue"}]}, {"id": "q-comprehension-107", "family": "comprehension", "category": "comprehension", "pattern": "colour", "prompt": "The parcel delivered at noon was wrapped in green paper.\nQuestion: What colour paper wrapped the parcel? Reply with only the colour.", "checks": [{"exact": "green"}]}, {"id": "q-comprehension-108", "family": "comprehension", "category": "comprehension", "pattern": "colour", "prompt": "The parcel delivered at noon was wrapped in amber paper.\nQuestion: What colour paper wrapped the parcel? Reply with only the colour.", "checks": [{"exact": "amber"}]}, {"id": "q-comprehension-109", "family": "comprehension", "category": "comprehension", "pattern": "colour", "prompt": "The parcel delivered at noon was wrapped in red paper.\nQuestion: What colour paper wrapped the parcel? Reply with only the colour.", "checks": [{"exact": "red"}]}, {"id": "q-comprehension-110", "family": "comprehension", "category": "comprehension", "pattern": "colour", "prompt": "The parcel delivered at noon was wrapped in blue paper.\nQuestion: What colour paper wrapped the parcel? Reply with only the colour.", "checks": [{"exact": "blue"}]}, {"id": "q-comprehension-111", "family": "comprehension", "category": "comprehension", "pattern": "colour", "prompt": "The parcel delivered at noon was wrapped in green paper.\nQuestion: What colour paper wrapped the parcel? Reply with only the colour.", "checks": [{"exact": "green"}]}, {"id": "q-comprehension-112", "family": "comprehension", "category": "comprehension", "pattern": "colour", "prompt": "The parcel delivered at noon was wrapped in amber paper.\nQuestion: What colour paper wrapped the parcel? Reply with only the colour.", "checks": [{"exact": "amber"}]}, {"id": "q-comprehension-113", "family": "comprehension", "category": "comprehension", "pattern": "colour", "prompt": "The parcel delivered at noon was wrapped in red paper.\nQuestion: What colour paper wrapped the parcel? Reply with only the colour.", "checks": [{"exact": "red"}]}, {"id": "q-comprehension-114", "family": "comprehension", "category": "comprehension", "pattern": "colour", "prompt": "The parcel delivered at noon was wrapped in blue paper.\nQuestion: What colour paper wrapped the parcel? Reply with only the colour.", "checks": [{"exact": "blue"}]}, {"id": "q-comprehension-115", "family": "comprehension", "category": "comprehension", "pattern": "colour", "prompt": "The parcel delivered at noon was wrapped in green paper.\nQuestion: What colour paper wrapped the parcel? Reply with only the colour.", "checks": [{"exact": "green"}]}, {"id": "q-comprehension-116", "family": "comprehension", "category": "comprehension", "pattern": "colour", "prompt": "The parcel delivered at noon was wrapped in amber paper.\nQuestion: What colour paper wrapped the parcel? Reply with only the colour.", "checks": [{"exact": "amber"}]}, {"id": "q-comprehension-117", "family": "comprehension", "category": "comprehension", "pattern": "colour", "prompt": "The parcel delivered at noon was wrapped in red paper.\nQuestion: What colour paper wrapped the parcel? Reply with only the colour.", "checks": [{"exact": "red"}]}, {"id": "q-comprehension-118", "family": "comprehension", "category": "comprehension", "pattern": "colour", "prompt": "The parcel delivered at noon was wrapped in blue paper.\nQuestion: What colour paper wrapped the parcel? Reply with only the colour.", "checks": [{"exact": "blue"}]}, {"id": "q-comprehension-119", "family": "comprehension", "category": "comprehension", "pattern": "colour", "prompt": "The parcel delivered at noon was wrapped in green paper.\nQuestion: What colour paper wrapped the parcel? Reply with only the colour.", "checks": [{"exact": "green"}]}, {"id": "q-comprehension-120", "family": "comprehension", "category": "comprehension", "pattern": "colour", "prompt": "The parcel delivered at noon was wrapped in amber paper.\nQuestion: What colour paper wrapped the parcel? Reply with only the colour.", "checks": [{"exact": "amber"}]}, {"id": "q-comprehension-121", "family": "comprehension", "category": "comprehension", "pattern": "colour", "prompt": "The parcel delivered at noon was wrapped in red paper.\nQuestion: What colour paper wrapped the parcel? Reply with only the colour.", "checks": [{"exact": "red"}]}, {"id": "q-comprehension-122", "family": "comprehension", "category": "comprehension", "pattern": "colour", "prompt": "The parcel delivered at noon was wrapped in blue paper.\nQuestion: What colour paper wrapped the parcel? Reply with only the colour.", "checks": [{"exact": "blue"}]}, {"id": "q-comprehension-123", "family": "comprehension", "category": "comprehension", "pattern": "colour", "prompt": "The parcel delivered at noon was wrapped in green paper.\nQuestion: What colour paper wrapped the parcel? Reply with only the colour.", "checks": [{"exact": "green"}]}, {"id": "q-comprehension-124", "family": "comprehension", "category": "comprehension", "pattern": "colour", "prompt": "The parcel delivered at noon was wrapped in amber paper.\nQuestion: What colour paper wrapped the parcel? Reply with only the colour.", "checks": [{"exact": "amber"}]}, {"id": "q-comprehension-125", "family": "comprehension", "category": "comprehension", "pattern": "colour", "prompt": "The parcel delivered at noon was wrapped in red paper.\nQuestion: What colour paper wrapped the parcel? Reply with only the colour.", "checks": [{"exact": "red"}]}, {"id": "q-comprehension-126", "family": "comprehension", "category": "comprehension", "pattern": "colour", "prompt": "The parcel delivered at noon was wrapped in blue paper.\nQuestion: What colour paper wrapped the parcel? Reply with only the colour.", "checks": [{"exact": "blue"}]}, {"id": "q-comprehension-127", "family": "comprehension", "category": "comprehension", "pattern": "colour", "prompt": "The parcel delivered at noon was wrapped in green paper.\nQuestion: What colour paper wrapped the parcel? Reply with only the colour.", "checks": [{"exact": "green"}]}, {"id": "q-comprehension-128", "family": "comprehension", "category": "comprehension", "pattern": "colour", "prompt": "The parcel delivered at noon was wrapped in amber paper.\nQuestion: What colour paper wrapped the parcel? Reply with only the colour.", "checks": [{"exact": "amber"}]}, {"id": "q-comprehension-129", "family": "comprehension", "category": "comprehension", "pattern": "colour", "prompt": "The parcel delivered at noon was wrapped in red paper.\nQuestion: What colour paper wrapped the parcel? Reply with only the colour.", "checks": [{"exact": "red"}]}]}
+{
+ "name": "v4-comprehension",
+ "items": [
+  {
+   "id": "q-comprehension-000",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time",
+   "prompt": "The train departs at 1 o'clock.\nQuestion: At what hour does the train leave? Reply with only the number.",
+   "checks": [
+    {
+     "number": 1,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-001",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time",
+   "prompt": "The ferry departs at 2 o'clock.\nQuestion: At what hour does the ferry leave? Reply with only the number.",
+   "checks": [
+    {
+     "number": 2,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-002",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time",
+   "prompt": "The bus departs at 3 o'clock.\nQuestion: At what hour does the bus leave? Reply with only the number.",
+   "checks": [
+    {
+     "number": 3,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-003",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time",
+   "prompt": "The tram departs at 4 o'clock.\nQuestion: At what hour does the tram leave? Reply with only the number.",
+   "checks": [
+    {
+     "number": 4,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-004",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time",
+   "prompt": "The coach departs at 5 o'clock.\nQuestion: At what hour does the coach leave? Reply with only the number.",
+   "checks": [
+    {
+     "number": 5,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-005",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time",
+   "prompt": "The minibus departs at 6 o'clock.\nQuestion: At what hour does the minibus leave? Reply with only the number.",
+   "checks": [
+    {
+     "number": 6,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-006",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time",
+   "prompt": "The cable car departs at 7 o'clock.\nQuestion: At what hour does the cable car leave? Reply with only the number.",
+   "checks": [
+    {
+     "number": 7,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-007",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time",
+   "prompt": "The shuttle departs at 8 o'clock.\nQuestion: At what hour does the shuttle leave? Reply with only the number.",
+   "checks": [
+    {
+     "number": 8,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-008",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time",
+   "prompt": "The train leaves at 9 o'clock.\nQuestion: At what hour does the train leave? Reply with only the number.",
+   "checks": [
+    {
+     "number": 9,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-009",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time",
+   "prompt": "The ferry leaves at 10 o'clock.\nQuestion: At what hour does the ferry leave? Reply with only the number.",
+   "checks": [
+    {
+     "number": 10,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-010",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time",
+   "prompt": "The bus leaves at 11 o'clock.\nQuestion: At what hour does the bus leave? Reply with only the number.",
+   "checks": [
+    {
+     "number": 11,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-011",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time",
+   "prompt": "The tram leaves at 12 o'clock.\nQuestion: At what hour does the tram leave? Reply with only the number.",
+   "checks": [
+    {
+     "number": 12,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-012",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time",
+   "prompt": "The coach leaves at 1 o'clock.\nQuestion: At what hour does the coach leave? Reply with only the number.",
+   "checks": [
+    {
+     "number": 1,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-013",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time",
+   "prompt": "The minibus leaves at 2 o'clock.\nQuestion: At what hour does the minibus leave? Reply with only the number.",
+   "checks": [
+    {
+     "number": 2,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-014",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time",
+   "prompt": "The cable car leaves at 3 o'clock.\nQuestion: At what hour does the cable car leave? Reply with only the number.",
+   "checks": [
+    {
+     "number": 3,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-015",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time",
+   "prompt": "The shuttle leaves at 4 o'clock.\nQuestion: At what hour does the shuttle leave? Reply with only the number.",
+   "checks": [
+    {
+     "number": 4,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-016",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time",
+   "prompt": "The train sets off at 5 o'clock.\nQuestion: At what hour does the train leave? Reply with only the number.",
+   "checks": [
+    {
+     "number": 5,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-017",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time",
+   "prompt": "The ferry sets off at 6 o'clock.\nQuestion: At what hour does the ferry leave? Reply with only the number.",
+   "checks": [
+    {
+     "number": 6,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-018",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time",
+   "prompt": "The bus sets off at 7 o'clock.\nQuestion: At what hour does the bus leave? Reply with only the number.",
+   "checks": [
+    {
+     "number": 7,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-019",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time",
+   "prompt": "The tram sets off at 8 o'clock.\nQuestion: At what hour does the tram leave? Reply with only the number.",
+   "checks": [
+    {
+     "number": 8,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-020",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time",
+   "prompt": "The coach sets off at 9 o'clock.\nQuestion: At what hour does the coach leave? Reply with only the number.",
+   "checks": [
+    {
+     "number": 9,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-021",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time",
+   "prompt": "The minibus sets off at 10 o'clock.\nQuestion: At what hour does the minibus leave? Reply with only the number.",
+   "checks": [
+    {
+     "number": 10,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-022",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time",
+   "prompt": "The cable car sets off at 11 o'clock.\nQuestion: At what hour does the cable car leave? Reply with only the number.",
+   "checks": [
+    {
+     "number": 11,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-023",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time",
+   "prompt": "The shuttle sets off at 12 o'clock.\nQuestion: At what hour does the shuttle leave? Reply with only the number.",
+   "checks": [
+    {
+     "number": 12,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-024",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time",
+   "prompt": "The train pulls out at 1 o'clock.\nQuestion: At what hour does the train leave? Reply with only the number.",
+   "checks": [
+    {
+     "number": 1,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-025",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time_extra",
+   "prompt": "The train departs at 1 o'clock and arrives two hours later.\nQuestion: At what hour does the train depart? Reply with only the number.",
+   "checks": [
+    {
+     "number": 1,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-026",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time_extra",
+   "prompt": "The ferry departs at 2 o'clock and arrives two hours later.\nQuestion: At what hour does the ferry depart? Reply with only the number.",
+   "checks": [
+    {
+     "number": 2,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-027",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time_extra",
+   "prompt": "The bus departs at 3 o'clock and arrives two hours later.\nQuestion: At what hour does the bus depart? Reply with only the number.",
+   "checks": [
+    {
+     "number": 3,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-028",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time_extra",
+   "prompt": "The tram departs at 4 o'clock and arrives two hours later.\nQuestion: At what hour does the tram depart? Reply with only the number.",
+   "checks": [
+    {
+     "number": 4,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-029",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time_extra",
+   "prompt": "The coach departs at 5 o'clock and arrives two hours later.\nQuestion: At what hour does the coach depart? Reply with only the number.",
+   "checks": [
+    {
+     "number": 5,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-030",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time_extra",
+   "prompt": "The minibus departs at 6 o'clock and arrives two hours later.\nQuestion: At what hour does the minibus depart? Reply with only the number.",
+   "checks": [
+    {
+     "number": 6,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-031",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time_extra",
+   "prompt": "The cable car departs at 7 o'clock and arrives two hours later.\nQuestion: At what hour does the cable car depart? Reply with only the number.",
+   "checks": [
+    {
+     "number": 7,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-032",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time_extra",
+   "prompt": "The shuttle departs at 8 o'clock and arrives two hours later.\nQuestion: At what hour does the shuttle depart? Reply with only the number.",
+   "checks": [
+    {
+     "number": 8,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-033",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time_extra",
+   "prompt": "The train departs at 9 o'clock after a short delay.\nQuestion: At what hour does the train depart? Reply with only the number.",
+   "checks": [
+    {
+     "number": 9,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-034",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time_extra",
+   "prompt": "The ferry departs at 10 o'clock after a short delay.\nQuestion: At what hour does the ferry depart? Reply with only the number.",
+   "checks": [
+    {
+     "number": 10,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-035",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time_extra",
+   "prompt": "The bus departs at 11 o'clock after a short delay.\nQuestion: At what hour does the bus depart? Reply with only the number.",
+   "checks": [
+    {
+     "number": 11,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-036",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time_extra",
+   "prompt": "The tram departs at 12 o'clock after a short delay.\nQuestion: At what hour does the tram depart? Reply with only the number.",
+   "checks": [
+    {
+     "number": 12,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-037",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time_extra",
+   "prompt": "The coach departs at 1 o'clock after a short delay.\nQuestion: At what hour does the coach depart? Reply with only the number.",
+   "checks": [
+    {
+     "number": 1,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-038",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time_extra",
+   "prompt": "The minibus departs at 2 o'clock after a short delay.\nQuestion: At what hour does the minibus depart? Reply with only the number.",
+   "checks": [
+    {
+     "number": 2,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-039",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time_extra",
+   "prompt": "The cable car departs at 3 o'clock after a short delay.\nQuestion: At what hour does the cable car depart? Reply with only the number.",
+   "checks": [
+    {
+     "number": 3,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-040",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time_extra",
+   "prompt": "The shuttle departs at 4 o'clock after a short delay.\nQuestion: At what hour does the shuttle depart? Reply with only the number.",
+   "checks": [
+    {
+     "number": 4,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-041",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time_extra",
+   "prompt": "The train departs at 5 o'clock once the platform is clear.\nQuestion: At what hour does the train depart? Reply with only the number.",
+   "checks": [
+    {
+     "number": 5,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-042",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time_extra",
+   "prompt": "The ferry departs at 6 o'clock once the platform is clear.\nQuestion: At what hour does the ferry depart? Reply with only the number.",
+   "checks": [
+    {
+     "number": 6,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-043",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time_extra",
+   "prompt": "The bus departs at 7 o'clock once the platform is clear.\nQuestion: At what hour does the bus depart? Reply with only the number.",
+   "checks": [
+    {
+     "number": 7,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-044",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time_extra",
+   "prompt": "The tram departs at 8 o'clock once the platform is clear.\nQuestion: At what hour does the tram depart? Reply with only the number.",
+   "checks": [
+    {
+     "number": 8,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-045",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time_extra",
+   "prompt": "The coach departs at 9 o'clock once the platform is clear.\nQuestion: At what hour does the coach depart? Reply with only the number.",
+   "checks": [
+    {
+     "number": 9,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-046",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time_extra",
+   "prompt": "The minibus departs at 10 o'clock once the platform is clear.\nQuestion: At what hour does the minibus depart? Reply with only the number.",
+   "checks": [
+    {
+     "number": 10,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-047",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time_extra",
+   "prompt": "The cable car departs at 11 o'clock once the platform is clear.\nQuestion: At what hour does the cable car depart? Reply with only the number.",
+   "checks": [
+    {
+     "number": 11,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-048",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time_extra",
+   "prompt": "The shuttle departs at 12 o'clock once the platform is clear.\nQuestion: At what hour does the shuttle depart? Reply with only the number.",
+   "checks": [
+    {
+     "number": 12,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-049",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "time_extra",
+   "prompt": "The train departs at 1 o'clock with a second stop on the way.\nQuestion: At what hour does the train depart? Reply with only the number.",
+   "checks": [
+    {
+     "number": 1,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-050",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The duck never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-051",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The goose never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-052",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The swan never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-053",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The heron never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-054",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The crane never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-055",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The stork never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-056",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The egret never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-057",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The grebe never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-058",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The teal never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-059",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The coot never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-060",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The mallard never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-061",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The pintail never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-062",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The wigeon never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-063",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The shoveler never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-064",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The shelduck never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-065",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The pochard never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-066",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The scaup never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-067",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The eider never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-068",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The merganser never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-069",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The smew never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-070",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The harlequin never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-071",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The scoter never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-072",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The goldeneye never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-073",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The bufflehead never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-074",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The redhead never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-075",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The canvasback never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-076",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The gadwall never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-077",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The garganey never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-078",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The ruddy duck never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-079",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "negation",
+   "prompt": "The tufted duck never migrates; it stays at the lake all year.\nQuestion: Does this bird migrate? Reply with only yes or no.",
+   "checks": [
+    {
+     "exact": "no"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-080",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Anna has 2 apples. Dan has 1 more apples than Anna.\nQuestion: How many apples does Dan have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 3,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-081",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Ben has 3 pears. Kara has 2 more pears than Ben.\nQuestion: How many pears does Kara have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 5,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-082",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Cara has 4 plums. Rosa has 3 more plums than Cara.\nQuestion: How many plums does Rosa have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 7,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-083",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Dan has 5 peaches. Eve has 4 more peaches than Dan.\nQuestion: How many peaches does Eve have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 9,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-084",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Eve has 6 oranges. Liam has 5 more oranges than Eve.\nQuestion: How many oranges does Liam have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 11,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-085",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Finn has 7 lemons. Sami has 1 more lemons than Finn.\nQuestion: How many lemons does Sami have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 8,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-086",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Gita has 8 limes. Finn has 2 more limes than Gita.\nQuestion: How many limes does Finn have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 10,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-087",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Hugo has 9 cherries. Mira has 3 more cherries than Hugo.\nQuestion: How many cherries does Mira have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 12,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-088",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Iris has 10 apricots. Tara has 4 more apricots than Iris.\nQuestion: How many apricots does Tara have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 14,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-089",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Jon has 2 figs. Gita has 5 more figs than Jon.\nQuestion: How many figs does Gita have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 7,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-090",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Kara has 3 apples. Nils has 1 more apples than Kara.\nQuestion: How many apples does Nils have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 4,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-091",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Liam has 4 pears. Anna has 2 more pears than Liam.\nQuestion: How many pears does Anna have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 6,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-092",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Mira has 5 plums. Hugo has 3 more plums than Mira.\nQuestion: How many plums does Hugo have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 8,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-093",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Nils has 6 peaches. Omar has 4 more peaches than Nils.\nQuestion: How many peaches does Omar have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 10,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-094",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Omar has 7 oranges. Ben has 5 more oranges than Omar.\nQuestion: How many oranges does Ben have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 12,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-095",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Pia has 8 lemons. Iris has 1 more lemons than Pia.\nQuestion: How many lemons does Iris have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 9,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-096",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Quinn has 9 limes. Pia has 2 more limes than Quinn.\nQuestion: How many limes does Pia have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 11,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-097",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Rosa has 10 cherries. Cara has 3 more cherries than Rosa.\nQuestion: How many cherries does Cara have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 13,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-098",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Sami has 2 apricots. Jon has 4 more apricots than Sami.\nQuestion: How many apricots does Jon have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 6,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-099",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Tara has 3 figs. Quinn has 5 more figs than Tara.\nQuestion: How many figs does Quinn have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 8,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-100",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Anna has 4 apples. Dan has 1 more apples than Anna.\nQuestion: How many apples does Dan have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 5,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-101",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Ben has 5 pears. Kara has 2 more pears than Ben.\nQuestion: How many pears does Kara have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 7,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-102",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Cara has 6 plums. Rosa has 3 more plums than Cara.\nQuestion: How many plums does Rosa have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 9,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-103",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Dan has 7 peaches. Eve has 4 more peaches than Dan.\nQuestion: How many peaches does Eve have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 11,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-104",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Eve has 8 oranges. Liam has 5 more oranges than Eve.\nQuestion: How many oranges does Liam have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 13,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-105",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Finn has 9 lemons. Sami has 1 more lemons than Finn.\nQuestion: How many lemons does Sami have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 10,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-106",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Gita has 10 limes. Finn has 2 more limes than Gita.\nQuestion: How many limes does Finn have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 12,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-107",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Hugo has 2 cherries. Mira has 3 more cherries than Hugo.\nQuestion: How many cherries does Mira have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 5,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-108",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Iris has 3 apricots. Tara has 4 more apricots than Iris.\nQuestion: How many apricots does Tara have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 7,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-109",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "twometer",
+   "prompt": "Jon has 4 figs. Gita has 5 more figs than Jon.\nQuestion: How many figs does Gita have? Reply with only the number.",
+   "checks": [
+    {
+     "number": 9,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-110",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "colour",
+   "prompt": "The parcel delivered at midnight to the hall was wrapped in red paper.\nQuestion: What colour paper was on the parcel? Reply with only the colour.",
+   "checks": [
+    {
+     "exact": "red"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-111",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "colour",
+   "prompt": "The letter delivered at teatime to the lobby was tied with brown string.\nQuestion: What colour string was on the letter? Reply with only the colour.",
+   "checks": [
+    {
+     "exact": "brown"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-112",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "colour",
+   "prompt": "The gift delivered at lunchtime to the office was covered in navy wrap.\nQuestion: What colour wrap was on the gift? Reply with only the colour.",
+   "checks": [
+    {
+     "exact": "navy"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-113",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "colour",
+   "prompt": "The book delivered at dawn to the studio was sealed with blue twine.\nQuestion: What colour twine was on the book? Reply with only the colour.",
+   "checks": [
+    {
+     "exact": "blue"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-114",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "colour",
+   "prompt": "The box delivered at sunrise to the shed was bound in pink tape.\nQuestion: What colour tape was on the box? Reply with only the colour.",
+   "checks": [
+    {
+     "exact": "pink"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-115",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "colour",
+   "prompt": "The basket delivered at noon to the porch was lined with beige foil.\nQuestion: What colour foil was on the basket? Reply with only the colour.",
+   "checks": [
+    {
+     "exact": "beige"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-116",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "colour",
+   "prompt": "The envelope delivered at dusk to the depot was wrapped in green plastic.\nQuestion: What colour plastic was on the envelope? Reply with only the colour.",
+   "checks": [
+    {
+     "exact": "green"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-117",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "colour",
+   "prompt": "The package delivered at sunset to the kitchen was tied with black cloth.\nQuestion: What colour cloth was on the package? Reply with only the colour.",
+   "checks": [
+    {
+     "exact": "black"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-118",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "colour",
+   "prompt": "The package from the market delivered at midnight to the hall was covered in silver ribbon.\nQuestion: What colour ribbon was on the package from the market? Reply with only the colour.",
+   "checks": [
+    {
+     "exact": "silver"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-119",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "colour",
+   "prompt": "The bag delivered at teatime to the lobby was sealed with yellow card.\nQuestion: What colour card was on the bag? Reply with only the colour.",
+   "checks": [
+    {
+     "exact": "yellow"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-120",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "colour",
+   "prompt": "The crate delivered at lunchtime to the office was bound in white paper.\nQuestion: What colour paper was on the crate? Reply with only the colour.",
+   "checks": [
+    {
+     "exact": "white"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-121",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "colour",
+   "prompt": "The bundle delivered at dawn to the studio was lined with gold string.\nQuestion: What colour string was on the bundle? Reply with only the colour.",
+   "checks": [
+    {
+     "exact": "gold"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-122",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "colour",
+   "prompt": "The folder delivered at sunrise to the shed was wrapped in purple wrap.\nQuestion: What colour wrap was on the folder? Reply with only the colour.",
+   "checks": [
+    {
+     "exact": "purple"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-123",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "colour",
+   "prompt": "The carton delivered at noon to the porch was tied with turquoise twine.\nQuestion: What colour twine was on the carton? Reply with only the colour.",
+   "checks": [
+    {
+     "exact": "turquoise"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-124",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "colour",
+   "prompt": "The hamper delivered at dusk to the depot was covered in lilac tape.\nQuestion: What colour tape was on the hamper? Reply with only the colour.",
+   "checks": [
+    {
+     "exact": "lilac"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-125",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "colour",
+   "prompt": "The satchel delivered at sunset to the kitchen was sealed with orange foil.\nQuestion: What colour foil was on the satchel? Reply with only the colour.",
+   "checks": [
+    {
+     "exact": "orange"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-126",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "colour",
+   "prompt": "The tote delivered at midnight to the hall was bound in maroon plastic.\nQuestion: What colour plastic was on the tote? Reply with only the colour.",
+   "checks": [
+    {
+     "exact": "maroon"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-127",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "colour",
+   "prompt": "The suitcase delivered at teatime to the lobby was lined with crimson cloth.\nQuestion: What colour cloth was on the suitcase? Reply with only the colour.",
+   "checks": [
+    {
+     "exact": "crimson"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-128",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "colour",
+   "prompt": "The briefcase delivered at lunchtime to the office was wrapped in grey ribbon.\nQuestion: What colour ribbon was on the briefcase? Reply with only the colour.",
+   "checks": [
+    {
+     "exact": "grey"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-129",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "colour",
+   "prompt": "The lunchbox delivered at dawn to the studio was tied with olive card.\nQuestion: What colour card was on the lunchbox? Reply with only the colour.",
+   "checks": [
+    {
+     "exact": "olive"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-130",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "colour",
+   "prompt": "The toolbox delivered at sunrise to the shed was covered in red paper.\nQuestion: What colour paper was on the toolbox? Reply with only the colour.",
+   "checks": [
+    {
+     "exact": "red"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-131",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "colour",
+   "prompt": "The seed packet delivered at noon to the porch was sealed with brown string.\nQuestion: What colour string was on the seed packet? Reply with only the colour.",
+   "checks": [
+    {
+     "exact": "brown"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-132",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "colour",
+   "prompt": "The paint tin delivered at dusk to the depot was bound in navy wrap.\nQuestion: What colour wrap was on the paint tin? Reply with only the colour.",
+   "checks": [
+    {
+     "exact": "navy"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-133",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "colour",
+   "prompt": "The tea chest delivered at sunset to the kitchen was lined with blue twine.\nQuestion: What colour twine was on the tea chest? Reply with only the colour.",
+   "checks": [
+    {
+     "exact": "blue"
+    }
+   ]
+  },
+  {
+   "id": "q-comprehension-134",
+   "family": "comprehension",
+   "category": "comprehension",
+   "pattern": "colour",
+   "prompt": "The hat box delivered at midnight to the hall was wrapped in pink tape.\nQuestion: What colour tape was on the hat box? Reply with only the colour.",
+   "checks": [
+    {
+     "exact": "pink"
+    }
+   ]
+  }
+ ]
+}

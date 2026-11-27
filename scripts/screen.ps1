@@ -95,11 +95,15 @@ function Invoke-Stages([string]$Dir, [bool]$Retry) {
     if ($StopAfter -ne 'full') { return $result }
     $result.stage = 'F'
     $gateOut = Join-Path $Dir 'fullgate.json'
+    # Deterministic arms, matching how the cached baseline was recorded: the
+    # cache identity includes the job count, and a concurrent probe changes
+    # batch composition (ADR-112). A screen that mixed the two could not reuse
+    # the baseline at all.
     Invoke-Anvil @('gate', '--exams', (Join-Path $Root 'exam\v4-split'),
         '--before-http', "http://127.0.0.1:$IncumbentPort/v1/chat/completions",
         '--after-http', "http://127.0.0.1:$CandidatePort/v1/chat/completions",
         '--grader', 'node probes/grade_checks.mjs', '--rust-grading', '--persistent-grading',
-        '--jobs', "$Slots", '--timeout-ms', '300000', '--out', $gateOut,
+        '--deterministic', '--timeout-ms', '300000', '--out', $gateOut,
         '--baseline-model', $Incumbent, '--reuse-before', $V4Baseline,
         '--stop-on-floor', "$GateFloor") | Out-Null
     $gate = Get-Content $gateOut -Raw | ConvertFrom-Json
@@ -116,7 +120,16 @@ function Invoke-Stages([string]$Dir, [bool]$Retry) {
     }
     $before = ($gate.categories | Measure-Object before_pass -Sum).Sum
     $after = ($gate.categories | Measure-Object after_pass -Sum).Sum
-    if ($after -le $before) { $result.reason = "v4 no gain: $before -> $after" }
+    # A loss and a tie are different: a tie means the edit did nothing, a loss
+    # means it did harm. The message says which, and names the families that
+    # moved down most.
+    if ($after -lt $before) {
+        $worst = ($gate.categories | Sort-Object delta_pp | Select-Object -First 2 |
+            ForEach-Object { "$($_.category) $($_.delta_pp)pp" }) -join ', '
+        $result.reason = "v4 loss: $before -> $after ($worst)"
+    } elseif ($after -eq $before) {
+        $result.reason = "v4 tie: $before -> $after (the edit changed nothing measurable)"
+    }
     return $result
 }
 

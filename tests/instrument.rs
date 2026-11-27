@@ -101,3 +101,33 @@ fn the_graded_bugfix_check_targets_the_fix() {
     };
     assert_eq!(text.as_deref(), Some("items[0]"), "the check must ignore spacing: {:?}", item.checks);
 }
+
+/// Every fixed-v4 exam file must be internally distinct. The gate reads these
+/// files as the common surface for every candidate, and a repeated prompt is
+/// one sample counted several times: `comprehension.json` held 130 items but
+/// only 62 distinct prompts, so its family delta was a few samples.
+#[test]
+fn every_gate_exam_file_has_distinct_prompts() {
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("exam").join("v4-split");
+    let mut checked = 0;
+    for entry in std::fs::read_dir(&dir).expect("exam/v4-split is readable") {
+        let path = entry.expect("directory entry").path();
+        if path.extension().and_then(|e| e.to_str()) != Some("json") {
+            continue;
+        }
+        let text = std::fs::read_to_string(&path).expect("exam file is readable");
+        let exam = anvil::bench::FrozenExam::from_json(&text)
+            .unwrap_or_else(|why| panic!("{}: {why}", path.display()));
+        let unique: HashSet<&str> = exam.items.iter().map(|item| item.prompt.as_str()).collect();
+        assert_eq!(
+            unique.len(),
+            exam.items.len(),
+            "{}: {} of {} prompts repeat, so the family delta counts one sample twice",
+            path.display(),
+            exam.items.len() - unique.len(),
+            exam.items.len()
+        );
+        checked += 1;
+    }
+    assert!(checked >= 10, "expected the eleven v4 exam files, checked {checked}");
+}
