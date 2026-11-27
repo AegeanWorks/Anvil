@@ -3,12 +3,12 @@
     "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795749681.65306,
+    "lease_until": 1795749882.38217,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
     "status": "in_progress",
     "task_id": "anvil-deterministic-evidence",
-    "updated_at": 1795742481.65306,
+    "updated_at": 1795742682.38217,
     "workspaces": [
       {
         "name": "anvil",
@@ -17,18 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kiro:anvil",
-      "checklists": "passed",
-      "description": "Wave 11 finished: 109 screens, 24 full gates, 24 transfer screens, 3 fresh confirmations; no adoption (ADR-104); incumbent unchanged; 5/5 gates",
-      "files_affected": [],
-      "phase": "verification",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-edit-wave11",
-      "timestamp": 1795698592.05481,
-      "timestamp_str": "2026-11-26 16:09:52"
-    },
     {
       "agent": "kiro:anvil",
       "delivery": {
@@ -436,6 +424,26 @@
       "task_id": "anvil-deterministic-evidence",
       "timestamp": 1795742481.65306,
       "timestamp_str": "2026-11-27 04:21:21",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "Phase 4 passed after fixing the flaky grader-descendant test: it gave node one second to start and write its marker, which failed closed under load; three seconds still triggers the timeout it checks, and it passed three consecutive runs. 5/5 gates",
+      "files_affected": [
+        "tests/batch_grading.rs"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-deterministic-evidence",
+      "timestamp": 1795742682.38217,
+      "timestamp_str": "2026-11-27 04:24:42",
       "workspaces": [
         {
           "name": "anvil",

@@ -300,9 +300,13 @@ setInterval(()=>{},30000);
 "#).unwrap();
     let grader = format!("node {}", script.display());
     let out = dir.join("out.json");
+    // The grader blocks on stdin and never answers, so any budget triggers the
+    // timeout this test is about. Three seconds leaves a cold node start room
+    // to write its marker under load; one second flaked when the machine was
+    // busy, before the child ever ran.
     let result = Command::new(env!("CARGO_BIN_EXE_anvil"))
         .args(["probe-exam", "--exam", exam.to_str().unwrap(), "--probe", &probe, "--grader", &grader,
-            "--persistent-grading", "--out", out.to_str().unwrap(), "--timeout-ms", "1000"])
+            "--persistent-grading", "--out", out.to_str().unwrap(), "--timeout-ms", "3000"])
         .env("ANVIL_TEST_MARKER", &marker).output().unwrap();
     assert!(result.status.success(), "{}", String::from_utf8_lossy(&result.stderr));
     let pid: u32 = fs::read_to_string(&marker).unwrap().parse().unwrap();
