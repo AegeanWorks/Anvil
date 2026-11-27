@@ -1,0 +1,70 @@
+# Apply anvil's adoption rules to a candidate after scripts/confirm.ps1:
+#   1. both fresh surfaces complete, neither quality verdict Reject, at least
+#      one Adopt
+#   2. no family on any fresh surface falls 5pp or more
+#   3. the screen advanced it (v4 floor and v4 gain held)
+#   4. cross-surface agreement: a fresh generated family that rose 5pp or more
+#      must not have a fixed-v4 family of the same name that stayed flat or fell
+#   5. the confirmation must be deterministic (ADR-112/-118): concurrent arms
+#      change batch composition and flip items, so they are a filter, not
+#      evidence. -AllowConcurrent opts out for a debugging run.
+# Logs one adoption_decision line and prints Adopt or Reject with reasons.
+param(
+    [Parameter(Mandatory = $true)][string]$Name,
+    [string]$Wave = 'wave14',
+    [switch]$AllowConcurrent
+)
+$ErrorActionPreference = 'Stop'
+$Root = (Resolve-Path "$PSScriptRoot\..").Path
+$confirm = Join-Path $Root ("runs\{0}\confirm-{1}" -f $Wave, $Name)
+$resultsFile = Join-Path $Root ("runs\{0}\fast-results.jsonl" -f $Wave)
+$measurements = Join-Path $Root 'runs\measurements.jsonl'
+$reasons = @()
+$sweeps = @{}
+foreach ($s in 'gen', 'cal') {
+    $f = Join-Path $confirm "$s-sweep.json"
+    if (-not (Test-Path $f)) { throw "missing $f; run scripts/confirm.ps1 -Name $Name -Wave $Wave first" }
+    $sweeps[$s] = Get-Content $f -Raw | ConvertFrom-Json
+    if (-not $sweeps[$s].complete) { $reasons += "$s sweep incomplete" }
+    if ($sweeps[$s].quality_verdict -eq 'Reject') { $reasons += "$s quality Reject (p=$($sweeps[$s].pooled_p))" }
+    foreach ($c in $sweeps[$s].categories) { if ($c.delta_pp -le -5.0) { $reasons += "$s $($c.category) $($c.delta_pp)pp" } }
+}
+if (-not (@($sweeps.Values | Where-Object { $_.quality_verdict -eq 'Adopt' }).Count)) { $reasons += 'no fresh surface reached Adopt' }
+if (-not $AllowConcurrent) {
+    # Arm reports are gen-<category>-before/after.json; the -merged.json files
+    # are summaries and carry no probe mode of their own.
+    $arms = @(Get-ChildItem $confirm -Filter '*.json' -File |
+        Where-Object { $_.Name -match '^(gen|cal)-.+-before\.json$' -or $_.Name -match '^(gen|cal)-.+-after\.json$' })
+    if (-not $arms.Count) { $reasons += 'no confirmation arm reports' }
+    $concurrent = @($arms | Where-Object {
+        $arm = Get-Content $_.FullName -Raw | ConvertFrom-Json
+        -not $arm.deterministic
+    } | ForEach-Object { $_.Name })
+    if ($concurrent.Count) {
+        $reasons += "confirmation is not deterministic: $($concurrent.Count) of $($arms.Count) arms (first: $($concurrent[0]))"
+    }
+}
+# Only a completed screen line is evidence about the model: fast_screen_error
+# and fast_screen_infra_error lines describe the harness, and taking the last
+# line of any kind would turn a harness failure into a rejection reason.
+$screen = Get-Content $resultsFile -ErrorAction SilentlyContinue |
+    ForEach-Object { $_ | ConvertFrom-Json } |
+    Where-Object { $_.candidate -eq $Name -and $_.kind -eq 'fast_screen' } |
+    Select-Object -Last 1
+if (-not $screen) { $reasons += 'no screen result' }
+elseif ($screen.decision -ne 'Advance') { $reasons += "screen: $($screen.reason)" }
+else {
+    foreach ($c in $sweeps.gen.categories) {
+        if ($c.delta_pp -ge 5.0) {
+            $fixed = $screen.v4_categories | Where-Object { $_.category -eq $c.category }
+            if ($fixed -and $fixed.delta_pp -le 0) { $reasons += "cross-surface: generated $($c.category) +$($c.delta_pp)pp but v4 $($fixed.delta_pp)pp" }
+        }
+    }
+}
+$decision = if ($reasons.Count) { 'Reject' } else { 'Adopt' }
+$line = [ordered]@{ kind = 'adoption_decision'; candidate = $Name; decision = $decision; reasons = $reasons
+    allow_concurrent = [bool]$AllowConcurrent
+    generated = $sweeps.gen; calibrated = $sweeps.cal; host = 'windows'; ts = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() }
+Add-Content $measurements ($line | ConvertTo-Json -Depth 8 -Compress) -Encoding utf8
+"$Name : $decision"
+$reasons | ForEach-Object { "  - $_" }

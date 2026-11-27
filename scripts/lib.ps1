@@ -1,0 +1,92 @@
+# Shared helpers for anvil's measurement pipeline (screen, confirm, decide).
+# Canonical location: scripts/. Run artifacts stay under runs/ (git-ignored).
+#
+# Environment overrides, so the pipeline is not tied to one machine:
+#   ANVIL_LLAMA_SERVER  path to llama-server.exe
+#   ANVIL_INCUMBENT     path to the incumbent GGUF (default runs/adopt-plus-r144.gguf)
+#   ANVIL_PORT_INCUMBENT / ANVIL_PORT_CANDIDATE  server ports (default 8270/8271)
+$ErrorActionPreference = 'Stop'
+$Root = (Resolve-Path "$PSScriptRoot\..").Path
+$Anvil = Join-Path $Root 'target\release\anvil.exe'
+
+$Server = if ($env:ANVIL_LLAMA_SERVER) {
+    $env:ANVIL_LLAMA_SERVER
+} else {
+    # Local development default: the modelduck engine build beside this project.
+    Join-Path (Split-Path $Root -Parent) 'modelduck\engines\bin\llama.cpp-cpu\llama-server.exe'
+}
+$Incumbent = if ($env:ANVIL_INCUMBENT) { $env:ANVIL_INCUMBENT } else { Join-Path $Root 'runs\adopt-plus-r144.gguf' }
+$IncumbentPort = if ($env:ANVIL_PORT_INCUMBENT) { [int]$env:ANVIL_PORT_INCUMBENT } else { 8270 }
+$CandidatePort = if ($env:ANVIL_PORT_CANDIDATE) { [int]$env:ANVIL_PORT_CANDIDATE } else { 8271 }
+$Slots = 4
+$Tuning = Join-Path $Root 'runs\wave11\tuning'
+$V4Baseline = Join-Path $Root 'runs\wave11\incumbent-v4-baseline.json'
+$Measurements = Join-Path $Root 'runs\measurements.jsonl'
+
+function Get-Served-Model([int]$Port) {
+    (Invoke-RestMethod -Uri "http://127.0.0.1:$Port/props" -TimeoutSec 2).model_path
+}
+
+function Start-Llama([string]$Model, [int]$Port, [int]$Threads = 8, [int]$SlotCount = $Slots) {
+    # 8 threads is measured, not assumed: on the i5-14400F (10c/16t) the
+    # incumbent scored 131.6 tok/s median and 547 ms median item latency with
+    # t=8 versus 118.4 tok/s and 595 ms with t=4 (40-item calibrated bugfix,
+    # ABBA, runs/wave13/threads.jsonl). Historical waves ran with t=4.
+    # A server already answering on this port would be measured in place of
+    # $Model, so refuse to start rather than trust the health check.
+    if (-not (Test-Path $Server)) { throw "missing llama-server at '$Server'; set ANVIL_LLAMA_SERVER" }
+    $busy = $false
+    try { Invoke-RestMethod -Uri "http://127.0.0.1:$Port/health" -TimeoutSec 2 | Out-Null; $busy = $true } catch { }
+    if ($busy) { throw "port $Port already serves a model; stop that server before starting another" }
+    $logDir = Join-Path $Root 'runs\logs'
+    New-Item -ItemType Directory -Force $logDir | Out-Null
+    $log = Join-Path $logDir "server-$Port.log"
+    $args = @('-m', $Model, '--host', '127.0.0.1', '--port', "$Port", '-t', "$Threads", '-np', "$SlotCount",
+        '-c', "$(1024 * $SlotCount)", '--no-webui')
+    $process = Start-Process -FilePath $Server -ArgumentList $args -PassThru -WindowStyle Hidden `
+        -RedirectStandardOutput $log -RedirectStandardError "$log.err"
+    $deadline = (Get-Date).AddSeconds(120)
+    while ((Get-Date) -lt $deadline) {
+        if ($process.HasExited) { throw "llama-server on $Port exited early; see $log.err" }
+        try {
+            $health = Invoke-RestMethod -Uri "http://127.0.0.1:$Port/health" -TimeoutSec 2
+            if ($health.status -eq 'ok') {
+                # A stale server on this port would answer both /health and the
+                # probes, so prove it serves the model that was asked for.
+                $served = Get-Served-Model $Port
+                if (-not $served) { throw "port $Port has a healthy server with no model_path" }
+                $want = [IO.Path]::GetFullPath($Model)
+                $got = [IO.Path]::GetFullPath($served)
+                if (-not [string]::Equals($got, $want, [StringComparison]::OrdinalIgnoreCase)) {
+                    Stop-Llama $process
+                    throw "port $Port serves '$served', expected '$Model'"
+                }
+                return $process
+            }
+        } catch {
+            if ($_.Exception.Message -like "port *") { throw }
+        }
+        Start-Sleep -Milliseconds 250
+    }
+    Stop-Llama $process
+    throw "llama-server on $Port did not become healthy"
+}
+
+function Stop-Llama($Process) {
+    if ($Process -and -not $Process.HasExited) {
+        Stop-Process -Id $Process.Id -Force -ErrorAction SilentlyContinue
+        $Process.WaitForExit(10000) | Out-Null
+    }
+}
+
+function Invoke-Anvil([string[]]$Arguments) {
+    $output = & $Anvil @Arguments 2>&1 | ForEach-Object { "$_" }
+    if ($LASTEXITCODE -ne 0) { throw "anvil failed ($LASTEXITCODE): $($Arguments -join ' ')`n$($output | Select-Object -Last 5)" }
+    $output
+}
+
+function Write-Measurement([object]$Line) {
+    # One JSON object per line, appended to the shared measurement log (G-001).
+    New-Item -ItemType Directory -Force (Split-Path $Measurements -Parent) | Out-Null
+    Add-Content $Measurements ($Line | ConvertTo-Json -Depth 8 -Compress) -Encoding utf8
+}

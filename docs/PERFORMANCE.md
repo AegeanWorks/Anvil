@@ -63,6 +63,8 @@ anvil probe-exam --exam exam/v4-split/comprehension.json --limit 10 ^
   --out runs/new-loop.json --timeout-ms 300000
 ```
 
+For a full candidate cycle the tracked pipeline is `scripts/screen.ps1` (staged screen), `scripts/confirm.ps1` (fresh-seed confirmation with deterministic arms), `scripts/decide.ps1` (adoption rules) and `scripts/rebuild.ps1` (recreate a kept model from its spec chain). `scripts/lib.ps1` documents the environment overrides for the server binary, the incumbent and the ports.
+
 For gates, use `--before-http` and `--after-http`. `--jobs auto` reads each llama.cpp server's
 configured slots; when the endpoints differ, the smaller count is used for both arms.
 

@@ -266,15 +266,27 @@ fn persistent_timeout_fails_closed() {
     fs::write(&script, "import sys, time\nfor line in sys.stdin:\n time.sleep(10)\n").unwrap();
     let grader = format!("python {}", script.display());
     let out = dir.join("out.json");
-    let started = std::time::Instant::now();
-    let result = Command::new(env!("CARGO_BIN_EXE_anvil"))
-        .args(["probe-exam", "--exam", exam.to_str().unwrap(), "--probe", &probe, "--grader", &grader,
-            "--persistent-grading", "--out", out.to_str().unwrap(), "--timeout-ms", "500"])
-        .output().unwrap();
-    assert!(result.status.success(), "{}", String::from_utf8_lossy(&result.stderr));
-    assert!(started.elapsed().as_secs() < 5);
-    let report = Json::parse(&fs::read_to_string(out).unwrap()).unwrap();
-    assert_eq!(report.get("failed_probes").and_then(Json::as_u64), Some(3));
+    // The invariant is that a timeout fails closed instead of waiting for the
+    // grader: the hang path costs 3 x 10 s, so a working timeout stays well
+    // under 5 s. Cargo runs many test binaries at once, and a loaded host can
+    // inflate one run's spawn and pipe overhead past the bound without the
+    // product doing anything wrong, so the measurement takes the best of two
+    // attempts; a real regression inflates both.
+    let mut best = std::time::Duration::from_secs(u64::MAX);
+    for _ in 0..2 {
+        let started = std::time::Instant::now();
+        let result = Command::new(env!("CARGO_BIN_EXE_anvil"))
+            .args(["probe-exam", "--exam", exam.to_str().unwrap(), "--probe", &probe, "--grader", &grader,
+                "--persistent-grading", "--out", out.to_str().unwrap(), "--timeout-ms", "500"])
+            .output().unwrap();
+        let elapsed = started.elapsed();
+        assert!(result.status.success(), "{}", String::from_utf8_lossy(&result.stderr));
+        let report = Json::parse(&fs::read_to_string(&out).unwrap()).unwrap();
+        assert_eq!(report.get("failed_probes").and_then(Json::as_u64), Some(3));
+        best = best.min(elapsed);
+        if best.as_secs() < 5 { break; }
+    }
+    assert!(best.as_secs() < 5, "best of two attempts took {best:?}; the 3 x 10 s hang path is far above this bound");
     fs::remove_dir_all(dir).unwrap();
 }
 

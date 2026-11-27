@@ -1,0 +1,244 @@
+# Staged screen for manual weight-edit candidates. Spends the least evidence
+# first, and reaches the same screen decision a complete gate would:
+#   Q0 quick all-fail: 4 calibrated bugfix items (a prefix of the tuning seed)
+#   Q1 quick fragility: 10 calibrated bugfix + 10 calibrated context items
+#   S1 full fragility: 30 calibrated items per family (only if Q passes)
+#   F  full fixed-v4 gate with --stop-on-floor: same files, order and cached
+#      baseline as the ordinary gate, tail skipped once a family falls below
+#      the floor (ADR-107/-108)
+# Tuning seeds are reused, so passing here is tuning evidence only: adoption
+# needs scripts/confirm.ps1 (fresh OS seeds, deterministic arms) and
+# scripts/decide.ps1. Concurrent arms are a filter, never evidence (ADR-112).
+param(
+    [Parameter(Mandatory = $true)][string]$Candidates,
+    [ValidateSet('quick', 's1', 'full')][string]$StopAfter = 'full',
+    [double]$GateFloor = -5.0,
+    [switch]$Force,
+    [string]$Wave = 'wave14',
+    # Sharding: run several screens, each owning one port and its own model
+    # file. Shard i takes every Shards-th candidate so drift spreads evenly.
+    [int]$Shard = 0,
+    [int]$Shards = 1,
+    [int]$Port = 0,
+    [int]$Threads = 8
+)
+. "$PSScriptRoot\lib.ps1"
+Set-Location $Root
+$wave = Join-Path $Root ('runs\' + $Wave)
+New-Item -ItemType Directory -Force $wave | Out-Null
+$seeds = Get-Content (Join-Path $Tuning 'tuning-seeds.json') -Raw | ConvertFrom-Json
+$CandidatePort = if ($Port -gt 0) { $Port } else { $CandidatePort }
+$results = Join-Path $wave $(if ($Shards -gt 1) { "fast-results-$Shard.jsonl" } else { 'fast-results.jsonl' })
+$QuickFloor = -30.0
+$Floor = -5.0
+$done = @{}
+if (Test-Path $results) { Get-Content $results | ForEach-Object { $done[($_ | ConvertFrom-Json).candidate] = $true } }
+
+function Incumbent-Prefix([string]$Surface, [string]$Category, [int]$Count) {
+    $before = Get-Content (Join-Path $Tuning "inc-$Surface-$Category.json") -Raw | ConvertFrom-Json
+    @($before.outcomes | Where-Object { [int]($_.id.Substring($_.id.LastIndexOf('-') + 1)) -lt $Count })
+}
+
+function Probe-Count([string]$OutDir, [string]$Surface, [string]$Category, [int]$Count) {
+    $out = Join-Path $OutDir "probe-$Surface-$Category-$Count.json"
+    # Deterministic arms: concurrent requests change batch composition and flip
+    # items, so a stage that rejects must be reproducible (ADR-112).
+    $probeArgs = @('probe-exam', '--generate', '--category', $Category, '--count', "$Count", '--probe-http',
+        "http://127.0.0.1:$CandidatePort/v1/chat/completions", '--grader', 'node probes/grade_checks.mjs',
+        '--rust-grading', '--persistent-grading', '--deterministic', '--timeout-ms', '300000',
+        '--seed', $seeds."$Surface/$Category", '--out', $out)
+    if ($Surface -eq 'cal') { $probeArgs += '--calibrated' }
+    $started = Get-Date
+    Invoke-Anvil $probeArgs | Out-Null
+    $report = Get-Content $out -Raw | ConvertFrom-Json
+    if ($report.failed_probes -ne 0) { throw "failed probes in $out" }
+    $before = Incumbent-Prefix $Surface $Category $Count
+    $beforePass = @($before | Where-Object { $_.passed }).Count
+    [ordered]@{
+        family = "$Surface/$Category"; count = $Count
+        before = $beforePass; after = $report.checks_passed; total = $report.checks_total
+        delta_pp = [Math]::Round(100.0 * ($report.checks_passed - $beforePass) / $report.checks_total, 3)
+        wall_ms = [Math]::Round(((Get-Date) - $started).TotalMilliseconds)
+    }
+}
+
+function Invoke-Stages([string]$Dir, [bool]$Retry) {
+    # Runs Q0/Q1/S1/F for one candidate and returns the outcome. The retry path
+    # re-runs the same stages after an infrastructure failure; the only
+    # difference is that its rejection reasons say so.
+    $suffix = if ($Retry) { ' (after retry)' } else { '' }
+    $result = @{ stage = 'Q1'; reason = $null; families = @(); q0 = $null; quick = @(); gate = $null; stopped = $false }
+    $q0 = Probe-Count $Dir 'cal' 'bugfix' 4
+    $result.q0 = $q0
+    if ($q0.after -eq 0) {
+        $result.stage = 'Q0'
+        $result.reason = "quick all-fail on 4: cal/bugfix 0/$($q0.total)$suffix"
+        return $result
+    }
+    foreach ($key in 'cal/bugfix', 'cal/context') {
+        $result.quick += Probe-Count $Dir 'cal' ($key -split '/')[1] 10
+    }
+    $badQuick = @($result.quick | Where-Object { $_.delta_pp -le $QuickFloor })
+    if ($badQuick.Count) {
+        $result.reason = "quick fragility$suffix : " + (($badQuick | ForEach-Object { "$($_.family) $($_.delta_pp)pp" }) -join ', ')
+        $result.reason = $result.reason -replace ' : ', ': '
+        return $result
+    }
+    $result.stage = 'S1'
+    foreach ($key in 'cal/bugfix', 'cal/context') {
+        $result.families += Probe-Count $Dir 'cal' ($key -split '/')[1] 30
+        if ($result.families[-1].delta_pp -le $Floor) {
+            $result.reason = "fragility: $($result.families[-1].family) $($result.families[-1].delta_pp)pp$suffix"
+            return $result
+        }
+    }
+    if ($StopAfter -ne 'full') { return $result }
+    $result.stage = 'F'
+    $gateOut = Join-Path $Dir 'fullgate.json'
+    Invoke-Anvil @('gate', '--exams', (Join-Path $Root 'exam\v4-split'),
+        '--before-http', "http://127.0.0.1:$IncumbentPort/v1/chat/completions",
+        '--after-http', "http://127.0.0.1:$CandidatePort/v1/chat/completions",
+        '--grader', 'node probes/grade_checks.mjs', '--rust-grading', '--persistent-grading',
+        '--jobs', "$Slots", '--timeout-ms', '300000', '--out', $gateOut,
+        '--baseline-model', $Incumbent, '--reuse-before', $V4Baseline,
+        '--stop-on-floor', "$GateFloor") | Out-Null
+    $gate = Get-Content $gateOut -Raw | ConvertFrom-Json
+    $result.gate = $gate
+    $result.stopped = [bool]$gate.stopped_early
+    if ($gate.stopped_early) {
+        $result.reason = "v4 floor: $($gate.stop_category) $($gate.stop_delta_pp)pp at $($gate.stop_exam) ($($gate.items) items)"
+        return $result
+    }
+    $bad = @($gate.categories | Where-Object { $_.delta_pp -le $Floor })
+    if ($bad.Count) {
+        $result.reason = "v4 floor: " + (($bad | ForEach-Object { "$($_.category) $($_.delta_pp)pp" }) -join ', ')
+        return $result
+    }
+    $before = ($gate.categories | Measure-Object before_pass -Sum).Sum
+    $after = ($gate.categories | Measure-Object after_pass -Sum).Sum
+    if ($after -le $before) { $result.reason = "v4 no gain: $before -> $after" }
+    return $result
+}
+
+# ConvertFrom-Json emits a top-level array as one object under PowerShell 5.1,
+# so enumerate through ForEach-Object before indexing candidates by shard.
+$all = @(Get-Content $Candidates -Raw | ConvertFrom-Json | ForEach-Object { $_ })
+$index = -1
+$consecutiveInfra = 0
+foreach ($c in $all) {
+    $index++
+    if ($Shards -gt 1 -and ($index % $Shards) -ne $Shard) { continue }
+    if ($done[$c.name] -and -not $Force) { continue }
+    $dir = Join-Path $wave "f-$($c.name)"
+    New-Item -ItemType Directory -Force $dir | Out-Null
+    $steps = @($c.chain)
+    $model = Join-Path $wave "fast-candidate-$CandidatePort.gguf"
+    if (Test-Path $model) { Remove-Item $model -Force }
+    $source = $Incumbent
+    $digests = @()
+    $editStarted = Get-Date
+    try {
+        for ($k = 0; $k -lt $steps.Count; $k++) {
+            $spec = Join-Path $dir "spec-$k.json"
+            @{ edits = @($steps[$k].edits) } | ConvertTo-Json -Depth 6 -Compress | Set-Content -Path $spec -Encoding ascii
+            $digests += ((Invoke-Anvil @('plan', '--spec', $spec)) -join ' ') -replace '.*digest ([0-9a-f]+).*', '$1'
+            $target = if ($k -eq $steps.Count - 1) { $model } else { Join-Path $wave "chain-$Shard-$k.gguf" }
+            Invoke-Anvil @('edit', '--spec', $spec, '--gguf', $source, '--tensor', $steps[$k].tensor, '--out', $target) | Out-Null
+            $source = $target
+        }
+        if ($digests.Count -ne $steps.Count -or $steps.Count -eq 0 -or -not (Test-Path $model)) { throw "no edit step ran for $($c.name)" }
+        $editMs = [Math]::Round(((Get-Date) - $editStarted).TotalMilliseconds)
+    } catch {
+        # An invalid candidate (a row index past the tensor) rejects itself
+        # rather than aborting the screen.
+        $errLine = [ordered]@{ kind = 'fast_screen_error'; candidate = $c.name
+            error = ($_.Exception.Message -replace '\s+', ' ').Trim()
+            host = 'windows'; ts = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() }
+        $errJson = $errLine | ConvertTo-Json -Compress
+        Add-Content $results $errJson -Encoding utf8
+        Write-Measurement $errLine
+        "{0,-30} ERR {1}" -f $c.name, $errLine.error
+        continue
+    }
+    $started = Get-Date
+    $timings = [ordered]@{ edit_ms = $editMs }
+    $cand = $null
+    $outcome = $null
+    $infra = $null
+    try {
+        $loadStarted = Get-Date
+        $cand = Start-Llama $model $CandidatePort $Threads
+        $timings.load_ms = [Math]::Round(((Get-Date) - $loadStarted).TotalMilliseconds)
+        $stageStarted = Get-Date
+        $outcome = Invoke-Stages $dir $false
+        if ($outcome.stage -eq 'F') { $timings.full_ms = [Math]::Round(((Get-Date) - $stageStarted).TotalMilliseconds) }
+    } catch {
+        $infra = ($_.Exception.Message -replace '\s+', ' ').Trim()
+    } finally {
+        Stop-Llama $cand
+    }
+    if ($infra) {
+        # Infrastructure failure (probe timeout under host load, a server that
+        # died) costs one retry, not the run (ADR-117).
+        $first = $infra
+        $second = $null
+        if (-not $env:ANVIL_SCREEN_NO_RETRY) {
+            "{0,-30} RETRY {1}" -f $c.name, $first
+            $cand = $null
+            try {
+                $cand = Start-Llama $model $CandidatePort $Threads
+                $outcome = Invoke-Stages $dir $true
+            } catch {
+                $second = ($_.Exception.Message -replace '\s+', ' ').Trim()
+            } finally {
+                Stop-Llama $cand
+            }
+        } else {
+            $second = $first
+        }
+        if ($second) {
+            $errLine = [ordered]@{ kind = 'fast_screen_infra_error'; candidate = $c.name
+                first_error = $first; retry_error = $second
+                host = 'windows'; ts = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() }
+            Add-Content $results ($errLine | ConvertTo-Json -Compress) -Encoding utf8
+            Write-Measurement $errLine
+            "{0,-30} INFRA {1}" -f $c.name, $second
+            $consecutiveInfra++
+            if ($consecutiveInfra -ge 3) {
+                throw "screen stopped after $consecutiveInfra consecutive infrastructure failures; last: $second"
+            }
+            continue
+        }
+    }
+    $line = [ordered]@{
+        kind = 'fast_screen'; candidate = $c.name; spec_chain = @('incumbent') + $digests
+        tensors = @($steps | ForEach-Object { $_.tensor } | Select-Object -Unique)
+        quick_floor_pp = $QuickFloor; floor_pp = $Floor
+        q0_bugfix = $outcome.q0; quick_families = $outcome.quick; tuning_families = $outcome.families
+        stage_reached = $outcome.stage; decision = $(if ($outcome.reason) { 'Reject' } else { 'Advance' })
+        reason = $outcome.reason
+    }
+    if ($outcome.gate) {
+        $line.v4_categories = $outcome.gate.categories
+        $line.v4_stopped_early = $outcome.stopped
+        if (-not $outcome.stopped) {
+            $line.v4_before = ($outcome.gate.categories | Measure-Object before_pass -Sum).Sum
+            $line.v4_after = ($outcome.gate.categories | Measure-Object after_pass -Sum).Sum
+            $line.v4_pooled_p = $outcome.gate.pooled_p
+            $line.v4_verdict = $outcome.gate.verdict
+        }
+    }
+    $timings.total_ms = [Math]::Round(((Get-Date) - $started).TotalMilliseconds)
+    $line.stage_ms = $timings
+    $line.wall_ms = $timings.total_ms
+    $line.stop_after = $StopAfter
+    $line.seed_source = 'tuning seeds (runs/wave11/tuning); not confirmation evidence'
+    $line.transport = "rust-http deterministic slots=$Slots ctx=1024/slot t=$Threads temp=0 max_tokens=160"
+    $line.shard = $Shard; $line.shards = $Shards
+    $line.host = 'windows'; $line.cpu = 'Intel i5-14400F'; $line.threads = $Threads
+    $line.ts = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+    $consecutiveInfra = 0
+    Add-Content $results ($line | ConvertTo-Json -Depth 8 -Compress) -Encoding utf8
+    Write-Measurement $line
+    "{0,-30} {1} {2} {3} {4} ms" -f $c.name, $outcome.stage, $line.decision, $(if ($outcome.reason) { $outcome.reason } else { 'clean' }), $line.wall_ms
+}
