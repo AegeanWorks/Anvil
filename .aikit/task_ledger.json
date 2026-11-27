@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795762072.31859,
-    "completed_head": "0aab409a0f86ab5d5aeb61c6b51ea271bc19b3f7",
-    "completed_tree": "8160b87eb5cc7b494e463cf3df79915584919d70",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795769221.95744,
+    "lease_until": 1795771631.76271,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "completed",
-    "task_id": "anvil-gate-guard",
-    "updated_at": 1795762021.95744,
+    "status": "in_progress",
+    "task_id": "anvil-screen-resilience",
+    "updated_at": 1795764431.76271,
     "workspaces": [
       {
         "name": "anvil",
@@ -20,56 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "description": "Milestones 1-2 done: gate --stop-on-floor with explicit Incomplete stop report and failing-first tests (3 pass, red on the old binary); fast.ps1 uses it. Real replays: l1-rows624-639 Reject at bugfix-repo -12.381 after 210/1239 items in 63.3s (vs ~187-211s complete), l1-rows880-895 Reject at -6.667 in 44.7s, survivor l1-rows320-335 complete 655->667 Advance, no false stop; measured context floor noise -5.714 -> -3.810 on the same candidate. Subset pre-gate rejected and voided.",
-      "files_affected": [
-        "src/shell.rs",
-        "tests/gate_early_exit.rs",
-        "README.md",
-        "docs/PERFORMANCE.md",
-        "docs/TESTS.md",
-        ".aikit/decisions.md"
-      ],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "anvil-gate-early-exit",
-      "timestamp": 1795721856.23053,
-      "timestamp_str": "2026-11-26 22:37:36",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "Phase 4 passed: 5/5 gates on an idle host (an earlier run flaked on tests/batch_grading persistent_timeout_fails_closed while another session built AIKit; it passes isolated and in the rerun). Correction to the phase-3 note: the candidate is l1-rows624-639-zero. ADR-107; tests/gate_early_exit.rs 3/3 with a red proof on the old binary; 187 tests",
-      "files_affected": [
-        "src/shell.rs",
-        "tests/gate_early_exit.rs",
-        "README.md",
-        "docs/PERFORMANCE.md",
-        "docs/TESTS.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-gate-early-exit",
-      "timestamp": 1795722421.0021,
-      "timestamp_str": "2026-11-26 22:47:01",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "kilo:anvil",
       "delivery": {
@@ -473,6 +420,51 @@
       "task_id": "anvil-gate-guard",
       "timestamp": 1795762072.31859,
       "timestamp_str": "2026-11-27 09:47:52"
+    },
+    {
+      "agent": "kilo:anvil",
+      "description": "[1/1] A screen must survive an infrastructure failure: retry the candidate once, record a fast_screen_infra_error line, continue; trip a circuit breaker after three consecutive failures",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A transient timeout costs one retry instead of the whole run; a dead host still stops loudly with a clear reason",
+        "mitigation": "Both paths exercised against an imposter server on the candidate port: one failure records INFRA and exits 0, three consecutive failures trip the breaker and exit 1",
+        "risks": "contract: screen scripts only, no product code; dependency: none; concurrency: a retried candidate reloads its server on the same port; state: new measurement kind fast_screen_infra_error",
+        "why": "The wave-14 screen aborted after 3 of 19 candidates on one probe HTTP timeout while another project saturated the host, losing the remaining candidates for a fault unrelated to the models"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "a9eddbfc9d5abff52a95dd141441b2cb0efb31434654dc936c3481fd84153eba",
+      "status": "in_progress",
+      "task_id": "anvil-screen-resilience",
+      "timestamp": 1795764257.38014,
+      "timestamp_str": "2026-11-27 10:24:17",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "Phase 4 passed: 5/5 gates, 204 tests (no product code changed). Both resilience paths exercised against an imposter server: one failure -> RETRY then INFRA then exit 0; three consecutive -> breaker with clear reason and exit 1. ADR-117, screen_resilience_check logged",
+      "files_affected": [
+        "runs/wave12/fast.ps1",
+        ".aikit/decisions.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-screen-resilience",
+      "timestamp": 1795764431.76271,
+      "timestamp_str": "2026-11-27 10:27:11",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ],
   "version": 1
