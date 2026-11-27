@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795775380.13193,
+    "completed_head": "708da33ec21d59fb0fa6efb9871edecb0e9f3ef1",
+    "completed_tree": "f14a458b43fa0c5f6b87bd6c0f7611fa320ac7c3",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1795782449.22651,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "anvil-pipeline-tracked",
     "updated_at": 1795775249.22651,
     "workspaces": [
@@ -17,35 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "Phase 4 passed: 5/5 gates on an idle host, 192 tests. The earlier full-suite failure was the known load-sensitive tests/batch_grading grader-descendant test while the wave-13 confirmation held the CPU; it passes in the gate run. ADR-110 (matrix channel) and ADR-111 (wave 13: 104 screened, 2 survivors, fresh confirmation Tradeoff with a -10pp bugfix-repo family, no adoption)",
-      "files_affected": [
-        "src/gguf.rs",
-        "tests/matrix_channel.rs",
-        "README.md",
-        "docs/TESTS.md",
-        ".aikit/decisions.md"
-      ],
-      "handoff": {
-        "evidence": "runs/wave13/fast-results.jsonl, runs/measurements.jsonl",
-        "next": "commit and deliver",
-        "state": "runs/adopt-plus-r144.gguf unchanged"
-      },
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-matrix-channel",
-      "timestamp": 1795735774.03032,
-      "timestamp_str": "2026-11-27 02:29:34",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "kilo:anvil",
       "delivery": {
@@ -458,6 +432,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-pipeline-tracked' completed successfully.",
+      "head": "708da33ec21d59fb0fa6efb9871edecb0e9f3ef1",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-pipeline-tracked",
+      "timestamp": 1795775380.13193,
+      "timestamp_str": "2026-11-27 13:29:40"
     }
   ],
   "version": 1
