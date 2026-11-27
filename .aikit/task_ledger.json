@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795762072.31859,
+    "completed_head": "0aab409a0f86ab5d5aeb61c6b51ea271bc19b3f7",
+    "completed_tree": "8160b87eb5cc7b494e463cf3df79915584919d70",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1795769221.95744,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "anvil-gate-guard",
     "updated_at": 1795762021.95744,
     "workspaces": [
@@ -17,30 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "description": "[1/3] gate --stop-on-floor stops the after arm at the first fixed-v4 family at or below the floor and reports an explicit incomplete/stopped result; [2/3] fast screen uses it and drops the drifting subset pre-gate; [3/3] measure on known wave-12 candidates, document ADR-107",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Skip the tail of a doomed full gate with the same files, order and cached baseline; no protocol drift like the subset pre-gate",
-        "mitigation": "Failing-first tests/gate_early_exit.rs with two loopback mocks prove the tail file is never probed and a clean run is unchanged; replay known wave-12 rejects and the survivor; keep the old robust.ps1 path intact",
-        "risks": "contract: normal full-gate JSON keeps its meaning and exit code, early stop is an explicit new state; dependency: none; concurrency: same job pool, stop checked between exam files; state: report gains stopped_early fields, caches unchanged",
-        "why": "Wave 12 showed 12 of 13 full gates died on one early family; the full gate was the dominant screen cost at ~3.7 min each"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "9f2e11a8821f71a780a5514a4a65ca5c715ca6d02c01a44f8dfe2c915a45535c",
-      "status": "in_progress",
-      "task_id": "anvil-gate-early-exit",
-      "timestamp": 1795717815.23754,
-      "timestamp_str": "2026-11-26 21:30:15",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "kilo:anvil",
       "description": "Milestones 1-2 done: gate --stop-on-floor with explicit Incomplete stop report and failing-first tests (3 pass, red on the old binary); fast.ps1 uses it. Real replays: l1-rows624-639 Reject at bugfix-repo -12.381 after 210/1239 items in 63.3s (vs ~187-211s complete), l1-rows880-895 Reject at -6.667 in 44.7s, survivor l1-rows320-335 complete 655->667 Advance, no false stop; measured context floor noise -5.714 -> -3.810 on the same candidate. Subset pre-gate rejected and voided.",
@@ -477,6 +456,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-gate-guard' completed successfully.",
+      "head": "0aab409a0f86ab5d5aeb61c6b51ea271bc19b3f7",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-gate-guard",
+      "timestamp": 1795762072.31859,
+      "timestamp_str": "2026-11-27 09:47:52"
     }
   ],
   "version": 1
