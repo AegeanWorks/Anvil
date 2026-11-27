@@ -238,6 +238,44 @@ is why the screen floor is a filter and adoption still requires a fresh OS-seede
 (`runs/wave11/confirm.ps1`). An AA gate on the full v4 exam scored 654-657 of 655 cached before
 passes across three runs, a 0.3pp swing, consistent with per-item noise.
 
+## Deterministic probing and measured noise
+
+Concurrent requests to a multi-slot server change the batch composition from run to run, and that
+changes sampled tokens even at temperature 0. Measured 2026-11-27 with the incumbent
+(`runs/adopt-plus-r144.gguf`, 10 calibrated bugfix items, fixed seed):
+
+| serving shape | runs | pass counts | wall for 10 items |
+|---|---:|---|---:|
+| `-np 1`, `-t 1`, jobs 1 | 5 | 0, 0, 0, 0, 0 | ~10.9 s |
+| `-np 1`, `-t 8`, jobs 1 | 5 | 0, 0, 0, 0, 0 | ~3.3 s |
+| `-np 4`, `-t 8`, jobs 1 | 5 | 0, 0, 0, 0, 0 | ~3.1 s |
+| `-np 4`, `-t 8`, jobs 4 | 5 | 0, 0, 0, 0, **4** | ~1.9 s |
+
+Sequential probing was reproducible in 15 of 15 runs at every thread count; concurrent probing
+flipped 4 of 10 items once in 5 runs. The same effect flipped a whole 30-item confirmation family:
+the generated `bugfix-repo` family measured **-10.0pp** with concurrent arms and **+10.0pp** with
+sequential arms on fresh seeds, a 20pp swing in sign.
+
+`probe-exam` and `gate` therefore accept `--deterministic`, which pins one probe at a time, records
+`"deterministic": true` and refuses to combine with `--jobs` above 1. The screen keeps concurrent
+gates as a cheap filter; every adoption decision uses sequential arms. Baseline caches record the
+job count, so a cache recorded concurrently is not silently reused by a deterministic run.
+
+## Instrument degeneracy
+
+The calibrated generator used to emit 30 copies of one bugfix prompt. A repeated prompt is one
+sample counted 30 times: one lucky sample became 30 passes (a 30/30 baseline) and one flip became
+30 failures. `probe-exam` now refuses a selected exam of eight or more items when half or more of
+its prompts repeat, and the calibrated generator produces a distinct prompt per item (the bugfix
+family varies the function name and the wrong operator, comprehension varies the counted value).
+Calibrated code checks use `containsNormalized`, which matches `a + b`, `a+b` and a line-wrapped
+form alike, so a formatting choice no longer decides a whole family.
+
+Measured with the incumbent after the fix: `cal/context` 30/30, `cal/comprehension` 30/30,
+`cal/reasoning` 13/30, `cal/recall` 0/30, `cal/bugfix` 0/30. Four of the five calibrated families
+sit at a ceiling or a floor for this 1B model, so only reasoning carries grading headroom; the
+generated families are the informative surface and the calibrated ones are a sanity check.
+
 ## Safety and interpretation
 
 - Default command-probe and per-item grader behavior is unchanged.

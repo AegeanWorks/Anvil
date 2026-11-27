@@ -3,14 +3,15 @@
 
 use crate::json::Json;
 
-const DIRECT_KEYS: [&str; 8] = [
-    "exact", "contains", "number", "choice", "oneOf", "regex", "jsSyntax", "jsTests",
+const DIRECT_KEYS: [&str; 9] = [
+    "exact", "contains", "containsNormalized", "number", "choice", "oneOf", "regex", "jsSyntax", "jsTests",
 ];
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum GradeKind {
     Exact,
     Contains,
+    ContainsNormalized,
     Number,
     Choice,
     OneOf,
@@ -28,6 +29,7 @@ pub fn kind(check: &Json) -> GradeKind {
         return match check.get("type").and_then(Json::as_str) {
             Some("exact") => GradeKind::Exact,
             Some("contains") => GradeKind::Contains,
+            Some("containsNormalized") => GradeKind::ContainsNormalized,
             Some("number") => GradeKind::Number,
             Some("choice") => GradeKind::Choice,
             Some("oneOf") => GradeKind::OneOf,
@@ -39,6 +41,7 @@ pub fn kind(check: &Json) -> GradeKind {
     match key {
         "exact" => GradeKind::Exact,
         "contains" => GradeKind::Contains,
+        "containsNormalized" => GradeKind::ContainsNormalized,
         "number" => GradeKind::Number,
         "choice" => GradeKind::Choice,
         "oneOf" => GradeKind::OneOf,
@@ -52,7 +55,7 @@ pub fn kind(check: &Json) -> GradeKind {
 pub fn requires_external(check: &Json) -> bool {
     match kind(check) {
         GradeKind::Regex | GradeKind::JavaScript => true,
-        GradeKind::Exact | GradeKind::Contains | GradeKind::Choice => {
+        GradeKind::Exact | GradeKind::Contains | GradeKind::ContainsNormalized | GradeKind::Choice => {
             let key = direct_key(check).unwrap_or("value");
             !matches!(check.get(key), Some(Json::Str(_)))
         }
@@ -96,6 +99,16 @@ fn grade_one(check: &Json, answer: &str) -> bool {
                 .map(|needle| answer.contains(needle))
                 .unwrap_or(false)
         }
+        GradeKind::ContainsNormalized => {
+            // Whitespace-insensitive, case-sensitive containment: `a + b`,
+            // `a+b` and a line-wrapped form all match the same needle. Code
+            // answers should not fail on spacing alone, and a repeated item
+            // must not flip a whole family on one formatting choice.
+            let key = direct_key(check).unwrap_or("value");
+            check.get(key).and_then(Json::as_str).map(|needle| {
+                squash(answer).contains(&squash(needle))
+            }).unwrap_or(false)
+        }
         GradeKind::Number => {
             let expected = if direct_key(check).is_some() {
                 check.get("number").and_then(Json::as_f64)
@@ -134,6 +147,12 @@ fn grade_one(check: &Json, answer: &str) -> bool {
 
 fn normalized(text: &str) -> String {
     text.trim().to_lowercase()
+}
+
+/// Remove every ASCII and Unicode whitespace character so containment ignores
+/// spacing and line wrapping while keeping case significant.
+fn squash(text: &str) -> String {
+    text.chars().filter(|c| !c.is_whitespace()).collect()
 }
 
 fn js_string(value: &Json) -> String {

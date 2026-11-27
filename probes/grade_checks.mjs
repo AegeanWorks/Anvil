@@ -41,7 +41,7 @@ function jsTests(check, code) {
   }
 }
 
-const DIRECT_KEYS = ['exact', 'contains', 'number', 'choice', 'oneOf', 'regex', 'jsSyntax', 'jsTests'];
+const DIRECT_KEYS = ['exact', 'contains', 'containsNormalized', 'number', 'choice', 'oneOf', 'regex', 'jsSyntax', 'jsTests'];
 
 function evaluate(check, answer) {
   const direct = DIRECT_KEYS.find((key) => Object.prototype.hasOwnProperty.call(check, key));
@@ -52,6 +52,10 @@ function evaluate(check, answer) {
       return normalized(answer) === normalized(value);
     case 'contains':
       return answer.includes(String(value ?? ''));
+    case 'containsNormalized': {
+      const squash = (text) => String(text ?? '').replace(/\s+/g, '');
+      return squash(answer).includes(squash(value));
+    }
     case 'number': {
       const n = lastNumber(answer);
       return n !== null && Math.abs(n - Number(value)) <= Number(check.tol ?? 0.001);

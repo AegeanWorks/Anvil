@@ -132,7 +132,7 @@ pub fn generate_calibrated(category: &str, seed: u64, count: usize) -> Vec<ExamI
         let value = format!("mint-{n}");
         let (prompt, checks) = match category {
             "reasoning" => (
-                format!("What is {a} * {b}? Reply with the number."),
+                format!("Item {key}: what is {a} * {b}? Reply with the number."),
                 vec![Json::Obj(vec![
                     ("number".into(), Json::Int((a * b) as i128)),
                     ("tol".into(), Json::Int(0)),
@@ -150,13 +150,21 @@ pub fn generate_calibrated(category: &str, seed: u64, count: usize) -> Vec<ExamI
                 )
             }
             "comprehension" | "code-comprehension" => (
-                format!("Passage: The duck returned to the pond at {time}.\nQuestion: When did the duck return? Reply with the time."),
-                check("contains", &time),
+                format!("Item {key}. Passage: At {time} the census counted {n} ducks on the pond.\nQuestion: How many ducks were counted? Reply with the number."),
+                check("number", &n.to_string()),
             ),
-            "bugfix" | "bugfix-long" | "bugfix-repo" | "code-repo" => (
-                "This function is wrong: function add(a,b){ return a-b; }\nFix it to return the sum. Reply with code only.".into(),
-                check("contains", "a + b"),
-            ),
+            "bugfix" | "bugfix-long" | "bugfix-repo" | "code-repo" => {
+                // Every item must be its own task: a repeated prompt is one
+                // sample measured many times, and it flips a whole family at
+                // once (ADR-113). The function name and the wrong operator vary
+                // per index, and the check ignores spacing so `a + b` and
+                // `a+b` both count as the fix.
+                let wrong = ["*", "/", "-"][i % 3];
+                (
+                    format!("This function is wrong: function add{i}(a,b){{ return a {wrong} b; }}\nFix it to return the sum. Reply with code only."),
+                    check("containsNormalized", "a+b"),
+                )
+            }
             "coding" | "code" | "code-long" | "public-code" => (
                 format!("Write a JavaScript function named add{i} that takes a and b and returns their sum. Reply with code only."),
                 check("contains", "a + b"),

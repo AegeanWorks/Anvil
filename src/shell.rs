@@ -849,7 +849,22 @@ fn require<'a>(args: &'a [String], name: &'a str, usage: &str) -> Result<&'a str
     flag(args, name).ok_or_else(|| format!("Why: {name} is required. Fix: {usage}"))
 }
 
+/// `--deterministic` pins one probe at a time. Concurrent requests to a
+/// multi-slot server change the batch composition from run to run, and that
+/// changes the sampled tokens: measured on the incumbent, the same 10 items
+/// scored 0 in 15 of 15 sequential runs but flipped to 4 of 10 once in 5
+/// concurrent runs. Sequential probing is reproducible; concurrent probing is
+/// a screen filter, not evidence.
+fn deterministic_mode(args: &[String]) -> Result<bool, String> {
+    if !args.iter().any(|a| a == "--deterministic") { return Ok(false); }
+    match flag(args, "--jobs") {
+        None | Some("1") => Ok(true),
+        Some(_) => Err("Why: --deterministic runs one probe at a time, so it cannot combine with --jobs above 1. Fix: drop --jobs or pass --jobs 1.".into()),
+    }
+}
+
 fn jobs_from_args(args: &[String]) -> Result<(usize, bool), String> {
+    if deterministic_mode(args)? { return Ok((1, false)); }
     let Some(value) = flag(args, "--jobs") else { return Ok((1, false)) };
     if value == "auto" { return Ok((1, true)); }
     let jobs = value.parse::<usize>().unwrap_or(1);
@@ -886,6 +901,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             // no port mix-ups, and failed probes are refused rather than scored.
             let usage = "anvil gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--grader <cmd>] [--batch-grading] [--persistent-grading] [--overlap-grading] [--rust-grading] [--jobs N|auto] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--baseline-model <gguf>] [--save-baseline <f> | --reuse-before <f>] [--stop-on-floor <pp>] [--out <f>] [--timeout-ms N]";
             let dir = require(args, "--exams", usage)?;
+            let deterministic = deterministic_mode(args)?;
             let timeout_ms = flag(args, "--timeout-ms").and_then(|v| v.parse::<u64>().ok()).unwrap_or(60_000);
             let (mut jobs, auto_jobs) = jobs_from_args(args)?;
             let stop_on_floor = match flag(args, "--stop-on-floor") {
@@ -1150,7 +1166,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                     )
                 }).collect::<Vec<_>>().join(",");
                 let text = format!(
-                    "{{\"verdict\":\"Incomplete\",\"baseline_source\":\"{baseline_source}\",\"stopped_early\":true,\"stop_exam\":{},\"stop_category\":{},\"stop_delta_pp\":{:.3},\"stop_before_pass\":{},\"stop_after_pass\":{},\"stop_n\":{},\"rust_grading\":{},\"persistent_grading\":{},\"overlap_grading\":{},\"complete\":false,\"pooled_p\":null,\"skipped_exams\":{},\"jobs\":{},\"items\":{},\"categories\":[{}]}}\n",
+                    "{{\"verdict\":\"Incomplete\",\"baseline_source\":\"{baseline_source}\",\"deterministic\":{deterministic},\"stopped_early\":true,\"stop_exam\":{},\"stop_category\":{},\"stop_delta_pp\":{:.3},\"stop_before_pass\":{},\"stop_after_pass\":{},\"stop_n\":{},\"rust_grading\":{},\"persistent_grading\":{},\"overlap_grading\":{},\"complete\":false,\"pooled_p\":null,\"skipped_exams\":{},\"jobs\":{},\"items\":{},\"categories\":[{}]}}\n",
                     json_str(&stop.exam), json_str(&stop.category), stop.delta_pp, stop.before_pass,
                     stop.after_pass, stop.n, rust_grading, persistent_grading, overlap_grading,
                     stop.skipped_exams, jobs, after.items, rows
@@ -1173,7 +1189,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 ));
             }
             let text = format!(
-                "{{\"verdict\":\"{verdict}\",\"baseline_source\":\"{baseline_source}\",\"stopped_early\":false,\"rust_grading\":{},\"persistent_grading\":{},\"overlap_grading\":{},\"complete\":{},\"pooled_p\":{:.6},\"skipped_categories\":{},\"jobs\":{},\"items\":{},\"categories\":[{}]}}\n",
+                "{{\"verdict\":\"{verdict}\",\"baseline_source\":\"{baseline_source}\",\"deterministic\":{deterministic},\"stopped_early\":false,\"rust_grading\":{},\"persistent_grading\":{},\"overlap_grading\":{},\"complete\":{},\"pooled_p\":{:.6},\"skipped_categories\":{},\"jobs\":{},\"items\":{},\"categories\":[{}]}}\n",
                 rust_grading, persistent_grading, overlap_grading, result.complete, result.pooled_p, result.skipped_categories, jobs, before.items, rows.join(",")
             );
             perform(Effect::WriteSpec { path: out, text: text.clone() });
@@ -1181,7 +1197,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             Ok(())
         }
         None | Some("help") | Some("--help") | Some("-h") => {
-            println!("anvil — fast manual weight editing (functional core, imperative shell)");
+            println!("anvil - fast manual weight editing (functional core, imperative shell)");
             println!("commands:");
             println!("  propose --signals <f> [--out <f>]               map analyst signals to a bounded spec (dry print)");
             println!("  apply-proposal --signals <f> --gguf <f> ...     apply an approved proposal (ANVIL_APPROVER=human)");
@@ -1293,6 +1309,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 let path = require(args, "--exam", usage)?;
                 FrozenExam::from_json(&read_text(path)?)?
             };
+            let deterministic = deterministic_mode(args)?;
             let timeout_ms = flag(args, "--timeout-ms").and_then(|v| v.parse::<u64>().ok()).unwrap_or(10_000);
             let (mut jobs, auto_jobs) = jobs_from_args(args)?;
             let model = flag(args, "--model").unwrap_or("local");
@@ -1325,6 +1342,19 @@ pub fn run(args: &[String]) -> Result<(), String> {
             let out = flag(args, "--out").unwrap_or("runs/real-probe.json").to_string();
             let limit = flag(args, "--limit").and_then(|v| v.parse::<usize>().ok()).unwrap_or(exam.items.len());
             let selected: Vec<ExamItem> = exam.items.iter().take(limit).cloned().collect();
+            // A repeated prompt is one sample counted many times: it flips a
+            // whole family at once and reports the flip as N observations. The
+            // calibrated bugfix set did exactly this (30 copies of one prompt).
+            if selected.len() >= 8 {
+                let unique: std::collections::HashSet<&str> =
+                    selected.iter().map(|item| item.prompt.as_str()).collect();
+                if unique.len() * 2 <= selected.len() {
+                    return Err(format!(
+                        "Why: {} items hold only {} distinct prompt(s), so the exam measures a few samples, not {}. Fix: generate items that differ, or probe fewer with --limit.",
+                        selected.len(), unique.len(), selected.len()
+                    ));
+                }
+            }
             if auto_jobs {
                 if selected.is_empty() {
                     return Err("Why: --jobs auto requires at least one selected exam item. Fix: use a non-empty exam or a positive --limit.".into());
@@ -1387,8 +1417,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 .collect();
             categories.sort();
             let text = format!(
-                "{{\"exam\":\"{}\",\"exam_hash\":{},\"seed\":{},\"jobs\":{},\"rust_grading\":{},\"persistent_grading\":{},\"overlap_grading\":{},\"wall_elapsed_ms\":{:.3},\"wall_items_per_sec\":{:.3},\"items\":{},\"failed_probes\":{},\"checks_passed\":{},\"checks_total\":{},\"median_tok_s\":{:.3},\"median_item_ms\":{:.3},\"items_per_sec\":{:.3},\"qualityPerSec\":{:.3},\"outcomes\":[{}],\"categories\":[{}]}}\n",
-                exam.name, exam.hash(), seed_used, jobs, rust_grading, persistent_grading, overlap_grading, wall_ms, wall_items_per_sec, results.len(), failed_probes, passed, total, median_tok_s,
+                "{{\"exam\":\"{}\",\"exam_hash\":{},\"seed\":{},\"jobs\":{},\"deterministic\":{},\"rust_grading\":{},\"persistent_grading\":{},\"overlap_grading\":{},\"wall_elapsed_ms\":{:.3},\"wall_items_per_sec\":{:.3},\"items\":{},\"failed_probes\":{},\"checks_passed\":{},\"checks_total\":{},\"median_tok_s\":{:.3},\"median_item_ms\":{:.3},\"items_per_sec\":{:.3},\"qualityPerSec\":{:.3},\"outcomes\":[{}],\"categories\":[{}]}}\n",
+                exam.name, exam.hash(), seed_used, jobs, deterministic, rust_grading, persistent_grading, overlap_grading, wall_ms, wall_items_per_sec, results.len(), failed_probes, passed, total, median_tok_s,
                 median_item_ms, items_per_sec, rate * median_tok_s, outcomes.join(","), categories.join(",")
             );
             perform(Effect::WriteSpec { path: out, text: text.clone() });
@@ -1487,7 +1517,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                     let tag = require(args, "--tag", usage)?.to_string();
                     let repeats = flag(args, "--repeats").and_then(|v| v.parse::<usize>().ok()).unwrap_or(3);
                     if repeats == 0 { return Err("Why: --repeats must be >= 1. Fix: use 3.".into()); }
-                    let timeout_ms = flag(args, "--timeout-ms")
+            let timeout_ms = flag(args, "--timeout-ms")
                         .and_then(|v| v.parse::<u64>().ok()).unwrap_or(30_000);
                     let mut durations = Vec::new();
                     let mut last_stdout = String::new();
