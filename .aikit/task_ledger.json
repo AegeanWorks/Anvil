@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795794042.46053,
+    "completed_head": "51290a3fd05ba12a1dd22c67e1e7fe628f609d8b",
+    "completed_tree": "65e41f9479bfc5989d00e4113eb0923bd3337514",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1795801155.20035,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "anvil-exam-integrity",
     "updated_at": 1795793955.20035,
     "workspaces": [
@@ -17,33 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "Phase 4 passed: 5/5 gates, 203 tests. Calibrated-v3 surface: reasoning 14, recall 15, context 5, comprehension 9, bugfix 17, coding 28 of 30, deterministic arms; repeat measured +/-1 item of 30. ADR-114; baselines regenerated, previous kept as -v2",
-      "files_affected": [
-        "src/itemgen.rs",
-        "tests/instrument.rs",
-        "tests/grader_bugfix.rs",
-        "README.md",
-        "docs/TESTS.md",
-        "docs/PERFORMANCE.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-calibrated-headroom",
-      "timestamp": 1795760874.90069,
-      "timestamp_str": "2026-11-27 09:27:54",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "kilo:anvil",
       "delivery": {
@@ -461,6 +437,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-exam-integrity' completed successfully.",
+      "head": "51290a3fd05ba12a1dd22c67e1e7fe628f609d8b",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-exam-integrity",
+      "timestamp": 1795794042.46053,
+      "timestamp_str": "2026-11-27 18:40:42"
     }
   ],
   "version": 1
