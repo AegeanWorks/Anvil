@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795780530.9114,
+    "completed_head": "a04e31617391efa9a83ae2188c0a550edd302139",
+    "completed_tree": "83dc2272ace566819740474adf8fe7e2b1ac6de5",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1795787681.2045,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "anvil-generated-surface",
     "updated_at": 1795780481.2045,
     "workspaces": [
@@ -17,37 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "Phase 4 passed: 5/5 gates, 202 tests. --deterministic mode, degenerate-exam guard, distinct calibrated items, containsNormalized grading; ADR-112 and ADR-113; sequential re-confirmation of the wave-13 survivor rejects it on cal/reasoning -6.67pp (concurrent arms had flipped gen bugfix-repo from +10 to -10)",
-      "files_affected": [
-        "src/shell.rs",
-        "src/itemgen.rs",
-        "src/grading.rs",
-        "probes/grade_checks.mjs",
-        "tests/deterministic_mode.rs",
-        "tests/degenerate_exam.rs",
-        "tests/instrument.rs",
-        "README.md",
-        "docs/TESTS.md",
-        "docs/PERFORMANCE.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-deterministic-evidence",
-      "timestamp": 1795742481.65306,
-      "timestamp_str": "2026-11-27 04:21:21",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "kilo:anvil",
       "checklists": "passed",
@@ -455,6 +427,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-generated-surface' completed successfully.",
+      "head": "a04e31617391efa9a83ae2188c0a550edd302139",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-generated-surface",
+      "timestamp": 1795780530.9114,
+      "timestamp_str": "2026-11-27 14:55:30"
     }
   ],
   "version": 1
