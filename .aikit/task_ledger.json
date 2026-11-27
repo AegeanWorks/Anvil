@@ -1,6 +1,9 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795820754.48116,
+    "completed_head": "a3ee00d2a166b814c762b59628aefc6485bd2049",
+    "completed_tree": "9ab71a533c3788e0624cf8bf9ba356a7e0879300",
     "continuations": [
       {
         "agent": "kilo:anvil",
@@ -12,7 +15,7 @@
     "lease_until": 1795827733.62578,
     "owner": "kilo:anvil",
     "started_by": "antigravity",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "confirm-early-stop",
     "updated_at": 1795820533.62578,
     "workspaces": [
@@ -23,23 +26,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'anvil-gate-guard' completed successfully.",
-      "head": "0aab409a0f86ab5d5aeb61c6b51ea271bc19b3f7",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-gate-guard",
-      "timestamp": 1795762072.31859,
-      "timestamp_str": "2026-11-27 09:47:52"
-    },
     {
       "agent": "kilo:anvil",
       "description": "[1/1] A screen must survive an infrastructure failure: retry the candidate once, record a fast_screen_infra_error line, continue; trip a circuit breaker after three consecutive failures",
@@ -461,6 +447,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'confirm-early-stop' completed successfully.",
+      "head": "a3ee00d2a166b814c762b59628aefc6485bd2049",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "confirm-early-stop",
+      "timestamp": 1795820754.48116,
+      "timestamp_str": "2026-11-28 02:05:54"
     }
   ],
   "version": 1
