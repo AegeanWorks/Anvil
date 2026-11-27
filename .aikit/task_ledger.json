@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795760939.25773,
+    "completed_head": "0ee47e500685e4b70364b7e7aee76dbe532e30ce",
+    "completed_tree": "06b260c566e7b7a2931a99ee02793f59432d78a3",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1795768074.90069,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "anvil-calibrated-headroom",
     "updated_at": 1795760874.90069,
     "workspaces": [
@@ -17,24 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo",
-      "continued_from": "kiro:anvil",
-      "description": "Resumed after interruption: full test suite passes (153 tests), release rebuilt, post-ADR-105 pipeline validation re-confirmed on both known wave-11 rejects (cal/bugfix -100pp, cal/context held); starting the 102-candidate robust screen",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-edit-wave12",
-      "timestamp": 1795707051.12741,
-      "timestamp_str": "2026-11-26 18:30:51",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "kilo:anvil",
       "checklists": "passed",
@@ -471,6 +456,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-calibrated-headroom' completed successfully.",
+      "head": "0ee47e500685e4b70364b7e7aee76dbe532e30ce",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-calibrated-headroom",
+      "timestamp": 1795760939.25773,
+      "timestamp_str": "2026-11-27 09:28:59"
     }
   ],
   "version": 1
