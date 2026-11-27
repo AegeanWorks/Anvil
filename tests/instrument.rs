@@ -36,16 +36,18 @@ fn contains_normalized_accepts_space_variants() {
 }
 
 #[test]
-fn the_graded_bugfix_check_matches_a_spaced_fix() {
-    // The item asks for the fixed function; `a+b`, `a + b` and a wrapped line
-    // are the same fix and must all score as one.
+fn the_graded_bugfix_check_targets_the_fix() {
+    // The first bugfix item is `function first(items){ return items[1]; }`;
+    // the fix indexes from zero, so the check must name items[0] and ignore
+    // spacing, while the buggy items[1] in the prompt must not satisfy it.
     let item = generate_calibrated("bugfix", 3, 1).pop().expect("one bugfix item");
     assert_eq!(item.checks.len(), 1);
+    assert!(!item.prompt.contains("items[0]"), "the prompt must not already contain the fix");
     let text = match &item.checks[0] {
         Json::Obj(fields) => fields.iter().find_map(|(key, value)| {
             if key == "containsNormalized" { value.as_str().map(str::to_string) } else { None }
         }),
         _ => None,
     };
-    assert_eq!(text.as_deref(), Some("a+b"), "the check must ignore spacing: {:?}", item.checks);
+    assert_eq!(text.as_deref(), Some("items[0]"), "the check must ignore spacing: {:?}", item.checks);
 }

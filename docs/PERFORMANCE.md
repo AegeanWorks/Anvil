@@ -261,20 +261,42 @@ sequential arms on fresh seeds, a 20pp swing in sign.
 gates as a cheap filter; every adoption decision uses sequential arms. Baseline caches record the
 job count, so a cache recorded concurrently is not silently reused by a deterministic run.
 
-## Instrument degeneracy
+## Instrument degeneracy and calibrated headroom
 
 The calibrated generator used to emit 30 copies of one bugfix prompt. A repeated prompt is one
 sample counted 30 times: one lucky sample became 30 passes (a 30/30 baseline) and one flip became
 30 failures. `probe-exam` now refuses a selected exam of eight or more items when half or more of
-its prompts repeat, and the calibrated generator produces a distinct prompt per item (the bugfix
-family varies the function name and the wrong operator, comprehension varies the counted value).
-Calibrated code checks use `containsNormalized`, which matches `a + b`, `a+b` and a line-wrapped
-form alike, so a formatting choice no longer decides a whole family.
+its prompts repeat, and every calibrated item is a distinct prompt.
 
-Measured with the incumbent after the fix: `cal/context` 30/30, `cal/comprehension` 30/30,
-`cal/reasoning` 13/30, `cal/recall` 0/30, `cal/bugfix` 0/30. Four of the five calibrated families
-sit at a ceiling or a floor for this 1B model, so only reasoning carries grading headroom; the
-generated families are the informative surface and the calibrated ones are a sanity check.
+Distinct items alone were not enough: the first fixed surface put four of five families at a
+ceiling or a floor (`context` 30/30, `comprehension` 30/30, `recall` 0/30, `bugfix` 0/30), because
+the model echoed the note, or confabulated a fabricated key, or copied the bug back. A family at an
+extreme cannot validate a candidate: it either cannot move, or its one-item flips look like huge
+deltas. Task shapes were therefore chosen by measured pass rates, with the real scoring semantics
+(the number check reads the last number in the reply), and the surface rebuilt as v3:
+
+| family | task | before v3 | v3 (30 items) |
+|---|---|---:|---:|
+| `cal/reasoning` | multiply two numbers | 14/30 | 14/30 |
+| `cal/recall` | two words, ask for the second | 0/30 | 15/30 |
+| `cal/context` | two-step small arithmetic | 30/30 | 5/30 |
+| `cal/comprehension` | ducks and geese in one passage | 30/30 | 9/30 |
+| `cal/bugfix` | index the first array element | 0/30 | 17/30 |
+| `cal/coding` | `sumEvens` scored by executing it | 30/30 | 28/30 |
+
+Four of the five families the adoption rules use now sit between 17 and 57 percent, so a candidate
+can move them in either direction. `cal/coding` is near its ceiling on this model and is not part
+of the adoption surface; the generated `coding`/`public-code` families carry that work. Code checks
+are functional where possible (`jsTests` runs the generated function), so any correct
+implementation scores rather than only the text used when the task was written.
+
+Reproducibility of the rebuilt surface, sequential arms, same seed: `context` scored 5/30 and 4/30
+on a repeat, `recall` 15/30 and 14/30. Sequential probing is therefore reproducible to about one
+item in 30 (3pp), not bit-exact, while concurrent arms moved a 10-item family by 4 items. The
+adoption rule's 5pp family floor is about 1.5 items at n=30, so it already tolerates a one-item
+flip; screens use the 30-item fragility stage and the 105-item gate files, where one item is
+1 to 3pp. Historical wave-12 and wave-13 screen lines were recorded against the older calibrated
+generator and stand as recorded; new screens use the v3 surface and the regenerated baselines.
 
 ## Safety and interpretation
 
