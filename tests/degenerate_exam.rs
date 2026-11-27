@@ -81,3 +81,28 @@ fn a_small_repeated_exam_is_allowed() {
     let _ = Json::Null;
     fs::remove_dir_all(&dir).unwrap();
 }
+
+#[test]
+fn a_gate_refuses_a_directory_with_a_repeated_exam() {
+    // Adoption evidence comes from gate, so a repeated exam must be refused
+    // there too, not only in probe-exam.
+    let dir = unique_dir("gate-repeated");
+    let exams = dir.join("exams");
+    fs::create_dir_all(&exams).unwrap();
+    write_exam(&exams, "1-repeated.json", &["same prompt"; 8]);
+    let report = dir.join("gate.json");
+    let output = Command::new(env!("CARGO_BIN_EXE_anvil"))
+        .args([
+            "gate", "--exams", exams.to_str().unwrap(),
+            "--before-http", "http://127.0.0.1:1/v1/chat/completions",
+            "--after-http", "http://127.0.0.1:1/v1/chat/completions",
+            "--out", report.to_str().unwrap(), "--timeout-ms", "200",
+        ])
+        .output()
+        .unwrap();
+    assert!(!output.status.success(), "a degenerate gate exam must be refused");
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(stderr.contains("distinct prompt"), "{stderr}");
+    assert!(!report.exists(), "no gate report may be written");
+    fs::remove_dir_all(&dir).unwrap();
+}

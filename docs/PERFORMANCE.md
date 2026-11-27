@@ -261,6 +261,12 @@ sequential arms on fresh seeds, a 20pp swing in sign.
 gates as a cheap filter; every adoption decision uses sequential arms. Baseline caches record the
 job count, so a cache recorded concurrently is not silently reused by a deterministic run.
 
+Batch and ubatch size were re-tested with deterministic arms (ADR-115): the default,
+`--batch-size 256 --ubatch-size 128` and `--batch-size 512 --ubatch-size 128` scored exactly
+14/30, 5/30 and 17/30 on reasoning, context and bugfix in all 270 measurements, so the
+configuration does not change quality on this model. Wall time was not conclusive under host
+contention, so the default stays; the experiment is worth repeating only on an idle host.
+
 ## Instrument degeneracy and calibrated headroom
 
 The calibrated generator used to emit 30 copies of one bugfix prompt. A repeated prompt is one

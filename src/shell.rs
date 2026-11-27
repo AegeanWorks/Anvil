@@ -433,6 +433,24 @@ impl ProbeSource {
 
 type ProbeResult = Result<(String, Option<f64>, f64), String>;
 
+/// A repeated prompt is one sample counted many times: it flips a whole family
+/// at once and reports the flip as N observations. The calibrated bugfix set
+/// did exactly this with 30 copies of one prompt, and a gate reads an exam
+/// directory the same way, so both paths refuse a mostly-repeated set.
+fn refuse_degenerate(label: &str, items: &[ExamItem]) -> Result<(), String> {
+    if items.len() < 8 {
+        return Ok(());
+    }
+    let unique: std::collections::HashSet<&str> = items.iter().map(|item| item.prompt.as_str()).collect();
+    if unique.len() * 2 > items.len() {
+        return Ok(());
+    }
+    Err(format!(
+        "Why: {label} has {} items but only {} distinct prompt(s), so it measures a few samples, not {}. Fix: generate items that differ, or select fewer with --limit.",
+        items.len(), unique.len(), items.len()
+    ))
+}
+
 fn probe_items(
     items: &[ExamItem],
     source: &ProbeSource,
@@ -972,6 +990,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                     .map_err(|e| format!("Why: cannot read {path:?}: {e}."))?;
                 let exam = FrozenExam::from_json(&exam_text)?;
                 crate::answerkey::validate_exam(&exam)?;
+                refuse_degenerate(exam.name.as_str(), &exam.items)?;
                 Ok(exam)
             }).collect::<Result<Vec<_>, String>>()?;
             let baseline_exams = BaselineExam::from_exams(&exams);
@@ -1342,19 +1361,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             let out = flag(args, "--out").unwrap_or("runs/real-probe.json").to_string();
             let limit = flag(args, "--limit").and_then(|v| v.parse::<usize>().ok()).unwrap_or(exam.items.len());
             let selected: Vec<ExamItem> = exam.items.iter().take(limit).cloned().collect();
-            // A repeated prompt is one sample counted many times: it flips a
-            // whole family at once and reports the flip as N observations. The
-            // calibrated bugfix set did exactly this (30 copies of one prompt).
-            if selected.len() >= 8 {
-                let unique: std::collections::HashSet<&str> =
-                    selected.iter().map(|item| item.prompt.as_str()).collect();
-                if unique.len() * 2 <= selected.len() {
-                    return Err(format!(
-                        "Why: {} items hold only {} distinct prompt(s), so the exam measures a few samples, not {}. Fix: generate items that differ, or probe fewer with --limit.",
-                        selected.len(), unique.len(), selected.len()
-                    ));
-                }
-            }
+            refuse_degenerate(&exam.name, &selected)?;
             if auto_jobs {
                 if selected.is_empty() {
                     return Err("Why: --jobs auto requires at least one selected exam item. Fix: use a non-empty exam or a positive --limit.".into());
