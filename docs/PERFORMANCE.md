@@ -306,6 +306,16 @@ flip; screens use the 30-item fragility stage and the 105-item gate files, where
 1 to 3pp. Historical wave-12 and wave-13 screen lines were recorded against the older calibrated
 generator and stand as recorded; new screens use the v3 surface and the regenerated baselines.
 
+## Generated surface headroom
+
+The generated families are the confirmation surface for unseen items. Rebuilt in ADR-120 after the
+degenerate-exam guard caught repeated prompts, they measure, with 30 distinct deterministic items
+each on the incumbent: reasoning 8/30, recall 15/30, context 8/30, comprehension 4/30, coding 30/30,
+code-long 28/30, bugfix 28/30, bugfix-long 16/30, bugfix-repo 11/30, public-code 28/30, code-repo
+11/30. Six are in the informative band; the ceilings still detect a regression, and comprehension
+sits near its floor. The earlier generated-surface numbers are void: `bugfix` and `bugfix-long` were
+one prompt repeated 30 times, and the old `public-code` check accepted almost any code answer.
+
 ## Safety and interpretation
 
 - Default command-probe and per-item grader behavior is unchanged.

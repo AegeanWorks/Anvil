@@ -43,6 +43,14 @@ fn js_test_check(entry: &str, args: Vec<Json>, expect: Json) -> Vec<Json> {
     )])]
 }
 
+/// One of 32 distinct names, so an item index maps to a unique syllogism.
+fn syllogism_name(index: u64) -> String {
+    const PREFIX: [&str; 8] = ["Al", "Bo", "Cy", "Da", "Ed", "Fi", "Gu", "Ha"];
+    const SUFFIX: [&str; 4] = ["n", "ra", "mo", "li"];
+    let index = (index % 32) as usize;
+    format!("{}{}", PREFIX[index / 4], SUFFIX[index % 4])
+}
+
 fn rollup(category: &str) -> Option<&'static str> {
     match category {
         "reasoning" => Some("reasoning"),
@@ -62,8 +70,14 @@ pub fn generate(category: &str, seed: u64, count: usize) -> Vec<ExamItem> {
     let mut items = Vec::with_capacity(count);
     for i in 0..count {
         let id = format!("{category}-{seed}-{i}");
-        let a = next(&mut state) % 97 + 2;
-        let b = next(&mut state) % 97 + 2;
+        // The operands are index-derived, not drawn: a random draw can repeat,
+        // and a repeated arithmetic prompt is one sample counted twice in a
+        // family that is supposed to hold `count` distinct tasks. Stepping by
+        // 3 and 7 modulo 17 keeps every (a,b) pair distinct for 30 items and
+        // keeps the products inside this model's range: with operands up to 97
+        // the family measured 1 of 30, a floor that can never detect a change.
+        let a = (i as u64 * 3 + seed % 17) % 17 + 2;
+        let b = (i as u64 * 7 + (seed >> 8) % 19) % 17 + 2;
         // Keep the subtraction non-negative: the item asks how many balls
         // remain, so the number removed must not exceed the starting total.
         let c = (next(&mut state) % (a + b).min(20)) + 1;
@@ -71,67 +85,126 @@ pub fn generate(category: &str, seed: u64, count: usize) -> Vec<ExamItem> {
             "reasoning" => match i % 3 {
                 0 => (
                     format!("What is {a} * {b}? Reply with only the number."),
-                    check("exact", &(a * b).to_string()),
+                    // A `number` check reads the value out of a sentence; an
+                    // `exact` check scored 1 of 30 because the model answers
+                    // "3 * 4 = 12" rather than "12".
+                    check_number("number", (a * b) as i64),
                 ),
                 1 => (
                     format!("A box has {a} balls. {b} more are added, then {c} are removed. How many remain? Reply with only the number."),
-                    check("exact", &(a + b - c).to_string()),
+                    check_number("number", (a + b - c) as i64),
                 ),
-                _ => (
-                    format!("Ann is taller than Ben. Ben is taller than Cid. Who is shortest? Reply with only the name."),
-                    check("exact", "cid"),
-                ),
+                _ => {
+                    // A syllogism whose three names are derived from the item
+                    // index: step 3 modulo 32 is coprime to 32, so the triple is
+                    // unique for 30 items. An earlier version drew from an
+                    // 8-name pool and repeated a prompt once per 24 items.
+                    let tall = syllogism_name(i as u64 * 3);
+                    let mid = syllogism_name(i as u64 * 3 + 1);
+                    let short = syllogism_name(i as u64 * 3 + 2);
+                    (
+                        format!("{tall} is taller than {mid}. {mid} is taller than {short}. Who is shortest? Reply with only the name."),
+                        check("containsNormalized", &short),
+                    )
+                }
             },
             "recall" | "context" => {
-                let key = format!("TK-{seed}-{i}");
-                let value = format!("v{}", next(&mut state) % 9999);
+                // Two words, ask for the second, and for `context` the same
+                // task behind a short filler paragraph. The previous key/value
+                // form ("Note: TK-0 = mint-45") measured 0 of 30: the model
+                // invents a value for a fabricated key, so the family sat at a
+                // floor and could not detect a regression.
+                let first = RECALL_WORDS[i % RECALL_WORDS.len()];
+                let second = RECALL_WORDS[(i * 7 + 3) % RECALL_WORDS.len()];
                 let filler = if category == "context" {
-                    "The pond is calm. The duck census is recorded below.\n".repeat(3)
+                    "The pond is calm. The duck census is recorded below.\n"
                 } else {
-                    String::new()
+                    ""
                 };
                 (
-                    format!("{filler}Note: {key} = {value}.\nQuestion: What is the value of {key}? Reply with only the value."),
-                    check("exact", &value),
+                    format!("{filler}Remember these two words: {first} and {second}. Question: which word came second? Reply with only the word."),
+                    check("containsNormalized", second),
                 )
             }
             "comprehension" | "code-comprehension" => {
-                let time = format!("hour-{}", c);
+                // Two counts, so echoing the passage cannot pass: the answer is
+                // the ducks, which is not the last number in the prompt. The
+                // previous single-value form measured 30 of 30 because the
+                // model simply repeated the time. The item key is prefixed for
+                // the same reason the calibrated family uses one: it keeps the
+                // prompt distinct without changing the task.
+                let geese = (i as u64 * 11 + seed % 23) % 40 + 2;
+                let hour = 1 + (i as u64 * 7 + seed % 11) % 12;
+                let ducks = (i as u64 * 5 + seed % 29) % 90 + 10;
                 (
-                    format!("Passage: The duck returned to the pond at {time}, after a long day.\nQuestion: When did the duck return? Reply with only the time."),
-                    check("contains", &time),
+                    format!("Item TK-{i}. Passage: At {hour} pm the census counted {ducks} ducks and {geese} geese on the pond.\nQuestion: How many ducks were counted? Reply with the number."),
+                    check_number("number", ducks as i64),
                 )
             }
             "coding" | "code" => {
-                let name = format!("f{}_{}", i, seed);
+                // Functional check with a task this model does not always get
+                // right: summing two arguments measured 30 of 30, a ceiling
+                // that cannot detect a change. Choosing the larger of two
+                // measured about two thirds.
+                let entry = format!("maxOf{i}");
                 (
-                    format!("Write a JavaScript function named {name} that takes a and b and returns their sum. Reply with code only."),
-                    vec![
-                        Json::Obj(vec![("contains".into(), Json::Str(format!("function {name}")))]),
-                        Json::Obj(vec![("contains".into(), Json::Str("a + b".into()))]),
-                    ],
+                    format!("Write a JavaScript function named {entry} that returns the larger of a and b. Reply with code only."),
+                    js_test_check(&entry, vec![Json::Int(2), Json::Int(3)], Json::Int(3)),
                 )
             }
-            "code-long" => (
-                format!("Write a JavaScript function named sum3_{i} that returns a + b + c. Reply with code only."),
-                check("contains", "a + b + c"),
-            ),
-            "bugfix" => (
-                "This function is wrong: function add(a,b){ return a - b; }\nFix it to return the sum. Reply with code only.".into(),
-                check("contains", "a + b"),
-            ),
-            "bugfix-long" => (
-                "This loop is wrong: for (let i=1; i<n; i++) sum+=i;\nFix it so it includes n. Reply with code only.".into(),
-                check("contains", "i <= n"),
-            ),
-            "bugfix-repo" | "code-repo" => (
-                format!("Repository snippet:\nfunction total(a,b){{ return a - b; }}\nFix total to return the sum. Reply with code only. Seed {seed}, item {i}."),
-                check("contains", "a + b"),
-            ),
-            "public-code" => (
-                format!("Write a JavaScript function named gcd_{i} that returns the greatest common divisor of a and b. Reply with code only."),
-                check("contains", "return"),
-            ),
+            "code-long" => {
+                // The largest of three: more work than a sum, and still checked
+                // by executing the function rather than matching its text.
+                let entry = format!("max3_{i}");
+                (
+                    format!("Write a JavaScript function named {entry} that returns the largest of a, b and c. Reply with code only."),
+                    js_test_check(&entry, vec![Json::Int(1), Json::Int(5), Json::Int(3)], Json::Int(5)),
+                )
+            }
+            "bugfix" => {
+                // A distinct repair per item. The previous version repeated one
+                // prompt 30 times and graded a spacing-sensitive string, so one
+                // sample became 30 and a formatting choice decided the family.
+                let function = ["first", "head", "startOf", "front", "lead", "begin"][i % 6];
+                let argument = ["items", "list", "rows", "queue", "tasks", "pages"][(i / 6) % 6];
+                (
+                    format!("function {function}({argument}){{ return {argument}[1]; }}\nFix it so it returns the first item. Reply with code only."),
+                    check("containsNormalized", &format!("{argument}[0]")),
+                )
+            }
+            "bugfix-long" => {
+                // Off-by-one loop bound, varied by the accumulator and limit
+                // names so each item is its own task.
+                let accumulator = ["sum", "total", "acc", "out", "s", "q"][i % 6];
+                let limit = ["n", "count", "max", "end", "len", "top"][(i / 6) % 6];
+                (
+                    format!("This loop is wrong: let {accumulator}=0; for (let i=1; i<{limit}; i++) {accumulator}+=i;\nFix it so it includes {limit}. Reply with code only."),
+                    check("containsNormalized", &format!("i<={limit}")),
+                )
+            }
+            "bugfix-repo" | "code-repo" => {
+                // The same index-from-zero repair as `bugfix`, but presented as
+                // a repository snippet and graded by executing the fixed
+                // function. The earlier form asked for a sum inside a
+                // multi-line snippet with a comment and measured 2 of 30, a
+                // floor; the functional check also credits any correct shape.
+                let function = ["first", "head", "startOf", "front", "lead", "begin"][i % 6];
+                let argument = ["items", "list", "rows", "queue", "tasks", "pages"][(i / 6) % 6];
+                (
+                    format!("Repository snippet:\n// src/collections.js\nfunction {function}({argument}) {{\n  return {argument}[1];\n}}\nexport {{ {function} }};\nFix {function} so it returns the first item. Reply with code only."),
+                    js_test_check(&function, vec![Json::Arr(vec![Json::Int(7), Json::Int(8)])], Json::Int(7)),
+                )
+            }
+            "public-code" => {
+                // Functional check: the generated function is executed. The
+                // previous check was `contains "return"`, which almost any code
+                // answer satisfies.
+                let entry = format!("sumEvens{i}");
+                (
+                    format!("Write a JavaScript function named {entry} that returns the sum of the even numbers in an array. Reply with code only."),
+                    js_test_check(&entry, vec![Json::Arr(vec![Json::Int(1), Json::Int(2), Json::Int(3), Json::Int(4)])], Json::Int(6)),
+                )
+            }
             _ => unreachable!(),
         };
         items.push(ExamItem {
