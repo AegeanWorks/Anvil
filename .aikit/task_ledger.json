@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795868157.40053,
-    "completed_head": "165c7c4a008d2c54005f149f0138f8f356677534",
-    "completed_tree": "374bc36ded742762010383927f3c606c2d9638cb",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795875320.32068,
+    "lease_until": 1795880015.47447,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "completed",
-    "task_id": "anvil-wave19",
-    "updated_at": 1795868120.32068,
+    "status": "in_progress",
+    "task_id": "anvil-wave20",
+    "updated_at": 1795872815.47447,
     "workspaces": [
       {
         "name": "anvil",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "chore": true,
-      "description": "Record ADR-123: the fresh confirmation surface rejects the adopted model (positive control)",
-      "phase": "chore",
-      "phase_num": 1,
-      "status": "completed",
-      "task_id": "chore-1795823353",
-      "timestamp": 1795823353.9064,
-      "timestamp_str": "2026-11-28 02:49:13"
-    },
-    {
-      "agent": "kilo:anvil",
-      "description": "[1/2] Screen ten additive edits on the incumbent that test where the layer-1 ffn_up row-scale effect lives: layer-2 transfer of the 160-175 and 208-223 ranges, wider ranges 224-239 and 240-255, the gate projection at the same ranges, and a down-projection compensation pair, with one known-advancing candidate re-run as a screen-reproducibility control; [2/2] confirm and decide any survivors, record the wave summary and ADR, gate, commit and deliver",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "One run separates transfer (layer 2), direction (gate vs up vs down), and range width for the same compute the previous waves spent on a single hypothesis; the re-run candidate measures screen reproducibility on the corrected exams",
-        "mitigation": "The screen fails closed on a busy port, starts from the incumbent file and writes only new wave16 paths; any survivor is confirmed on fresh OS seeds before any decision; the inventory is a committed generator so the wave is reproducible",
-        "risks": "contract: none, screen candidates only; dependency: the tracked screen and its cached baselines must still resolve; concurrency: the screen owns port 8271 and no other anvil job may start a server; state: new runs/wave16 artifacts stay under git-ignored runs/ and the incumbent file is never written",
-        "why": "Five waves adopted nothing: the screens say the layer-1 ffn_up row-scale effect is real on the authored surface, but the fresh confirmation rejects it on recall/context/public-code, and no experiment has tested whether the effect is specific to layer 1 or to the up projection, which decides the direction of the next search"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "e194e5d79fdeeb77956b414975d9b184b4dc3e79d527907344dce0940106bae4",
-      "status": "in_progress",
-      "task_id": "anvil-wave16",
-      "timestamp": 1795825105.69877,
-      "timestamp_str": "2026-11-28 03:18:25",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "kilo:anvil",
       "checklists": "passed",
@@ -433,6 +395,48 @@
       "task_id": "anvil-wave19",
       "timestamp": 1795868157.40053,
       "timestamp_str": "2026-11-28 15:15:57"
+    },
+    {
+      "agent": "kilo:anvil",
+      "description": "[1/2] Measure the cleanest sub-range l1-down-zero-rows72-79 at n=60 on two seeds and record the complete 72-95 band map; [2/2] gate, commit ADR-134, complete the task",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Two n=60 seeds settle whether the range can adopt and close the band with measured evidence instead of inference, so the search stops spending waves on a tensor that cannot produce a clean candidate",
+        "mitigation": "Both seeds are independent OS draws; the result is read against the same four-family pattern recorded in ADR-133, and the candidate stays rejected unless every rule passes",
+        "risks": "contract: none, confirmation only; dependency: the 60-item generator from ADR-132 must hold; concurrency: the confirmation owns ports 8270/8271; state: new runs/wave20 artifacts only",
+        "why": "ADR-133 left one honest possibility open: that the smallest clean sub-range (72-79) sits below the repository-repair cost that 72-87 pays, since it excludes both damage regions; if true it would be adoptable"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "c943997e19a67c0ef931d6b13ae67d185401e966c14b757aba0ded3be9df285f",
+      "status": "in_progress",
+      "task_id": "anvil-wave20",
+      "timestamp": 1795872768.51283,
+      "timestamp_str": "2026-11-28 16:32:48",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "Phase 4 passed: 5/5 gates, 212 tests. Wave 20: l1-down-zero-rows72-79 measured at n=60 on two seeds; both gain generated code-long (+12, +6 items) and both lose generated bugfix-repo (-5, -6 items), so the band 72-95 is exhausted as a row-range search: every sub-range either breaks authored recall, collapses code-long, or costs repo repairs (ADR-134)",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave20",
+      "timestamp": 1795872815.47447,
+      "timestamp_str": "2026-11-28 16:33:35",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ],
   "version": 1
