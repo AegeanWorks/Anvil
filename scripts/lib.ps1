@@ -90,3 +90,12 @@ function Write-Measurement([object]$Line) {
     New-Item -ItemType Directory -Force (Split-Path $Measurements -Parent) | Out-Null
     Add-Content $Measurements ($Line | ConvertTo-Json -Depth 8 -Compress) -Encoding utf8
 }
+
+function Test-FloorStop([double]$DeltaPp, [int]$BeforePasses, [int]$Total, [double]$FloorPp) {
+    # A floor trip is decisive only when the family has headroom: at 4/30 a
+    # two-item dip reads as -6.7pp, so the same weights can stop on one seed
+    # and pass on another (ADR-126). Families under a third passing are
+    # measured on instead of stopping the run.
+    if ($DeltaPp -gt $FloorPp) { return $false }
+    return $BeforePasses -ge [int][Math]::Ceiling($Total / 3.0)
+}

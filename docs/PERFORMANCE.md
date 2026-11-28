@@ -352,3 +352,28 @@ corrected exams scores 652 before and 651 after with ten of eleven families flat
   add `jobs`, probe `wall_elapsed_ms` and `wall_items_per_sec` for honest wall throughput.
 - Model decoding and the candidate arm now dominate. The next likely improvement is sparse
   GGUF patching or a persistent batch grader across exam files.
+
+## Confirmation resolution and seed repeatability (ADR-126)
+
+The fresh confirmation runs 30 distinct items per family with one OS-drawn seed per category, reused
+by both arms. Two controls bound what that evidence can resolve. The AA null control (identical
+weights, same model hardlinked as the candidate) measured exactly 0.000pp in all sixteen families,
+so under a matched seed the comparison is deterministic and invents nothing. Across seeds the story
+is different: three independent confirmations of the same candidate measured generated comprehension
+at 4/30, 5/30 and 6/30 before its arm, and the same family moved -2, +1 and 0 items. On a family
+that starts near its floor, two items already read as -6.7pp, so a -5pp floor breach there cannot
+distinguish a regression from a different draw of items.
+
+`confirm.ps1` therefore stops early only when the breaching family has headroom (at least a third
+of its items passing); a breach below that is recorded as `floor_limited` on the sweep and the
+measurement line, and the run continues so the remaining families are measured. `decide.ps1`
+still rejects every floor breach, and records the `floor_limited` rows for the audit trail: a
+fresh-surface loss that cannot be reproduced is not evidence of a gain either, so the answer to an
+inconsistent candidate stays "no adoption" until a second seed reproduces the gain.
+
+What replicated across the three seeds of the wave-16 candidate: generated recall +10pp,
+bugfix-repo and code-repo +16.667pp, and calibrated recall +10pp with calibrated bugfix +6.667pp.
+What did not: generated comprehension, context, public-code and reasoning, all within one or two
+items of zero. The rejection that stands is the cross-surface one, and it is reproducible in every
+seed: generated bugfix-repo gains 16.667pp while the authored v4 bugfix-repo family, which sits at
+102 of 105, stays flat or falls by one item.

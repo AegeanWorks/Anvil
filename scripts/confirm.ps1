@@ -43,6 +43,7 @@ $inc = $null
 $cand = $null
 $summary = @()
 $stopped = $null
+$floorLimited = @()
 try {
     $inc = Start-Llama $Incumbent $IncumbentPort
     $cand = Start-Llama $model $CandidatePort
@@ -66,11 +67,19 @@ try {
             }
             $index += 1
             $n = @($reports.before.outcomes).Count
-            $delta = [math]::Round(100.0 * (@($reports.after.outcomes | Where-Object { $_.passed }).Count -
-                    @($reports.before.outcomes | Where-Object { $_.passed }).Count) / $n, 3)
+            $passedBefore = @($reports.before.outcomes | Where-Object { $_.passed }).Count
+            $passedAfter = @($reports.after.outcomes | Where-Object { $_.passed }).Count
+            $delta = [math]::Round(100.0 * ($passedAfter - $passedBefore) / $n, 3)
             if (-not $NoEarlyStop -and $delta -le $StopOnFloor) {
-                $stopped = [ordered]@{ surface = $surface; category = $category; delta_pp = $delta; floor_pp = $StopOnFloor }
-                break
+                if (Test-FloorStop $delta $passedBefore $n $StopOnFloor) {
+                    $stopped = [ordered]@{ surface = $surface; category = $category; delta_pp = $delta; floor_pp = $StopOnFloor }
+                    break
+                }
+                # A family without headroom cannot resolve the floor: its dip
+                # is one or two items, so the run measures on and the
+                # observation is recorded rather than acted on (ADR-126).
+                $floorLimited += [ordered]@{ surface = $surface; category = $category; delta_pp = $delta
+                    before_pass = $passedBefore; n = $n }
             }
         }
         if ($stopped) {
@@ -85,7 +94,7 @@ try {
                 $skipped | ConvertTo-Json -Depth 5 -Compress | Set-Content (Join-Path $dir "$other-sweep.json") -Encoding ascii
             }
             Write-Measurement ([ordered]@{ kind = 'fresh_confirmation_stopped'; candidate = $Name; surface = $surface; deterministic = (-not $AllowConcurrent)
-                seeds = $seeds; stop = $stopped; host = 'windows'; ts = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() })
+                seeds = $seeds; stop = $stopped; floor_limited = $floorLimited; host = 'windows'; ts = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() })
             $summary += "$surface : stopped early at $($stopped.category) $($stopped.delta_pp)pp"
             break
         }
@@ -99,12 +108,19 @@ try {
         $text = Invoke-Anvil @('stats', 'sweep', '--before', (Join-Path $dir "$surface-before-merged.json"),
             '--after', (Join-Path $dir "$surface-after-merged.json"), '--speed-ratio', "$ratio", '--out', $sweepOut)
         $sweep = Get-Content $sweepOut -Raw | ConvertFrom-Json
+        if ($floorLimited.Count) {
+            # Keep the recorded breaches visible to decide.ps1 even when they
+            # were not decisive enough to stop the run (ADR-126).
+            $sweep | Add-Member -NotePropertyName floor_limited -NotePropertyValue @($floorLimited) -Force
+            $sweep | ConvertTo-Json -Depth 5 -Compress | Set-Content $sweepOut -Encoding ascii
+        }
         $line = [ordered]@{
             kind = 'fresh_confirmation'; candidate = $Name
             surface = $(if ($surface -eq 'gen') { 'generated' } else { 'calibrated' })
             deterministic = (-not $AllowConcurrent)
             seed_source = 'OS entropy (--random-seed on the first arm of each category)'; seeds = $seeds
             before_ms = $beforeMs; after_ms = $afterMs; speed_ratio = $ratio; sweep = $sweep
+            floor_limited = $floorLimited
             transport = $(if ($AllowConcurrent) { 'rust-http concurrent slots=4 ctx=1024/slot t=8 temp=0 max_tokens=160' } else { 'rust-http deterministic slots=4 ctx=1024/slot t=8 temp=0 max_tokens=160' })
             host = 'windows'; cpu = 'Intel i5-14400F'; ts = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
         }

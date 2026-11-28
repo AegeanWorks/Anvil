@@ -62,9 +62,16 @@ else {
     }
 }
 $decision = if ($reasons.Count) { 'Reject' } else { 'Adopt' }
+# Floor breaches inside a family without headroom are recorded for the audit
+# trail; every floor breach still rejects through the loop above, because a
+# fresh-surface loss that cannot be reproduced is not evidence of a gain either
+# (ADR-126). A future rule change needs a second-seed replication, not a waiver.
+$floorLimited = @()
+foreach ($s in 'gen', 'cal') { $floorLimited += @($sweeps[$s].floor_limited | Where-Object { $_ }) }
 $line = [ordered]@{ kind = 'adoption_decision'; candidate = $Name; decision = $decision; reasons = $reasons
     allow_concurrent = [bool]$AllowConcurrent
-    generated = $sweeps.gen; calibrated = $sweeps.cal; host = 'windows'; ts = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() }
+    generated = $sweeps.gen; calibrated = $sweeps.cal; floor_limited = $floorLimited
+    host = 'windows'; ts = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() }
 Add-Content $measurements ($line | ConvertTo-Json -Depth 8 -Compress) -Encoding utf8
 "$Name : $decision"
 $reasons | ForEach-Object { "  - $_" }
