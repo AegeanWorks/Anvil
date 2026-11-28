@@ -42,6 +42,20 @@ fn every_generated_category_has_distinct_prompts() {
 }
 
 #[test]
+fn generated_items_vary_with_the_seed() {
+    // A fresh OS seed is the confirmation protocol's source of unseen items
+    // (G-004). Nine of the eleven generated families used to be built from the
+    // item index alone, so a rerun with a new seed measured the same tasks and
+    // a candidate could be tuned against them without ever meeting a new item.
+    for category in ["reasoning", "recall", "context", "comprehension", "coding", "code-long",
+                     "bugfix", "bugfix-long", "bugfix-repo", "public-code", "code-repo"] {
+        let a = generate(category, 7, 30);
+        let b = generate(category, 8, 30);
+        let shared = a.iter().filter(|item| b.iter().any(|other| other.prompt == item.prompt)).count();
+        assert_eq!(shared, 0, "{category}: {shared} of 30 prompts are identical under two seeds");
+    }
+}
+#[test]
 fn the_prompt_really_distinguishes_generated_bugfix_items() {
     // A distinct string is not enough if the task is the same: the function and
     // the argument it indexes must differ, so each item is its own problem.
@@ -54,6 +68,29 @@ fn the_prompt_really_distinguishes_generated_bugfix_items() {
     assert!(arguments.len() >= 3, "the graded argument must vary, saw {arguments:?}");
 }
 
+#[test]
+fn generated_public_code_expects_the_real_even_sum() {
+    // A wrong expected value makes a family unsolvable, and a constant one lets
+    // a hardcoded answer pass: the first seeded version added a constant to the
+    // even operands, so an odd constant made all 30 items fail (ADR-128).
+    let mut expected = HashSet::new();
+    for seed in [7u64, 8, 9] {
+        for item in generate("public-code", seed, 30) {
+            let Json::Obj(fields) = &item.checks[0] else { panic!("public-code check shape") };
+            let tests = fields.iter().find(|(key, _)| key == "jsTests").map(|(_, v)| v).expect("jsTests");
+            let Json::Obj(tests) = tests else { panic!("jsTests object") };
+            let Json::Arr(cases) = tests.iter().find(|(key, _)| key == "cases").map(|(_, v)| v).expect("cases") else { panic!("cases array") };
+            let Json::Obj(case) = &cases[0] else { panic!("case object") };
+            let Json::Arr(args) = case.iter().find(|(key, _)| key == "args").map(|(_, v)| v).expect("args") else { panic!("args array") };
+            let Json::Arr(values) = &args[0] else { panic!("first argument is an array") };
+            let sum: i128 = values.iter().filter_map(|v| v.as_u64()).map(|v| v as i128).filter(|v| v % 2 == 0).sum();
+            let want = case.iter().find(|(key, _)| key == "expect").map(|(_, v)| v.as_u64().expect("int")).map(|v| v as i128).expect("expect");
+            assert_eq!(want, sum, "seed {seed}: expected {want} but the even elements sum to {sum}");
+            expected.insert(sum);
+        }
+    }
+    assert!(expected.len() > 1, "the graded task must vary, saw {expected:?}");
+}
 #[test]
 fn generated_code_checks_are_functional_not_textual() {
     // `contains "return"` passed almost any code answer; public-code, coding and
