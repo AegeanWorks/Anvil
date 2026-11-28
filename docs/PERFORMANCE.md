@@ -40,10 +40,11 @@ short-answer penalty.
 
 ## Reproduce
 
-Start a four-slot local server:
+Start a four-slot local server (models live in `ANVIL_MODELS_DIR`, default
+`E:\CodingWorkspace\AI-Models\Anvil-Models`):
 
 ```
-llama-server.exe -m runs/adopt-plus-r144.gguf --host 127.0.0.1 --port 8280 -np 4 -t 8 -c 4096
+llama-server.exe -m "%ANVIL_MODELS_DIR%\adopt-plus-r144.gguf" --host 127.0.0.1 --port 8280 -np 4 -t 8 -c 4096
 ```
 
 Original path:
@@ -63,7 +64,7 @@ anvil probe-exam --exam exam/v4-split/comprehension.json --limit 10 ^
   --out runs/new-loop.json --timeout-ms 300000
 ```
 
-For a full candidate cycle the tracked pipeline is `scripts/screen.ps1` (staged screen), `scripts/confirm.ps1` (fresh-seed confirmation with deterministic arms), `scripts/decide.ps1` (adoption rules) and `scripts/rebuild.ps1` (recreate a kept model from its spec chain). `scripts/lib.ps1` documents the environment overrides for the server binary, the incumbent and the ports.
+For a full candidate cycle the tracked pipeline is `scripts/screen.ps1` (staged screen), `scripts/confirm.ps1` (fresh-seed confirmation with deterministic arms), `scripts/decide.ps1` (adoption rules) and `scripts/rebuild.ps1` (recreate a kept model from its spec chain). `scripts/lib.ps1` documents the environment overrides for the model store, the server binary, the incumbent and the ports.
 
 For gates, use `--before-http` and `--after-http`. `--jobs auto` reads each llama.cpp server's
 configured slots; when the endpoints differ, the smaller count is used for both arms.
@@ -93,7 +94,7 @@ anvil gate --exams exam/v4-split ^
   --before-http http://127.0.0.1:8250/v1/chat/completions ^
   --after-http http://127.0.0.1:8251/v1/chat/completions ^
   --grader "node probes/grade_checks.mjs" --batch-grading --jobs 4 ^
-  --baseline-model runs/adopt-plus-r144.gguf ^
+  --baseline-model "%ANVIL_MODELS_DIR%\adopt-plus-r144.gguf" ^
   --save-baseline runs/incumbent-baseline.json --out runs/gate.json
 ```
 
@@ -105,7 +106,7 @@ anvil gate --exams exam/v4-split ^
   --before-http http://127.0.0.1:8250/v1/chat/completions ^
   --after-http http://127.0.0.1:8251/v1/chat/completions ^
   --grader "node probes/grade_checks.mjs" --batch-grading --jobs 4 ^
-  --baseline-model runs/adopt-plus-r144.gguf ^
+  --baseline-model "%ANVIL_MODELS_DIR%\adopt-plus-r144.gguf" ^
   --reuse-before runs/incumbent-baseline.json --out runs/gate.json
 ```
 

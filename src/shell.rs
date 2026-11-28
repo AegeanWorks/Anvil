@@ -529,6 +529,8 @@ fn run_command_with_input(command: &str, input: &str, timeout_ms: u64) -> Result
     });
     let started = Instant::now();
     let status = loop {
+        // The reader threads drain the pipes, so a plain wait() is unbounded.
+        // hygiene: allow a 5ms bounded poll is the only zero-dependency way to enforce one absolute timeout.
         match process.try_wait() {
             Ok(Some(status)) => break status,
             Ok(None) if started.elapsed() < Duration::from_millis(timeout_ms) => {
@@ -738,6 +740,8 @@ fn run_probe_with_prompt(command: &str, timeout_ms: u64, prompt: Option<&str>) -
     let started = Instant::now();
     let budget = Duration::from_millis(timeout_ms);
     loop {
+        // wait_with_output() runs after exit, so the poll adds no measurable latency.
+        // hygiene: allow a bounded poll is the only zero-dependency way to enforce the probe timeout.
         match child.try_wait() {
             Ok(Some(_)) => break,
             Ok(None) => {

@@ -1,8 +1,8 @@
 use anvil::harness::parse_probe_output;
 use std::process::Command;
 
-const ADAPTER: &str = include_str!("../probes/llama_cpp_probe.py");
-const PROBE_DOC: &str = include_str!("../probes/README.md");
+const ADAPTER: &str = include_str!("../../probes/llama_cpp_probe.py");
+const PROBE_DOC: &str = include_str!("../../probes/README.md");
 
 #[test]
 fn shipped_probe_is_local_only_and_reads_anvil_prompt() {

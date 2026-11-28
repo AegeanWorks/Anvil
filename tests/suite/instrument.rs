@@ -80,10 +80,16 @@ fn every_generated_family_can_measure_sixty_items() {
     // `recall` at 30 distinct prompts.
     for category in ["reasoning", "recall", "context", "comprehension", "coding", "code-long",
                      "bugfix", "bugfix-long", "bugfix-repo", "public-code", "code-repo"] {
-        let items = generate(category, 7, 60);
-        assert_eq!(items.len(), 60, "{category}: generator produced {} items", items.len());
+        // 120 is the confirmation size ADR-131's rule allows and wave 22 uses.
+        // A 60-item check was not enough: the low bits of the LCG cycle with a
+        // short period, so the syllogism family could only ever produce about
+        // thirty distinct triples and panicked at 120 (ADR-137).
+        for count in [60usize, 120] {
+        let items = generate(category, 7, count);
+        assert_eq!(items.len(), count, "{category}: generator produced {} items", items.len());
         let unique: HashSet<&str> = items.iter().map(|item| item.prompt.as_str()).collect();
-        assert_eq!(unique.len(), 60, "{category}: {} of 60 prompts repeat", 60 - unique.len());
+        assert_eq!(unique.len(), count, "{category}: {} of {count} prompts repeat", count - unique.len());
+        }
     }
     for category in ["reasoning", "recall", "context", "comprehension", "bugfix", "coding", "public-code"] {
         let items = generate_calibrated(category, 7, 60);

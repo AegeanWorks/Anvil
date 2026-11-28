@@ -6,8 +6,8 @@ param(
     [Parameter(Mandatory = $true)][string]$Candidates,
     [Parameter(Mandatory = $true)][string]$Name,
     [string]$Wave = 'wave14',
-    # Where to write the model. Default: runs\<wave>\keep-<name>.gguf, the path
-    # confirm.ps1 expects.
+    # Where to write the model. Default: <model store>\<wave>\keep-<name>.gguf,
+    # the path confirm.ps1 and resolve.ps1 expect.
     [string]$Out = ''
 )
 . "$PSScriptRoot\lib.ps1"
@@ -17,7 +17,7 @@ $c = (Get-Content $Candidates -Raw | ConvertFrom-Json | ForEach-Object { $_ }) |
 if (-not $c) { throw "candidate $Name not found in $Candidates" }
 $dir = Join-Path $Root ("runs\{0}\f-{1}" -f $Wave, $Name)
 New-Item -ItemType Directory -Force $dir | Out-Null
-$target = if ($Out) { $Out } else { Join-Path $Root ("runs\{0}\keep-{1}.gguf" -f $Wave, $Name) }
+$target = if ($Out) { $Out } else { Get-ModelPath ("{0}\keep-{1}.gguf" -f $Wave, $Name) }
 $source = $Incumbent
 $steps = @($c.chain)
 for ($k = 0; $k -lt $steps.Count; $k++) {

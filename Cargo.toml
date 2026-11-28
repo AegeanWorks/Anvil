@@ -10,3 +10,15 @@ description = "Fast AI-guided manual weight editing with a one-process edit-test
 opt-level = 3
 lto = true
 codegen-units = 1
+
+[profile.dev]
+debug = 0
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.test]
+debug = 0
+
+[profile.test.package."*"]
+opt-level = 2

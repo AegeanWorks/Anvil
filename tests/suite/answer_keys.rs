@@ -43,7 +43,7 @@ fn digits_after(pattern: &str, text: &str) -> Vec<i64> {
 
 #[test]
 fn authored_exam_answer_keys_are_correct() {
-    let exam = FrozenExam::from_json(include_str!("../exam/curated-v3.json")).unwrap();
+    let exam = FrozenExam::from_json(include_str!("../../exam/curated-v3.json")).unwrap();
     let mut checked = 0;
     for item in &exam.items {
         if item.category != "reasoning" { continue; }

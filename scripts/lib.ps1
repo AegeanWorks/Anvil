@@ -1,9 +1,13 @@
 # Shared helpers for anvil's measurement pipeline (screen, confirm, decide).
-# Canonical location: scripts/. Run artifacts stay under runs/ (git-ignored).
+# Canonical location: scripts/. Reports stay under runs/ (git-ignored); every
+# GGUF the pipeline reads or writes lives in the model store below.
 #
 # Environment overrides, so the pipeline is not tied to one machine:
+#   ANVIL_MODELS_DIR    model store for candidates, incumbents and scratch
+#                       edits (default E:\CodingWorkspace\AI-Models\Anvil-Models)
 #   ANVIL_LLAMA_SERVER  path to llama-server.exe
-#   ANVIL_INCUMBENT     path to the incumbent GGUF (default runs/adopt-plus-r144.gguf)
+#   ANVIL_INCUMBENT     path to a specific incumbent GGUF (default
+#                       <model store>/adopt-plus-r144.gguf)
 #   ANVIL_PORT_INCUMBENT / ANVIL_PORT_CANDIDATE  server ports (default 8270/8271)
 $ErrorActionPreference = 'Stop'
 $Root = (Resolve-Path "$PSScriptRoot\..").Path
@@ -15,13 +19,23 @@ $Server = if ($env:ANVIL_LLAMA_SERVER) {
     # Local development default: the modelduck engine build beside this project.
     Join-Path (Split-Path $Root -Parent) 'modelduck\engines\bin\llama.cpp-cpu\llama-server.exe'
 }
-$Incumbent = if ($env:ANVIL_INCUMBENT) { $env:ANVIL_INCUMBENT } else { Join-Path $Root 'runs\adopt-plus-r144.gguf' }
+$ModelsDir = if ($env:ANVIL_MODELS_DIR) { $env:ANVIL_MODELS_DIR } else { 'E:\CodingWorkspace\AI-Models\Anvil-Models' }
+$Incumbent = if ($env:ANVIL_INCUMBENT) { $env:ANVIL_INCUMBENT } else { Join-Path $ModelsDir 'adopt-plus-r144.gguf' }
 $IncumbentPort = if ($env:ANVIL_PORT_INCUMBENT) { [int]$env:ANVIL_PORT_INCUMBENT } else { 8270 }
 $CandidatePort = if ($env:ANVIL_PORT_CANDIDATE) { [int]$env:ANVIL_PORT_CANDIDATE } else { 8271 }
 $Slots = 4
 $Tuning = Join-Path $Root 'runs\wave11\tuning'
 $V4Baseline = Join-Path $Root 'runs\wave11\incumbent-v4-baseline.json'
 $Measurements = Join-Path $Root 'runs\measurements.jsonl'
+
+# Resolve a model path inside the store and make its directory. One function so
+# the store can move by changing ANVIL_MODELS_DIR (or the default above); no
+# script writes a GGUF under runs/ any more.
+function Get-ModelPath([string]$Relative) {
+    $path = Join-Path $ModelsDir $Relative
+    New-Item -ItemType Directory -Force (Split-Path $path -Parent) | Out-Null
+    $path
+}
 
 function Get-Served-Model([int]$Port) {
     (Invoke-RestMethod -Uri "http://127.0.0.1:$Port/props" -TimeoutSec 2).model_path
@@ -80,8 +94,21 @@ function Stop-Llama($Process) {
 }
 
 function Invoke-Anvil([string[]]$Arguments) {
-    $output = & $Anvil @Arguments 2>&1 | ForEach-Object { "$_" }
-    if ($LASTEXITCODE -ne 0) { throw "anvil failed ($LASTEXITCODE): $($Arguments -join ' ')`n$($output | Select-Object -Last 5)" }
+    # A native command's stderr becomes a terminating NativeCommandError under
+    # $ErrorActionPreference = 'Stop', which dies before the exit code is read
+    # and reports an empty "anvil.exe :" line instead of the real message. Two
+    # wave-22 attempts failed that way with no diagnostic. Scoping the
+    # preference to Continue keeps stderr in the output and lets the exit code
+    # decide, which is what the throw below is for.
+    $previous = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $output = & $Anvil @Arguments 2>&1 | ForEach-Object { "$_" }
+        $code = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $previous
+    }
+    if ($code -ne 0) { throw "anvil failed ($code): $($Arguments -join ' ')`n$($output | Select-Object -Last 5)" }
     $output
 }
 

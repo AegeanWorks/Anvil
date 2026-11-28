@@ -27,7 +27,7 @@ if (-not $NoEarlyStop -and $StopOnFloor -gt -5.0) {
 if (-not $NoEarlyStop -and $Items -lt 60) {
     throw "-Items $Items cannot resolve a $StopOnFloor pp floor: a breach would be fewer than three items, which scripts/decide.ps1 would reject while the stop rule calls it noise; use 60 or more, or -NoEarlyStop"
 }
-$model = Join-Path $Root ("runs\{0}\keep-{1}.gguf" -f $Wave, $Name)
+$model = Get-ModelPath ("{0}\keep-{1}.gguf" -f $Wave, $Name)
 if (-not (Test-Path $model)) { throw "missing $model; rebuild it from its spec chain first (scripts/rebuild.ps1)" }
 $dir = Join-Path $Root ("runs\{0}\confirm-{1}" -f $Wave, $Name)
 New-Item -ItemType Directory -Force $dir | Out-Null

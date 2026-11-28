@@ -6,8 +6,17 @@ use crate::bench::ExamItem;
 use crate::json::Json;
 
 fn next(state: &mut u64) -> u64 {
-    *state = state.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
-    *state
+    // splitmix64: a finalizing mixer whose low bits are as usable as its high
+    // bits. A plain LCG was used here first, and its low bits cycle with a
+    // short period, so `next(state) % 32` produced only about thirty distinct
+    // values: the syllogism family could not reach 120 distinct prompts and
+    // panicked inside the generator (ADR-137). Every caller masks a small
+    // power of two, so a well-mixed word is required, not merely a long period.
+    *state = state.wrapping_add(0x9e37_79b9_7f4a_7c15);
+    let mut z = *state;
+    z = (z ^ (z >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+    z = (z ^ (z >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+    z ^ (z >> 31)
 }
 
 /// Draw a task until its prompt is new to this family. Grid formulas indexed by
@@ -93,7 +102,7 @@ fn rollup(category: &str) -> Option<&'static str> {
 /// baseline recorded under an older version describes different items, and the
 /// screen must refuse to compare against it (ADR-135). It is written into every
 /// probe-exam report so the comparison is checked, not assumed.
-pub const GENERATOR_VERSION: &str = "generated-v3";
+pub const GENERATOR_VERSION: &str = "generated-v4";
 
 /// Generate `count` deterministic items for a category. Unknown categories
 /// produce no items so a typo cannot silently become an empty exam.

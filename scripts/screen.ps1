@@ -171,7 +171,7 @@ foreach ($c in $all) {
     $dir = Join-Path $wave "f-$($c.name)"
     New-Item -ItemType Directory -Force $dir | Out-Null
     $steps = @($c.chain)
-    $model = Join-Path $wave "fast-candidate-$CandidatePort.gguf"
+    $model = Get-ModelPath ("_scratch\{0}\fast-candidate-{1}.gguf" -f $Wave, $CandidatePort)
     if (Test-Path $model) { Remove-Item $model -Force }
     $source = $Incumbent
     $digests = @()
@@ -181,7 +181,7 @@ foreach ($c in $all) {
             $spec = Join-Path $dir "spec-$k.json"
             @{ edits = @($steps[$k].edits) } | ConvertTo-Json -Depth 6 -Compress | Set-Content -Path $spec -Encoding ascii
             $digests += ((Invoke-Anvil @('plan', '--spec', $spec)) -join ' ') -replace '.*digest ([0-9a-f]+).*', '$1'
-            $target = if ($k -eq $steps.Count - 1) { $model } else { Join-Path $wave "chain-$Shard-$k.gguf" }
+            $target = if ($k -eq $steps.Count - 1) { $model } else { Get-ModelPath ("_scratch\{0}\chain-{1}-{2}.gguf" -f $Wave, $Shard, $k) }
             Invoke-Anvil @('edit', '--spec', $spec, '--gguf', $source, '--tensor', $steps[$k].tensor, '--out', $target) | Out-Null
             $source = $target
         }

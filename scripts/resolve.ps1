@@ -22,7 +22,7 @@ Set-Location $Root
 $surface, $category = $Family -split '/'
 if ($surface -notin 'gen', 'cal') { throw "Family must start with 'gen/' or 'cal/', got '$Family'" }
 if (-not $category) { throw "Family must name a category, e.g. cal/comprehension" }
-$model = Join-Path $Root ("runs\{0}\keep-{1}.gguf" -f $Wave, $Name)
+$model = Get-ModelPath ("{0}\keep-{1}.gguf" -f $Wave, $Name)
 if (-not (Test-Path $model)) { throw "missing $model; rebuild it from its spec chain first (scripts/rebuild.ps1)" }
 $dir = Join-Path $Root ("runs\{0}\resolve-{1}-{2}-{3}" -f $Wave, $Name, $surface, $category)
 New-Item -ItemType Directory -Force $dir | Out-Null

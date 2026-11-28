@@ -11,7 +11,7 @@ const EXAM: &str = r#"{
 
 #[test]
 fn full_modelduck_exam_is_pinned() {
-    let text = include_str!("../exam/frozen-full-v1.json");
+    let text = include_str!("../../exam/frozen-full-v1.json");
     let exam = FrozenExam::from_json(text).expect("full exam");
     assert_eq!(exam.items.len(), 282);
     assert_eq!(exam.families(), vec!["coding", "comprehension", "reasoning", "recall"]);

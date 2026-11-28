@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795879384.37731,
-    "completed_head": "2d691034932789bd0fe2c21ea5eb4e0ce6a215d2",
-    "completed_tree": "cb69dfb7f0d604035b7c56488540f611233d10d6",
+    "active_phase": 4,
     "continuations": [],
-    "last_phase": "phase 4",
-    "lease_until": 1795886465.97659,
+    "last_phase": "in_progress",
+    "lease_until": 1795908549.16907,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "completed",
-    "task_id": "anvil-wave21",
-    "updated_at": 1795879265.97659,
+    "status": "in_progress",
+    "task_id": "anvil-wave22",
+    "updated_at": 1795901349.16907,
     "workspaces": [
       {
         "name": "anvil",
@@ -20,67 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'anvil-confirm-resolution' completed successfully.",
-      "head": "5ff8123a1df25eac5fec54a632235fa2929d9e8b",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-confirm-resolution",
-      "timestamp": 1795831965.15213,
-      "timestamp_str": "2026-11-28 05:12:45"
-    },
-    {
-      "agent": "kilo:anvil",
-      "description": "[1/2] Screen six candidates that test whether the only mechanism with authored-surface evidence transfers: zeroing and half-scaling rows 72-95 of layer-1 and layer-2 ffn_down, plus zeroing the adjacent block 96-111 at layers 0 and 1; [2/2] confirm and decide any survivors, record the wave summary and ADR, gate, commit and deliver",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "One screen tests the transfer of a mechanism with authored evidence instead of scaling rows at random; the adjacent 96-111 block and the softer 0.5 scale bound the effect in the same run",
-        "mitigation": "Every candidate chain was validated with anvil plan before the run; the screen fails closed on a busy port and on failed probes; survivors are confirmed on fresh OS seeds before any decision",
-        "risks": "contract: none, screen candidates only; dependency: six chain steps must each pass the 16-index cap and the edit path; concurrency: the screen owns port 8271; state: new runs/wave17 artifacts only, the incumbent is read-only",
-        "why": "Five waves of layer-1 ffn_up row scaling advanced the screen and died in confirmation on comprehension and recall, while the only edit ever adopted on the authored surface is zeroing rows 72-95 of blk.0.ffn_down, which lifted comprehension +38.5pp; whether that mechanism transfers to another layer has never been tested and decides whether the search should stay on down-projection rows"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "d9a332e8dceebf3b982e0798d74dae3708d1d2c9196bd9d2ee1d7a8e5e81c7ac",
-      "status": "in_progress",
-      "task_id": "anvil-wave17",
-      "timestamp": 1795832182.18791,
-      "timestamp_str": "2026-11-28 05:16:22",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "Phase 4 passed: 5/5 gates, 209 tests (no product code changed). Wave 17: 6 candidates, 1 Advance (l1-down-zero-rows72-95 v4 652->667, public-code +9.524pp, recall +4.615pp), 5 controls reject at the layer-2, half-scale and adjacent-block variants; fresh confirmation rejected the survivor at generated code-long 28/30 -> 18/30 in two runs. Reading itemgen.rs showed nine of eleven generated families ignore the seed, so two seeds measure the same tasks; recorded in ADR-127 as the next fix",
-      "files_affected": [
-        ".aikit/decisions.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave17",
-      "timestamp": 1795844277.94617,
-      "timestamp_str": "2026-11-28 08:37:57",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "kilo:anvil",
       "delivery": {
@@ -431,6 +367,65 @@
       "task_id": "anvil-wave21",
       "timestamp": 1795879384.37731,
       "timestamp_str": "2026-11-28 18:23:04"
+    },
+    {
+      "agent": "kilo:anvil",
+      "description": "[1/2] Confirm l1-down-scale50-rows72-87 at 120 items per family on two independent seeds to test whether its stable positive direction reaches a significant pooled gain; [2/2] decide, record ADR-137, gate, commit and deliver",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Doubling the items roughly halves the standard error, so the same effect either becomes a significant gain or is shown to be too small to matter; either answer closes the strongest lead the project has",
+        "mitigation": "Both seeds are drawn from OS entropy; the run uses the same rules with no threshold change; a family below the headroom bar still cannot stop the run early, and decide.ps1 rejects any resolvable breach regardless of the pooled result",
+        "risks": "contract: none, a second confirmation of an already screened and refreshed candidate; dependency: the generated-v3 baselines and the 120-item generator capacity proven by tests; concurrency: the confirmation owns both llama ports for its whole run; state: new runs/wave22 artifacts only, the incumbent is untouched",
+        "why": "At n=60 this candidate produced the project's first significant family gain (gen code-long +14 items, Holm p=0.0283) and a positive direction in both seeds, but its pooled p was 0.1006, so no surface reached Adopt; that is a power limit, not a verdict"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "324e9cebab864c7148b3dd85195c94148a7a34dc33bc15e44b563f04bb688bf6",
+      "status": "in_progress",
+      "task_id": "anvil-wave22",
+      "timestamp": 1795879603.63676,
+      "timestamp_str": "2026-11-28 18:26:43",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "description": "[milestone 1/2] Wave 22 first n=120 confirmation: generated surface complete (Tradeoff, pooled p=0.6609; code-long +16.667pp, Holm p=0.1150), calibrated surface stopped at recall 64/120 -> 56/120 (-6.667pp, 8 items); decide.ps1 Reject on cal incomplete, cal recall floor, no Adopt. Generator splitmix64 + 120-item test + Invoke-Anvil stderr fix and ADR-137 are in the tree; second independent seed starts under wave22b",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 2,
+      "status": "in_progress",
+      "task_id": "anvil-wave22",
+      "timestamp": 1795897558.01547,
+      "timestamp_str": "2026-11-28 23:25:58",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "[milestone 1/2] ADR-137..139: splitmix64 generator + generated-v4 + 120-item capacity test, all 51 GGUFs moved to E:\\CodingWorkspace\\AI-Models\\Anvil-Models behind ANVIL_MODELS_DIR/Get-ModelPath, one tests/all.rs binary with dev/test speed profile; 212/212 tests and 5/5 project gates pass; second n=120 confirmation next",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave22",
+      "timestamp": 1795901349.16907,
+      "timestamp_str": "2026-11-29 00:29:09",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ],
   "version": 1

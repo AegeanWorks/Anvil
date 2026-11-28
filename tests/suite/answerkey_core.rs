@@ -3,7 +3,7 @@ use anvil::bench::FrozenExam;
 
 #[test]
 fn validator_accepts_a_well_formed_exam() {
-    let exam = FrozenExam::from_json(include_str!("../exam/curated-v3.json")).unwrap();
+    let exam = FrozenExam::from_json(include_str!("../../exam/curated-v3.json")).unwrap();
     let report = validate_exam(&exam).unwrap();
     assert!(report.checked > 100, "expected broad validation, got {}", report.checked);
     assert_eq!(report.invalid, 0, "{report:?}");

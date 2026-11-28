@@ -99,6 +99,8 @@ impl PersistentGrader {
             if !terminated { if let Ok(mut killer) = std::process::Command::new("taskkill").args(["/PID", &self.child.id().to_string(), "/T", "/F"]).stdout(Stdio::null()).stderr(Stdio::null()).spawn() {
                 let until = Instant::now() + Duration::from_secs(3);
                 loop {
+                    // Only the rare fallback path polls, and it must not hang teardown forever.
+                    // hygiene: allow a bounded 3s taskkill watchdog poll so teardown cannot block forever.
                     match killer.try_wait() {
                         Ok(Some(_)) | Err(_) => break,
                         Ok(None) if Instant::now() < until => thread::sleep(Duration::from_millis(5)),

@@ -2,7 +2,7 @@ use anvil::bench::FrozenExam;
 
 #[test]
 fn full_exam_has_at_least_100_items_per_category() {
-    let text = include_str!("../exam/curated-v3.json");
+    let text = include_str!("../../exam/curated-v3.json");
     let exam = FrozenExam::from_json(text).expect("full exam must parse");
     assert_eq!(exam.families(), vec!["coding", "comprehension", "reasoning", "recall"]);
 

@@ -18,14 +18,14 @@ fn check_exam(text: &str, expected_min: usize) -> FrozenExam {
 
 #[test]
 fn curated_exam_v1_is_well_formed() {
-    let exam = check_exam(include_str!("../exam/curated-v1.json"), 363);
+    let exam = check_exam(include_str!("../../exam/curated-v1.json"), 363);
     assert_eq!(exam.items.len(), 363);
     eprintln!("CURATED_V1_HASH {:016x}", exam.hash());
 }
 
 #[test]
 fn curated_exam_v2_is_calibrated_and_well_formed() {
-    let exam = check_exam(include_str!("../exam/curated-v2.json"), 150);
+    let exam = check_exam(include_str!("../../exam/curated-v2.json"), 150);
     // Every family must be represented; v2 is pilot-selected toward 50% pass.
     for cat in ["reasoning", "recall", "context", "comprehension", "coding", "code-long",
                 "bugfix", "bugfix-long", "bugfix-repo", "public-code", "code-repo"] {
