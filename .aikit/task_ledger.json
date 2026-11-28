@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795831965.15213,
-    "completed_head": "5ff8123a1df25eac5fec54a632235fa2929d9e8b",
-    "completed_tree": "51e768444888184baaaf20de802f111e68b118e8",
+    "completed_at": 1795844318.85845,
+    "completed_head": "48c5dd1d79f1784ac5ece2910119ab86f48b829b",
+    "completed_tree": "e07d50468a80ac1ced7d16d1e96a75b58f7ba920",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795839123.85511,
+    "lease_until": 1795851477.94617,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
     "status": "completed",
-    "task_id": "anvil-confirm-resolution",
-    "updated_at": 1795831923.85511,
+    "task_id": "anvil-wave17",
+    "updated_at": 1795844277.94617,
     "workspaces": [
       {
         "name": "anvil",
@@ -20,75 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "Phase 4 passed: 5/5 gates, 204 tests. scripts/ pipeline tracked and smoke-verified (exact Q0/Q1 replay of l1-up-scale97-rows160-175); rebuild reproduces a kept model bit-for-bit; decide reproduces the wave-13 verdict and filters to fast_screen lines only. ADR-119 incl. the batch_grading timing-test best-of-two fix",
-      "files_affected": [
-        "scripts/lib.ps1",
-        "scripts/screen.ps1",
-        "scripts/confirm.ps1",
-        "scripts/decide.ps1",
-        "scripts/rebuild.ps1",
-        "tests/batch_grading.rs",
-        "README.md",
-        "docs/PERFORMANCE.md",
-        ".aikit/decisions.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-pipeline-tracked",
-      "timestamp": 1795775249.22651,
-      "timestamp_str": "2026-11-27 13:27:29",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:anvil",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'anvil-pipeline-tracked' completed successfully.",
-      "head": "708da33ec21d59fb0fa6efb9871edecb0e9f3ef1",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-pipeline-tracked",
-      "timestamp": 1795775380.13193,
-      "timestamp_str": "2026-11-27 13:29:40"
-    },
-    {
-      "agent": "kilo:anvil",
-      "description": "[1/1] Rebuild the generated exam families as distinct, functionally graded tasks after the degenerate-exam guard refused the wave-14 confirmation; measure headroom and void the earlier generated-surface evidence",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Every generated family is now a distinct task; six of eleven sit in an informative band and the ceilings still detect regressions; the confirmation can run again",
-        "mitigation": "Failing-first tests pin distinct prompts per category, varying graded arguments, functional code checks and normalized bugfix checks; measured headroom recorded for every family",
-        "risks": "contract: generated prompts and checks change, so prior gen* evidence is void and the wave-14 confirmation must be re-run; dependency: jsTests needs the Node grader; concurrency: none; state: baselines for generated families were never cached",
-        "why": "bugfix and bugfix-long were one prompt repeated 30 times, bugfix-repo varied only an inert label, public-code was graded by contains return (true of any code), and coding/code-long text checks rejected correct code; the confirmation surface could not validate a candidate and the earlier gen* evidence was an artifact"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "c54384db99c48f43b3175bf9debefcf15df2e339fc8a156ff87f50d1540e2a2f",
-      "status": "in_progress",
-      "task_id": "anvil-generated-surface",
-      "timestamp": 1795780389.30279,
-      "timestamp_str": "2026-11-27 14:53:09",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "kilo:anvil",
       "checklists": "passed",
@@ -454,6 +385,67 @@
       "task_id": "anvil-confirm-resolution",
       "timestamp": 1795831965.15213,
       "timestamp_str": "2026-11-28 05:12:45"
+    },
+    {
+      "agent": "kilo:anvil",
+      "description": "[1/2] Screen six candidates that test whether the only mechanism with authored-surface evidence transfers: zeroing and half-scaling rows 72-95 of layer-1 and layer-2 ffn_down, plus zeroing the adjacent block 96-111 at layers 0 and 1; [2/2] confirm and decide any survivors, record the wave summary and ADR, gate, commit and deliver",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "One screen tests the transfer of a mechanism with authored evidence instead of scaling rows at random; the adjacent 96-111 block and the softer 0.5 scale bound the effect in the same run",
+        "mitigation": "Every candidate chain was validated with anvil plan before the run; the screen fails closed on a busy port and on failed probes; survivors are confirmed on fresh OS seeds before any decision",
+        "risks": "contract: none, screen candidates only; dependency: six chain steps must each pass the 16-index cap and the edit path; concurrency: the screen owns port 8271; state: new runs/wave17 artifacts only, the incumbent is read-only",
+        "why": "Five waves of layer-1 ffn_up row scaling advanced the screen and died in confirmation on comprehension and recall, while the only edit ever adopted on the authored surface is zeroing rows 72-95 of blk.0.ffn_down, which lifted comprehension +38.5pp; whether that mechanism transfers to another layer has never been tested and decides whether the search should stay on down-projection rows"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "d9a332e8dceebf3b982e0798d74dae3708d1d2c9196bd9d2ee1d7a8e5e81c7ac",
+      "status": "in_progress",
+      "task_id": "anvil-wave17",
+      "timestamp": 1795832182.18791,
+      "timestamp_str": "2026-11-28 05:16:22",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "Phase 4 passed: 5/5 gates, 209 tests (no product code changed). Wave 17: 6 candidates, 1 Advance (l1-down-zero-rows72-95 v4 652->667, public-code +9.524pp, recall +4.615pp), 5 controls reject at the layer-2, half-scale and adjacent-block variants; fresh confirmation rejected the survivor at generated code-long 28/30 -> 18/30 in two runs. Reading itemgen.rs showed nine of eleven generated families ignore the seed, so two seeds measure the same tasks; recorded in ADR-127 as the next fix",
+      "files_affected": [
+        ".aikit/decisions.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave17",
+      "timestamp": 1795844277.94617,
+      "timestamp_str": "2026-11-28 08:37:57",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-wave17' completed successfully.",
+      "head": "48c5dd1d79f1784ac5ece2910119ab86f48b829b",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-wave17",
+      "timestamp": 1795844318.85845,
+      "timestamp_str": "2026-11-28 08:38:38"
     }
   ],
   "version": 1
