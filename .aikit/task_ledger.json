@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795872844.40615,
+    "completed_head": "219cfe032611d0e3980c0ecc142e9c42bb416190",
+    "completed_tree": "3ec7c2794981487a41ebde7c9273f7aaff6b1393",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1795880015.47447,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "anvil-wave20",
     "updated_at": 1795872815.47447,
     "workspaces": [
@@ -17,26 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "Phase 4 passed: 5/5 gates, 209 tests (no product code changed). Wave 16: 10 candidates, 9 full-gate rejects, one Advance (l1-up-scale95-rows224-239 652->655) that fresh confirmation rejected at generated comprehension -6.667pp; layer-2, gate and down-projection controls all reject, and the wave-13 survivor measured 652->630 on the corrected exams against 655->667 on the defective ones. ADR-125 + wave_summary",
-      "files_affected": [
-        ".aikit/decisions.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave16",
-      "timestamp": 1795830238.49836,
-      "timestamp_str": "2026-11-28 04:43:58",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "kilo:anvil",
       "delivery": {
@@ -437,6 +420,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-wave20' completed successfully.",
+      "head": "219cfe032611d0e3980c0ecc142e9c42bb416190",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-wave20",
+      "timestamp": 1795872844.40615,
+      "timestamp_str": "2026-11-28 16:34:04"
     }
   ],
   "version": 1
