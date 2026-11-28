@@ -1,20 +1,17 @@
 {
   "active_task": {
-    "active_phase": 2,
+    "active_phase": 5,
+    "completed_at": 1795830361.18382,
+    "completed_head": "a973e2a6d134ac30b6d92a9c0b88bee0b1cbab31",
+    "completed_tree": "92cf3809dfb050358a99edf3f2260d093724b56d",
     "continuations": [],
-    "impact_assessment": {
-      "benefits": "One run separates transfer (layer 2), direction (gate vs up vs down), and range width for the same compute the previous waves spent on a single hypothesis; the re-run candidate measures screen reproducibility on the corrected exams",
-      "mitigation": "The screen fails closed on a busy port, starts from the incumbent file and writes only new wave16 paths; any survivor is confirmed on fresh OS seeds before any decision; the inventory is a committed generator so the wave is reproducible",
-      "risks": "contract: none, screen candidates only; dependency: the tracked screen and its cached baselines must still resolve; concurrency: the screen owns port 8271 and no other anvil job may start a server; state: new runs/wave16 artifacts stay under git-ignored runs/ and the incumbent file is never written",
-      "why": "Five waves adopted nothing: the screens say the layer-1 ffn_up row-scale effect is real on the authored surface, but the fresh confirmation rejects it on recall/context/public-code, and no experiment has tested whether the effect is specific to layer 1 or to the up projection, which decides the direction of the next search"
-    },
-    "last_phase": "phase 2",
-    "lease_until": 1795832305.69877,
+    "last_phase": "phase 4",
+    "lease_until": 1795837438.49836,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "anvil-wave16",
-    "updated_at": 1795825105.69877,
+    "updated_at": 1795830238.49836,
     "workspaces": [
       {
         "name": "anvil",
@@ -23,47 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'anvil-screen-resilience' completed successfully.",
-      "head": "e34d7fefca41b677e0f2de785d9c034e72609fdd",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-screen-resilience",
-      "timestamp": 1795764547.00191,
-      "timestamp_str": "2026-11-27 10:29:07"
-    },
-    {
-      "agent": "kilo:anvil",
-      "description": "[1/1] decide.ps1 refuses a confirmation whose arms are not deterministic, so concurrent evidence cannot reach an adoption decision",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The adoption path enforces the evidence rule instead of relying on the confirmation script being correct",
-        "mitigation": "Arm filter excludes -merged.json summaries; both directions exercised on real confirmation data from wave 13",
-        "risks": "contract: decide refuses confirmations recorded before --deterministic existed unless -AllowConcurrent is passed; dependency: none; concurrency: none; state: none",
-        "why": "ADR-112 established that concurrent arms flip items, but decide.ps1 still accepted any confirmation, so an operator or script could pass concurrent sweeps and adopt on noise"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "4bbc91072efd4e0c33de185659732bcc59abf170d4e671453a721b5a8aaf7fdc",
-      "status": "in_progress",
-      "task_id": "anvil-decide-deterministic",
-      "timestamp": 1795766320.27884,
-      "timestamp_str": "2026-11-27 10:58:40",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "kilo:anvil",
       "checklists": "passed",
@@ -451,6 +407,43 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "Phase 4 passed: 5/5 gates, 209 tests (no product code changed). Wave 16: 10 candidates, 9 full-gate rejects, one Advance (l1-up-scale95-rows224-239 652->655) that fresh confirmation rejected at generated comprehension -6.667pp; layer-2, gate and down-projection controls all reject, and the wave-13 survivor measured 652->630 on the corrected exams against 655->667 on the defective ones. ADR-125 + wave_summary",
+      "files_affected": [
+        ".aikit/decisions.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave16",
+      "timestamp": 1795830238.49836,
+      "timestamp_str": "2026-11-28 04:43:58",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-wave16' completed successfully.",
+      "head": "a973e2a6d134ac30b6d92a9c0b88bee0b1cbab31",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-wave16",
+      "timestamp": 1795830361.18382,
+      "timestamp_str": "2026-11-28 04:46:01"
     }
   ],
   "version": 1
