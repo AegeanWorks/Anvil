@@ -88,6 +88,13 @@ fn rollup(category: &str) -> Option<&'static str> {
     }
 }
 
+/// Version of the generated item set. Bump this whenever task construction
+/// changes in a way that changes which prompts a seed produces: a cached
+/// baseline recorded under an older version describes different items, and the
+/// screen must refuse to compare against it (ADR-135). It is written into every
+/// probe-exam report so the comparison is checked, not assumed.
+pub const GENERATOR_VERSION: &str = "generated-v3";
+
 /// Generate `count` deterministic items for a category. Unknown categories
 /// produce no items so a typo cannot silently become an empty exam.
 pub fn generate(category: &str, seed: u64, count: usize) -> Vec<ExamItem> {

@@ -38,8 +38,19 @@ $QuickCodeFloor = -20.0
 $done = @{}
 if (Test-Path $results) { Get-Content $results | ForEach-Object { $done[($_ | ConvertFrom-Json).candidate] = $true } }
 
-function Incumbent-Prefix([string]$Surface, [string]$Category, [int]$Count) {
-    $before = Get-Content (Join-Path $Tuning "inc-$Surface-$Category.json") -Raw | ConvertFrom-Json
+function Incumbent-Prefix([string]$Surface, [string]$Category, [int]$Count, [string]$Generator) {
+    # A baseline is only evidence if it measured the same items. The generator
+    # version is written into every generated report, so a baseline recorded
+    # before a generator change is refused instead of being compared item for
+    # item against different prompts (ADR-135). One wave was screened that way:
+    # scale 0.75 and below looked like code-long collapses only because the
+    # baseline predated the seeded-draw generator.
+    $file = Join-Path $Tuning "inc-$Surface-$Category.json"
+    $before = Get-Content $file -Raw | ConvertFrom-Json
+    $recorded = "$($before.generator)"
+    if ($recorded -ne $Generator) {
+        throw "stale baseline $file : recorded generator '$recorded' but this run generates '$Generator'. Fix: re-record it with scripts/baselines.ps1 (ADR-135)."
+    }
     @($before.outcomes | Where-Object { [int]($_.id.Substring($_.id.LastIndexOf('-') + 1)) -lt $Count })
 }
 
@@ -56,7 +67,7 @@ function Probe-Count([string]$OutDir, [string]$Surface, [string]$Category, [int]
     Invoke-Anvil $probeArgs | Out-Null
     $report = Get-Content $out -Raw | ConvertFrom-Json
     if ($report.failed_probes -ne 0) { throw "failed probes in $out" }
-    $before = Incumbent-Prefix $Surface $Category $Count
+    $before = Incumbent-Prefix $Surface $Category $Count "$($report.generator)"
     $beforePass = @($before | Where-Object { $_.passed }).Count
     [ordered]@{
         family = "$Surface/$Category"; count = $Count

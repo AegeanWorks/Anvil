@@ -10,7 +10,7 @@ use crate::bench::{
     aggregate_probe, aggregate_timings, arm_text, compare_arms, delta_json, delta_text, parse_delta,
     Arm, ExamItem, FrozenExam,
 };
-use crate::itemgen::{generate, generate_calibrated};
+use crate::itemgen::{generate, generate_calibrated, GENERATOR_VERSION};
 use crate::harness::{
     article_claims, confirm_wall, control_indices, evaluate_checks, freeze, gens_from_json,
     log_line_with_family, manifest_from_json, manifest_text, metrics_from_probe_stdout,
@@ -1328,6 +1328,15 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 let path = require(args, "--exam", usage)?;
                 FrozenExam::from_json(&read_text(path)?)?
             };
+            // A generated exam's item set depends on the generator version, so
+            // the report names it: a cached baseline from another version
+            // describes different items and the screen refuses to compare
+            // against it (ADR-135).
+            let generator = if exam.name.starts_with("fresh-") || exam.name.starts_with("calibrated-") {
+                GENERATOR_VERSION
+            } else {
+                ""
+            };
             let deterministic = deterministic_mode(args)?;
             let timeout_ms = flag(args, "--timeout-ms").and_then(|v| v.parse::<u64>().ok()).unwrap_or(10_000);
             let (mut jobs, auto_jobs) = jobs_from_args(args)?;
@@ -1424,8 +1433,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 .collect();
             categories.sort();
             let text = format!(
-                "{{\"exam\":\"{}\",\"exam_hash\":{},\"seed\":{},\"jobs\":{},\"deterministic\":{},\"rust_grading\":{},\"persistent_grading\":{},\"overlap_grading\":{},\"wall_elapsed_ms\":{:.3},\"wall_items_per_sec\":{:.3},\"items\":{},\"failed_probes\":{},\"checks_passed\":{},\"checks_total\":{},\"median_tok_s\":{:.3},\"median_item_ms\":{:.3},\"items_per_sec\":{:.3},\"qualityPerSec\":{:.3},\"outcomes\":[{}],\"categories\":[{}]}}\n",
-                exam.name, exam.hash(), seed_used, jobs, deterministic, rust_grading, persistent_grading, overlap_grading, wall_ms, wall_items_per_sec, results.len(), failed_probes, passed, total, median_tok_s,
+                "{{\"exam\":\"{}\",\"exam_hash\":{},\"generator\":\"{}\",\"seed\":{},\"jobs\":{},\"deterministic\":{},\"rust_grading\":{},\"persistent_grading\":{},\"overlap_grading\":{},\"wall_elapsed_ms\":{:.3},\"wall_items_per_sec\":{:.3},\"items\":{},\"failed_probes\":{},\"checks_passed\":{},\"checks_total\":{},\"median_tok_s\":{:.3},\"median_item_ms\":{:.3},\"items_per_sec\":{:.3},\"qualityPerSec\":{:.3},\"outcomes\":[{}],\"categories\":[{}]}}\n",
+                exam.name, exam.hash(), generator, seed_used, jobs, deterministic, rust_grading, persistent_grading, overlap_grading, wall_ms, wall_items_per_sec, results.len(), failed_probes, passed, total, median_tok_s,
                 median_item_ms, items_per_sec, rate * median_tok_s, outcomes.join(","), categories.join(",")
             );
             perform(Effect::WriteSpec { path: out, text: text.clone() });
