@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795868157.40053,
+    "completed_head": "165c7c4a008d2c54005f149f0138f8f356677534",
+    "completed_tree": "374bc36ded742762010383927f3c606c2d9638cb",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1795875320.32068,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "anvil-wave19",
     "updated_at": 1795868120.32068,
     "workspaces": [
@@ -17,23 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'confirm-early-stop' completed successfully.",
-      "head": "a3ee00d2a166b814c762b59628aefc6485bd2049",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "confirm-early-stop",
-      "timestamp": 1795820754.48116,
-      "timestamp_str": "2026-11-28 02:05:54"
-    },
     {
       "agent": "kilo:anvil",
       "chore": true,
@@ -430,6 +416,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-wave19' completed successfully.",
+      "head": "165c7c4a008d2c54005f149f0138f8f356677534",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-wave19",
+      "timestamp": 1795868157.40053,
+      "timestamp_str": "2026-11-28 15:15:57"
     }
   ],
   "version": 1
