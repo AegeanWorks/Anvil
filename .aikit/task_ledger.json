@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795844318.85845,
-    "completed_head": "48c5dd1d79f1784ac5ece2910119ab86f48b829b",
-    "completed_tree": "e07d50468a80ac1ced7d16d1e96a75b58f7ba920",
+    "completed_at": 1795846853.60557,
+    "completed_head": "aad22345d9b491c3f0043731aaf9046c75322dd4",
+    "completed_tree": "c7a3e852f729e4dff72bf44310c37cac3bc42552",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795851477.94617,
+    "lease_until": 1795854034.79991,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
     "status": "completed",
-    "task_id": "anvil-wave17",
-    "updated_at": 1795844277.94617,
+    "task_id": "anvil-generator-freshness",
+    "updated_at": 1795846834.79991,
     "workspaces": [
       {
         "name": "anvil",
@@ -20,73 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "Phase 4 passed: 5/5 gates, 208 tests. Generated families rebuilt: six of eleven in band (reasoning 8, recall 15, context 8, bugfix-long 16, bugfix-repo 11, code-repo 11 of 30), four at ceiling, comprehension near floor; earlier gen* evidence voided in a measurements line and ADR-120",
-      "files_affected": [
-        "src/itemgen.rs",
-        "tests/instrument.rs",
-        "README.md",
-        "docs/TESTS.md",
-        "docs/PERFORMANCE.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-generated-surface",
-      "timestamp": 1795780481.2045,
-      "timestamp_str": "2026-11-27 14:54:41",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:anvil",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'anvil-generated-surface' completed successfully.",
-      "head": "a04e31617391efa9a83ae2188c0a550edd302139",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-generated-surface",
-      "timestamp": 1795780530.9114,
-      "timestamp_str": "2026-11-27 14:55:30"
-    },
-    {
-      "agent": "kilo:anvil",
-      "description": "[1/1] Repair the degenerate fixed-v4 exams (comprehension 130/62 -> 135/135, reasoning duplicates, coding family label), re-record the baseline, gate deterministically in screen.ps1, and calibrate the instrument with null and negative controls",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Every exam file is 100% distinct; the instrument is proven to invent no gain (null 654->654) and to detect real harm (negative 654->647); screens can reuse the cached baseline again",
-        "mitigation": "Audit script prints distinctness per file; AA gate on the corrected exams is flat across ten families; a test pins exam distinctness; wave-14 survivor was already rejected on fresh items so no decision changes",
-        "risks": "contract: exam hashes change so cached baselines and prior screen verdicts are not comparable; dependency: none; concurrency: none; state: old baseline kept as -pre-examfix",
-        "why": "A sensitivity control exposed that comprehension.json held 130 items but only 62 distinct prompts, so every family delta could move by more than its number of distinct items; reasoning had 2 duplicates and coding carried the wrong family label; screen.ps1 also mismatched the baseline job count so it always failed closed"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "37bbb1ca033be350014c106580df456a5e9d6f2941ffc12f96c4fefe43ab0878",
-      "status": "in_progress",
-      "task_id": "anvil-exam-integrity",
-      "timestamp": 1795791328.96575,
-      "timestamp_str": "2026-11-27 17:55:28",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "kilo:anvil",
       "checklists": "passed",
@@ -446,6 +379,70 @@
       "task_id": "anvil-wave17",
       "timestamp": 1795844318.85845,
       "timestamp_str": "2026-11-28 08:38:38"
+    },
+    {
+      "agent": "kilo:anvil",
+      "description": "[1/1] Make every generated confirmation family depend on the seed, with a failing-first test that two seeds share no prompts, then re-measure the eleven families' headroom on the tuning seeds",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A fresh seed now draws genuinely different tasks in every family; the code checks carry seeded arguments so a hardcoded answer cannot pass a later run; the new headroom record keeps future confirmations interpretable",
+        "mitigation": "The change is covered by a failing-first test plus the existing distinctness and functional-check tests; the headroom probe runs incumbent-only and writes new wave18 artifacts; past measurements stay in the log with their own seeds and dates",
+        "risks": "contract: the generated item text changes, so every past generated-surface measurement describes the old surface; dependency: none; concurrency: the headroom probe needs the incumbent server on 8270; state: tuning baselines are unaffected because screening uses the calibrated surface only",
+        "why": "ADR-127 found that nine of eleven generated families were built from the item index alone, so a fresh OS seed re-measured the same thirty tasks and the confirmation's freshness claim (G-004) held for only two families"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "cd4ba3828298de3cf78a98b311a160129bafacdbbeaf22da0618957f03332607",
+      "status": "in_progress",
+      "task_id": "anvil-generator-freshness",
+      "timestamp": 1795846155.97195,
+      "timestamp_str": "2026-11-28 09:09:15",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "Phase 4 passed: 5/5 gates, 212 tests (211 + the new seed-variation and even-sum tests). Generator: every generated family now mixes the seed; two seeds share zero prompts in all eleven families; public-code expected value fixed and pinned; headroom re-measured (context 10, code-long 22, bugfix 30, bugfix-long 19, bugfix-repo 10, public-code 28, code-repo 19; coding and bugfix at ceiling, comprehension 4/30 floor). ADR-128",
+      "files_affected": [
+        "src/itemgen.rs",
+        "tests/instrument.rs",
+        "README.md",
+        ".aikit/decisions.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-generator-freshness",
+      "timestamp": 1795846834.79991,
+      "timestamp_str": "2026-11-28 09:20:34",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-generator-freshness' completed successfully.",
+      "head": "aad22345d9b491c3f0043731aaf9046c75322dd4",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-generator-freshness",
+      "timestamp": 1795846853.60557,
+      "timestamp_str": "2026-11-28 09:20:53"
     }
   ],
   "version": 1
