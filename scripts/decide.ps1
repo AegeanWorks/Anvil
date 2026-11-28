@@ -12,12 +12,18 @@
 param(
     [Parameter(Mandatory = $true)][string]$Name,
     [string]$Wave = 'wave14',
+    # The wave that screened the candidate. Re-confirming a candidate on a later
+    # (for example fixed-generator) surface keeps its screen evidence where it
+    # was recorded; naming that wave explicitly avoids both a silent search and
+    # a spurious "no screen result" rejection.
+    [string]$ScreenWave = '',
     [switch]$AllowConcurrent
 )
 $ErrorActionPreference = 'Stop'
 $Root = (Resolve-Path "$PSScriptRoot\..").Path
 $confirm = Join-Path $Root ("runs\{0}\confirm-{1}" -f $Wave, $Name)
-$resultsFile = Join-Path $Root ("runs\{0}\fast-results.jsonl" -f $Wave)
+$screenWave = if ($ScreenWave) { $ScreenWave } else { $Wave }
+$resultsFile = Join-Path $Root ("runs\{0}\fast-results.jsonl" -f $screenWave)
 $measurements = Join-Path $Root 'runs\measurements.jsonl'
 $reasons = @()
 $sweeps = @{}
@@ -69,7 +75,7 @@ $decision = if ($reasons.Count) { 'Reject' } else { 'Adopt' }
 $floorLimited = @()
 foreach ($s in 'gen', 'cal') { $floorLimited += @($sweeps[$s].floor_limited | Where-Object { $_ }) }
 $line = [ordered]@{ kind = 'adoption_decision'; candidate = $Name; decision = $decision; reasons = $reasons
-    allow_concurrent = [bool]$AllowConcurrent
+    allow_concurrent = [bool]$AllowConcurrent; screen_wave = $screenWave
     generated = $sweeps.gen; calibrated = $sweeps.cal; floor_limited = $floorLimited
     host = 'windows'; ts = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() }
 Add-Content $measurements ($line | ConvertTo-Json -Depth 8 -Compress) -Encoding utf8

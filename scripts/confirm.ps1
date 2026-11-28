@@ -75,11 +75,13 @@ try {
                     $stopped = [ordered]@{ surface = $surface; category = $category; delta_pp = $delta; floor_pp = $StopOnFloor }
                     break
                 }
-                # A family without headroom cannot resolve the floor: its dip
-                # is one or two items, so the run measures on and the
-                # observation is recorded rather than acted on (ADR-126).
+                # A family that cannot resolve the floor (too little headroom,
+                # or a dip smaller than the stop's item minimum) is measured on
+                # and the observation is recorded rather than acted on
+                # (ADR-126/-129).
                 $floorLimited += [ordered]@{ surface = $surface; category = $category; delta_pp = $delta
-                    before_pass = $passedBefore; n = $n }
+                    before_pass = $passedBefore; n = $n
+                    items_lost = [int][Math]::Round(-$delta * $n / 100.0) }
             }
         }
         if ($stopped) {

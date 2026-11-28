@@ -364,9 +364,11 @@ at 4/30, 5/30 and 6/30 before its arm, and the same family moved -2, +1 and 0 it
 that starts near its floor, two items already read as -6.7pp, so a -5pp floor breach there cannot
 distinguish a regression from a different draw of items.
 
-`confirm.ps1` therefore stops early only when the breaching family has headroom (at least a third
-of its items passing); a breach below that is recorded as `floor_limited` on the sweep and the
-measurement line, and the run continues so the remaining families are measured. `decide.ps1`
+`confirm.ps1` therefore stops early only when the breaching family can resolve the floor twice
+over: it has headroom (at least a third of its items passing) and the breach is at least three net
+item losses. At n=30 the -5pp floor is 1.5 items, so a two-item dip sits inside what a paired test
+cannot distinguish; it is recorded as `floor_limited` with `items_lost` while the run measures on
+(ADR-126/-129). A resolvable breach, such as 23/30 -> 6/30, still ends the run. `decide.ps1`
 still rejects every floor breach, and records the `floor_limited` rows for the audit trail: a
 fresh-surface loss that cannot be reproduced is not evidence of a gain either, so the answer to an
 inconsistent candidate stays "no adoption" until a second seed reproduces the gain.
@@ -377,3 +379,16 @@ What did not: generated comprehension, context, public-code and reasoning, all w
 items of zero. The rejection that stands is the cross-surface one, and it is reproducible in every
 seed: generated bugfix-repo gains 16.667pp while the authored v4 bugfix-repo family, which sits at
 102 of 105, stays flat or falls by one item.
+
+Generated headroom after ADR-128 changed the item set: the eleven families measure reasoning 7,
+recall 15, context 10, comprehension 4, coding 30, code-long 22, bugfix 30, bugfix-long 19,
+bugfix-repo 10, public-code 28, code-repo 19 of 30 at the tuning seeds. `comprehension` is still
+below the resolution of a family floor, so a single confirmation cannot reject on it; it can only
+contribute to a pooled verdict, and the same holds for `context` and `recall` near their bands.
+
+The wave-18 re-confirmation of `l1-down-zero-rows72-95` shows what the resolution rule buys. The
+first two seeds stopped on a two-item recall dip and a one-item comprehension dip; the third ran to
+`code-long` and found 23/30 -> 6/30, the decisive evidence that the edit costs three-argument code
+generation while gaining public-code and recall on the authored exams. Small-dip stops are cheap
+but they end the run before a binding family is reached, which is exactly what a resolution-aware
+stop prevents.
