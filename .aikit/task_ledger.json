@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795831965.15213,
+    "completed_head": "5ff8123a1df25eac5fec54a632235fa2929d9e8b",
+    "completed_tree": "51e768444888184baaaf20de802f111e68b118e8",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1795839123.85511,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "anvil-confirm-resolution",
     "updated_at": 1795831923.85511,
     "workspaces": [
@@ -17,16 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "description": "Superseded by 'anvil-pipeline-tracked' without --complete or --reset",
-      "phase": "superseded",
-      "phase_num": 4,
-      "status": "superseded",
-      "task_id": "anvil-decide-deterministic",
-      "timestamp": 1795767766.77556,
-      "timestamp_str": "2026-11-27 11:22:46"
-    },
     {
       "agent": "kilo:anvil",
       "checklists": "passed",
@@ -444,6 +437,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-confirm-resolution' completed successfully.",
+      "head": "5ff8123a1df25eac5fec54a632235fa2929d9e8b",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-confirm-resolution",
+      "timestamp": 1795831965.15213,
+      "timestamp_str": "2026-11-28 05:12:45"
     }
   ],
   "version": 1
