@@ -36,6 +36,17 @@ foreach ($s in 'gen', 'cal') {
     foreach ($c in $sweeps[$s].categories) { if ($c.delta_pp -le -5.0) { $reasons += "$s $($c.category) $($c.delta_pp)pp" } }
 }
 if (-not (@($sweeps.Values | Where-Object { $_.quality_verdict -eq 'Adopt' }).Count)) { $reasons += 'no fresh surface reached Adopt' }
+# Resolution: below 60 items a -5pp family breach can be fewer than three items,
+# so the same evidence is noise to confirm.ps1's stop rule and proof to rule 2.
+# Evidence recorded at a smaller count cannot adopt; it can only reject, which
+# is what decide.ps1 already does with it (ADR-131).
+$armItems = @(Get-ChildItem $confirm -Filter '*.json' -File |
+    Where-Object { $_.Name -match '^(gen|cal)-.+-before\.json$' } |
+    ForEach-Object { $r = Get-Content $_.FullName -Raw | ConvertFrom-Json; [int]$r.checks_total } |
+    Where-Object { $_ -gt 0 } | Select-Object -Unique)
+if ($armItems.Count -and ($armItems | Measure-Object -Maximum).Maximum -lt 60) {
+    $reasons += "confirmation measured $($armItems -join '/') items per family, below the 60 needed to resolve the -5pp floor (ADR-131); re-run confirm.ps1 at -Items 60 to make this evidence adoptable"
+}
 if (-not $AllowConcurrent) {
     # Arm reports are gen-<category>-before/after.json; the -merged.json files
     # are summaries and carry no probe mode of their own.

@@ -31,6 +31,10 @@ $CandidatePort = if ($Port -gt 0) { $Port } else { $CandidatePort }
 $results = Join-Path $wave $(if ($Shards -gt 1) { "fast-results-$Shard.jsonl" } else { 'fast-results.jsonl' })
 $QuickFloor = -30.0
 $Floor = -5.0
+# A ten-item generated code-long probe rejects at -20pp (two items): the point
+# is to catch a collapse, not a small loss, so the threshold leaves room for
+# one item of noise on either side.
+$QuickCodeFloor = -20.0
 $done = @{}
 if (Test-Path $results) { Get-Content $results | ForEach-Object { $done[($_ | ConvertFrom-Json).candidate] = $true } }
 
@@ -82,6 +86,17 @@ function Invoke-Stages([string]$Dir, [bool]$Retry) {
     if ($badQuick.Count) {
         $result.reason = "quick fragility$suffix : " + (($badQuick | ForEach-Object { "$($_.family) $($_.delta_pp)pp" }) -join ', ')
         $result.reason = $result.reason -replace ' : ', ': '
+        return $result
+    }
+    # Q2: generated code-long. The authored v4 code-long family cannot see a
+    # collapse in three-argument code generation (the wave-17 layer-1 down edit
+    # scored -2.9pp there while generated code-long fell 28/30 to 18/30), so a
+    # ten-item probe at the tuning seed is the cheapest place to catch it
+    # (ADR-130).
+    $result.codeLong = Probe-Count $Dir 'gen' 'code-long' 10
+    if ($result.codeLong.delta_pp -le $QuickCodeFloor) {
+        $result.stage = 'Q2'
+        $result.reason = "generated code-long$suffix : $($result.codeLong.after)/$($result.codeLong.total) vs $($result.codeLong.before)/$($result.codeLong.total) ($($result.codeLong.delta_pp)pp)"
         return $result
     }
     $result.stage = 'S1'
@@ -227,7 +242,8 @@ foreach ($c in $all) {
         kind = 'fast_screen'; candidate = $c.name; spec_chain = @('incumbent') + $digests
         tensors = @($steps | ForEach-Object { $_.tensor } | Select-Object -Unique)
         quick_floor_pp = $QuickFloor; floor_pp = $Floor
-        q0_bugfix = $outcome.q0; quick_families = $outcome.quick; tuning_families = $outcome.families
+        q0_bugfix = $outcome.q0; quick_families = $outcome.quick; code_long_quick = $outcome.codeLong
+        tuning_families = $outcome.families
         stage_reached = $outcome.stage; decision = $(if ($outcome.reason) { 'Reject' } else { 'Advance' })
         reason = $outcome.reason
     }

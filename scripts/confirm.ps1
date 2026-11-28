@@ -12,12 +12,20 @@ param(
     # so the rest of the run cannot change the verdict and is skipped (same logic
     # as the gate's --stop-on-floor, ADR-107). -NoEarlyStop measures every family.
     [double]$StopOnFloor = -5.0,
+    # Items per family. 60 is the minimum at which a 5pp floor breach is always
+    # three items, which is exactly the stop rule's minimum, so the stop stage
+    # and decide.ps1's rejection rule cannot disagree about what is resolvable
+    # (ADR-131). Smaller counts are refused unless -NoEarlyStop is given.
+    [int]$Items = 60,
     [switch]$NoEarlyStop
 )
 . "$PSScriptRoot\lib.ps1"
 Set-Location $Root
 if (-not $NoEarlyStop -and $StopOnFloor -gt -5.0) {
     throw "-StopOnFloor $StopOnFloor would stop before decide.ps1's -5pp rejection rule; use -5 or lower, or -NoEarlyStop"
+}
+if (-not $NoEarlyStop -and $Items -lt 60) {
+    throw "-Items $Items cannot resolve a $StopOnFloor pp floor: a breach would be fewer than three items, which scripts/decide.ps1 would reject while the stop rule calls it noise; use 60 or more, or -NoEarlyStop"
 }
 $model = Join-Path $Root ("runs\{0}\keep-{1}.gguf" -f $Wave, $Name)
 if (-not (Test-Path $model)) { throw "missing $model; rebuild it from its spec chain first (scripts/rebuild.ps1)" }
@@ -29,7 +37,7 @@ $url = @{ before = "http://127.0.0.1:$IncumbentPort/v1/chat/completions"; after 
 
 function Arm([string]$Surface, [string]$Category, [string]$ArmName, [string]$Seed) {
     $out = Join-Path $dir "$Surface-$Category-$ArmName.json"
-    $armArgs = @('probe-exam', '--generate', '--category', $Category, '--count', '30', '--probe-http', $url[$ArmName],
+    $armArgs = @('probe-exam', '--generate', '--category', $Category, '--count', "$Items", '--probe-http', $url[$ArmName],
         '--grader', 'node probes/grade_checks.mjs', '--rust-grading', '--persistent-grading',
         '--timeout-ms', '300000', '--out', $out)
     if (-not $AllowConcurrent) { $armArgs += '--deterministic' }
@@ -89,14 +97,15 @@ try {
             # and its category row carries the delta that decide.ps1 rejects on.
             $other = if ($surface -eq 'gen') { 'cal' } else { 'gen' }
             $partial = [ordered]@{ verdict = 'Incomplete'; quality_verdict = 'Incomplete'; complete = $false; stopped_early = $true
-                stop_category = $stopped.category; stop_delta_pp = $stopped.delta_pp; categories = @(@{ category = $stopped.category; n = 30; delta_pp = $stopped.delta_pp }) }
+                stop_category = $stopped.category; stop_delta_pp = $stopped.delta_pp; items_per_family = $Items
+                categories = @(@{ category = $stopped.category; n = $n; delta_pp = $stopped.delta_pp }) }
             $skipped = [ordered]@{ verdict = 'Incomplete'; quality_verdict = 'Incomplete'; complete = $false; stopped_early = $true; categories = @() }
             $partial | ConvertTo-Json -Depth 5 -Compress | Set-Content (Join-Path $dir "$surface-sweep.json") -Encoding ascii
             if (-not (Test-Path (Join-Path $dir "$other-sweep.json")) -or $surface -eq 'gen') {
                 $skipped | ConvertTo-Json -Depth 5 -Compress | Set-Content (Join-Path $dir "$other-sweep.json") -Encoding ascii
             }
             Write-Measurement ([ordered]@{ kind = 'fresh_confirmation_stopped'; candidate = $Name; surface = $surface; deterministic = (-not $AllowConcurrent)
-                seeds = $seeds; stop = $stopped; floor_limited = $floorLimited; host = 'windows'; ts = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() })
+                items_per_family = $Items; seeds = $seeds; stop = $stopped; floor_limited = $floorLimited; host = 'windows'; ts = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() })
             $summary += "$surface : stopped early at $($stopped.category) $($stopped.delta_pp)pp"
             break
         }
@@ -110,16 +119,21 @@ try {
         $text = Invoke-Anvil @('stats', 'sweep', '--before', (Join-Path $dir "$surface-before-merged.json"),
             '--after', (Join-Path $dir "$surface-after-merged.json"), '--speed-ratio', "$ratio", '--out', $sweepOut)
         $sweep = Get-Content $sweepOut -Raw | ConvertFrom-Json
-        if ($floorLimited.Count) {
+        # Only this surface's rows: the list is accumulated across both
+        # surfaces, and the generated rows must not appear in the calibrated
+        # sweep (a claim that surface never measured).
+        $surfaceLimited = @($floorLimited | Where-Object { $_.surface -eq $surface })
+        if ($surfaceLimited.Count) {
             # Keep the recorded breaches visible to decide.ps1 even when they
             # were not decisive enough to stop the run (ADR-126).
-            $sweep | Add-Member -NotePropertyName floor_limited -NotePropertyValue @($floorLimited) -Force
+            $sweep | Add-Member -NotePropertyName floor_limited -NotePropertyValue @($surfaceLimited) -Force
             $sweep | ConvertTo-Json -Depth 5 -Compress | Set-Content $sweepOut -Encoding ascii
         }
         $line = [ordered]@{
             kind = 'fresh_confirmation'; candidate = $Name
             surface = $(if ($surface -eq 'gen') { 'generated' } else { 'calibrated' })
             deterministic = (-not $AllowConcurrent)
+            items_per_family = $Items
             seed_source = 'OS entropy (--random-seed on the first arm of each category)'; seeds = $seeds
             before_ms = $beforeMs; after_ms = $afterMs; speed_ratio = $ratio; sweep = $sweep
             floor_limited = $floorLimited

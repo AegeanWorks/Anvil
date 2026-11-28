@@ -1,0 +1,32 @@
+{
+  "assets": {
+    "logo": {
+      "commit": "",
+      "generated_at": "2026-11-28T15:11:55",
+      "path": "assets/logo.svg",
+      "review": null,
+      "status": "pending_review"
+    },
+    "social_preview": {
+      "commit": "",
+      "generated_at": "2026-11-28T15:11:55",
+      "path": "assets/social-preview.svg",
+      "review": null,
+      "status": "pending_review"
+    }
+  },
+  "has_ui": false,
+  "layout": "terminal",
+  "motif": "cube",
+  "name": "anvil",
+  "palette": [
+    "#071112",
+    "#121e30",
+    "#66d8f5",
+    "#b18ef5"
+  ],
+  "repo": "Anvil",
+  "schema": 1,
+  "screenshots": [],
+  "ui_kind": "library"
+}

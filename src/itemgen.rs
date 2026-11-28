@@ -10,6 +10,32 @@ fn next(state: &mut u64) -> u64 {
     *state
 }
 
+/// Draw a task until its prompt is new to this family. Grid formulas indexed by
+/// the item number were a pure cyclic shift, so a different seed asked the same
+/// questions in another order and a 30-step cycle capped the family at 30
+/// distinct items (ADR-132). Seeded draws change which combination each item
+/// gets, and the rejection keeps a 60-item family internally distinct.
+fn first_unseen(
+    state: &mut u64,
+    seen: &[String],
+    mut make: impl FnMut(&mut u64) -> Option<(String, Vec<Json>)>,
+) -> (String, Vec<Json>) {
+    let mut last: Option<(String, Vec<Json>)> = None;
+    for _ in 0..512 {
+        if let Some(candidate) = make(state) {
+            if !seen.iter().any(|other| other == &candidate.0) {
+                return candidate;
+            }
+            last = Some(candidate);
+        }
+    }
+    // Space is ample for every family at 60 items (the smallest is 81 combos);
+    // returning the last draw would repeat a prompt, so fail loudly instead of
+    // silently counting one sample twice.
+    let (prompt, _) = last.unwrap_or((String::new(), Vec::new()));
+    panic!("could not draw a distinct item; last prompt was {prompt:?}");
+}
+
 fn check(key: &str, value: &str) -> Vec<Json> {
     vec![Json::Obj(vec![(key.to_string(), Json::Str(value.to_string()))])]
 }
@@ -69,76 +95,51 @@ pub fn generate(category: &str, seed: u64, count: usize) -> Vec<ExamItem> {
     let mut state = seed ^ 0x9e3779b97f4a7c15;
     let mut items = Vec::with_capacity(count);
     let mut seen_prompts: Vec<String> = Vec::new();
+    let words = RECALL_WORDS.len() as u64;
+    let tag = seed % 1000;
+    let names = ["first", "head", "startOf", "front", "lead", "begin"];
+    let args = ["items", "list", "rows", "queue", "tasks", "pages"];
     for i in 0..count {
         let id = format!("{category}-{seed}-{i}");
-        // The operands are index-derived, not drawn: a random draw can repeat,
-        // and a repeated arithmetic prompt is one sample counted twice in a
-        // family that is supposed to hold `count` distinct tasks. Stepping by
-        // 3 and 7 modulo 17 keeps every (a,b) pair distinct for 30 items and
-        // keeps the products inside this model's range: with operands up to 97
-        // the family measured 1 of 30, a floor that can never detect a change.
-        let a = (i as u64 * 3 + seed % 17) % 17 + 2;
-        let b = (i as u64 * 7 + (seed >> 8) % 19) % 17 + 2;
-        // Keep the subtraction non-negative: the item asks how many balls
-        // remain, so the number removed must not exceed the starting total.
-        let c = (next(&mut state) % (a + b).min(20)) + 1;
-        // Every family below mixes the seed into its task, not just its id:
-        // a confirmation draws an OS seed per category precisely so the run
-        // measures unseen items (G-004), and index-only construction made a
-        // new seed replays of the same thirty tasks (ADR-127/-128).
-        let tag = seed % 1000;
-        let words = RECALL_WORDS.len() as u64;
-        let form = |start: u64, offset: u64| -> &'static str {
-            RECALL_WORDS[((start + offset) % words) as usize]
-        };
+        let idx = i as u64;
+        // Every family draws its task from the seeded stream and rejects a
+        // prompt this family already used. Two earlier designs failed here: an
+        // index-only grid made a new seed replay the same thirty tasks
+        // (ADR-127/-128), and a seeded shift over a grid only reordered the
+        // same task set, so a "fresh" seed still measured the same questions.
+        // Draws plus rejection give a 60-item family sixty distinct tasks whose
+        // set changes with the seed (ADR-132).
         let (prompt, checks) = match category {
             "reasoning" => match i % 3 {
-                0 => (
-                    format!("What is {a} * {b}? Reply with only the number."),
+                0 => first_unseen(&mut state, &seen_prompts, |state| {
                     // A `number` check reads the value out of a sentence; an
                     // `exact` check scored 1 of 30 because the model answers
-                    // "3 * 4 = 12" rather than "12".
-                    check_number("number", (a * b) as i64),
-                ),
-                1 => (
-                    format!("A box has {a} balls. {b} more are added, then {c} are removed. How many remain? Reply with only the number."),
-                    check_number("number", (a + b - c) as i64),
-                ),
-                _ => {
-                    // A syllogism asks about three distinct names. The seed
-                    // draws them, and a draw that repeats an earlier prompt in
-                    // this family is rejected: a linear walk over a 32-name
-                    // cycle made item i of one seed equal item i+11 of the next
-                    // seed, so a fresh seed re-asked the same questions
-                    // (ADR-128). Random draws from the 29,760 ordered triples
-                    // keep a family distinct without that replay.
-                    let mut query = String::new();
-                    let mut answer = String::new();
-                    for _attempt in 0..64 {
-                        let tall = next(&mut state) % 32;
-                        let mid = next(&mut state) % 32;
-                        let short = next(&mut state) % 32;
-                        if tall == mid || mid == short || tall == short {
-                            continue;
-                        }
-                        let candidate = format!("{} is taller than {}. {} is taller than {}. Who is shortest? Reply with only the name.",
-                            syllogism_name(tall), syllogism_name(mid), syllogism_name(mid), syllogism_name(short));
-                        if seen_prompts.iter().any(|seen| seen == &candidate) {
-                            continue;
-                        }
-                        answer = syllogism_name(short);
-                        query = candidate;
-                        break;
-                    }
-                    if query.is_empty() {
-                        let tall = syllogism_name(i as u64 * 3);
-                        let mid = syllogism_name(i as u64 * 3 + 1);
-                        let short = syllogism_name(i as u64 * 3 + 2);
-                        query = format!("{tall} is taller than {mid}. {mid} is taller than {short}. Who is shortest? Reply with only the name.");
-                        answer = short;
-                    }
-                    (query, check("containsNormalized", &answer))
-                }
+                    // "3 * 4 = 12" rather than "12". Operands stay small: with
+                    // operands up to 97 the family measured 1 of 30.
+                    let a = 2 + next(state) % 15;
+                    let b = 2 + next(state) % 15;
+                    Some((format!("What is {a} * {b}? Reply with only the number."),
+                        check_number("number", (a * b) as i64)))
+                }),
+                1 => first_unseen(&mut state, &seen_prompts, |state| {
+                    let a = 2 + next(state) % 15;
+                    let b = 2 + next(state) % 15;
+                    // Keep the subtraction non-negative: the item asks how many
+                    // balls remain, so the number removed must not exceed the
+                    // starting total.
+                    let c = 1 + next(state) % (a + b).min(20);
+                    Some((format!("A box has {a} balls. {b} more are added, then {c} are removed. How many remain? Reply with only the number."),
+                        check_number("number", (a + b - c) as i64)))
+                }),
+                _ => first_unseen(&mut state, &seen_prompts, |state| {
+                    let tall = next(state) % 32;
+                    let mid = next(state) % 32;
+                    let short = next(state) % 32;
+                    if tall == mid || mid == short || tall == short { return None; }
+                    Some((format!("{} is taller than {}. {} is taller than {}. Who is shortest? Reply with only the name.",
+                            syllogism_name(tall), syllogism_name(mid), syllogism_name(mid), syllogism_name(short)),
+                        check("containsNormalized", &syllogism_name(short))))
+                }),
             },
             "recall" | "context" => {
                 // Two words, ask for the second, and for `context` the same
@@ -146,124 +147,106 @@ pub fn generate(category: &str, seed: u64, count: usize) -> Vec<ExamItem> {
                 // form ("Note: TK-0 = mint-45") measured 0 of 30: the model
                 // invents a value for a fabricated key, so the family sat at a
                 // floor and could not detect a regression.
-                let first = form(i as u64, seed);
-                let mut second_index = ((i as u64 * 7 + 3 + (seed / words)) % words) as usize;
-                if RECALL_WORDS[second_index] == first {
-                    second_index = (second_index + 1) % words as usize;
-                }
-                let second = RECALL_WORDS[second_index];
                 let filler = if category == "context" {
                     "The pond is calm. The duck census is recorded below.\n"
                 } else {
                     ""
                 };
-                (
-                    format!("{filler}Remember these two words: {first} and {second}. Question: which word came second? Reply with only the word."),
-                    check("containsNormalized", second),
-                )
+                first_unseen(&mut state, &seen_prompts, |state| {
+                    let a = (next(state) % words) as usize;
+                    let b = (next(state) % words) as usize;
+                    if a == b { return None; }
+                    let first = RECALL_WORDS[a];
+                    let second = RECALL_WORDS[b];
+                    Some((format!("{filler}Remember these two words: {first} and {second}. Question: which word came second? Reply with only the word."),
+                        check("containsNormalized", second)))
+                })
             }
             "comprehension" | "code-comprehension" => {
                 // Two counts, so echoing the passage cannot pass: the answer is
                 // the ducks, which is not the last number in the prompt. The
                 // previous single-value form measured 30 of 30 because the
-                // model simply repeated the time. The item key is prefixed for
-                // the same reason the calibrated family uses one: it keeps the
-                // prompt distinct without changing the task.
-                let geese = (i as u64 * 11 + seed % 23) % 40 + 2;
-                let hour = 1 + (i as u64 * 7 + seed % 11) % 12;
-                let ducks = (i as u64 * 5 + seed % 29) % 90 + 10;
-                (
-                    format!("Item TK-{i}. Passage: At {hour} pm the census counted {ducks} ducks and {geese} geese on the pond.\nQuestion: How many ducks were counted? Reply with the number."),
-                    check_number("number", ducks as i64),
-                )
+                // model simply repeated the time. The item key keeps the prompt
+                // distinct; the numbers are drawn so the task varies too.
+                let geese = 2 + next(&mut state) % 40;
+                let hour = 1 + next(&mut state) % 12;
+                let ducks = 10 + next(&mut state) % 90;
+                (format!("Item TK-{i}. Passage: At {hour} pm the census counted {ducks} ducks and {geese} geese on the pond.\nQuestion: How many ducks were counted? Reply with the number."),
+                    check_number("number", ducks as i64))
             }
             "coding" | "code" => {
                 // Functional check with a task this model does not always get
                 // right: summing two arguments measured 30 of 30, a ceiling
                 // that cannot detect a change. Choosing the larger of two
-                // measured about two thirds. The name and the graded pair carry
-                // the seed, so a hardcoded answer cannot pass a later run.
+                // measured about two thirds. The name carries the item and the
+                // graded pair carries item and seed, so a hardcoded answer
+                // cannot pass and every item is its own task.
                 let entry = format!("maxOf{i}_{tag}");
-                let x = 2 + (seed % 9) as i128;
-                let y = 2 + ((seed >> 9) % 9) as i128;
+                let x = 2 + ((idx * 3 + seed) % 9) as i128;
+                let y = 2 + ((idx * 5 + seed / 9) % 9) as i128;
                 let (x, y) = if x == y { (x, y + 1) } else { (x, y) };
-                (
-                    format!("Write a JavaScript function named {entry} that returns the larger of a and b. Reply with code only."),
-                    js_test_check(&entry, vec![Json::Int(x), Json::Int(y)], Json::Int(x.max(y))),
-                )
+                (format!("Write a JavaScript function named {entry} that returns the larger of a and b. Reply with code only."),
+                    js_test_check(&entry, vec![Json::Int(x), Json::Int(y)], Json::Int(x.max(y))))
             }
             "code-long" => {
                 // The largest of three: more work than a sum, and still checked
                 // by executing the function rather than matching its text.
                 let entry = format!("max3_{i}_{tag}");
-                let x = 1 + (seed % 7) as i128;
-                let y = 1 + ((seed >> 6) % 7) as i128;
-                let z = 1 + ((seed >> 12) % 7) as i128;
-                (
-                    format!("Write a JavaScript function named {entry} that returns the largest of a, b and c. Reply with code only."),
+                let x = 1 + ((idx * 3 + seed) % 7) as i128;
+                let y = 1 + ((idx * 5 + seed / 7) % 7) as i128;
+                let z = 1 + ((idx * 2 + seed / 49) % 7) as i128;
+                (format!("Write a JavaScript function named {entry} that returns the largest of a, b and c. Reply with code only."),
                     js_test_check(&entry, vec![Json::Int(x), Json::Int(y), Json::Int(z)],
-                        Json::Int(x.max(y).max(z))),
-                )
+                        Json::Int(x.max(y).max(z))))
             }
-            "bugfix" => {
+            "bugfix" => first_unseen(&mut state, &seen_prompts, |state| {
                 // A distinct repair per item. The previous version repeated one
                 // prompt 30 times and graded a spacing-sensitive string, so one
                 // sample became 30 and a formatting choice decided the family.
-                let function = ["first", "head", "startOf", "front", "lead", "begin"][((i as u64 + seed) % 6) as usize];
-                let argument = ["items", "list", "rows", "queue", "tasks", "pages"][((i as u64 / 6 + seed / 6) % 6) as usize];
-                // The buggy index carries the seed: the name pairs alone are a
-                // complete 6x5 product, so a seed shift only reordered them.
-                let bug = 1 + (seed % 3) as usize;
-                (
-                    format!("function {function}({argument}){{ return {argument}[{bug}]; }}\nFix it so it returns the first item. Reply with code only."),
-                    check("containsNormalized", &format!("{argument}[0]")),
-                )
-            }
-            "bugfix-long" => {
-                // Off-by-one loop bound, varied by the accumulator and limit
-                // names so each item is its own task.
-                let accumulator = ["sum", "total", "acc", "out", "s", "q"][((i as u64 + seed) % 6) as usize];
-                let limit = ["n", "count", "max", "end", "len", "top"][((i as u64 / 6 + seed / 6) % 6) as usize];
-                // The initial value carries the seed so two seeds do not ask the
-                // same thirty prompts; the repair is still the loop bound.
-                let start = 1 + (seed % 3) as usize;
-                (
-                    format!("This loop is wrong: let {accumulator}=0; for (let i={start}; i<{limit}; i++) {accumulator}+=i;\nFix it so it includes {limit}. Reply with code only."),
-                    check("containsNormalized", &format!("i<={limit}")),
-                )
-            }
-            "bugfix-repo" | "code-repo" => {
+                let function = names[(next(state) % 6) as usize];
+                let argument = args[(next(state) % 6) as usize];
+                let bug = 1 + (next(state) % 9) as usize;
+                Some((format!("function {function}({argument}){{ return {argument}[{bug}]; }}\nFix it so it returns the first item. Reply with code only."),
+                    check("containsNormalized", &format!("{argument}[0]"))))
+            }),
+            "bugfix-long" => first_unseen(&mut state, &seen_prompts, |state| {
+                // Off-by-one loop bound, varied by the accumulator, limit and
+                // starting value so each item is its own task.
+                let accumulator = ["sum", "total", "acc", "out", "s", "q"][(next(state) % 6) as usize];
+                let limit = ["n", "count", "max", "end", "len", "top"][(next(state) % 6) as usize];
+                let start = 1 + next(state) % 9;
+                Some((format!("This loop is wrong: let {accumulator}=0; for (let i={start}; i<{limit}; i++) {accumulator}+=i;\nFix it so it includes {limit}. Reply with code only."),
+                    check("containsNormalized", &format!("i<={limit}"))))
+            }),
+            "bugfix-repo" | "code-repo" => first_unseen(&mut state, &seen_prompts, |state| {
                 // The same index-from-zero repair as `bugfix`, but presented as
                 // a repository snippet and graded by executing the fixed
                 // function. The earlier form asked for a sum inside a
                 // multi-line snippet with a comment and measured 2 of 30, a
                 // floor; the functional check also credits any correct shape.
-                let function = ["first", "head", "startOf", "front", "lead", "begin"][((i as u64 + seed) % 6) as usize];
-                let argument = ["items", "list", "rows", "queue", "tasks", "pages"][((i as u64 / 6 + seed / 6) % 6) as usize];
-                let bug = 1 + (seed % 3) as usize;
-                let head = 1 + (seed % 97) as i128;
-                let tail = head + 1 + ((seed >> 8) % 5) as i128;
-                (
-                    format!("Repository snippet:\n// src/collections.js\nfunction {function}({argument}) {{\n  return {argument}[{bug}];\n}}\nexport {{ {function} }};\nFix {function} so it returns the first item. Reply with code only."),
-                    js_test_check(&function, vec![Json::Arr(vec![Json::Int(head), Json::Int(tail)])], Json::Int(head)),
-                )
-            }
+                let function = names[(next(state) % 6) as usize];
+                let argument = args[(next(state) % 6) as usize];
+                let bug = 1 + (next(state) % 9) as usize;
+                let head = 1 + (next(state) % 97) as i128;
+                let tail = head + 1 + (next(state) % 5) as i128;
+                Some((format!("Repository snippet:\n// src/collections.js\nfunction {function}({argument}) {{\n  return {argument}[{bug}];\n}}\nexport {{ {function} }};\nFix {function} so it returns the first item. Reply with code only."),
+                    js_test_check(&function, vec![Json::Arr(vec![Json::Int(head), Json::Int(tail)])], Json::Int(head))))
+            }),
             "public-code" => {
                 // Functional check: the generated function is executed. The
                 // previous check was `contains "return"`, which almost any code
-                // answer satisfies. The array carries the item index and the
-                // seed so the graded task differs per item and per run, and the
-                // expected value is the actual sum of its even elements: a
-                // first attempt added a constant to the even operands, which is
-                // wrong whenever the constant is odd and made the family 0 of 30.
+                // answer satisfies. The array carries item and seed so the
+                // graded task differs per item and per run, and the expected
+                // value is the actual sum of its even elements: a first attempt
+                // added a constant to the even operands, which is wrong
+                // whenever the constant is odd and made the family 0 of 30.
                 let entry = format!("sumEvens{i}_{tag}");
-                let base = (seed % 5) as i128;
-                let values: Vec<i128> = (1..=4).map(|v| v + base + i as i128 % 3).collect();
+                let low = ((idx * 3 + seed) % 9) as i128;
+                let high = ((idx * 5 + seed / 9) % 9) as i128;
+                let values: Vec<i128> = vec![1 + low, 2 + high, 3 + low, 4 + high];
                 let expect: i128 = values.iter().filter(|v| *v % 2 == 0).sum();
-                (
-                    format!("Write a JavaScript function named {entry} that returns the sum of the even numbers in an array. Reply with code only."),
-                    js_test_check(&entry, vec![Json::Arr(values.iter().map(|v| Json::Int(*v)).collect())], Json::Int(expect)),
-                )
+                (format!("Write a JavaScript function named {entry} that returns the sum of the even numbers in an array. Reply with code only."),
+                    js_test_check(&entry, vec![Json::Arr(values.iter().map(|v| Json::Int(*v)).collect())], Json::Int(expect)))
             }
             _ => unreachable!(),
         };
@@ -303,8 +286,12 @@ pub fn generate_calibrated(category: &str, seed: u64, count: usize) -> Vec<ExamI
             "recall" => {
                 // Two distinct words per item from a 30-word pool, so all 30
                 // items are different without an inert label.
-                let first = RECALL_WORDS[i % RECALL_WORDS.len()];
-                let second = RECALL_WORDS[(i * 7 + 3) % RECALL_WORDS.len()];
+                let pool = RECALL_WORDS.len() as u64;
+                let first_index = (i as u64 + seed) % pool;
+                let mut second_index = (first_index * 7 + seed % pool + (i as u64 / pool) * 13) % pool;
+                if second_index == first_index { second_index = (second_index + 1) % pool; }
+                let first = RECALL_WORDS[first_index as usize];
+                let second = RECALL_WORDS[second_index as usize];
                 (
                     format!("Remember these two words: {first} and {second}. Question: which word came second? Reply with only the word."),
                     check("containsNormalized", second),
@@ -339,10 +326,13 @@ pub fn generate_calibrated(category: &str, seed: u64, count: usize) -> Vec<ExamI
                 // Off-by-one indexing with varying names: measured at 4 of 6
                 // distinct prompts, unlike `return a - b` which the model
                 // copies back unchanged.
-                let function = ["first", "head", "startOf", "front", "lead", "begin"][i % 6];
-                let argument = ["items", "list", "rows", "queue", "tasks", "pages"][i % 6];
+                let function = ["first", "head", "startOf", "front", "lead", "begin"][((i as u64 + seed) % 6) as usize];
+                let argument = ["items", "list", "rows", "queue", "tasks", "pages"][((i as u64 / 6 + seed / 6) % 6) as usize];
+                // The wrong index carries the item index: pairing function and
+                // argument by i gave only six distinct repairs (ADR-132).
+                let bug = 1 + (i as u64 % 5) as usize;
                 (
-                    format!("Item {i}. function {function}({argument}){{ return {argument}[1]; }}\nFix it so it returns the first item. Reply with code only."),
+                    format!("Item {i}. function {function}({argument}){{ return {argument}[{bug}]; }}\nFix it so it returns the first item. Reply with code only."),
                     check("containsNormalized", &format!("{argument}[0]")),
                 )
             }
@@ -353,9 +343,13 @@ pub fn generate_calibrated(category: &str, seed: u64, count: usize) -> Vec<ExamI
                 // produced correct loop code far more often than the two-prompt
                 // sample suggested, and the functional check credits any shape.
                 let entry = format!("sumEvens{i}");
+                let low = ((i as u64 + seed) % 9) as i128;
+                let high = ((i as u64 / 9 + seed / 9) % 9) as i128;
+                let values: Vec<i128> = vec![1 + low, 2 + high, 3 + low, 4 + high];
+                let expect: i128 = values.iter().filter(|v| *v % 2 == 0).sum();
                 (
                     format!("Write a JavaScript function named {entry} that returns the sum of the even numbers in an array. Reply with code only."),
-                    js_test_check(&entry, vec![Json::Arr(vec![Json::Int(1), Json::Int(2), Json::Int(3), Json::Int(4)])], Json::Int(6)),
+                    js_test_check(&entry, vec![Json::Arr(values.iter().map(|v| Json::Int(*v)).collect())], Json::Int(expect)),
                 )
             }
             _ => unreachable!(),

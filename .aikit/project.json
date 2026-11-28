@@ -1,6 +1,19 @@
 {
-  "schema": 1,
+  "created": "2026-11-22",
+  "gate_outputs": [],
+  "gates": {
+    "evidence": "cargo +stable-x86_64-pc-windows-gnu run --quiet -- delivery-check --log examples/measurements.jsonl --adr .aikit/decisions.md --min-families 2"
+  },
+  "has_ui": false,
+  "map_coverage": "skip",
+  "mechanics_required": false,
+  "media_opt_out": true,
   "name": "anvil",
+  "python_min": null,
+  "review_required": false,
+  "schema": 1,
+  "scratch_paths": [],
+  "test_budget_ms": null,
   "test_command": "cargo +stable-x86_64-pc-windows-gnu test",
   "topics": [
     "aikit",
@@ -13,22 +26,9 @@
     "machine-learning",
     "model-optimization"
   ],
-  "gates": {
-    "evidence": "cargo +stable-x86_64-pc-windows-gnu run --quiet -- delivery-check --log examples/measurements.jsonl --adr .aikit/decisions.md --min-families 2"
-  },
-  "ui_required": false,
-  "map_coverage": "skip",
-  "review_required": false,
-  "mechanics_required": false,
-  "test_budget_ms": null,
-  "python_min": null,
-  "scratch_paths": [],
-  "gate_outputs": [],
-  "created": "2026-11-22",
-  "media_opt_out": true,
-  "has_ui": false,
-  "ui_kind": "library",
+  "ui_checked_at": "2026-11-28",
   "ui_evidence": [],
-  "ui_checked_at": "2026-11-22",
+  "ui_kind": "library",
+  "ui_required": false,
   "ui_source": "detected"
 }

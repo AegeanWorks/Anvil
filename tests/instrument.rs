@@ -52,7 +52,10 @@ fn generated_items_vary_with_the_seed() {
         let a = generate(category, 7, 30);
         let b = generate(category, 8, 30);
         let shared = a.iter().filter(|item| b.iter().any(|other| other.prompt == item.prompt)).count();
-        assert_eq!(shared, 0, "{category}: {shared} of 30 prompts are identical under two seeds");
+        // Draws can collide by chance, so the requirement is not zero overlap
+        // but that a new seed is not re-measuring the same task set: a grid
+        // family whose parameters only shifted scored 30 of 30 here (ADR-132).
+        assert!(shared * 5 <= a.len(), "{category}: {shared} of {} prompts are identical under two seeds", a.len());
     }
 }
 #[test]
@@ -68,6 +71,27 @@ fn the_prompt_really_distinguishes_generated_bugfix_items() {
     assert!(arguments.len() >= 3, "the graded argument must vary, saw {arguments:?}");
 }
 
+#[test]
+fn every_generated_family_can_measure_sixty_items() {
+    // ADR-131 raises the confirmation to 60 items per family so a -5pp floor
+    // breach is always three items. A generator whose task content repeats
+    // before 60 items cannot supply that many distinct observations, and the
+    // runtime guard refuses the run: the first 60-item confirmation died on
+    // `recall` at 30 distinct prompts.
+    for category in ["reasoning", "recall", "context", "comprehension", "coding", "code-long",
+                     "bugfix", "bugfix-long", "bugfix-repo", "public-code", "code-repo"] {
+        let items = generate(category, 7, 60);
+        assert_eq!(items.len(), 60, "{category}: generator produced {} items", items.len());
+        let unique: HashSet<&str> = items.iter().map(|item| item.prompt.as_str()).collect();
+        assert_eq!(unique.len(), 60, "{category}: {} of 60 prompts repeat", 60 - unique.len());
+    }
+    for category in ["reasoning", "recall", "context", "comprehension", "bugfix", "coding", "public-code"] {
+        let items = generate_calibrated(category, 7, 60);
+        assert_eq!(items.len(), 60, "calibrated {category}: generator produced {} items", items.len());
+        let unique: HashSet<&str> = items.iter().map(|item| item.prompt.as_str()).collect();
+        assert_eq!(unique.len(), 60, "calibrated {category}: {} of 60 prompts repeat", 60 - unique.len());
+    }
+}
 #[test]
 fn generated_public_code_expects_the_real_even_sum() {
     // A wrong expected value makes a family unsolvable, and a constant one lets
