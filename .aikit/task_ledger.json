@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795830361.18382,
-    "completed_head": "a973e2a6d134ac30b6d92a9c0b88bee0b1cbab31",
-    "completed_tree": "92cf3809dfb050358a99edf3f2260d093724b56d",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795837438.49836,
+    "lease_until": 1795839123.85511,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "completed",
-    "task_id": "anvil-wave16",
-    "updated_at": 1795830238.49836,
+    "status": "in_progress",
+    "task_id": "anvil-confirm-resolution",
+    "updated_at": 1795831923.85511,
     "workspaces": [
       {
         "name": "anvil",
@@ -20,51 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "Phase 4 passed: 5/5 gates, 204 tests. decide.ps1 refuses a confirmation with any non-deterministic arm; verified in both directions on real wave-13 data (flipped arm -> '1 of 32 arms', all-deterministic -> reason absent). ADR-118",
-      "files_affected": [
-        "runs/wave12/decide.ps1",
-        ".aikit/decisions.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-decide-deterministic",
-      "timestamp": 1795766439.51582,
-      "timestamp_str": "2026-11-27 11:00:39",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:anvil",
-      "description": "[1/1] Track the reusable measurement pipeline in scripts/ with env overrides; the deterministic-evidence guard from anvil-decide-deterministic ships here as scripts/decide.ps1",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The pipeline is versioned and reviewable; decide.ps1 refuses non-deterministic confirmations from a tracked file",
-        "mitigation": "Rebuild reproduces a kept model bit-for-bit; decide reproduces the wave-13 verdict in both determinism directions; lib resolves all paths and ports",
-        "risks": "contract: docs point at scripts/ and the old runs/ copies stop being canonical; dependency: none; concurrency: the running wave-14 screen uses the older copy and is untouched; state: none",
-        "why": "Every ADR cited PowerShell scripts in git-ignored runs/, so no verdict was reproducible and edits were unreviewable; the scripts also hard-coded one machine's server path. The decide guard needed a tracked home, so both land together"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "1121fa7ffbb4d84fa19dd7b70a7d2d9aa509ca97036c4edb9874e3943d56ff02",
-      "status": "in_progress",
-      "task_id": "anvil-pipeline-tracked",
-      "timestamp": 1795767766.77556,
-      "timestamp_str": "2026-11-27 11:22:46",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "kilo:anvil",
       "description": "Superseded by 'anvil-pipeline-tracked' without --complete or --reset",
@@ -444,6 +396,54 @@
       "task_id": "anvil-wave16",
       "timestamp": 1795830361.18382,
       "timestamp_str": "2026-11-28 04:46:01"
+    },
+    {
+      "agent": "kilo:anvil",
+      "description": "[1/1] Record the three-seed confirmation repeatability evidence and make the confirmation stop require a family with headroom, so a two-item dip on a near-floor family no longer ends a run; decide still rejects every floor breach and records floor_limited rows",
+      "files_affected": [],
+      "handoff": {
+        "evidence": "repeatability line in runs/measurements.jsonl",
+        "next": "gate, commit the pipeline and docs, deliver anvil-confirm-resolution, then move to generator headroom for comprehension and calibrated context",
+        "state": "scripts and docs modified, ADR-126 written"
+      },
+      "impact_assessment": {
+        "benefits": "The confirmation now measures the whole surface whenever a floor breach comes from a family that cannot resolve the threshold; decisions keep the same rules, and the repeatability evidence names which effects replicate across seeds",
+        "mitigation": "The helper was exercised on recorded values, the serialization was checked, decide was replayed against a sweep without the new field, and both scripts parse cleanly; ADR-126 records that no adoption rule was relaxed",
+        "risks": "contract: confirm.ps1 and decide.ps1 sweep files gain a floor_limited field that older readers ignore; dependency: none; concurrency: the wave-16 confirmation is finished and no server is running; state: new sweep/measurement fields only, the incumbent is untouched",
+        "why": "Wave 16's only advancing candidate was rejected at a 4/30 comprehension family where a two-item dip reads as -6.7pp, and two further seeds of the same weights produced different rejection reasons, so the stop was ending runs on an unresolvable family and the evidence was inconsistent across seeds"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "7fd1ae3dfae402e852c5723cbe462447329c4a97e14a0c3b1ff1525fe82c1e6f",
+      "status": "in_progress",
+      "task_id": "anvil-confirm-resolution",
+      "timestamp": 1795831905.59803,
+      "timestamp_str": "2026-11-28 05:11:45"
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "Phase 4 passed: 5/5 gates, 209 tests. confirm.ps1 stops only on a breaching family with at least a third of items passing and records floor_limited otherwise; decide.ps1 records floor_limited but keeps rejecting every floor breach; helper exercised on four recorded cases and decide replayed against a sweep without the field. ADR-126 + three-seed repeatability line",
+      "files_affected": [
+        "scripts/lib.ps1",
+        "scripts/confirm.ps1",
+        "scripts/decide.ps1",
+        "README.md",
+        "docs/PERFORMANCE.md",
+        ".aikit/decisions.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-confirm-resolution",
+      "timestamp": 1795831923.85511,
+      "timestamp_str": "2026-11-28 05:12:03",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
     }
   ],
   "version": 1
