@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795846853.60557,
-    "completed_head": "aad22345d9b491c3f0043731aaf9046c75322dd4",
-    "completed_tree": "c7a3e852f729e4dff72bf44310c37cac3bc42552",
+    "completed_at": 1795848241.85222,
+    "completed_head": "648efe9d6a0cc86c2c90768741ec1ee6f32ba8a6",
+    "completed_tree": "a7cf62ad384675233b33eca9baa7e371435afdb8",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795854034.79991,
+    "lease_until": 1795855396.25608,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
     "status": "completed",
-    "task_id": "anvil-generator-freshness",
-    "updated_at": 1795846834.79991,
+    "task_id": "anvil-wave18",
+    "updated_at": 1795848196.25608,
     "workspaces": [
       {
         "name": "anvil",
@@ -20,80 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "Phase 4 passed: 5/5 gates, 209 tests. Exams 1244/1244 distinct; AA gate flat on ten families (654->653); null control 654->654 (invents no gain), negative control 654->647 (detects harm); baseline re-recorded; screen.ps1 gates deterministically; ADR-121 states the limitation that wave-12/13/14 screen verdicts are not reproducible against the corrected exams",
-      "files_affected": [
-        "exam/v4-split/comprehension.json",
-        "exam/v4-split/reasoning.json",
-        "exam/v4-split/coding.json",
-        "scripts/screen.ps1",
-        "tests/instrument.rs",
-        "README.md",
-        "docs/TESTS.md",
-        "docs/PERFORMANCE.md",
-        ".aikit/decisions.md",
-        ".aikit/codebase_map.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-exam-integrity",
-      "timestamp": 1795791454.1697,
-      "timestamp_str": "2026-11-27 17:57:34",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "Phase 4 passed: 5/5 gates, 209 tests. Exams 1244/1244 distinct; final AA on the corrected exams 652->651 with ten families flat; the two duplicate reasoning tasks were rewritten as genuinely distinct tasks rather than relabelled (a self-caught error); controls on the 654 surface: null 654->654, negative 654->647; baseline re-recorded (jobs=1); ADR-121 records the limitation",
-      "files_affected": [
-        "exam/v4-split/comprehension.json",
-        "exam/v4-split/reasoning.json",
-        "exam/v4-split/coding.json",
-        "scripts/screen.ps1",
-        "tests/instrument.rs",
-        "README.md",
-        "docs/TESTS.md",
-        "docs/PERFORMANCE.md",
-        ".aikit/decisions.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-exam-integrity",
-      "timestamp": 1795793955.20035,
-      "timestamp_str": "2026-11-27 18:39:15",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:anvil",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'anvil-exam-integrity' completed successfully.",
-      "head": "51290a3fd05ba12a1dd22c67e1e7fe628f609d8b",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-exam-integrity",
-      "timestamp": 1795794042.46053,
-      "timestamp_str": "2026-11-27 18:40:42"
-    },
     {
       "agent": "antigravity",
       "description": "[1/1] confirm.ps1 stops a candidate as soon as one fresh family reaches the -5pp floor that decide.ps1 already rejects on; verdict identical, tail skipped (same logic as ADR-107)",
@@ -443,6 +369,72 @@
       "task_id": "anvil-generator-freshness",
       "timestamp": 1795846853.60557,
       "timestamp_str": "2026-11-28 09:20:53"
+    },
+    {
+      "agent": "kilo:anvil",
+      "description": "[1/2] Make the confirmation stop resolution-aware (headroom and at least three net item losses) and let decide.ps1 point at the wave that screened a re-confirmed candidate; [2/2] re-confirm the wave-17 survivor on the seed-varying generator, record the tradeoff in ADR-129 and a wave summary, gate, commit and deliver",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A stop now needs a breach the family can resolve, so later families get measured; the re-confirmation can cite its original screen evidence; the layer-1 down edit gets a decisive cross-surface verdict",
+        "mitigation": "The helper was exercised on seven recorded cases including both prior false stops, decide.ps1 parses cleanly and defaults to the old behaviour, and the rule change only shortens how long a run measures, never what it rejects",
+        "risks": "contract: decide.ps1 gains an optional parameter and confirmation sweeps gain items_lost; dependency: none; concurrency: the confirmation owns port 8271 and has finished; state: only new runs/wave18 artifacts and a rule change in tracked scripts",
+        "why": "On the fixed generator the wave-17 survivor stopped at a two-item recall dip, and at n=30 the -5pp floor is 1.5 items, so any two-item swing ended the run before the binding code-long family was measured; the re-confirmation also had no way to reuse the wave-17 screen line"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "77a04c21a6c4135aa7b196ad8bd61829404fd688c31693c3cb2527ea92df8e59",
+      "status": "in_progress",
+      "task_id": "anvil-wave18",
+      "timestamp": 1795848146.96344,
+      "timestamp_str": "2026-11-28 09:42:26",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "Phase 4 passed: 5/5 gates, 212 tests. Stop rule now requires headroom plus at least three net item losses; helper verified on seven cases including both false stops. decide.ps1 -ScreenWave replay verified. Wave 18 re-confirmation: seed 3 measured generated code-long 23/30 -> 6/30 (-56.667pp), a decisive tradeoff against authored v4 652->667; verdict Reject. ADR-129 + wave_summary",
+      "files_affected": [
+        "scripts/lib.ps1",
+        "scripts/confirm.ps1",
+        "scripts/decide.ps1",
+        "README.md",
+        "docs/PERFORMANCE.md",
+        ".aikit/decisions.md"
+      ],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave18",
+      "timestamp": 1795848196.25608,
+      "timestamp_str": "2026-11-28 09:43:16",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-wave18' completed successfully.",
+      "head": "648efe9d6a0cc86c2c90768741ec1ee6f32ba8a6",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-wave18",
+      "timestamp": 1795848241.85222,
+      "timestamp_str": "2026-11-28 09:44:01"
     }
   ],
   "version": 1
