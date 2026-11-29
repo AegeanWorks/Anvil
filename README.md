@@ -50,10 +50,10 @@ Fast AI-guided manual weight editing in Rust: propose exact tensor edits, apply 
 ### 🛠️ AIKit Commands (run from the AIKit folder)
 | Role | Command |
 |---|---|
-| Status, task and gates | `python aikit.py status anvil` |
-| Phase 4: every gate | `python aikit.py check anvil` |
-| Repair memory and map, then check | `python aikit.py fix anvil` |
-| Resume an interrupted task | `python aikit.py resume anvil` |
+| Status, task and gates | `aikit status anvil` |
+| Phase 4: every gate | `aikit check anvil` |
+| Repair memory and map, then check | `aikit fix anvil` |
+| Resume an interrupted task | `aikit resume anvil` |
 
 ## 📦 What's Inside
 
@@ -86,6 +86,7 @@ anvil/
 │   ├── baseline-v4.ps1      <- re-record the v4 baseline cache
 │   ├── promote.ps1          <- adoption: versioned copy, live alias, both baselines
 │   ├── compare-incumbents.ps1 <- authored-surface check of a new incumbent against the old
+│   ├── verify-adopted.py     <- byte-level proof that only the declared rows changed
 │   └── tests/               <- script-rule fixtures and the combined test runner
 └── .aikit/                   <- this project's memory: record, ledger, decisions
 ```
@@ -94,6 +95,8 @@ anvil/
 
 The live incumbent is `adopt-current.gguf` in the model store: SmolLM2-135M-Instruct-Q8_0 with three
 edits, each adopted on fresh-seed evidence against the model it replaced (ADR-033, -048, -149).
+[MODEL_CARD.md](MODEL_CARD.md) is the publishable artifact: base repository, Apache-2.0 attribution,
+the exact edits, a byte-level provenance check (`scripts/verify-adopted.py`), and both comparison tables.
 
 | edit | tensor | measured gain when adopted |
 |---|---|---|

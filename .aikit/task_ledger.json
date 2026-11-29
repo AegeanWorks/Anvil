@@ -1,49 +1,16 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795964426.93629,
-    "completed_head": "9ce28578634b7f9fbd8e22b9e59777df96b5cb57",
-    "completed_tree": "ca7e898a6cbfa59c4efb9fa28bbd87a209e236a0",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1795971581.87561,
+    "lease_until": 1795974669.46851,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "completed",
-    "task_id": "anvil-wave34",
-    "updated_at": 1795964381.87561
+    "status": "in_progress",
+    "task_id": "anvil-wave35",
+    "updated_at": 1795967469.46851
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "[milestone 1/1] ADR-151 correction plus guideline G-006: Value::Scale multiplies in place, so the wave-28 72-103 chain re-scaled the adopted band to 0.25 and measured a mixture rather than an extension; the single-edit 88-103 row is the true extension test and it rejects at Q2 (10 net losses, p=0.0117), so the band-edge conclusion stands; 5/5 gates pass",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave29",
-      "timestamp": 1795952975.08342,
-      "timestamp_str": "2026-11-29 14:49:35"
-    },
-    {
-      "agent": "kilo:anvil",
-      "description": "[1/1] Record an append-only correction to ADR-150 after checking the scale semantics, and add a guideline that a candidate chain is a delta from the incumbent",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The record stops attributing the 663->655 loss to 88-103 alone, the true extension test (the single-edit row) is named, and a stated rule prevents the next candidate from compounding an edit the incumbent already carries",
-        "mitigation": "The correction cites the code path and the row data; the ADR-150 text is left intact because the register is append-only and the mistake is itself evidence; the guideline names ADR-151 so the reason is one lookup away",
-        "risks": "contract: none, documentation and a guideline entry; dependency: none; concurrency: none; state: append-only decisions and guidelines, no code or model change",
-        "why": "ADR-150 called the wave-28 72-103 row a superset extension, but Value::Scale multiplies in place, so building that chain on the already-adopted band applied 0.5 twice and measured 0.25 on 72-87 plus 0.5 on 88-103"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "4ce779116beac43e7d8645d6f424c0186d267f6962353ba8935dd64d37a69ab8",
-      "status": "in_progress",
-      "task_id": "anvil-wave29",
-      "timestamp": 1795953018.50781,
-      "timestamp_str": "2026-11-29 14:50:18"
-    },
     {
       "agent": "kilo:anvil",
       "checklists": "passed",
@@ -319,6 +286,36 @@
       "task_id": "anvil-wave34",
       "timestamp": 1795964426.93629,
       "timestamp_str": "2026-11-29 18:00:26"
+    },
+    {
+      "agent": "kilo:anvil",
+      "description": "[1/2] Run the proper within-band test ADR-155 deferred: undo the incumbent's 0.5 on each 8-row half with the inverse factor 2.0, so rows 72-79 and 80-87 are each restored to their base values one half at a time; [2/2] record which half carries the adopted gain as an ADR, gate, commit and deliver",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "If one half alone carries the gain, the other half's cost budget is freed for a second mechanism, which is the project's only route to a second independent gain; if neither half alone is sufficient the 16-row block is confirmed as the indivisible unit and the mechanism is fully characterized",
+        "mitigation": "Both chains are single edits on disjoint halves and were validated with anvil plan; the screen's Q2 and S1 both require significance before rejecting, and the full gate is the stage allowed to reject at the floor; any survivor faces the unchanged n=240 confirmation",
+        "risks": "contract: none, screen candidates only; dependency: the inverse factor 2.0 is exact only because Q8_0 quantization re-rounds, so the undone half is close to but not bit-identical to base (a caveat to record, not a threat to the screen); concurrency: the screen owns port 8271; state: new runs/wave35 artifacts only",
+        "why": "Wave 33's within-band rows were dose reductions on top of the adopted band and could not separate the halves; the only clean test is to remove the edit from one half while leaving the other exactly as adopted, which G-006 requires me to state explicitly before writing the chain"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "2c6d53a726831988409298a5276557ddbb1e54b422178d1c51a39d1e453aed08",
+      "status": "in_progress",
+      "task_id": "anvil-wave35",
+      "timestamp": 1795964855.04934,
+      "timestamp_str": "2026-11-29 18:07:35"
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "[milestone 2/2] ADR-158: inverse-undo shows both halves are load-bearing — undoing 72-79 costs comprehension -5.926pp and undoing 80-87 costs public-code -5.714pp, each also collapsing Q2 to 20/30 — so the 16-row block is indivisible and no half is available for a second mechanism; 5/5 gates pass",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave35",
+      "timestamp": 1795967469.46851,
+      "timestamp_str": "2026-11-29 18:51:09"
     }
   ],
   "version": 1
