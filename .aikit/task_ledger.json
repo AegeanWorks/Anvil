@@ -1,33 +1,19 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795963801.00312,
+    "completed_head": "b2705ba782ddb596913c0b4e637c9369d344883c",
+    "completed_tree": "e5ffefa95730123fa4cd7350b4c37603f65cad53",
     "continuations": [],
     "last_phase": "in_progress",
     "lease_until": 1795970955.2242,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "anvil-wave33",
     "updated_at": 1795963755.2242
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'anvil-wave27' completed successfully.",
-      "head": "1e274f0c1e51f03c6399a487db34e505f7f3025f",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-wave27",
-      "timestamp": 1795950009.90422,
-      "timestamp_str": "2026-11-29 14:00:09"
-    },
     {
       "agent": "kilo:anvil",
       "description": "[1/2] Map the adopted layer-1 down half-scale's band edge on top of the new incumbent: 0.5 on rows 56-71, 88-103 and 104-119 of blk.1.ffn_down, plus a two-step 72-103 extension; [2/2] confirm any survivor at n=240 on a fresh seed, decide, record the wave and ADR, gate, commit and deliver",
@@ -316,6 +302,23 @@
       "task_id": "anvil-wave33",
       "timestamp": 1795963755.2242,
       "timestamp_str": "2026-11-29 17:49:15"
+    },
+    {
+      "agent": "kilo:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-wave33' completed successfully.",
+      "head": "b2705ba782ddb596913c0b4e637c9369d344883c",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-wave33",
+      "timestamp": 1795963801.00312,
+      "timestamp_str": "2026-11-29 17:50:01"
     }
   ],
   "version": 1
