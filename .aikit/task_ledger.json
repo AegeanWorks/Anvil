@@ -1,33 +1,19 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795964426.93629,
+    "completed_head": "9ce28578634b7f9fbd8e22b9e59777df96b5cb57",
+    "completed_tree": "ca7e898a6cbfa59c4efb9fa28bbd87a209e236a0",
     "continuations": [],
     "last_phase": "in_progress",
     "lease_until": 1795971581.87561,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "anvil-wave34",
     "updated_at": 1795964381.87561
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'anvil-wave28' completed successfully.",
-      "head": "ca8d3f1f32591052dc5a208ecb722de8d5ab41fc",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-wave28",
-      "timestamp": 1795952377.12796,
-      "timestamp_str": "2026-11-29 14:39:37"
-    },
     {
       "agent": "kilo:anvil",
       "checklists": "passed",
@@ -316,6 +302,23 @@
       "task_id": "anvil-wave34",
       "timestamp": 1795964381.87561,
       "timestamp_str": "2026-11-29 17:59:41"
+    },
+    {
+      "agent": "kilo:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-wave34' completed successfully.",
+      "head": "9ce28578634b7f9fbd8e22b9e59777df96b5cb57",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-wave34",
+      "timestamp": 1795964426.93629,
+      "timestamp_str": "2026-11-29 18:00:26"
     }
   ],
   "version": 1
