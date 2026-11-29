@@ -1,33 +1,19 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795960372.34702,
+    "completed_head": "fe4f576a35ff5da340fc5d0338022e08f929d8d3",
+    "completed_tree": "c1a36025e15b40824ca673721cf80b0b9d303b86",
     "continuations": [],
     "last_phase": "in_progress",
     "lease_until": 1795967493.81113,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "anvil-wave32",
     "updated_at": 1795960293.81113
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'anvil-wave26' completed successfully.",
-      "head": "ee33d6593a813be9835fd2d0e400286f0c7eb4e7",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-wave26",
-      "timestamp": 1795944663.04293,
-      "timestamp_str": "2026-11-29 12:31:03"
-    },
     {
       "agent": "kilo:anvil",
       "description": "[1/1] Pre-registered higher-resolution test of the best lead: one independent n=240 confirmation seed of l1-down-scale50-rows72-87 with -NoEarlyStop (both surfaces complete), decided by the unchanged rules; a floor breach is adjudicated at n=300 before any record",
@@ -316,6 +302,23 @@
       "task_id": "anvil-wave32",
       "timestamp": 1795960293.81113,
       "timestamp_str": "2026-11-29 16:51:33"
+    },
+    {
+      "agent": "kilo:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-wave32' completed successfully.",
+      "head": "fe4f576a35ff5da340fc5d0338022e08f929d8d3",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-wave32",
+      "timestamp": 1795960372.34702,
+      "timestamp_str": "2026-11-29 16:52:52"
     }
   ],
   "version": 1
