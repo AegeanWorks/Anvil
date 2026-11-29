@@ -3,61 +3,14 @@
     "active_phase": 4,
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1795962912.67321,
+    "lease_until": 1795964744.46189,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
     "status": "in_progress",
-    "task_id": "anvil-wave30",
-    "updated_at": 1795955712.67321
+    "task_id": "anvil-wave31",
+    "updated_at": 1795957544.46189
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "description": "[1/2] Screen five candidates that extend the only mechanism ever adopted on the authored surface, zeroing rows of blk.0.ffn_down: the untouched gap 96-143 as a whole, its three 16-row thirds, and the next band 160-175; the first pass rejected all five at a 10-item Q2 where a 2-item dip is p=0.5, so Q2 now runs 30 items and the inventory is re-screened as wave25b; [2/2] confirm any survivor at n=120 on two seeds, decide, record the wave and ADR, gate, commit and deliver",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Either the gap zero adds a gain on the surface where this operation already measured +38.5pp, or it closes the whole layer-0 down tensor; raising Q2 to 30 items makes every future screen's code-long decision resolvable at the cost of about fifteen extra seconds per candidate",
-        "mitigation": "Q2 keeps the same -20pp floor and the same tuning seed; at n=30 that floor is six items and p=0.02, and the baseline already holds 30 items under generated-v4, so no re-baselining is needed; deferred rows are recorded as floor_limited in the screen line; every survivor still faces the unchanged n=120 confirmation",
-        "risks": "contract: screen Q2 now spends 30 items instead of 10 and rejects only at six net losses, so a marginal candidate reaches the full gate instead of being cut early; dependency: the 30-item generated-v4 tuning baseline must exist; concurrency: the screen owns port 8271; state: new runs/wave25b artifacts only",
-        "why": "ADR-143/-145 close every search inside the layer-1 down half-scale; the incumbent's only authored-surface gains are zeros of rows 72-95 and 144-159 of blk.0.ffn_down, and the band between them plus the next band were never measured. The first wave-25 pass then exposed that Q2 rejects on a 10-item dip that cannot be distinguished from noise, the same asymmetry ADR-144 fixed at S1"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "a851c1c738e3b95721773884aeac0f7da13a493d2eff7181a1e771e155d6cbc7",
-      "status": "in_progress",
-      "task_id": "anvil-wave25",
-      "timestamp": 1795941400.87379,
-      "timestamp_str": "2026-11-29 11:36:40"
-    },
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "[milestone 2/2] Wave 25 localized the adopted mechanism: the gap 96-143 loses bugfix-long 38->23/105, 96-111 38->21, 160-175 38->26, 112-127 rejects at Q2 with 12 net losses, 128-143 at S1 on cal/bugfix -23.333pp p=0.016; Q2 now probes 30 items and rejects only at six net losses (ADR-146); both adopted mechanisms have their neighbourhoods closed on recorded evidence; README updated; 5/5 gates pass",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave25",
-      "timestamp": 1795942547.06487,
-      "timestamp_str": "2026-11-29 11:55:47"
-    },
-    {
-      "agent": "kilo:anvil",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'anvil-wave25' completed successfully.",
-      "head": "f09c96e626ad66497cdd45217951812fa8b8861f",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-wave25",
-      "timestamp": 1795942601.72059,
-      "timestamp_str": "2026-11-29 11:56:41"
-    },
     {
       "agent": "kilo:anvil",
       "checklists": "passed",
@@ -311,6 +264,53 @@
       "task_id": "anvil-wave30",
       "timestamp": 1795955712.67321,
       "timestamp_str": "2026-11-29 15:35:12"
+    },
+    {
+      "agent": "kilo:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-wave30' completed successfully.",
+      "head": "3e40e4bf83b57b1f9fe4abf7551244ffd74e1c62",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-wave30",
+      "timestamp": 1795955813.13608,
+      "timestamp_str": "2026-11-29 15:36:53"
+    },
+    {
+      "agent": "kilo:anvil",
+      "description": "[1/2] Screen three layer-2 and mechanism-shape questions against the new incumbent on the corrected instrument: does the adopted 0.5 half-scale replicate one layer up (l2 rows 72-87), is 0.75 the same optimum there, and is a mean edit a usable intermediate dose at those rows; [2/2] confirm any survivor at n=240 on a fresh seed, decide, record the wave and ADR, gate, commit and deliver",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A layer-2 replication would show the mechanism generalizes across depth and give a second independently-gated edit to stack; a failure closes depth replication cleanly; the mean row is the first measurement of a distinct intervention shape at the coordinates where the dose ladder is already known",
+        "mitigation": "Each chain is a delta from the incumbent and passes anvil plan before the screen; Q2 now needs six net losses to reject (ADR-146), so a marginal row reaches the v4 gate instead of being cut on noise; survivors face the unchanged n=240 confirmation and any floor breach is adjudicated at n=300",
+        "risks": "contract: none, screen candidates only; dependency: chains must be single edits from the new incumbent (G-006); concurrency: the screen owns port 8271; state: new runs/wave31 artifacts only, the adopted model is read-only",
+        "why": "The only adopted mechanism is 0.5 on rows 72-87 of layer-1 ffn_down; its layer-2 counterpart was screened once on the old 10-item Q2 against the old incumbent and that instrument could not distinguish a 2-item dip from noise, and Value::Mean has been implemented and tested since the first commit yet never used in a model experiment"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "b80bcc875c8f76973f5a5b9d071f9d86459ad66a658c68f17cd0901e23607b60",
+      "status": "in_progress",
+      "task_id": "anvil-wave31",
+      "timestamp": 1795956055.29878,
+      "timestamp_str": "2026-11-29 15:40:55"
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "[milestone 1/2] Wave 31 answers the mechanism-shape questions: layer-2 0.5 fails the authored gate on recall 98->91/130 (-5.385pp) and buys nothing, layer-2 0.75 fails public-code -5.714pp, and a mean replacement collapses at Q0 (0/4); the adopted edit is layer-1 specific and no other intervention shape at these rows is usable (ADR-153); 5/5 gates pass",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave31",
+      "timestamp": 1795957544.46189,
+      "timestamp_str": "2026-11-29 16:05:44"
     }
   ],
   "version": 1
