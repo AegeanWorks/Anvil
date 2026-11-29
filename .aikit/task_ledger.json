@@ -1,49 +1,16 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795960372.34702,
-    "completed_head": "fe4f576a35ff5da340fc5d0338022e08f929d8d3",
-    "completed_tree": "c1a36025e15b40824ca673721cf80b0b9d303b86",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1795967493.81113,
+    "lease_until": 1795970955.2242,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "completed",
-    "task_id": "anvil-wave32",
-    "updated_at": 1795960293.81113
+    "status": "in_progress",
+    "task_id": "anvil-wave33",
+    "updated_at": 1795963755.2242
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "description": "[1/1] Pre-registered higher-resolution test of the best lead: one independent n=240 confirmation seed of l1-down-scale50-rows72-87 with -NoEarlyStop (both surfaces complete), decided by the unchanged rules; a floor breach is adjudicated at n=300 before any record",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "This is the cheapest honest way to convert a direction-stable effect into a rule-supported adoption or a definitive closure; it also produces the project's first n=240 calibration of its own families, which future sample-size choices can use",
-        "mitigation": "The test is pre-registered in this checkpoint before any data exists, so it cannot be chosen after seeing the result; -NoEarlyStop forces both surfaces to complete, -Resume lets a crash continue where it stopped, and any floor breach is resolved at n=300 rather than assumed",
-        "risks": "contract: none, one confirmation run with existing scripts; dependency: model file present in the store and both server ports free; concurrency: the run owns 8270/8271 for about 1.5 hours; state: new runs/wave27 artifacts only, the model is a hardlink to the kept wave21 file",
-        "why": "Three n=120 seeds gave code-long +16.667 (p=0.115), +22.500 (p=0.000005) and +11.667 (p=0.536) at n=120 with pooled p=0.66/0.002/0.34: a real but seed-variable gain whose average is around +17pp. At n=120 the pooled surface only occasionally clears rule 1; at n=240 the same effect should clear it if it is real, and a miss would close the candidate at high power instead of another coin flip"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "17fcbfa353f149e1141618792e8c5a4b3258324b4e3bd38fa23a210c173ff899",
-      "status": "in_progress",
-      "task_id": "anvil-wave27",
-      "timestamp": 1795944810.42154,
-      "timestamp_str": "2026-11-29 12:33:30"
-    },
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "[milestone 1/1] Wave 27 Adopt: pre-registered n=240 with both surfaces complete gives generated Adopt (pooled p=0.002884, code-long 100->158/240 +24.167pp Holm p=0.000002) and a calibrated surface with every family inside the floor; the model is promoted to adopt-r144-l1down50-r72-87/adopt-current, lib.ps1 defaults to the alias, and both reference sets were re-recorded (16 tuning baselines plus a 1244-item v4 cache); ADR-149; 5/5 gates pass",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave27",
-      "timestamp": 1795949842.76259,
-      "timestamp_str": "2026-11-29 13:57:22"
-    },
     {
       "agent": "kilo:anvil",
       "delivery": {
@@ -319,6 +286,36 @@
       "task_id": "anvil-wave32",
       "timestamp": 1795960372.34702,
       "timestamp_str": "2026-11-29 16:52:52"
+    },
+    {
+      "agent": "kilo:anvil",
+      "description": "[1/2] Screen four untested variants of the adopted edit on its own rows in blk.1.ffn_down: the mirror direction (scale 2.0 and 1.5, never tested above 1.05 in this project), and the two halves of the adopted band at 0.5 (rows 72-79 and 80-87) to ask which half carries the gain; [2/2] confirm any survivor at n=240 on a fresh seed, decide, record the wave and ADR, gate, commit and deliver",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A positive mirror would show the mechanism is about row identity rather than direction and give a second edit to stack; a half-band survivor would localize the adopted gain and could allow the other half to be spent on a different mechanism; either negative answer closes the last internal question without touching another tensor",
+        "mitigation": "Q2 now needs six net losses to reject and S1 needs a paired p<0.05, so a marginal row reaches the full gate instead of being cut on noise; survivors face the unchanged n=240 confirmation with a fresh OS seed and any floor breach is adjudicated at n=300; the adopted model stays read-only until a promotion is earned",
+        "risks": "contract: none, screen candidates only; dependency: single-edit deltas from the live incumbent (G-006), chains validated with anvil plan; concurrency: the screen owns port 8271 for up to about 30 minutes; state: new runs/wave33 artifacts only",
+        "why": "Every axis around the adopted edit is closed except two that say something different in kind: the mirror direction asks whether the mechanism is suppression of these rows or the rows' identity, and the within-band split asks whether a 16-row block is the smallest unit or whether a sharper edit exists inside it; nothing above scale 1.05 has ever been measured, and the row halves have only been tested as zeros on the old incumbent"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "097d6608a42348cae8f8c59e5f99734025f8f821e661ebf43b4ac8ec923ec199",
+      "status": "in_progress",
+      "task_id": "anvil-wave33",
+      "timestamp": 1795960634.25198,
+      "timestamp_str": "2026-11-29 16:57:14"
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "[milestone 1/2] Wave 33 closes the mirror direction (2.0 collapses Q2 17/30 p=0.057 after retry; 1.5 loses public-code -5.714pp) and reads the within-band rows as dose reductions: 80-87 halved is a tie (663->664, p=1.0), 72-79 halved loses 3 (663->660), so 72-79 may carry more of the effect; the proper inverse-undo test is planned (ADR-155); screen stage header corrected; 5/5 gates pass",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave33",
+      "timestamp": 1795963755.2242,
+      "timestamp_str": "2026-11-29 17:49:15"
     }
   ],
   "version": 1

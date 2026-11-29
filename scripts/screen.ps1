@@ -2,7 +2,12 @@
 # first, and reaches the same screen decision a complete gate would:
 #   Q0 quick all-fail: 4 calibrated bugfix items (a prefix of the tuning seed)
 #   Q1 quick fragility: 10 calibrated bugfix + 10 calibrated context items
-#   S1 full fragility: 30 calibrated items per family (only if Q passes)
+#   Q2 collapse probe: 30 generated code-long items at the tuning seed; rejects
+#      only at the -20pp floor with six net losses (p=0.02), because the authored
+#      code-long family is blind to a three-argument code-generation collapse
+#      (ADR-130/-146)
+#   S1 full fragility: 30 calibrated items per family (only if Q passes); rejects
+#      a floor breach only with headroom and a paired McNemar p<0.05 (ADR-144)
 #   F  full fixed-v4 gate with --stop-on-floor: same files, order and cached
 #      baseline as the ordinary gate, tail skipped once a family falls below
 #      the floor (ADR-107/-108)
