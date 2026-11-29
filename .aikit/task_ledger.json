@@ -1,49 +1,16 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795958008.63587,
-    "completed_head": "eb1c0d6e982a37cdeb9b34f0a56c7136d010eea5",
-    "completed_tree": "82cc4385194636e375f44b6246fd1aba506ec11f",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1795964744.46189,
+    "lease_until": 1795967493.81113,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "completed",
-    "task_id": "anvil-wave31",
-    "updated_at": 1795957544.46189
+    "status": "in_progress",
+    "task_id": "anvil-wave32",
+    "updated_at": 1795960293.81113
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "description": "[1/1] Add a fixture-driven test for the adoption rules and wire it into the project test command, plus remove screen scratch after each candidate",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A decision-rule regression now fails the gate instead of silently mislabelling a model, and a screen costs only its reports; ADR-147/-148 record both",
-        "mitigation": "The wrapper keeps cargo first and propagates its exit code; the ten fixture cases were run directly and pass; project.json is rewritten BOM-free because AIKit rejects a BOM; the full gate run reports 5/5 with the new command",
-        "risks": "contract: project.json test_command changes from cargo test to the scripts/tests/run.ps1 wrapper, and decide.ps1 gains a test-only parameter; dependency: PowerShell 5.1 is already the pipeline's hard requirement; concurrency: none, both scripts are single-run tooling; state: fixtures live in the OS temp dir and are removed per case",
-        "why": "decide.ps1 is the only go/no-go gate for a model and by now carries eight interacting rules, none of which any test exercised; screen.ps1 accumulated 1.62 GB of scratch weights that nothing reads again"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "017d6ec9e1b750483af20ec5e72cb85d8b3cf8776a4bde891635d5f78881612b",
-      "status": "in_progress",
-      "task_id": "anvil-wave26",
-      "timestamp": 1795944591.78453,
-      "timestamp_str": "2026-11-29 12:29:51"
-    },
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "[milestone 1/1] ADR-148 complete: decide.ps1 -RootOverride plus 10 fixture cases in scripts/tests/decide-rules.ps1, wired into the gate through scripts/tests/run.ps1; ADR-147 screen scratch cleanup reclaimed 1.62 GB; README tree enumerates the pipeline, TESTS.md counts 213 tests; 5/5 gates pass",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave26",
-      "timestamp": 1795944600.05927,
-      "timestamp_str": "2026-11-29 12:30:00"
-    },
     {
       "agent": "kilo:anvil",
       "delivery": {
@@ -319,6 +286,36 @@
       "task_id": "anvil-wave31",
       "timestamp": 1795958008.63587,
       "timestamp_str": "2026-11-29 16:13:28"
+    },
+    {
+      "agent": "kilo:anvil",
+      "description": "[1/2] Measure the adopted model against the previous incumbent on the full authored v4 surface (1244 items, both arms probed fresh, deterministic) as the cross-surface corroboration ADR-149 could not make; [2/2] record the result as an ADR and a wave summary, gate, commit and deliver",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A direct 1244-item authored comparison either corroborates the adoption or exposes a caveat while it is cheap to record; either way the README's claim about the adopted model becomes measured on two independent item surfaces",
+        "mitigation": "Both arms are probed fresh in the same run with deterministic arms, so no cached arm can bias the comparison; the v4 exam is fixed tuning material, so the result is stated as corroboration and never as fresh-seed confirmation (G-004)",
+        "risks": "contract: none, one gate run with existing flags; dependency: both model files in the store, ports free, about 10 minutes of probing; concurrency: the run owns 8270/8271; state: new runs/wave32 artifacts only, both models read-only",
+        "why": "The adoption was decided on generated n=240 items; the authored v4 surface, which is the only surface with 105-139 authored items per family and the one decide.ps1's cross-surface rule consults, was never gated for the new incumbent against the old one. Without that number the project cannot say whether the adopted gain is a generator artifact or is visible on authored tasks too"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "d9480fefddfdd7bc6c058939cfd2cd6f4917fe9133ae5efdf5d7fbb37d9feefc",
+      "status": "in_progress",
+      "task_id": "anvil-wave32",
+      "timestamp": 1795958563.62306,
+      "timestamp_str": "2026-11-29 16:22:43"
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "[milestone 1/1] ADR-154: adopt-current vs adopt-plus-r144 over all 1244 authored v4 items gives 652->663 (+11, Tradeoff, pooled p=0.289096, complete, deterministic, no family at the floor); public-code 25->36/105 (+10.476pp), comprehension +2.963, recall +2.308, code-long +1.905, reasoning -2.878; the authored code-long family is nearly blind to the edit (ADR-130 dissociation measured directly) and authored public-code carries the gain while the generated family with the same label is flat-to-negative; scripts/compare-incumbents.ps1 added and documented; 5/5 gates pass",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave32",
+      "timestamp": 1795960293.81113,
+      "timestamp_str": "2026-11-29 16:51:33"
     }
   ],
   "version": 1
