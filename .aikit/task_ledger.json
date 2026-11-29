@@ -1,33 +1,19 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795938709.80474,
+    "completed_head": "59ffdfb1337b43ab0b33c5da8578524b004cf8c9",
+    "completed_tree": "ee514a6230970b9e45d3f245951ba4419253e345",
     "continuations": [],
     "last_phase": "in_progress",
     "lease_until": 1795945869.15688,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "anvil-wave23",
     "updated_at": 1795938669.15688
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'anvil-wave18' completed successfully.",
-      "head": "648efe9d6a0cc86c2c90768741ec1ee6f32ba8a6",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-wave18",
-      "timestamp": 1795848241.85222,
-      "timestamp_str": "2026-11-28 09:44:01"
-    },
     {
       "agent": "kilo:anvil",
       "description": "[1/2] Add a Q2 generated code-long probe to the screen so a collapse the authored v4 family cannot see is caught cheaply, then screen seven partial-range refinements of the layer-1 ffn_down 72-95 zero including the full zero as a positive control; [2/2] confirm and decide any survivors, record the wave summary and ADR, gate, commit and deliver",
@@ -391,6 +377,23 @@
       "task_id": "anvil-wave23",
       "timestamp": 1795938669.15688,
       "timestamp_str": "2026-11-29 10:51:09"
+    },
+    {
+      "agent": "kilo:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-wave23' completed successfully.",
+      "head": "59ffdfb1337b43ab0b33c5da8578524b004cf8c9",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-wave23",
+      "timestamp": 1795938709.80474,
+      "timestamp_str": "2026-11-29 10:51:49"
     }
   ],
   "version": 1
