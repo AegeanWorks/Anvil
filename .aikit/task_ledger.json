@@ -1,48 +1,16 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795953056.48649,
-    "completed_head": "90c4829e69c6bd3705f98fb101df7337cb9b7388",
-    "completed_tree": "9c537b836ac178d4d12ae67bbf1dc2ec0b91520c",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1795960226.74987,
+    "lease_until": 1795961693.65475,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "completed",
-    "task_id": "anvil-wave29",
-    "updated_at": 1795953026.74987
+    "status": "in_progress",
+    "task_id": "anvil-wave30",
+    "updated_at": 1795954493.65475
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "[milestone 1/2] Wave 24 closed the mechanism: the stacked up edit destroys code generation at Q2 (6/10, -40pp) and the 0.75 dose loses the authored gain at the full gate (652->647, recall -4.615pp, bugfix-repo -3.810pp), so 0.5 on rows 72-87 of blk.1.ffn_down is the only clean point of the whole mechanism (ADR-145); 5/5 gates pass",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave24",
-      "timestamp": 1795939672.92058,
-      "timestamp_str": "2026-11-29 11:07:52"
-    },
-    {
-      "agent": "kilo:anvil",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'anvil-wave24' completed successfully.",
-      "head": "5372aa390a17bc88dc18ba95cf641e980da4ff19",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-wave24",
-      "timestamp": 1795939709.38303,
-      "timestamp_str": "2026-11-29 11:08:29"
-    },
     {
       "agent": "kilo:anvil",
       "description": "[1/2] Screen five candidates that extend the only mechanism ever adopted on the authored surface, zeroing rows of blk.0.ffn_down: the untouched gap 96-143 as a whole, its three 16-row thirds, and the next band 160-175; [2/2] confirm any survivor at n=120 on two seeds, decide, record the wave and ADR, gate, commit and deliver",
@@ -319,6 +287,36 @@
       "task_id": "anvil-wave29",
       "timestamp": 1795953056.48649,
       "timestamp_str": "2026-11-29 14:50:56"
+    },
+    {
+      "agent": "kilo:anvil",
+      "description": "[1/1] Make adoption one audited command: add scripts/promote.ps1 and scripts/baseline-v4.ps1, pin five refusal paths in a fixture test, and wire it into the test gate",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Adoption becomes one command with a printed plan and a machine-readable identity sidecar, both dangerous omissions become structurally impossible, and the recorder is tracked",
+        "mitigation": "The copy is verified by SHA-256 on both targets, the GGUF magic is checked by reading four bytes, -Preflight writes nothing, and five fixture cases assert the refusals against a temporary store without starting a server",
+        "risks": "contract: promotes a new script pair and extends the test command; dependency: PowerShell 5.1 and Node are already hard requirements; concurrency: promote refuses to run while a probe port is busy; state: writes adopt-<version>.gguf, adopt-current.gguf, adopt-current.json and archives the outgoing baselines",
+        "why": "ADR-149's promotion was a hand sequence whose v4 recorder existed only in the OS temp directory; a missed step leaves a stale baseline or cache, and gate reuse keys on the model fingerprint so later screens would compare against the old incumbent"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "68cb5ce9a434090917797ff95a278605d31e899fa2928d68cbce7e32bc5b9fd7",
+      "status": "in_progress",
+      "task_id": "anvil-wave30",
+      "timestamp": 1795954480.86599,
+      "timestamp_str": "2026-11-29 15:14:40"
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "[milestone 1/1] ADR-152 complete: scripts/promote.ps1 and scripts/baseline-v4.ps1 tracked, five refusal cases pass, wired into scripts/tests/run.ps1; README tree and pipeline sentence updated; 5/5 gates pass",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave30",
+      "timestamp": 1795954493.65475,
+      "timestamp_str": "2026-11-29 15:14:53"
     }
   ],
   "version": 1
