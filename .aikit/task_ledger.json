@@ -1,78 +1,16 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795967608.43882,
-    "completed_head": "80fbc2cfdc2a24494ede0ac4635ca356bbd0f027",
-    "completed_tree": "999728db43875143b195f8059ef296af31e82725",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1795974807.82543,
+    "lease_until": 1795976771.05804,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "completed",
-    "task_id": "anvil-wave36",
-    "updated_at": 1795967607.82543
+    "status": "in_progress",
+    "task_id": "anvil-wave37",
+    "updated_at": 1795969571.05804
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "[milestone 1/1] ADR-152 complete with 11 promote cases: preflight writes nothing, three refusals, copy plus both hashes, identity sidecar, already-live rerun, and the outgoing reference-set archive; -ArchiveRoot and probe-port overrides keep tests inside a temp store; wired into scripts/tests/run.ps1; 5/5 gates pass",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave30",
-      "timestamp": 1795955712.67321,
-      "timestamp_str": "2026-11-29 15:35:12"
-    },
-    {
-      "agent": "kilo:anvil",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'anvil-wave30' completed successfully.",
-      "head": "3e40e4bf83b57b1f9fe4abf7551244ffd74e1c62",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-wave30",
-      "timestamp": 1795955813.13608,
-      "timestamp_str": "2026-11-29 15:36:53"
-    },
-    {
-      "agent": "kilo:anvil",
-      "description": "[1/2] Screen three layer-2 and mechanism-shape questions against the new incumbent on the corrected instrument: does the adopted 0.5 half-scale replicate one layer up (l2 rows 72-87), is 0.75 the same optimum there, and is a mean edit a usable intermediate dose at those rows; [2/2] confirm any survivor at n=240 on a fresh seed, decide, record the wave and ADR, gate, commit and deliver",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A layer-2 replication would show the mechanism generalizes across depth and give a second independently-gated edit to stack; a failure closes depth replication cleanly; the mean row is the first measurement of a distinct intervention shape at the coordinates where the dose ladder is already known",
-        "mitigation": "Each chain is a delta from the incumbent and passes anvil plan before the screen; Q2 now needs six net losses to reject (ADR-146), so a marginal row reaches the v4 gate instead of being cut on noise; survivors face the unchanged n=240 confirmation and any floor breach is adjudicated at n=300",
-        "risks": "contract: none, screen candidates only; dependency: chains must be single edits from the new incumbent (G-006); concurrency: the screen owns port 8271; state: new runs/wave31 artifacts only, the adopted model is read-only",
-        "why": "The only adopted mechanism is 0.5 on rows 72-87 of layer-1 ffn_down; its layer-2 counterpart was screened once on the old 10-item Q2 against the old incumbent and that instrument could not distinguish a 2-item dip from noise, and Value::Mean has been implemented and tested since the first commit yet never used in a model experiment"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "b80bcc875c8f76973f5a5b9d071f9d86459ad66a658c68f17cd0901e23607b60",
-      "status": "in_progress",
-      "task_id": "anvil-wave31",
-      "timestamp": 1795956055.29878,
-      "timestamp_str": "2026-11-29 15:40:55"
-    },
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "[milestone 1/2] Wave 31 answers the mechanism-shape questions: layer-2 0.5 fails the authored gate on recall 98->91/130 (-5.385pp) and buys nothing, layer-2 0.75 fails public-code -5.714pp, and a mean replacement collapses at Q0 (0/4); the adopted edit is layer-1 specific and no other intervention shape at these rows is usable (ADR-153); 5/5 gates pass",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave31",
-      "timestamp": 1795957544.46189,
-      "timestamp_str": "2026-11-29 16:05:44"
-    },
     {
       "agent": "kilo:anvil",
       "delivery": {
@@ -324,6 +262,60 @@
       "task_id": "anvil-wave36",
       "timestamp": 1795967608.43882,
       "timestamp_str": "2026-11-29 18:53:28"
+    },
+    {
+      "agent": "kilo:anvil",
+      "description": "[1/2] Test whether fixed --jobs 4 reproduces the serial 1244-item gate item for item, and use the answer to settle the screen's concurrency; [2/2] make the ADR-151 compounding hazard impossible at the tool level by refusing overlapping edits in one spec",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Either a three-times faster evidence stage or a measured justification for keeping it serial, plus a validator that makes the documented double-scale error unreachable",
+        "mitigation": "A failing-first test pins both the refusal and the cases that must still pass (disjoint rows, other axis, other matrix), the full suite and both script-rule suites pass, and the change is released only after the probe released the binary lock; no jobs-matched cache is adopted because the equivalence run found four flips",
+        "risks": "contract: EditSpec::validate gains a new refusal, so any spec that overlapped indices now exits 2 instead of applying; dependency: none, standard library only; concurrency: the jobs=4 run owns both probe ports for its duration; state: new runs/wave37 artifacts and no change to the adopted model or the serial cache",
+        "why": "The authored gate dominates every screen at six to fourteen minutes while the served model has four slots; separately, two waves built chains that re-applied an edit the incumbent already carried, and G-006 only exists as prose"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "7514f38c7f02c1a212871dfe369a36b138620a1218521ac9494c97e7e7676c16",
+      "status": "in_progress",
+      "task_id": "anvil-wave37",
+      "timestamp": 1795969230.57706,
+      "timestamp_str": "2026-11-29 19:20:30"
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "[milestone 1/2] ADR-159: --jobs 4 flips four of 1244 items, all in context (q-context-062/079/101 fail serially and pass at jobs=4, q-context-073 the reverse), so evidence stays serial and no jobs-matched cache is adopted; scripts/check-parallel-jobs.ps1 kept as the reproducer; 5/5 gates and both script suites pass",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave37",
+      "timestamp": 1795969303.16065,
+      "timestamp_str": "2026-11-29 19:21:43"
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "[milestone 2/2] EditSpec::validate now refuses two edits that name the same index on one (layer, matrix, axis), so the ADR-151 double-scale mixture cannot be expressed by accident; a failing-first test pins the refusal and the cases that must still pass (disjoint rows, other axis, other matrix); release binary rebuilt and confirmed to exit 2 with a Why/Fix message on an overlapping spec; 214 tests pass",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave37",
+      "timestamp": 1795969364.27185,
+      "timestamp_str": "2026-11-29 19:22:44"
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "[milestone 2/2] EditSpec::validate refuses overlapping indices on one (layer,matrix,axis), making the ADR-151 double-scale mixture impossible; a failing-first test pins the refusal and the still-legal cases; release rebuilt and confirmed to exit 2 with a Why/Fix message; 214 tests pass (13 unit/doc + 201 integration); an earlier 6-test failure was two concurrent cargo runs locking the same target, not a code failure",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave37",
+      "timestamp": 1795969571.05804,
+      "timestamp_str": "2026-11-29 19:26:11"
     }
   ],
   "version": 1

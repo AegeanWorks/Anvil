@@ -100,6 +100,26 @@ impl EditSpec {
                 }
             }
         }
+        // Two edits that name the same unit of one tensor apply in order, and a
+        // scale multiplies in place, so a repeated index silently compounds:
+        // building row 72-103 on an incumbent that already halves 72-87 makes
+        // 72-87 a quarter, not a half (ADR-151). Order-dependent intent is not
+        // something a candidate may express by accident, so overlapping index
+        // sets on one (layer, matrix, axis) are refused.
+        for (i, a) in self.edits.iter().enumerate() {
+            for b in &self.edits[i + 1..] {
+                if a.layer == b.layer && a.matrix == b.matrix && a.axis == b.axis {
+                    if let Some(shared) = a.indices.iter().find(|index| b.indices.contains(index)) {
+                        return Err(format!(
+                            "Why: edits overlap on layer {} {} {:?} index {shared}, and a repeated index compounds. Fix: use one edit per index.",
+                            a.layer,
+                            gguf::matrix_label(a.matrix),
+                            a.axis
+                        ));
+                    }
+                }
+            }
+        }
         Ok(())
     }
 }

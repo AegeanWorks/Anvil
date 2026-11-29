@@ -33,6 +33,27 @@ fn edit_spec_is_capped_and_validated() {
 }
 
 #[test]
+fn overlapping_edits_are_refused_because_a_scale_compounds() {
+    // Wave 28's 72-103 candidate was built on an incumbent that already halves
+    // 72-87, so its first step applied 0.5 twice and measured a quarter; the
+    // mixture was only caught by reading the numbers (ADR-151). A spec cannot
+    // express that by accident any more.
+    let first = Edit::new(1, Matrix::DownProj, Axis::Row, &[72, 73, 74], Value::Scale(0.5));
+    let overlapping = Edit::new(1, Matrix::DownProj, Axis::Row, &[74, 75], Value::Scale(0.5));
+    let error = EditSpec::new(vec![first.clone(), overlapping]).validate(30).unwrap_err();
+    assert!(error.contains("overlap"), "{error}");
+
+    // Disjoint rows on the same tensor are the normal chain and still pass.
+    let disjoint = Edit::new(1, Matrix::DownProj, Axis::Row, &[88, 89], Value::Scale(0.5));
+    assert!(EditSpec::new(vec![first.clone(), disjoint]).validate(30).is_ok());
+
+    // A different axis or matrix is a different set of weights, so it is free.
+    let other_axis = Edit::new(1, Matrix::DownProj, Axis::Col, &[72], Value::Scale(0.5));
+    let other_matrix = Edit::new(1, Matrix::UpProj, Axis::Row, &[72], Value::Scale(0.5));
+    assert!(EditSpec::new(vec![first.clone(), other_axis, other_matrix]).validate(30).is_ok());
+}
+
+#[test]
 fn row_and_col_edits_hit_different_weights() {
     // Crucible lesson: residual-stream units are down_proj ROWS, not columns.
     let data = vec![1.0, 2.0, 3.0, 4.0, 5.0, 6.0];

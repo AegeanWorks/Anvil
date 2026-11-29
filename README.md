@@ -66,6 +66,7 @@ anvil/
 ├── LICENSES/                 <- REUSE license texts
 ├── REUSE.toml                <- Machine-readable SPDX metadata
 ├── README.md
+├── MODEL_CARD.md            <- publishable card for the adopted weights
 ├── Cargo.toml                <- dependency-free Rust crate
 ├── Cargo.lock                <- pinned dependency graph (currently empty)
 ├── src/                      <- lib.rs (edits, tensors, metrics, verdict) + main.rs
@@ -87,6 +88,7 @@ anvil/
 │   ├── promote.ps1          <- adoption: versioned copy, live alias, both baselines
 │   ├── compare-incumbents.ps1 <- authored-surface check of a new incumbent against the old
 │   ├── verify-adopted.py     <- byte-level proof that only the declared rows changed
+│   ├── check-parallel-jobs.ps1 <- proves why evidence stays serial (jobs=4 flips items)
 │   └── tests/               <- script-rule fixtures and the combined test runner
 └── .aikit/                   <- this project's memory: record, ledger, decisions
 ```
