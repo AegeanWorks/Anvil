@@ -1,5 +1,6 @@
 use anvil::harness::parse_probe_output;
-use std::process::Command;
+use std::process::{Command, Stdio};
+use std::time::{Duration, Instant};
 
 const ADAPTER: &str = include_str!("../../probes/llama_cpp_probe.py");
 const PROBE_DOC: &str = include_str!("../../probes/README.md");
@@ -45,6 +46,42 @@ fn grader_scores_direct_key_jstests_checks() {
         .expect("node must be installed");
     assert!(result.status.success(), "{}", String::from_utf8_lossy(&result.stderr));
     assert!(String::from_utf8_lossy(&result.stdout).contains("\"passed\":1"));
+}
+
+#[test]
+fn a_hanging_js_test_fails_that_case_and_does_not_hang_the_grader() {
+    // Wave 22b: an answer whose function body never returns hung the grader
+    // forever, because only the script's evaluation was bounded and the case
+    // was invoked from the host. One item then turned all 120 grades of an arm
+    // into failed probes. Each case now runs in its own bounded script, so an
+    // infinite loop scores 0/1 within about a second.
+    let payload = r#"{"answer":"function f(n){ while (true) {} }","checks":[{"jsTests":{"entry":"f","cases":[{"args":[1],"expect":2}]}}]}"#;
+    let mut child = Command::new("node")
+        .arg("probes/grade_checks.mjs")
+        .env("ANVIL_GRADE_JSON", payload)
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .expect("node must be installed");
+    let deadline = Instant::now() + Duration::from_secs(15);
+    loop {
+        // hygiene: allow a test watchdog needs a bounded poll; std has no wait-with-timeout.
+        match child.try_wait() {
+            Ok(Some(_)) => break,
+            Ok(None) if Instant::now() < deadline => std::thread::sleep(Duration::from_millis(20)),
+            Ok(None) => {
+                let _ = child.kill();
+                let _ = child.wait();
+                panic!("grader hung on an infinite loop; the per-case timeout is missing");
+            }
+            Err(error) => panic!("grader status failed: {error}"),
+        }
+    }
+    let output = child.wait_with_output().expect("grader output");
+    assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+    let text = String::from_utf8_lossy(&output.stdout);
+    assert!(text.contains("\"passed\":0"), "{text}");
+    assert!(text.contains("\"total\":1"), "{text}");
 }
 
 #[test]

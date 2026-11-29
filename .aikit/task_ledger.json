@@ -3,12 +3,12 @@
     "active_phase": 4,
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1795908549.16907,
+    "lease_until": 1795939092.63685,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
     "status": "in_progress",
     "task_id": "anvil-wave22",
-    "updated_at": 1795901349.16907,
+    "updated_at": 1795931892.63685,
     "workspaces": [
       {
         "name": "anvil",
@@ -17,23 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'anvil-wave17' completed successfully.",
-      "head": "48c5dd1d79f1784ac5ece2910119ab86f48b829b",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-wave17",
-      "timestamp": 1795844318.85845,
-      "timestamp_str": "2026-11-28 08:38:38"
-    },
     {
       "agent": "kilo:anvil",
       "description": "[1/1] Make every generated confirmation family depend on the seed, with a failing-first test that two seeds share no prompts, then re-measure the eleven families' headroom on the tuning seeds",
@@ -420,6 +403,24 @@
       "task_id": "anvil-wave22",
       "timestamp": 1795901349.16907,
       "timestamp_str": "2026-11-29 00:29:09",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "[milestone 2/2] ADR-140: per-case vm timeout in the Node grader fixes the wave-22b arm loss (a hanging generated function poisoned the persistent grader and marked all 120 incumbent code-long items as failed probes); watchdog test added, 213 tests and 5/5 gates pass; n=120 second seed re-running under wave22b",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave22",
+      "timestamp": 1795931892.63685,
+      "timestamp_str": "2026-11-29 08:58:12",
       "workspaces": [
         {
           "name": "anvil",

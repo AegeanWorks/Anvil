@@ -160,9 +160,12 @@ does not transfer from SmolLM2 to the larger fine-tune.
 
 Add `--grader "node probes/grade_checks.mjs"` to `probe-exam`. The shell passes the answer and checks
 to the grader through `ANVIL_GRADE_JSON`; the grader runs JS tests in a timeout-bounded `vm` sandbox
-and returns `{passed,total}`. Without it, the core only scores `exact`/`contains`/`number`/`choice`
-(136 of 286 checks). With it, all 286 checks are scorable. Run the server with `-c 16384` because two
-exam prompts exceed 8k tokens; those two are recorded as `failed_probes` and scored zero.
+and returns `{passed,total}`. Each `jsTests` case is invoked inside its own 1 s bounded script, so an
+answer whose function body never returns fails that case instead of hanging the grader and turning a
+whole arm into failed probes (ADR-140). Without a grader, the core only scores
+`exact`/`contains`/`number`/`choice` (136 of 286 checks). With it, all 286 checks are scorable. Run
+the server with `-c 16384` because two exam prompts exceed 8k tokens; those two are recorded as
+`failed_probes` and scored zero.
 
 On the fully graded exam the adopted edit scored 9/286 versus the base model's 11/286 — an
 item-level McNemar p=0.500 with only 2 discordant items, i.e. no significant regression — while

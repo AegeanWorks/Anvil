@@ -23,6 +23,18 @@ function same(a, b) {
   try { return JSON.stringify(a) === JSON.stringify(b); } catch { return false; }
 }
 
+// Scores one jsTests case inside the answer's VM context under the same
+// timeout as the script itself. The source of truth for equality matches
+// same(): strict identity first, then a JSON comparison.
+function runCase(context, argsJson, expectedJson) {
+  const probe = `(() => {
+    const value = globalThis.__entry(...${argsJson});
+    if (value === ${expectedJson}) return true;
+    try { return JSON.stringify(value) === ${expectedJson}; } catch { return false; }
+  })()`;
+  return new vm.Script(probe).runInContext(context, { timeout: 1000 }) === true;
+}
+
 function jsTests(check, code) {
   const cases = Array.isArray(check.cases) ? check.cases : [];
   if (!cases.length) return false;
@@ -30,11 +42,16 @@ function jsTests(check, code) {
     const context = vm.createContext({ console: { log() {} } });
     const source = `${code}\n;globalThis.__entry = typeof ${check.entry} === "function" ? ${check.entry} : null;`;
     new vm.Script(source).runInContext(context, { timeout: 1000 });
-    const fn = context.__entry;
-    if (typeof fn !== 'function') return false;
+    if (typeof context.__entry !== 'function') return false;
+    // Each case runs inside its own timeout-bounded script. Calling the
+    // extracted function from the host is not covered by runInContext's
+    // timeout, so an answer with a loop inside the function body hung the
+    // grader forever and one item turned a whole arm into failed probes
+    // (wave 22b). A case that cannot finish in 1s fails that case only.
     return cases.every((c) => {
-      const value = fn(...(Array.isArray(c.args) ? c.args : []));
-      return same(value, c.expect);
+      const args = JSON.stringify(Array.isArray(c.args) ? c.args : []);
+      const expected = JSON.stringify(c.expect);
+      try { return runCase(context, args, expected); } catch { return false; }
     });
   } catch {
     return false;
