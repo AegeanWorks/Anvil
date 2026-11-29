@@ -20,7 +20,13 @@ param(
     [int]$Shard = 0,
     [int]$Shards = 1,
     [int]$Port = 0,
-    [int]$Threads = 8
+    [int]$Threads = 8,
+    # Keep the scratch chain and final candidate GGUF under the model store for
+    # inspection. Off by default: an editable chain is reproducible from the
+    # spec with scripts/rebuild.ps1, and leaving ~290 MB per candidate behind
+    # had quietly filled the store with 1.6 GB of unreferenced weights
+    # (ADR-147).
+    [switch]$KeepScratch
 )
 . "$PSScriptRoot\lib.ps1"
 Set-Location $Root
@@ -31,9 +37,9 @@ $CandidatePort = if ($Port -gt 0) { $Port } else { $CandidatePort }
 $results = Join-Path $waveDir $(if ($Shards -gt 1) { "fast-results-$Shard.jsonl" } else { 'fast-results.jsonl' })
 $QuickFloor = -30.0
 $Floor = -5.0
-# A ten-item generated code-long probe rejects at -20pp (two items): the point
-# is to catch a collapse, not a small loss, so the threshold leaves room for
-# one item of noise on either side.
+# Q2 runs 30 generated code-long items: at n=30 the -20pp floor is six net
+# losses (McNemar p=0.02), where ten items made the same floor two items and
+# p=0.5 (ADR-146). The point is to catch a collapse, not a small loss.
 $QuickCodeFloor = -20.0
 $done = @{}
 if (Test-Path $results) { Get-Content $results | ForEach-Object { $done[($_ | ConvertFrom-Json).candidate] = $true } }
@@ -333,4 +339,10 @@ foreach ($c in $all) {
     Add-Content $results ($line | ConvertTo-Json -Depth 8 -Compress) -Encoding utf8
     Write-Measurement $line
     "{0,-30} {1} {2} {3} {4} ms" -f $c.name, $outcome.stage, $line.decision, $(if ($outcome.reason) { $outcome.reason } else { 'clean' }), $line.wall_ms
+    # The candidate GGUF and its chain are reproducible from the spec, so they
+    # are removed once the row is recorded unless -KeepScratch asked otherwise.
+    if (-not $KeepScratch) {
+        $scratchDir = Join-Path $ModelsDir ("_scratch\{0}" -f $Wave)
+        Remove-Item $model, (Join-Path $scratchDir "chain-$Shard-*.gguf") -Force -ErrorAction SilentlyContinue
+    }
 }
