@@ -24,11 +24,11 @@ param(
 )
 . "$PSScriptRoot\lib.ps1"
 Set-Location $Root
-$wave = Join-Path $Root ('runs\' + $Wave)
-New-Item -ItemType Directory -Force $wave | Out-Null
+$waveDir = Join-Path $Root ('runs\' + $Wave)
+New-Item -ItemType Directory -Force $waveDir | Out-Null
 $seeds = Get-Content (Join-Path $Tuning 'tuning-seeds.json') -Raw | ConvertFrom-Json
 $CandidatePort = if ($Port -gt 0) { $Port } else { $CandidatePort }
-$results = Join-Path $wave $(if ($Shards -gt 1) { "fast-results-$Shard.jsonl" } else { 'fast-results.jsonl' })
+$results = Join-Path $waveDir $(if ($Shards -gt 1) { "fast-results-$Shard.jsonl" } else { 'fast-results.jsonl' })
 $QuickFloor = -30.0
 $Floor = -5.0
 # A ten-item generated code-long probe rejects at -20pp (two items): the point
@@ -54,6 +54,27 @@ function Incumbent-Prefix([string]$Surface, [string]$Category, [int]$Count, [str
     @($before.outcomes | Where-Object { [int]($_.id.Substring($_.id.LastIndexOf('-') + 1)) -lt $Count })
 }
 
+function Get-McNemarP([int]$Lost, [int]$Gained) {
+    # Exact two-sided McNemar (binomial sign test) on paired item outcomes. The
+    # confirmation already refuses to treat a two-item dip at n=30 as evidence
+    # (ADR-126/-129), but S1 still rejected on any -5pp family at n=30, where
+    # four net items give p=0.125. Wave 23's control row proved the cost: the
+    # known-good half-scale was rejected by a four-item calibrated-context dip
+    # on the re-recorded items. S1 now rejects only on a breach the paired test
+    # supports; anything else is recorded and left to the full gate, which has
+    # 105-139 items per family (ADR-144).
+    $n = $Lost + $Gained
+    if ($n -eq 0) { return 1.0 }
+    $tail = 0.0
+    $small = [Math]::Min($Lost, $Gained)
+    $choose = 1.0
+    for ($k = 0; $k -le $small; $k++) {
+        if ($k -gt 0) { $choose = $choose * ($n - $k + 1) / $k }
+        $tail += $choose * [Math]::Pow(0.5, $n)
+    }
+    [Math]::Min(1.0, 2.0 * $tail)
+}
+
 function Probe-Count([string]$OutDir, [string]$Surface, [string]$Category, [int]$Count) {
     $out = Join-Path $OutDir "probe-$Surface-$Category-$Count.json"
     # Deterministic arms: concurrent requests change batch composition and flip
@@ -69,10 +90,21 @@ function Probe-Count([string]$OutDir, [string]$Surface, [string]$Category, [int]
     if ($report.failed_probes -ne 0) { throw "failed probes in $out" }
     $before = Incumbent-Prefix $Surface $Category $Count "$($report.generator)"
     $beforePass = @($before | Where-Object { $_.passed }).Count
+    # Pair by item id so the breach can be tested, not only counted.
+    $afterById = @{}
+    foreach ($item in $report.outcomes) { $afterById["$($item.id)"] = [bool]$item.passed }
+    $lost = 0; $gained = 0
+    foreach ($item in $before) {
+        $afterPassed = $afterById["$($item.id)"]
+        if ($null -eq $afterPassed) { continue }
+        if ($item.passed -and -not $afterPassed) { $lost++ }
+        elseif (-not $item.passed -and $afterPassed) { $gained++ }
+    }
     [ordered]@{
         family = "$Surface/$Category"; count = $Count
         before = $beforePass; after = $report.checks_passed; total = $report.checks_total
         delta_pp = [Math]::Round(100.0 * ($report.checks_passed - $beforePass) / $report.checks_total, 3)
+        items_lost = $lost; items_gained = $gained; mcnemar_p = [Math]::Round((Get-McNemarP $lost $gained), 6)
         wall_ms = [Math]::Round(((Get-Date) - $started).TotalMilliseconds)
     }
 }
@@ -82,7 +114,7 @@ function Invoke-Stages([string]$Dir, [bool]$Retry) {
     # re-runs the same stages after an infrastructure failure; the only
     # difference is that its rejection reasons say so.
     $suffix = if ($Retry) { ' (after retry)' } else { '' }
-    $result = @{ stage = 'Q1'; reason = $null; families = @(); q0 = $null; quick = @(); gate = $null; stopped = $false }
+    $result = @{ stage = 'Q1'; reason = $null; families = @(); q0 = $null; quick = @(); gate = $null; stopped = $false; floorLimited = @() }
     $q0 = Probe-Count $Dir 'cal' 'bugfix' 4
     $result.q0 = $q0
     if ($q0.after -eq 0) {
@@ -112,10 +144,19 @@ function Invoke-Stages([string]$Dir, [bool]$Retry) {
     }
     $result.stage = 'S1'
     foreach ($key in 'cal/bugfix', 'cal/context') {
-        $result.families += Probe-Count $Dir 'cal' ($key -split '/')[1] 30
-        if ($result.families[-1].delta_pp -le $Floor) {
-            $result.reason = "fragility: $($result.families[-1].family) $($result.families[-1].delta_pp)pp$suffix"
-            return $result
+        $row = Probe-Count $Dir 'cal' ($key -split '/')[1] 30
+        $result.families += $row
+        if ($row.delta_pp -le $Floor) {
+            # A floor breach is only a rejection if the paired test supports it.
+            # At n=30 a four-item dip is p=0.125, and wave 23's control row was
+            # rejected by exactly that motion; the full gate has 105-139 items
+            # per family and is the stage allowed to reject at the floor.
+            $headroom = $row.before -ge ($row.total / 3.0)
+            if ($headroom -and $row.mcnemar_p -lt 0.05) {
+                $result.reason = "fragility: $($row.family) $($row.delta_pp)pp (mcnemar p=$($row.mcnemar_p))$suffix"
+                return $result
+            }
+            $result.floorLimited += $row
         }
     }
     if ($StopAfter -ne 'full') { return $result }
@@ -168,7 +209,7 @@ foreach ($c in $all) {
     $index++
     if ($Shards -gt 1 -and ($index % $Shards) -ne $Shard) { continue }
     if ($done[$c.name] -and -not $Force) { continue }
-    $dir = Join-Path $wave "f-$($c.name)"
+    $dir = Join-Path $waveDir "f-$($c.name)"
     New-Item -ItemType Directory -Force $dir | Out-Null
     $steps = @($c.chain)
     $model = Get-ModelPath ("_scratch\{0}\fast-candidate-{1}.gguf" -f $Wave, $CandidatePort)
@@ -255,6 +296,7 @@ foreach ($c in $all) {
         quick_floor_pp = $QuickFloor; floor_pp = $Floor
         q0_bugfix = $outcome.q0; quick_families = $outcome.quick; code_long_quick = $outcome.codeLong
         tuning_families = $outcome.families
+        floor_limited = $outcome.floorLimited
         stage_reached = $outcome.stage; decision = $(if ($outcome.reason) { 'Reject' } else { 'Advance' })
         reason = $outcome.reason
     }
