@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795936524.01737,
+    "completed_head": "c9cf351c4a11f4b2c73573382ff38598a35d2619",
+    "completed_tree": "82fa2a6696df704d86a894cac4a89a6c2c427748",
     "continuations": [],
     "last_phase": "in_progress",
     "lease_until": 1795943662.06468,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "anvil-wave22",
     "updated_at": 1795936462.06468,
     "workspaces": [
@@ -17,23 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'anvil-generator-freshness' completed successfully.",
-      "head": "aad22345d9b491c3f0043731aaf9046c75322dd4",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-generator-freshness",
-      "timestamp": 1795846853.60557,
-      "timestamp_str": "2026-11-28 09:20:53"
-    },
     {
       "agent": "kilo:anvil",
       "description": "[1/2] Make the confirmation stop resolution-aware (headroom and at least three net item losses) and let decide.ps1 point at the wave that screened a re-confirmed candidate; [2/2] re-confirm the wave-17 survivor on the seed-varying generator, record the tradeoff in ADR-129 and a wave summary, gate, commit and deliver",
@@ -416,6 +402,23 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-wave22' completed successfully.",
+      "head": "c9cf351c4a11f4b2c73573382ff38598a35d2619",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-wave22",
+      "timestamp": 1795936524.01737,
+      "timestamp_str": "2026-11-29 10:15:24"
     }
   ],
   "version": 1
