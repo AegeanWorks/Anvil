@@ -14,7 +14,7 @@
   "schema": 1,
   "scratch_paths": [],
   "test_budget_ms": null,
-  "test_command": "cargo +stable-x86_64-pc-windows-gnu test",
+  "test_command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/tests/run.ps1",
   "topics": [
     "aikit",
     "aikit-integrated",

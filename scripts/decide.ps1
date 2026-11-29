@@ -17,10 +17,14 @@ param(
     # was recorded; naming that wave explicitly avoids both a silent search and
     # a spurious "no screen result" rejection.
     [string]$ScreenWave = '',
-    [switch]$AllowConcurrent
+    [switch]$AllowConcurrent,
+    # Point the rules at a different work tree, so scripts/tests/decide-rules.ps1
+    # can exercise every branch on fixtures without touching the real record.
+    [string]$RootOverride = ''
 )
 $ErrorActionPreference = 'Stop'
 $Root = (Resolve-Path "$PSScriptRoot\..").Path
+if ($RootOverride) { $Root = (Resolve-Path $RootOverride).Path }
 $confirm = Join-Path $Root ("runs\{0}\confirm-{1}" -f $Wave, $Name)
 $screenWave = if ($ScreenWave) { $ScreenWave } else { $Wave }
 $resultsFile = Join-Path $Root ("runs\{0}\fast-results.jsonl" -f $screenWave)

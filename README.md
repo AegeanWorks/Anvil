@@ -75,7 +75,15 @@ anvil/
 ├── exam/                     <- frozen coding/comprehension/recall exam + provenance
 ├── docs/                     <- DESIGN.md: crucible ideas carried forward
 ├── probes/                   <- localhost llama.cpp adapter + startup and baseline docs
-├── scripts/                  <- tracked measurement pipeline: screen, confirm, decide, rebuild
+├── scripts/                  <- measurement pipeline
+│   ├── lib.ps1              <- model store, server lifecycle, measurement log
+│   ├── screen.ps1           <- staged candidate screen (Q0/Q1/Q2/S1/F)
+│   ├── confirm.ps1          <- fresh-seed confirmation with deterministic arms
+│   ├── decide.ps1           <- adoption rules over the sweeps
+│   ├── resolve.ps1          <- high-n adjudication of one family
+│   ├── rebuild.ps1          <- recreate a kept model from its spec chain
+│   ├── baselines.ps1        <- re-record the tuning baselines
+│   └── tests/               <- decide-rules fixtures and the combined test runner
 └── .aikit/                   <- this project's memory: record, ledger, decisions
 ```
 
@@ -83,7 +91,7 @@ anvil/
 [probes/README.md](probes/README.md) has the full setup: start the local llama.cpp server, capture a 30-item arm with `probe-exam --generate --probe "python probes/llama_cpp_probe.py"`, and confirm changes with `stats compare`. Baselines for all 11 categories are recorded there. The probe is localhost-only; no API keys or network calls.
 
 ## 🧪 Tests
-Full inventory and architecture invariants: [docs/TESTS.md](docs/TESTS.md). Run `cargo +stable-x86_64-pc-windows-gnu test` (209 tests).
+Full inventory and architecture invariants: [docs/TESTS.md](docs/TESTS.md). Run `cargo +stable-x86_64-pc-windows-gnu test` (209 tests) or `powershell -File scripts/tests/run.ps1`, which runs cargo and the adoption-rule fixtures together as the project gate does (ADR-148).
 
 ## 📜 License
 

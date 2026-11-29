@@ -1,78 +1,16 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795942601.72059,
-    "completed_head": "f09c96e626ad66497cdd45217951812fa8b8861f",
-    "completed_tree": "d20b51b3f41a32a162a05c44afed49b1cb397101",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1795949747.06487,
+    "lease_until": 1795951800.05927,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "completed",
-    "task_id": "anvil-wave25",
-    "updated_at": 1795942547.06487
+    "status": "in_progress",
+    "task_id": "anvil-wave26",
+    "updated_at": 1795944600.05927
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "Phase 4 passed: 5/5 gates. Wave 21: the first screening pass compared generated-v3 items against pre-ADR-132 baselines and produced a non-monotone dose curve; the audit found it, ADR-135 adds a generator field to every report plus a fail-closed baseline guard, and all 16 baselines were re-recorded. On valid baselines the 72-79 dose is monotone (all reject) and l1-down-scale50-rows72-87 advances v4 652->664 with Q2 10/10: seed 1 gave the project's first significant family gain (gen code-long +14 items, Holm p=0.0283) with bugfix-repo +3.333pp, while seed 2 gained only +2 code-long items, so the direction is stable and the magnitude is not. cal/comprehension resolved at n=200 to 39->47 (+4.0pp, p=0.215), so the seed-1 dip was a near-floor artifact; ADR-136 records that resolvable never meant significant",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave21",
-      "timestamp": 1795879265.97659,
-      "timestamp_str": "2026-11-28 18:21:05",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:anvil",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'anvil-wave21' completed successfully.",
-      "head": "2d691034932789bd0fe2c21ea5eb4e0ce6a215d2",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-wave21",
-      "timestamp": 1795879384.37731,
-      "timestamp_str": "2026-11-28 18:23:04"
-    },
-    {
-      "agent": "kilo:anvil",
-      "description": "[1/2] Confirm l1-down-scale50-rows72-87 at 120 items per family on two independent seeds to test whether its stable positive direction reaches a significant pooled gain; [2/2] decide, record ADR-137, gate, commit and deliver",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Doubling the items roughly halves the standard error, so the same effect either becomes a significant gain or is shown to be too small to matter; either answer closes the strongest lead the project has",
-        "mitigation": "Both seeds are drawn from OS entropy; the run uses the same rules with no threshold change; a family below the headroom bar still cannot stop the run early, and decide.ps1 rejects any resolvable breach regardless of the pooled result",
-        "risks": "contract: none, a second confirmation of an already screened and refreshed candidate; dependency: the generated-v3 baselines and the 120-item generator capacity proven by tests; concurrency: the confirmation owns both llama ports for its whole run; state: new runs/wave22 artifacts only, the incumbent is untouched",
-        "why": "At n=60 this candidate produced the project's first significant family gain (gen code-long +14 items, Holm p=0.0283) and a positive direction in both seeds, but its pooled p was 0.1006, so no surface reached Adopt; that is a power limit, not a verdict"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "324e9cebab864c7148b3dd85195c94148a7a34dc33bc15e44b563f04bb688bf6",
-      "status": "in_progress",
-      "task_id": "anvil-wave22",
-      "timestamp": 1795879603.63676,
-      "timestamp_str": "2026-11-28 18:26:43",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "kilo:anvil",
       "description": "[milestone 1/2] Wave 22 first n=120 confirmation: generated surface complete (Tradeoff, pooled p=0.6609; code-long +16.667pp, Holm p=0.1150), calibrated surface stopped at recall 64/120 -> 56/120 (-6.667pp, 8 items); decide.ps1 Reject on cal incomplete, cal recall floor, no Adopt. Generator splitmix64 + 120-item test + Invoke-Anvil stderr fix and ADR-137 are in the tree; second independent seed starts under wave22b",
@@ -355,6 +293,48 @@
       "task_id": "anvil-wave25",
       "timestamp": 1795942601.72059,
       "timestamp_str": "2026-11-29 11:56:41"
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "[milestone 1/1] ADR-148: decide.ps1 gains -RootOverride and a 10-case fixture test (scripts/tests/decide-rules.ps1) wired into the project test command via scripts/tests/run.ps1, so every adoption rule is pinned; ADR-147 removes screen scratch after each candidate (1.62 GB reclaimed); README and TESTS.md updated; 5/5 gates pass with the combined test command",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave26",
+      "timestamp": 1795944535.74131,
+      "timestamp_str": "2026-11-29 12:28:55"
+    },
+    {
+      "agent": "kilo:anvil",
+      "description": "[1/1] Add a fixture-driven test for the adoption rules and wire it into the project test command, plus remove screen scratch after each candidate",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A decision-rule regression now fails the gate instead of silently mislabelling a model, and a screen costs only its reports; ADR-147/-148 record both",
+        "mitigation": "The wrapper keeps cargo first and propagates its exit code; the ten fixture cases were run directly and pass; project.json is rewritten BOM-free because AIKit rejects a BOM; the full gate run reports 5/5 with the new command",
+        "risks": "contract: project.json test_command changes from cargo test to the scripts/tests/run.ps1 wrapper, and decide.ps1 gains a test-only parameter; dependency: PowerShell 5.1 is already the pipeline's hard requirement; concurrency: none, both scripts are single-run tooling; state: fixtures live in the OS temp dir and are removed per case",
+        "why": "decide.ps1 is the only go/no-go gate for a model and by now carries eight interacting rules, none of which any test exercised; screen.ps1 accumulated 1.62 GB of scratch weights that nothing reads again"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "017d6ec9e1b750483af20ec5e72cb85d8b3cf8776a4bde891635d5f78881612b",
+      "status": "in_progress",
+      "task_id": "anvil-wave26",
+      "timestamp": 1795944591.78453,
+      "timestamp_str": "2026-11-29 12:29:51"
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "[milestone 1/1] ADR-148 complete: decide.ps1 -RootOverride plus 10 fixture cases in scripts/tests/decide-rules.ps1, wired into the gate through scripts/tests/run.ps1; ADR-147 screen scratch cleanup reclaimed 1.62 GB; README tree enumerates the pipeline, TESTS.md counts 213 tests; 5/5 gates pass",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave26",
+      "timestamp": 1795944600.05927,
+      "timestamp_str": "2026-11-29 12:30:00"
     }
   ],
   "version": 1

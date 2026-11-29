@@ -4,7 +4,7 @@ Run everything with:
 ```bash
 cargo +stable-x86_64-pc-windows-gnu test
 ```
-Current result: **209 tests, 0 failed** (51 integration binaries). Behavior changes are
+Current result: **213 tests, 0 failed** in one integration binary (13 unit/doc plus 200 integration). The Rust suite and the adoption-rule fixtures in `scripts/tests/decide-rules.ps1` (10 cases over `scripts/decide.ps1`) run together through `scripts/tests/run.ps1`, which is the project gate command (ADR-148). Behavior changes are
 covered by failing-first tests; the gate-delta tests first failed on the missing
 `GateResult.categories` field and the missing CLI JSON array. The probe-timeout test first
 failed because the adapter exposed no configurable timeout function. Batch-grading tests
