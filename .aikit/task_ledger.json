@@ -1,78 +1,16 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795939709.38303,
-    "completed_head": "5372aa390a17bc88dc18ba95cf641e980da4ff19",
-    "completed_tree": "db48f21ec2bf007f8cedceaef6a084dfc8e5219c",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1795946872.92058,
+    "lease_until": 1795949747.06487,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "completed",
-    "task_id": "anvil-wave24",
-    "updated_at": 1795939672.92058
+    "status": "in_progress",
+    "task_id": "anvil-wave25",
+    "updated_at": 1795942547.06487
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "description": "[1/2] Measure the cleanest sub-range l1-down-zero-rows72-79 at n=60 on two seeds and record the complete 72-95 band map; [2/2] gate, commit ADR-134, complete the task",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Two n=60 seeds settle whether the range can adopt and close the band with measured evidence instead of inference, so the search stops spending waves on a tensor that cannot produce a clean candidate",
-        "mitigation": "Both seeds are independent OS draws; the result is read against the same four-family pattern recorded in ADR-133, and the candidate stays rejected unless every rule passes",
-        "risks": "contract: none, confirmation only; dependency: the 60-item generator from ADR-132 must hold; concurrency: the confirmation owns ports 8270/8271; state: new runs/wave20 artifacts only",
-        "why": "ADR-133 left one honest possibility open: that the smallest clean sub-range (72-79) sits below the repository-repair cost that 72-87 pays, since it excludes both damage regions; if true it would be adoptable"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "c943997e19a67c0ef931d6b13ae67d185401e966c14b757aba0ded3be9df285f",
-      "status": "in_progress",
-      "task_id": "anvil-wave20",
-      "timestamp": 1795872768.51283,
-      "timestamp_str": "2026-11-28 16:32:48",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "Phase 4 passed: 5/5 gates, 212 tests. Wave 20: l1-down-zero-rows72-79 measured at n=60 on two seeds; both gain generated code-long (+12, +6 items) and both lose generated bugfix-repo (-5, -6 items), so the band 72-95 is exhausted as a row-range search: every sub-range either breaks authored recall, collapses code-long, or costs repo repairs (ADR-134)",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave20",
-      "timestamp": 1795872815.47447,
-      "timestamp_str": "2026-11-28 16:33:35",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:anvil",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'anvil-wave20' completed successfully.",
-      "head": "219cfe032611d0e3980c0ecc142e9c42bb416190",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-wave20",
-      "timestamp": 1795872844.40615,
-      "timestamp_str": "2026-11-28 16:34:04"
-    },
     {
       "agent": "kilo:anvil",
       "description": "[1/2] Screen a six-point dose response on rows 72-79 and 72-87 with a generator-version guard on every baseline, then confirm the advancing half-scale at n=60 on two seeds and resolve the near-floor family at high n; [2/2] record ADR-135/-136, gate, commit, complete",
@@ -373,6 +311,54 @@
       "task_id": "anvil-wave24",
       "timestamp": 1795939709.38303,
       "timestamp_str": "2026-11-29 11:08:29"
+    },
+    {
+      "agent": "kilo:anvil",
+      "description": "[1/2] Screen five candidates that extend the only mechanism ever adopted on the authored surface, zeroing rows of blk.0.ffn_down: the untouched gap 96-143 as a whole, its three 16-row thirds, and the next band 160-175; [2/2] confirm any survivor at n=120 on two seeds, decide, record the wave and ADR, gate, commit and deliver",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Either the gap zero adds a second large comprehension gain on a surface where this exact operation already measured +38.5pp, or the localization closes the whole layer-0 down tensor the way layer 1 was closed, so future waves stop guessing there; both outcomes are cheap because the screen rejects in seconds when code generation collapses",
+        "mitigation": "Every chain is validated with anvil plan before the screen; the three 16-row thirds keep each step within the index cap and localize any effect; a survivor faces the unchanged n=120 confirmation and decide rules, and any floor breach is adjudicated at n=200 before the record is written",
+        "risks": "contract: none, screen candidates only; dependency: the incumbent model and the cached v4 baseline, both read-only; concurrency: the screen owns port 8271 for its run; state: new runs/wave25 artifacts only",
+        "why": "ADR-143 and ADR-145 close every search inside the layer-1 down half-scale, and ADR-125/130 show that single-tensor neighbours of that mechanism fail; but the incumbent's only authored-surface successes are zeros of rows 72-95 and 144-159 of blk.0.ffn_down, and the band between them (96-143) plus the next band (160-175) have never been measured. Same tensor, same layer, same operation that is already adopted twice there is the strongest remaining hypothesis and it was never tested"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "7a4e62f7cfb184439cf6551b285edb252c9901b8812d7590741c0e136e781ece",
+      "status": "in_progress",
+      "task_id": "anvil-wave25",
+      "timestamp": 1795939908.48381,
+      "timestamp_str": "2026-11-29 11:11:48"
+    },
+    {
+      "agent": "kilo:anvil",
+      "description": "[1/2] Screen five candidates that extend the only mechanism ever adopted on the authored surface, zeroing rows of blk.0.ffn_down: the untouched gap 96-143 as a whole, its three 16-row thirds, and the next band 160-175; the first pass rejected all five at a 10-item Q2 where a 2-item dip is p=0.5, so Q2 now runs 30 items and the inventory is re-screened as wave25b; [2/2] confirm any survivor at n=120 on two seeds, decide, record the wave and ADR, gate, commit and deliver",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Either the gap zero adds a gain on the surface where this operation already measured +38.5pp, or it closes the whole layer-0 down tensor; raising Q2 to 30 items makes every future screen's code-long decision resolvable at the cost of about fifteen extra seconds per candidate",
+        "mitigation": "Q2 keeps the same -20pp floor and the same tuning seed; at n=30 that floor is six items and p=0.02, and the baseline already holds 30 items under generated-v4, so no re-baselining is needed; deferred rows are recorded as floor_limited in the screen line; every survivor still faces the unchanged n=120 confirmation",
+        "risks": "contract: screen Q2 now spends 30 items instead of 10 and rejects only at six net losses, so a marginal candidate reaches the full gate instead of being cut early; dependency: the 30-item generated-v4 tuning baseline must exist; concurrency: the screen owns port 8271; state: new runs/wave25b artifacts only",
+        "why": "ADR-143/-145 close every search inside the layer-1 down half-scale; the incumbent's only authored-surface gains are zeros of rows 72-95 and 144-159 of blk.0.ffn_down, and the band between them plus the next band were never measured. The first wave-25 pass then exposed that Q2 rejects on a 10-item dip that cannot be distinguished from noise, the same asymmetry ADR-144 fixed at S1"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "a851c1c738e3b95721773884aeac0f7da13a493d2eff7181a1e771e155d6cbc7",
+      "status": "in_progress",
+      "task_id": "anvil-wave25",
+      "timestamp": 1795941400.87379,
+      "timestamp_str": "2026-11-29 11:36:40"
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "[milestone 2/2] Wave 25 localized the adopted mechanism: the gap 96-143 loses bugfix-long 38->23/105, 96-111 38->21, 160-175 38->26, 112-127 rejects at Q2 with 12 net losses, 128-143 at S1 on cal/bugfix -23.333pp p=0.016; Q2 now probes 30 items and rejects only at six net losses (ADR-146); both adopted mechanisms have their neighbourhoods closed on recorded evidence; README updated; 5/5 gates pass",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave25",
+      "timestamp": 1795942547.06487,
+      "timestamp_str": "2026-11-29 11:55:47"
     }
   ],
   "version": 1

@@ -134,13 +134,23 @@ function Invoke-Stages([string]$Dir, [bool]$Retry) {
     # Q2: generated code-long. The authored v4 code-long family cannot see a
     # collapse in three-argument code generation (the wave-17 layer-1 down edit
     # scored -2.9pp there while generated code-long fell 28/30 to 18/30), so a
-    # ten-item probe at the tuning seed is the cheapest place to catch it
-    # (ADR-130).
-    $result.codeLong = Probe-Count $Dir 'gen' 'code-long' 10
+    # generated code-long probe at the tuning seed is the cheapest place to
+    # catch it (ADR-130). It runs 30 items, not 10: at n=10 the -20pp floor is
+    # two items (McNemar p=0.5), which is not distinguishable from noise, and
+    # wave 25 rejected two candidates on exactly that motion. At n=30 the same
+    # floor is six items (p=0.02), the tuning baseline already holds 30 items,
+    # and the first ten of the 30-item draw reproduce the old 10-item prefix
+    # because the generator draws sequentially from the seeded stream (ADR-146).
+    $result.codeLong = Probe-Count $Dir 'gen' 'code-long' 30
     if ($result.codeLong.delta_pp -le $QuickCodeFloor) {
-        $result.stage = 'Q2'
-        $result.reason = "generated code-long$suffix : $($result.codeLong.after)/$($result.codeLong.total) vs $($result.codeLong.before)/$($result.codeLong.total) ($($result.codeLong.delta_pp)pp)"
-        return $result
+        if ($result.codeLong.items_lost -ge 6) {
+            $result.stage = 'Q2'
+            $result.reason = "generated code-long$suffix : $($result.codeLong.after)/$($result.codeLong.total) vs $($result.codeLong.before)/$($result.codeLong.total) ($($result.codeLong.delta_pp)pp, lost $($result.codeLong.items_lost), mcnemar p=$($result.codeLong.mcnemar_p))"
+            return $result
+        }
+        # A smaller dip cannot be told apart from noise at this size, so it is
+        # recorded and the full gate decides (ADR-146).
+        $result.floorLimited += $result.codeLong
     }
     $result.stage = 'S1'
     foreach ($key in 'cal/bugfix', 'cal/context') {
