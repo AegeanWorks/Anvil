@@ -3,12 +3,12 @@
     "active_phase": 4,
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1795939092.63685,
+    "lease_until": 1795940911.89882,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
     "status": "in_progress",
     "task_id": "anvil-wave22",
-    "updated_at": 1795931892.63685,
+    "updated_at": 1795933711.89882,
     "workspaces": [
       {
         "name": "anvil",
@@ -17,30 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "description": "[1/1] Make every generated confirmation family depend on the seed, with a failing-first test that two seeds share no prompts, then re-measure the eleven families' headroom on the tuning seeds",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A fresh seed now draws genuinely different tasks in every family; the code checks carry seeded arguments so a hardcoded answer cannot pass a later run; the new headroom record keeps future confirmations interpretable",
-        "mitigation": "The change is covered by a failing-first test plus the existing distinctness and functional-check tests; the headroom probe runs incumbent-only and writes new wave18 artifacts; past measurements stay in the log with their own seeds and dates",
-        "risks": "contract: the generated item text changes, so every past generated-surface measurement describes the old surface; dependency: none; concurrency: the headroom probe needs the incumbent server on 8270; state: tuning baselines are unaffected because screening uses the calibrated surface only",
-        "why": "ADR-127 found that nine of eleven generated families were built from the item index alone, so a fresh OS seed re-measured the same thirty tasks and the confirmation's freshness claim (G-004) held for only two families"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "cd4ba3828298de3cf78a98b311a160129bafacdbbeaf22da0618957f03332607",
-      "status": "in_progress",
-      "task_id": "anvil-generator-freshness",
-      "timestamp": 1795846155.97195,
-      "timestamp_str": "2026-11-28 09:09:15",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "kilo:anvil",
       "checklists": "passed",
@@ -421,6 +397,24 @@
       "task_id": "anvil-wave22",
       "timestamp": 1795931892.63685,
       "timestamp_str": "2026-11-29 08:58:12",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "[milestone 2/2] ADR-141/-142: two n=120 seeds measured (seed2 generated Adopt p=0.002147, code-long +22.5pp Holm p=5e-6; cal recall dips on both seeds resolve at n=200 to -0.5pp p=1.000), candidate still Reject by rule; confirm.ps1 gains -Resume/-Fresh with stale-sweep deletion and generator-mix guards; third n=120 seed with full surfaces running under wave22c",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave22",
+      "timestamp": 1795933711.89882,
+      "timestamp_str": "2026-11-29 09:28:31",
       "workspaces": [
         {
           "name": "anvil",

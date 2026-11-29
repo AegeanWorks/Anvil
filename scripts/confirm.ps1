@@ -17,6 +17,13 @@ param(
     # and decide.ps1's rejection rule cannot disagree about what is resolvable
     # (ADR-131). Smaller counts are refused unless -NoEarlyStop is given.
     [int]$Items = 60,
+    # Reuse arm pairs left by an interrupted attempt in this wave directory when
+    # they are valid evidence for this run (same seed in both arms, full item
+    # count, no failed probes, same generator, same determinism mode). A crash
+    # 20 minutes into a 120-item confirmation otherwise throws that work away.
+    [switch]$Resume,
+    # Start over even if arm reports exist: delete them and write fresh ones.
+    [switch]$Fresh,
     [switch]$NoEarlyStop
 )
 . "$PSScriptRoot\lib.ps1"
@@ -31,9 +38,46 @@ $model = Get-ModelPath ("{0}\keep-{1}.gguf" -f $Wave, $Name)
 if (-not (Test-Path $model)) { throw "missing $model; rebuild it from its spec chain first (scripts/rebuild.ps1)" }
 $dir = Join-Path $Root ("runs\{0}\confirm-{1}" -f $Wave, $Name)
 New-Item -ItemType Directory -Force $dir | Out-Null
+if ($Resume -and $Fresh) { throw "-Resume and -Fresh contradict each other; pick one" }
+# Sweeps and merged reports are derived from arms, so a leftover copy from an
+# interrupted attempt could be read by decide.ps1 as this run's result. Remove
+# them unconditionally; raw arm reports stay unless -Fresh is given.
+Remove-Item (Join-Path $dir '*-sweep.json'), (Join-Path $dir '*-merged.json') -Force -ErrorAction SilentlyContinue
+$existingArms = @(Get-ChildItem $dir -Filter '*.json' -File | Where-Object { $_.Name -match '^(gen|cal)-.+-before\.json$' -or $_.Name -match '^(gen|cal)-.+-after\.json$' })
+if ($existingArms.Count -and -not $Resume -and -not $Fresh) {
+    throw "$($existingArms.Count) arm report(s) already exist in $dir from an interrupted attempt; use -Resume to reuse valid pairs or -Fresh to overwrite them"
+}
+if ($Fresh -and $existingArms.Count) {
+    Remove-Item $existingArms.FullName -Force
+}
+# A resumed generated arm is only evidence if it measured the same items as
+# this binary generates. The tuning baselines are re-recorded after any
+# generator change (ADR-135), so their version is the trusted current one.
+$expectedGenerator = ''
+$baselineProbe = Join-Path $Tuning 'inc-gen-reasoning.json'
+if (Test-Path $baselineProbe) {
+    $expectedGenerator = (Get-Content $baselineProbe -Raw | ConvertFrom-Json).generator
+}
 $generated = @('reasoning', 'recall', 'context', 'comprehension', 'coding', 'code-long', 'bugfix', 'bugfix-long', 'bugfix-repo', 'public-code', 'code-repo')
 $calibrated = @('reasoning', 'recall', 'context', 'comprehension', 'bugfix')
 $url = @{ before = "http://127.0.0.1:$IncumbentPort/v1/chat/completions"; after = "http://127.0.0.1:$CandidatePort/v1/chat/completions" }
+$resumedCategories = @()
+
+function Get-ResumePair([string]$Surface, [string]$Category) {
+    if (-not $Resume) { return $null }
+    $beforePath = Join-Path $dir "$Surface-$Category-before.json"
+    $afterPath = Join-Path $dir "$Surface-$Category-after.json"
+    if (-not (Test-Path $beforePath) -or -not (Test-Path $afterPath)) { return $null }
+    $reportBefore = Get-Content $beforePath -Raw | ConvertFrom-Json
+    $reportAfter = Get-Content $afterPath -Raw | ConvertFrom-Json
+    if ($reportBefore.failed_probes -ne 0 -or $reportAfter.failed_probes -ne 0) { return $null }
+    if ("$($reportBefore.seed)" -ne "$($reportAfter.seed)") { return $null }
+    if (@($reportBefore.outcomes).Count -ne $Items -or @($reportAfter.outcomes).Count -ne $Items) { return $null }
+    if (-not $AllowConcurrent -and (-not $reportBefore.deterministic -or -not $reportAfter.deterministic)) { return $null }
+    if ("$($reportBefore.generator)" -ne "$($reportAfter.generator)") { return $null }
+    if ($Surface -eq 'gen' -and $expectedGenerator -and "$($reportBefore.generator)" -ne $expectedGenerator) { return $null }
+    return @{ reports = @{ before = $reportBefore; after = $reportAfter }; seed = "$($reportBefore.seed)" }
+}
 
 function Arm([string]$Surface, [string]$Category, [string]$ArmName, [string]$Seed) {
     $out = Join-Path $dir "$Surface-$Category-$ArmName.json"
@@ -61,13 +105,27 @@ try {
         $timing = @{ before = @(); after = @() }
         $seeds = [ordered]@{}
         $index = 0
+        $surfaceGenerators = @()
+        $surfaceResumed = @()
         foreach ($category in $categories) {
-            $order = if ($index % 2 -eq 0) { @('before', 'after') } else { @('after', 'before') }
-            $first = Arm $surface $category $order[0] $null
-            $seed = "$($first.seed)"
-            $second = Arm $surface $category $order[1] $seed
+            # An interrupted attempt leaves arm pairs behind; a valid pair is
+            # the same evidence a fresh probe would produce, so reuse it and
+            # spend the time on the families that were never measured.
+            $pair = Get-ResumePair $surface $category
+            if ($pair) {
+                $reports = $pair.reports
+                $seed = $pair.seed
+                $resumedCategories += "$surface/$category"
+            } else {
+                $order = if ($index % 2 -eq 0) { @('before', 'after') } else { @('after', 'before') }
+                $first = Arm $surface $category $order[0] $null
+                $seed = "$($first.seed)"
+                $second = Arm $surface $category $order[1] $seed
+                $reports = @{ $order[0] = $first; $order[1] = $second }
+            }
             $seeds[$category] = $seed
-            $reports = @{ $order[0] = $first; $order[1] = $second }
+            $surfaceGenerators += "$($reports.after.generator)"
+            if ($pair) { $surfaceResumed += "$surface/$category" }
             foreach ($armName in 'before', 'after') {
                 if ($reports[$armName].failed_probes -ne 0) { throw "$surface $category $armName had failed probes" }
                 $merged[$armName] += $reports[$armName].outcomes
@@ -105,9 +163,17 @@ try {
                 $skipped | ConvertTo-Json -Depth 5 -Compress | Set-Content (Join-Path $dir "$other-sweep.json") -Encoding ascii
             }
             Write-Measurement ([ordered]@{ kind = 'fresh_confirmation_stopped'; candidate = $Name; surface = $surface; deterministic = (-not $AllowConcurrent)
-                items_per_family = $Items; seeds = $seeds; stop = $stopped; floor_limited = $floorLimited; host = 'windows'; ts = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() })
+                items_per_family = $Items; seeds = $seeds; resumed_categories = $surfaceResumed; stop = $stopped; floor_limited = $floorLimited; host = 'windows'; ts = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() })
             $summary += "$surface : stopped early at $($stopped.category) $($stopped.delta_pp)pp"
             break
+        }
+        # One sweep may only pool arms that measured the same item generator.
+        # A resumed pair from an older generator would otherwise mix item sets
+        # silently; the screen already treats a mismatched baseline this way
+        # (ADR-135), and evidence is held to the same rule.
+        $distinctGenerators = @($surfaceGenerators | Sort-Object -Unique)
+        if ($distinctGenerators.Count -gt 1) {
+            throw "$surface surface mixes item generators ($($distinctGenerators -join ', ')); rerun this wave with -Fresh"
         }
         foreach ($armName in 'before', 'after') {
             @{ outcomes = $merged[$armName] } | ConvertTo-Json -Depth 5 -Compress | Set-Content (Join-Path $dir "$surface-$armName-merged.json") -Encoding ascii
@@ -135,6 +201,8 @@ try {
             deterministic = (-not $AllowConcurrent)
             items_per_family = $Items
             seed_source = 'OS entropy (--random-seed on the first arm of each category)'; seeds = $seeds
+            generator = $(if ($surface -eq 'gen') { $distinctGenerators | Select-Object -First 1 } else { '' })
+            resumed_categories = $surfaceResumed
             before_ms = $beforeMs; after_ms = $afterMs; speed_ratio = $ratio; sweep = $sweep
             floor_limited = $floorLimited
             transport = $(if ($AllowConcurrent) { 'rust-http concurrent slots=4 ctx=1024/slot t=8 temp=0 max_tokens=160' } else { 'rust-http deterministic slots=4 ctx=1024/slot t=8 temp=0 max_tokens=160' })

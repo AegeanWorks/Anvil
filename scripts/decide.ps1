@@ -60,6 +60,17 @@ if (-not $AllowConcurrent) {
     if ($concurrent.Count) {
         $reasons += "confirmation is not deterministic: $($concurrent.Count) of $($arms.Count) arms (first: $($concurrent[0]))"
     }
+    # A sweep is only evidence if every arm in it measured the same generated
+    # items. confirm.ps1 refuses to write such a sweep (ADR-142), and decide
+    # refuses to read one, so a hand-assembled or resumed directory cannot
+    # pool two item generations into a verdict.
+    $generators = @($arms | ForEach-Object {
+        $arm = Get-Content $_.FullName -Raw | ConvertFrom-Json
+        "$($arm.generator)"
+    } | Where-Object { $_ } | Sort-Object -Unique)
+    if ($generators.Count -gt 1) {
+        $reasons += "confirmation arms mix item generators: $($generators -join ', ')"
+    }
 }
 # Only a completed screen line is evidence about the model: fast_screen_error
 # and fast_screen_infra_error lines describe the harness, and taking the last
