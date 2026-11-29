@@ -3,32 +3,14 @@
     "active_phase": 4,
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1795961693.65475,
+    "lease_until": 1795962912.67321,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
     "status": "in_progress",
     "task_id": "anvil-wave30",
-    "updated_at": 1795954493.65475
+    "updated_at": 1795955712.67321
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "description": "[1/2] Screen five candidates that extend the only mechanism ever adopted on the authored surface, zeroing rows of blk.0.ffn_down: the untouched gap 96-143 as a whole, its three 16-row thirds, and the next band 160-175; [2/2] confirm any survivor at n=120 on two seeds, decide, record the wave and ADR, gate, commit and deliver",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Either the gap zero adds a second large comprehension gain on a surface where this exact operation already measured +38.5pp, or the localization closes the whole layer-0 down tensor the way layer 1 was closed, so future waves stop guessing there; both outcomes are cheap because the screen rejects in seconds when code generation collapses",
-        "mitigation": "Every chain is validated with anvil plan before the screen; the three 16-row thirds keep each step within the index cap and localize any effect; a survivor faces the unchanged n=120 confirmation and decide rules, and any floor breach is adjudicated at n=200 before the record is written",
-        "risks": "contract: none, screen candidates only; dependency: the incumbent model and the cached v4 baseline, both read-only; concurrency: the screen owns port 8271 for its run; state: new runs/wave25 artifacts only",
-        "why": "ADR-143 and ADR-145 close every search inside the layer-1 down half-scale, and ADR-125/130 show that single-tensor neighbours of that mechanism fail; but the incumbent's only authored-surface successes are zeros of rows 72-95 and 144-159 of blk.0.ffn_down, and the band between them (96-143) plus the next band (160-175) have never been measured. Same tensor, same layer, same operation that is already adopted twice there is the strongest remaining hypothesis and it was never tested"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "7a4e62f7cfb184439cf6551b285edb252c9901b8812d7590741c0e136e781ece",
-      "status": "in_progress",
-      "task_id": "anvil-wave25",
-      "timestamp": 1795939908.48381,
-      "timestamp_str": "2026-11-29 11:11:48"
-    },
     {
       "agent": "kilo:anvil",
       "description": "[1/2] Screen five candidates that extend the only mechanism ever adopted on the authored surface, zeroing rows of blk.0.ffn_down: the untouched gap 96-143 as a whole, its three 16-row thirds, and the next band 160-175; the first pass rejected all five at a 10-item Q2 where a 2-item dip is p=0.5, so Q2 now runs 30 items and the inventory is re-screened as wave25b; [2/2] confirm any survivor at n=120 on two seeds, decide, record the wave and ADR, gate, commit and deliver",
@@ -317,6 +299,18 @@
       "task_id": "anvil-wave30",
       "timestamp": 1795954493.65475,
       "timestamp_str": "2026-11-29 15:14:53"
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "[milestone 1/1] ADR-152 complete with 11 promote cases: preflight writes nothing, three refusals, copy plus both hashes, identity sidecar, already-live rerun, and the outgoing reference-set archive; -ArchiveRoot and probe-port overrides keep tests inside a temp store; wired into scripts/tests/run.ps1; 5/5 gates pass",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave30",
+      "timestamp": 1795955712.67321,
+      "timestamp_str": "2026-11-29 15:35:12"
     }
   ],
   "version": 1

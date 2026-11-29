@@ -20,12 +20,22 @@ param(
     [switch]$SkipBaselines,
     # Point at a different store, so scripts/tests/promote-preflight.ps1 can
     # exercise every refusal without touching the live one.
-    [string]$ModelsDirOverride = ''
+    [string]$ModelsDirOverride = '',
+    # Probe ports to require free before the baselines run. Overridable so the
+    # fixture test can use ports that are certainly idle.
+    [int]$IncumbentProbePort = 0,
+    [int]$CandidateProbePort = 0,
+    # Where the outgoing reference sets are archived. Defaults to runs/wave11;
+    # overridable so the fixture test never writes into the repository.
+    [string]$ArchiveRoot = ''
 )
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot\lib.ps1"
 Set-Location $Root
 if ($ModelsDirOverride) { $ModelsDir = (Resolve-Path $ModelsDirOverride).Path }
+if ($IncumbentProbePort -gt 0) { $IncumbentPort = $IncumbentProbePort }
+if ($CandidateProbePort -gt 0) { $CandidatePort = $CandidateProbePort }
+if (-not $ArchiveRoot) { $ArchiveRoot = Join-Path $Root 'runs\wave11' }
 if ($Version -notmatch '^[a-z0-9][a-z0-9.-]*$') {
     throw "Why: version '$Version' is not a safe file label. Fix: use lowercase letters, digits, dot and dash, e.g. r144-l1down50-r72-87."
 }
@@ -71,8 +81,8 @@ $size = (Get-Item -LiteralPath $source).Length
 $current = if (Test-Path $identityPath) { Get-Content $identityPath -Raw | ConvertFrom-Json } else { $null }
 $currentLabel = if ($current -and $current.version) { "$($current.version)" } else { 'pre-promote' }
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-$tuningArchive = Join-Path $Root ("runs\wave11\tuning-{0}" -f $currentLabel)
-$v4Archive = Join-Path $Root ("runs\wave11\incumbent-v4-baseline-{0}.json" -f $currentLabel)
+$tuningArchive = Join-Path $ArchiveRoot ("tuning-{0}" -f $currentLabel)
+$v4Archive = Join-Path $ArchiveRoot ("incumbent-v4-baseline-{0}.json" -f $currentLabel)
 if (Test-Path $tuningArchive) { $tuningArchive = "$tuningArchive-$stamp" }
 if (Test-Path $v4Archive) { $v4Archive = $v4Archive -replace '\.json$', "-$stamp.json" }
 
@@ -107,12 +117,14 @@ if ($liveHash -eq $hash -and (Test-Path $identityPath)) {
         $copyHash = (Get-FileHash -LiteralPath $copy -Algorithm SHA256).Hash
         if ($copyHash -ne $hash) { throw "Why: $copy has sha256 $copyHash, expected $hash. Fix: re-run promote; do not use the copy." }
     }
-    $tuning = Join-Path $Root 'runs\wave11\tuning'
+    # The reference sets change together, so they are archived together: a
+    # tuning directory that exists means a real set is being replaced.
+    $tuning = Join-Path $ArchiveRoot 'tuning'
     if (Test-Path $tuning) {
-        New-Item -ItemType Directory -Force (Split-Path $tuningArchive -Parent) | Out-Null
+        New-Item -ItemType Directory -Force $ArchiveRoot | Out-Null
         Copy-Item $tuning $tuningArchive -Recurse -Force
+        if (Test-Path $V4Baseline) { Copy-Item $V4Baseline $v4Archive -Force }
     }
-    if (Test-Path $V4Baseline) { Copy-Item $V4Baseline $v4Archive -Force }
     $identity = [ordered]@{ version = $Version; sha256 = $hash; source = $Model; adopted = (Get-Date).ToString('s'); size = $size }
     $identity | ConvertTo-Json -Depth 4 | Set-Content -Path $identityPath -Encoding utf8
     "adopt        copied and verified ($Version)"
