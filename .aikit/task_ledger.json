@@ -1,75 +1,19 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795967608.43882,
+    "completed_head": "80fbc2cfdc2a24494ede0ac4635ca356bbd0f027",
+    "completed_tree": "999728db43875143b195f8059ef296af31e82725",
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1795974669.46851,
+    "lease_until": 1795974807.82543,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "in_progress",
-    "task_id": "anvil-wave35",
-    "updated_at": 1795967469.46851
+    "status": "completed",
+    "task_id": "anvil-wave36",
+    "updated_at": 1795967607.82543
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "[milestone 1/1] ADR-151 correction and guideline G-006 recorded; gates re-run 5/5; nothing else changed",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave29",
-      "timestamp": 1795953026.74987,
-      "timestamp_str": "2026-11-29 14:50:26"
-    },
-    {
-      "agent": "kilo:anvil",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'anvil-wave29' completed successfully.",
-      "head": "90c4829e69c6bd3705f98fb101df7337cb9b7388",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-wave29",
-      "timestamp": 1795953056.48649,
-      "timestamp_str": "2026-11-29 14:50:56"
-    },
-    {
-      "agent": "kilo:anvil",
-      "description": "[1/1] Make adoption one audited command: add scripts/promote.ps1 and scripts/baseline-v4.ps1, pin five refusal paths in a fixture test, and wire it into the test gate",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Adoption becomes one command with a printed plan and a machine-readable identity sidecar, both dangerous omissions become structurally impossible, and the recorder is tracked",
-        "mitigation": "The copy is verified by SHA-256 on both targets, the GGUF magic is checked by reading four bytes, -Preflight writes nothing, and five fixture cases assert the refusals against a temporary store without starting a server",
-        "risks": "contract: promotes a new script pair and extends the test command; dependency: PowerShell 5.1 and Node are already hard requirements; concurrency: promote refuses to run while a probe port is busy; state: writes adopt-<version>.gguf, adopt-current.gguf, adopt-current.json and archives the outgoing baselines",
-        "why": "ADR-149's promotion was a hand sequence whose v4 recorder existed only in the OS temp directory; a missed step leaves a stale baseline or cache, and gate reuse keys on the model fingerprint so later screens would compare against the old incumbent"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "68cb5ce9a434090917797ff95a278605d31e899fa2928d68cbce7e32bc5b9fd7",
-      "status": "in_progress",
-      "task_id": "anvil-wave30",
-      "timestamp": 1795954480.86599,
-      "timestamp_str": "2026-11-29 15:14:40"
-    },
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "[milestone 1/1] ADR-152 complete: scripts/promote.ps1 and scripts/baseline-v4.ps1 tracked, five refusal cases pass, wired into scripts/tests/run.ps1; README tree and pipeline sentence updated; 5/5 gates pass",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave30",
-      "timestamp": 1795954493.65475,
-      "timestamp_str": "2026-11-29 15:14:53"
-    },
     {
       "agent": "kilo:anvil",
       "checklists": "passed",
@@ -316,6 +260,70 @@
       "task_id": "anvil-wave35",
       "timestamp": 1795967469.46851,
       "timestamp_str": "2026-11-29 18:51:09"
+    },
+    {
+      "agent": "kilo:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-wave35' completed successfully.",
+      "head": "80fbc2cfdc2a24494ede0ac4635ca356bbd0f027",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-wave35",
+      "timestamp": 1795967587.80674,
+      "timestamp_str": "2026-11-29 18:53:07"
+    },
+    {
+      "agent": "kilo:anvil",
+      "description": "[1/1] Give the adopted model a publishable card and a byte-level provenance check, and record the reconstructed baseline's limitation",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A reader or downloader can verify the edit themselves, the Apache-2.0 attribution travels with the weights, and the base comparison's limits are documented instead of implied",
+        "mitigation": "The verifier was run to exit 0 on the exact 288-byte result and exit 1 on a size mismatch and on the reconstruction; gates pass 5/5 and the README tree lists the new script",
+        "risks": "contract: one new script and one new document, no code path change; dependency: Python 3 standard library only; concurrency: none, read-only over the store; state: MODEL_CARD.md and scripts/verify-adopted.py, README link",
+        "why": "The model is the project's only publishable artifact and the last edit's provenance was only narrative; the base comparison's baseline was reconstructed, which needed to be checked and stated precisely"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "d69abc920c33c6ab092106ca8bb1b1c8136a37911a7d2fdd68a67e1382cdd9ab",
+      "status": "in_progress",
+      "task_id": "anvil-wave36",
+      "timestamp": 1795967588.10768,
+      "timestamp_str": "2026-11-29 18:53:08"
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "[milestone 1/1] ADR-157 complete: MODEL_CARD.md with base repository, Apache-2.0 attribution, the three edits and both comparison tables; scripts/verify-adopted.py proves the last edit is exactly 288 block-scale bytes in blk.1.ffn_down rows 72-87 and nothing else; the reconstructed baseline's imatrix difference is recorded; README links the card and lists the verifier; 5/5 gates pass",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave36",
+      "timestamp": 1795967607.82543,
+      "timestamp_str": "2026-11-29 18:53:27"
+    },
+    {
+      "agent": "kilo:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-wave36' completed successfully.",
+      "head": "80fbc2cfdc2a24494ede0ac4635ca356bbd0f027",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-wave36",
+      "timestamp": 1795967608.43882,
+      "timestamp_str": "2026-11-29 18:53:28"
     }
   ],
   "version": 1
