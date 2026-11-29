@@ -7,7 +7,7 @@
 #                       edits (default E:\CodingWorkspace\AI-Models\Anvil-Models)
 #   ANVIL_LLAMA_SERVER  path to llama-server.exe
 #   ANVIL_INCUMBENT     path to a specific incumbent GGUF (default
-#                       <model store>/adopt-plus-r144.gguf)
+#                       <model store>/adopt-current.gguf)
 #   ANVIL_PORT_INCUMBENT / ANVIL_PORT_CANDIDATE  server ports (default 8270/8271)
 $ErrorActionPreference = 'Stop'
 $Root = (Resolve-Path "$PSScriptRoot\..").Path
@@ -20,7 +20,12 @@ $Server = if ($env:ANVIL_LLAMA_SERVER) {
     Join-Path (Split-Path $Root -Parent) 'modelduck\engines\bin\llama.cpp-cpu\llama-server.exe'
 }
 $ModelsDir = if ($env:ANVIL_MODELS_DIR) { $env:ANVIL_MODELS_DIR } else { 'E:\CodingWorkspace\AI-Models\Anvil-Models' }
-$Incumbent = if ($env:ANVIL_INCUMBENT) { $env:ANVIL_INCUMBENT } else { Join-Path $ModelsDir 'adopt-plus-r144.gguf' }
+# adopt-current.gguf is the one incumbent path every script reads. It is a
+# plain copy, replaced (never edited in place) when a candidate is adopted, so
+# an edit through the alias cannot corrupt a versioned adopted file; the
+# versioned sibling, e.g. adopt-r144-l1down50-r72-87.gguf, is the provenance
+# copy named in the ADR (ADR-149).
+$Incumbent = if ($env:ANVIL_INCUMBENT) { $env:ANVIL_INCUMBENT } else { Join-Path $ModelsDir 'adopt-current.gguf' }
 $IncumbentPort = if ($env:ANVIL_PORT_INCUMBENT) { [int]$env:ANVIL_PORT_INCUMBENT } else { 8270 }
 $CandidatePort = if ($env:ANVIL_PORT_CANDIDATE) { [int]$env:ANVIL_PORT_CANDIDATE } else { 8271 }
 $Slots = 4

@@ -44,7 +44,7 @@ Start a four-slot local server (models live in `ANVIL_MODELS_DIR`, default
 `E:\CodingWorkspace\AI-Models\Anvil-Models`):
 
 ```
-llama-server.exe -m "%ANVIL_MODELS_DIR%\adopt-plus-r144.gguf" --host 127.0.0.1 --port 8280 -np 4 -t 8 -c 4096
+llama-server.exe -m "%ANVIL_MODELS_DIR%\adopt-current.gguf" --host 127.0.0.1 --port 8280 -np 4 -t 8 -c 4096
 ```
 
 Original path:
@@ -94,7 +94,7 @@ anvil gate --exams exam/v4-split ^
   --before-http http://127.0.0.1:8250/v1/chat/completions ^
   --after-http http://127.0.0.1:8251/v1/chat/completions ^
   --grader "node probes/grade_checks.mjs" --batch-grading --jobs 4 ^
-  --baseline-model "%ANVIL_MODELS_DIR%\adopt-plus-r144.gguf" ^
+  --baseline-model "%ANVIL_MODELS_DIR%\adopt-current.gguf" ^
   --save-baseline runs/incumbent-baseline.json --out runs/gate.json
 ```
 
@@ -106,7 +106,7 @@ anvil gate --exams exam/v4-split ^
   --before-http http://127.0.0.1:8250/v1/chat/completions ^
   --after-http http://127.0.0.1:8251/v1/chat/completions ^
   --grader "node probes/grade_checks.mjs" --batch-grading --jobs 4 ^
-  --baseline-model "%ANVIL_MODELS_DIR%\adopt-plus-r144.gguf" ^
+  --baseline-model "%ANVIL_MODELS_DIR%\adopt-current.gguf" ^
   --reuse-before runs/incumbent-baseline.json --out runs/gate.json
 ```
 
