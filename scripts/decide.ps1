@@ -27,13 +27,36 @@ $resultsFile = Join-Path $Root ("runs\{0}\fast-results.jsonl" -f $screenWave)
 $measurements = Join-Path $Root 'runs\measurements.jsonl'
 $reasons = @()
 $sweeps = @{}
+# Latest high-n resolution per family, so a floor row in the decision states
+# whether it was adjudicated and what it became. This is audit trail only: a
+# resolution never turns a breach into an adoption (ADR-131/-141), it just
+# stops the record from calling a resolved sampling artifact unexplained.
+$resolutions = @{}
+Get-Content $measurements -ErrorAction SilentlyContinue |
+    Where-Object { $_ -match '"kind"\s*:\s*"family_resolution"' } |
+    ForEach-Object {
+        # A few legacy log lines pack more than one JSON object on one line, so
+        # a line that does not parse is skipped rather than read as evidence.
+        try { $line = $_ | ConvertFrom-Json } catch { return }
+        if ($line.candidate -eq $Name -and $line.family) { $resolutions["$($line.family)"] = $line }
+    }
 foreach ($s in 'gen', 'cal') {
     $f = Join-Path $confirm "$s-sweep.json"
     if (-not (Test-Path $f)) { throw "missing $f; run scripts/confirm.ps1 -Name $Name -Wave $Wave first" }
     $sweeps[$s] = Get-Content $f -Raw | ConvertFrom-Json
     if (-not $sweeps[$s].complete) { $reasons += "$s sweep incomplete" }
     if ($sweeps[$s].quality_verdict -eq 'Reject') { $reasons += "$s quality Reject (p=$($sweeps[$s].pooled_p))" }
-    foreach ($c in $sweeps[$s].categories) { if ($c.delta_pp -le -5.0) { $reasons += "$s $($c.category) $($c.delta_pp)pp" } }
+    foreach ($c in $sweeps[$s].categories) {
+        if ($c.delta_pp -le -5.0) {
+            $note = "$s $($c.category) $($c.delta_pp)pp"
+            $resolution = $resolutions["$s/$($c.category)"]
+            if ($resolution) {
+                $significance = if ($resolution.significant) { 'significant' } else { 'not significant' }
+                $note += " (resolved at n=$($resolution.items): $($resolution.delta_pp)pp, mcnemar p=$($resolution.mcnemar_p), $significance)"
+            }
+            $reasons += $note
+        }
+    }
 }
 if (-not (@($sweeps.Values | Where-Object { $_.quality_verdict -eq 'Adopt' }).Count)) { $reasons += 'no fresh surface reached Adopt' }
 # Resolution: below 60 items a -5pp family breach can be fewer than three items,

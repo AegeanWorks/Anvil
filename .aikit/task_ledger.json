@@ -3,12 +3,12 @@
     "active_phase": 4,
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1795940911.89882,
+    "lease_until": 1795943662.06468,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
     "status": "in_progress",
     "task_id": "anvil-wave22",
-    "updated_at": 1795933711.89882,
+    "updated_at": 1795936462.06468,
     "workspaces": [
       {
         "name": "anvil",
@@ -17,29 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "Phase 4 passed: 5/5 gates, 212 tests (211 + the new seed-variation and even-sum tests). Generator: every generated family now mixes the seed; two seeds share zero prompts in all eleven families; public-code expected value fixed and pinned; headroom re-measured (context 10, code-long 22, bugfix 30, bugfix-long 19, bugfix-repo 10, public-code 28, code-repo 19; coding and bugfix at ceiling, comprehension 4/30 floor). ADR-128",
-      "files_affected": [
-        "src/itemgen.rs",
-        "tests/instrument.rs",
-        "README.md",
-        ".aikit/decisions.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-generator-freshness",
-      "timestamp": 1795846834.79991,
-      "timestamp_str": "2026-11-28 09:20:34",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "kilo:anvil",
       "delivery": {
@@ -415,6 +392,24 @@
       "task_id": "anvil-wave22",
       "timestamp": 1795933711.89882,
       "timestamp_str": "2026-11-29 09:28:31",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "[milestone 2/2] Wave 22c closed: third n=120 seed with both surfaces complete (gen Tradeoff p=0.344, code-long +11.667pp; cal complete, all families inside the floor, pooled p=0.126); its only floor breach (gen bugfix-repo -6.667pp) resolves at n=200 to +3.000pp p=0.238; decide.ps1 now annotates floor reasons with high-n resolutions; ADR-143 closes the lead as a tradeoff-free gain too small for rule 1; 5/5 gates pass",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave22",
+      "timestamp": 1795936462.06468,
+      "timestamp_str": "2026-11-29 10:14:22",
       "workspaces": [
         {
           "name": "anvil",
