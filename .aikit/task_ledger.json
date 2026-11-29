@@ -1,88 +1,16 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795938709.80474,
-    "completed_head": "59ffdfb1337b43ab0b33c5da8578524b004cf8c9",
-    "completed_tree": "ee514a6230970b9e45d3f245951ba4419253e345",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1795945869.15688,
+    "lease_until": 1795946872.92058,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "completed",
-    "task_id": "anvil-wave23",
-    "updated_at": 1795938669.15688
+    "status": "in_progress",
+    "task_id": "anvil-wave24",
+    "updated_at": 1795939672.92058
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "description": "[1/2] Add a Q2 generated code-long probe to the screen so a collapse the authored v4 family cannot see is caught cheaply, then screen seven partial-range refinements of the layer-1 ffn_down 72-95 zero including the full zero as a positive control; [2/2] confirm and decide any survivors, record the wave summary and ADR, gate, commit and deliver",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A 10-item probe at the tuning seed catches catastrophic code-generation loss in seconds instead of six minutes of confirmation; partial ranges may isolate the gain from the loss, and the full zero re-run measures the probe's sensitivity",
-        "mitigation": "The baseline was recorded from the incumbent at the tuning seed (22/30, matching the ADR-128 headroom line); the threshold is -20pp so one item of noise cannot reject; the full zero is included as a positive control that the probe must catch",
-        "risks": "contract: every screen now spends one extra 10-item probe and results gain a code_long_quick field; dependency: the incumbent generated code-long baseline must exist in the tuning directory; concurrency: the screen owns port 8271; state: new wave19 artifacts only",
-        "why": "The wave-17 layer-1 down zero advances v4 652->667 while generated code-long collapses 23/30 to 6/30; the authored code-long family shows only -2.857pp so the screen cannot see it, and the full zero is the best corrected-surface result so a range that keeps the gain without the collapse is the highest-value search"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "76fcfbeb8c696f73481ab21ef512ffc677efd4bb63540948ce72e764572e3fe3",
-      "status": "in_progress",
-      "task_id": "anvil-wave19",
-      "timestamp": 1795848745.43912,
-      "timestamp_str": "2026-11-28 09:52:25",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "Phase 4 passed on the native CLI: 5/5 gates, 208 tests. Wave 19: Q2 generated code-long probe validated by the full-zero positive control (-60pp in 29s); localization rows 88-95 damage / 72-87 gain; 72-87 measured four times (n=30 twice, n=60 twice) and reproducibly lifts code-long (+5,+5,+4,+4 items) while costing bugfix-repo (-4,-1,-4,-5), so Reject under G-003; generator now supplies 60 distinct seeded tasks per family (ADR-130/-131/-132/-133)",
-      "files_affected": [
-        "src/itemgen.rs",
-        "tests/instrument.rs",
-        "scripts/confirm.ps1",
-        "scripts/decide.ps1",
-        "scripts/lib.ps1",
-        "scripts/screen.ps1",
-        "README.md",
-        ".aikit/decisions.md"
-      ],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave19",
-      "timestamp": 1795868006.0143,
-      "timestamp_str": "2026-11-28 15:13:26",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "Phase 4 passed on the native CLI: 5/5 gates, 212 tests (this corrects the previous checkpoint's 208, which was a miscount; the suite now spans 56 test binaries). Wave 19: Q2 generated code-long probe validated by the full-zero positive control (-60pp in 29s); localization rows 88-95 damage / 72-87 gain; 72-87 measured four times (n=30 twice, n=60 twice) and reproducibly lifts code-long (+5,+5,+4,+4 items) while costing bugfix-repo (-4,-1,-4,-5), so Reject under G-003; generator now supplies 60 distinct seeded tasks per family (ADR-130/-131/-132/-133)",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave19",
-      "timestamp": 1795868120.32068,
-      "timestamp_str": "2026-11-28 15:15:20",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "kilo:anvil",
       "delivery": {
@@ -394,6 +322,54 @@
       "task_id": "anvil-wave23",
       "timestamp": 1795938709.80474,
       "timestamp_str": "2026-11-29 10:51:49"
+    },
+    {
+      "agent": "kilo:anvil",
+      "description": "[1/2] Screen two untested variants of the only mechanism with a direction-stable gain: the dose above the producer (0.75 on rows 72-87 of blk.1.ffn_down) and the one untested two-gain stack (that half-scale plus the wave-16 up-projection survivor at 0.95 on rows 160-175); [2/2] confirm any survivor at n=120, decide, record the wave and ADR, gate, commit and deliver",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Either result closes the mechanism's last two hypotheses at screen cost, so future waves cannot repeat them; a survivor would be the first candidate to pair two authored-surface gains and is the only plausible route to a pooled effect above the seed-variance floor",
+        "mitigation": "Both chains pass anvil plan before the screen; the screen now rejects a floor breach only on a paired p<0.05 (ADR-144) so a tuning-level dip cannot hide a real advance; any survivor faces the unchanged n=120 confirmation and decide rules with high-n adjudication of floor breaches",
+        "risks": "contract: none, screen candidates only; dependency: generated-v4 tuning baselines and the 16-index step cap; concurrency: the screen owns port 8271; state: new runs/wave24 artifacts only, the incumbent and kept models are read-only",
+        "why": "ADR-143 closed the n=120 lead as a gain too small for rule 1 and asked for a stack that lifts a second family; ADR-144 proved every single-tensor swap and both tested stacks destroy code generation, leaving the dose above the producer and the one stack of two independent v4-positive edits as the only untested combinations inside this mechanism"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "c254724ef3746b60f428944fba956349498354495ea294dfd2a09e5e442c3270",
+      "status": "in_progress",
+      "task_id": "anvil-wave24",
+      "timestamp": 1795938857.43648,
+      "timestamp_str": "2026-11-29 10:54:17"
+    },
+    {
+      "agent": "kilo:anvil",
+      "description": "[1/2] Screen two untested variants of the only mechanism with a direction-stable gain: the dose above the producer (0.75 on rows 72-87 of blk.1.ffn_down) and the one untested two-gain stack (that half-scale plus the wave-16 up-projection Advance at 0.95 on rows 224-239, v4 652->655); [2/2] confirm any survivor at n=120, decide, record the wave and ADR, gate, commit and deliver",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Either result closes the mechanism's last two hypotheses at screen cost, so future waves cannot repeat them; a survivor would be the first candidate to pair two authored-surface gains and is the only plausible route to a pooled effect above the seed-variance floor",
+        "mitigation": "Both chains pass anvil plan before the screen; the screen now rejects a floor breach only on a paired p<0.05 (ADR-144) so a tuning-level dip cannot hide a real advance; any survivor faces the unchanged n=120 confirmation and decide rules with high-n adjudication of floor breaches",
+        "risks": "contract: none, screen candidates only; dependency: generated-v4 tuning baselines and the 16-index step cap; concurrency: the screen owns port 8271; state: new runs/wave24 artifacts only, the incumbent and kept models are read-only",
+        "why": "ADR-143 closed the n=120 lead as a gain too small for rule 1 and asked for a stack that lifts a second family; ADR-144 proved every single-tensor swap and both tested stacks destroy code generation, leaving the dose above the producer and the one stack of two independent v4-positive edits as the only untested combinations inside this mechanism. This corrects the previous checkpoint: the wave-16 up Advance is rows 224-239 at 0.95, while 160-175 at 0.95 rejected on the corrected exams (ADR-125)"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "5e3a205d9a1491fab9174af1d4c960cc8ec0b343d03167362e16d4bf7044cb3f",
+      "status": "in_progress",
+      "task_id": "anvil-wave24",
+      "timestamp": 1795938878.89519,
+      "timestamp_str": "2026-11-29 10:54:38"
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "[milestone 1/2] Wave 24 closed the mechanism: the stacked up edit destroys code generation at Q2 (6/10, -40pp) and the 0.75 dose loses the authored gain at the full gate (652->647, recall -4.615pp, bugfix-repo -3.810pp), so 0.5 on rows 72-87 of blk.1.ffn_down is the only clean point of the whole mechanism (ADR-145); 5/5 gates pass",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave24",
+      "timestamp": 1795939672.92058,
+      "timestamp_str": "2026-11-29 11:07:52"
     }
   ],
   "version": 1
