@@ -90,6 +90,40 @@ anvil/
 └── .aikit/                   <- this project's memory: record, ledger, decisions
 ```
 
+## Adopted model: what the search actually produced
+
+The live incumbent is `adopt-current.gguf` in the model store: SmolLM2-135M-Instruct-Q8_0 with three
+edits, each adopted on fresh-seed evidence against the model it replaced (ADR-033, -048, -149).
+
+| edit | tensor | measured gain when adopted |
+|---|---|---|
+| zero rows 72-95 | `blk.0.ffn_down.weight` | comprehension +38.5pp (ADR-033) |
+| zero rows 144-159 | `blk.0.ffn_down.weight` | small, replicated on a fresh seed (ADR-048) |
+| scale 0.5 rows 72-87 | `blk.1.ffn_down.weight` | generated code-long +24.167pp at n=240, Holm p=0.000002 (ADR-149) |
+
+Measured against the unedited Q8_0 base on all 1244 authored v4 items, both arms fresh and
+deterministic (ADR-156):
+
+| | base | adopted |
+|---|---|---|
+| comprehension | 36/135 | **77/135** (+30.4pp) |
+| bugfix-repo | 85/105 | **102/105** (+16.2pp) |
+| public-code | 32/105 | 36/105 (+3.8) |
+| context | 54/105 | 55/105 (+1.0) |
+| coding | 54/105 | 54/105 |
+| bugfix | 80/105 | 77/105 (-2.9) |
+| reasoning | 45/139 | 41/139 (-2.9) |
+| recall | 102/130 | 98/130 (-3.1) |
+| code-long | 31/105 | 26/105 (-4.8) |
+| code-repo | 70/105 | 60/105 (-9.5) |
+| bugfix-long | 48/105 | 37/105 (-10.5) |
+| **total** | **637** | **663** (+26, Tradeoff, pooled p=0.0946) |
+
+That is the honest summary of the search: a real comprehension and repository-bugfix gain bought at a
+real long-form-bugfix and repo-code cost, not a uniform improvement. Every other tensor, band, dose
+(0.25-2.0), layer, stack and intervention shape screened around these three edits failed (ADR-143 to
+-155), so the records above are the whole of what this mechanism yields.
+
 ## 🔬 Real model probe
 [probes/README.md](probes/README.md) has the full setup: start the local llama.cpp server, capture a 30-item arm with `probe-exam --generate --probe "python probes/llama_cpp_probe.py"`, and confirm changes with `stats compare`. Baselines for all 11 categories are recorded there. The probe is localhost-only; no API keys or network calls.
 
