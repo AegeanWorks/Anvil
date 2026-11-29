@@ -1,34 +1,19 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795952377.12796,
+    "completed_head": "ca8d3f1f32591052dc5a208ecb722de8d5ab41fc",
+    "completed_tree": "1ccb2b6d4803b9385568a1a6f5205795c5325199",
     "continuations": [],
     "last_phase": "in_progress",
     "lease_until": 1795959527.51115,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "anvil-wave28",
     "updated_at": 1795952327.51115
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "description": "[1/2] Screen six candidates that test whether the half-scale mechanism is down-projection specific and whether a second layer-2 half-scale stacks onto it; [2/2] confirm any survivor at n=120 on two seeds, decide, record the wave and ADR, gate, commit and deliver",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "One screen separates tensor specificity from coincidence and tests the only compounding hypothesis the evidence supports, instead of another row-range guess; a positive second edit would raise the pooled signal above the seed-variance floor that keeps the best candidate rejected",
-        "mitigation": "Every chain was validated against the recorded spec format and the 16-index per-step cap; the known-good half-scale is included as a control row so a screen-level anomaly is visible immediately; survivors face the unchanged n=120 confirmation and decide rules, and any floor breach is adjudicated at n=200 before the record is written",
-        "risks": "contract: none, screen candidates only; dependency: generated-v4 tuning baselines and the 16-index chain cap; concurrency: the screen owns port 8271 for its whole run; state: new runs/wave23 artifacts only, the incumbent and candidate models are read-only",
-        "why": "ADR-143 closed the n=120 lead as a tradeoff-free gain too small for rule 1 and asked for either a stack that lifts a second family or a different-tensor search; the half-scale at 0.5 on layer-1 ffn_down rows 72-87 is the only edit with a direction-stable gain and no reproducible regression, and nobody has tested whether the same dose/rows work on the other layer-1 projections or whether a second layer-2 half-scale compounds"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "9a655e75c80b118a340689dbf287a1084ca2ab7446048396b35dee5f76dde3f4",
-      "status": "in_progress",
-      "task_id": "anvil-wave23",
-      "timestamp": 1795936722.31649,
-      "timestamp_str": "2026-11-29 10:18:42"
-    },
     {
       "agent": "kilo:anvil",
       "checklists": "passed",
@@ -323,6 +308,23 @@
       "task_id": "anvil-wave28",
       "timestamp": 1795952327.51115,
       "timestamp_str": "2026-11-29 14:38:47"
+    },
+    {
+      "agent": "kilo:anvil",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-wave28' completed successfully.",
+      "head": "ca8d3f1f32591052dc5a208ecb722de8d5ab41fc",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-wave28",
+      "timestamp": 1795952377.12796,
+      "timestamp_str": "2026-11-29 14:39:37"
     }
   ],
   "version": 1
