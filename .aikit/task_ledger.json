@@ -1,66 +1,16 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795952377.12796,
-    "completed_head": "ca8d3f1f32591052dc5a208ecb722de8d5ab41fc",
-    "completed_tree": "1ccb2b6d4803b9385568a1a6f5205795c5325199",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "in_progress",
-    "lease_until": 1795959527.51115,
+    "lease_until": 1795960226.74987,
     "owner": "kilo:anvil",
     "started_by": "kilo:anvil",
-    "status": "completed",
-    "task_id": "anvil-wave28",
-    "updated_at": 1795952327.51115
+    "status": "in_progress",
+    "task_id": "anvil-wave29",
+    "updated_at": 1795953026.74987
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "[milestone 1/2] Wave 23 complete: the control half-scale advances to F and reproduces wave 21 exactly (652->664), while gate/up/out projections and both stacks reject at Q2 (-20 to -40pp), so the mechanism is layer-1 down-projection specific; screen.ps1 S1 now rejects only on headroom plus McNemar p<0.05 (ADR-144), first pass superseded and re-screened as wave23b; 5/5 gates pass",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave23",
-      "timestamp": 1795938669.15688,
-      "timestamp_str": "2026-11-29 10:51:09"
-    },
-    {
-      "agent": "kilo:anvil",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'anvil-wave23' completed successfully.",
-      "head": "59ffdfb1337b43ab0b33c5da8578524b004cf8c9",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-wave23",
-      "timestamp": 1795938709.80474,
-      "timestamp_str": "2026-11-29 10:51:49"
-    },
-    {
-      "agent": "kilo:anvil",
-      "description": "[1/2] Screen two untested variants of the only mechanism with a direction-stable gain: the dose above the producer (0.75 on rows 72-87 of blk.1.ffn_down) and the one untested two-gain stack (that half-scale plus the wave-16 up-projection survivor at 0.95 on rows 160-175); [2/2] confirm any survivor at n=120, decide, record the wave and ADR, gate, commit and deliver",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Either result closes the mechanism's last two hypotheses at screen cost, so future waves cannot repeat them; a survivor would be the first candidate to pair two authored-surface gains and is the only plausible route to a pooled effect above the seed-variance floor",
-        "mitigation": "Both chains pass anvil plan before the screen; the screen now rejects a floor breach only on a paired p<0.05 (ADR-144) so a tuning-level dip cannot hide a real advance; any survivor faces the unchanged n=120 confirmation and decide rules with high-n adjudication of floor breaches",
-        "risks": "contract: none, screen candidates only; dependency: generated-v4 tuning baselines and the 16-index step cap; concurrency: the screen owns port 8271; state: new runs/wave24 artifacts only, the incumbent and kept models are read-only",
-        "why": "ADR-143 closed the n=120 lead as a gain too small for rule 1 and asked for a stack that lifts a second family; ADR-144 proved every single-tensor swap and both tested stacks destroy code generation, leaving the dose above the producer and the one stack of two independent v4-positive edits as the only untested combinations inside this mechanism"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "c254724ef3746b60f428944fba956349498354495ea294dfd2a09e5e442c3270",
-      "status": "in_progress",
-      "task_id": "anvil-wave24",
-      "timestamp": 1795938857.43648,
-      "timestamp_str": "2026-11-29 10:54:17"
-    },
     {
       "agent": "kilo:anvil",
       "description": "[1/2] Screen two untested variants of the only mechanism with a direction-stable gain: the dose above the producer (0.75 on rows 72-87 of blk.1.ffn_down) and the one untested two-gain stack (that half-scale plus the wave-16 up-projection Advance at 0.95 on rows 224-239, v4 652->655); [2/2] confirm any survivor at n=120, decide, record the wave and ADR, gate, commit and deliver",
@@ -325,6 +275,48 @@
       "task_id": "anvil-wave28",
       "timestamp": 1795952377.12796,
       "timestamp_str": "2026-11-29 14:39:37"
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "[milestone 1/1] ADR-151 correction plus guideline G-006: Value::Scale multiplies in place, so the wave-28 72-103 chain re-scaled the adopted band to 0.25 and measured a mixture rather than an extension; the single-edit 88-103 row is the true extension test and it rejects at Q2 (10 net losses, p=0.0117), so the band-edge conclusion stands; 5/5 gates pass",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave29",
+      "timestamp": 1795952975.08342,
+      "timestamp_str": "2026-11-29 14:49:35"
+    },
+    {
+      "agent": "kilo:anvil",
+      "description": "[1/1] Record an append-only correction to ADR-150 after checking the scale semantics, and add a guideline that a candidate chain is a delta from the incumbent",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The record stops attributing the 663->655 loss to 88-103 alone, the true extension test (the single-edit row) is named, and a stated rule prevents the next candidate from compounding an edit the incumbent already carries",
+        "mitigation": "The correction cites the code path and the row data; the ADR-150 text is left intact because the register is append-only and the mistake is itself evidence; the guideline names ADR-151 so the reason is one lookup away",
+        "risks": "contract: none, documentation and a guideline entry; dependency: none; concurrency: none; state: append-only decisions and guidelines, no code or model change",
+        "why": "ADR-150 called the wave-28 72-103 row a superset extension, but Value::Scale multiplies in place, so building that chain on the already-adopted band applied 0.5 twice and measured 0.25 on 72-87 plus 0.5 on 88-103"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "4ce779116beac43e7d8645d6f424c0186d267f6962353ba8935dd64d37a69ab8",
+      "status": "in_progress",
+      "task_id": "anvil-wave29",
+      "timestamp": 1795953018.50781,
+      "timestamp_str": "2026-11-29 14:50:18"
+    },
+    {
+      "agent": "kilo:anvil",
+      "checklists": "passed",
+      "description": "[milestone 1/1] ADR-151 correction and guideline G-006 recorded; gates re-run 5/5; nothing else changed",
+      "files_affected": [],
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave29",
+      "timestamp": 1795953026.74987,
+      "timestamp_str": "2026-11-29 14:50:26"
     }
   ],
   "version": 1
