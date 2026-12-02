@@ -1,0 +1,245 @@
+{
+  "name": "balanced-recall",
+  "items": [
+    {
+      "id": "q-recall-000",
+      "family": "recall",
+      "category": "recall",
+      "pattern": "single",
+      "prompt": "Fact: T0 = AMBER-0.\nQuestion: What is T0? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "AMBER-0"
+        }
+      ]
+    },
+    {
+      "id": "q-recall-001",
+      "family": "recall",
+      "category": "recall",
+      "pattern": "single",
+      "prompt": "Fact: T1 = BIRCH-1.\nQuestion: What is T1? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "BIRCH-1"
+        }
+      ]
+    },
+    {
+      "id": "q-recall-002",
+      "family": "recall",
+      "category": "recall",
+      "pattern": "single",
+      "prompt": "Fact: T2 = CEDAR-2.\nQuestion: What is T2? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "CEDAR-2"
+        }
+      ]
+    },
+    {
+      "id": "q-recall-003",
+      "family": "recall",
+      "category": "recall",
+      "pattern": "single",
+      "prompt": "Fact: T3 = DELTA-3.\nQuestion: What is T3? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "DELTA-3"
+        }
+      ]
+    },
+    {
+      "id": "q-recall-004",
+      "family": "recall",
+      "category": "recall",
+      "pattern": "single",
+      "prompt": "Fact: T4 = EMBER-4.\nQuestion: What is T4? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "EMBER-4"
+        }
+      ]
+    },
+    {
+      "id": "q-recall-006",
+      "family": "recall",
+      "category": "recall",
+      "pattern": "single",
+      "prompt": "Fact: T6 = GRANITE-6.\nQuestion: What is T6? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "GRANITE-6"
+        }
+      ]
+    },
+    {
+      "id": "q-recall-007",
+      "family": "recall",
+      "category": "recall",
+      "pattern": "single",
+      "prompt": "Fact: T7 = HOLLY-7.\nQuestion: What is T7? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "HOLLY-7"
+        }
+      ]
+    },
+    {
+      "id": "q-recall-008",
+      "family": "recall",
+      "category": "recall",
+      "pattern": "single",
+      "prompt": "Fact: T8 = IVORY-8.\nQuestion: What is T8? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "IVORY-8"
+        }
+      ]
+    },
+    {
+      "id": "q-recall-009",
+      "family": "recall",
+      "category": "recall",
+      "pattern": "single",
+      "prompt": "Fact: T9 = JUNIPER-9.\nQuestion: What is T9? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "JUNIPER-9"
+        }
+      ]
+    },
+    {
+      "id": "q-recall-010",
+      "family": "recall",
+      "category": "recall",
+      "pattern": "single",
+      "prompt": "Fact: T10 = AMBER-10.\nQuestion: What is T10? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "AMBER-10"
+        }
+      ]
+    },
+    {
+      "id": "q-recall-005",
+      "family": "recall",
+      "category": "recall",
+      "pattern": "single",
+      "prompt": "Fact: T5 = FLINT-5.\nQuestion: What is T5? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "FLINT-5"
+        }
+      ]
+    },
+    {
+      "id": "q-recall-011",
+      "family": "recall",
+      "category": "recall",
+      "pattern": "single",
+      "prompt": "Fact: T11 = BIRCH-11.\nQuestion: What is T11? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "BIRCH-11"
+        }
+      ]
+    },
+    {
+      "id": "q-recall-017",
+      "family": "recall",
+      "category": "recall",
+      "pattern": "single",
+      "prompt": "Fact: T17 = HOLLY-17.\nQuestion: What is T17? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "HOLLY-17"
+        }
+      ]
+    },
+    {
+      "id": "q-recall-019",
+      "family": "recall",
+      "category": "recall",
+      "pattern": "single",
+      "prompt": "Fact: T19 = JUNIPER-19.\nQuestion: What is T19? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "JUNIPER-19"
+        }
+      ]
+    },
+    {
+      "id": "q-recall-021",
+      "family": "recall",
+      "category": "recall",
+      "pattern": "single",
+      "prompt": "Fact: T21 = BIRCH-21.\nQuestion: What is T21? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "BIRCH-21"
+        }
+      ]
+    },
+    {
+      "id": "q-recall-032",
+      "family": "recall",
+      "category": "recall",
+      "pattern": "distractor",
+      "prompt": "Fact: K7 = HOLLY-7. Fact: K57 = WRONG-7.\nQuestion: What is K7? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "HOLLY-7"
+        }
+      ]
+    },
+    {
+      "id": "q-recall-052",
+      "family": "recall",
+      "category": "recall",
+      "pattern": "similar",
+      "prompt": "Fact: N2 = CEDAR-2. Fact: N2X = CEDAR-9.\nQuestion: What is N2? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "CEDAR-2"
+        }
+      ]
+    },
+    {
+      "id": "q-recall-075",
+      "family": "recall",
+      "category": "recall",
+      "pattern": "multi",
+      "prompt": "Fact: X0 = AMBER-0. F1=V1. F2=V2. F3=V3. F4=V4. F5=V5.\nQuestion: What is X0? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "AMBER-0"
+        }
+      ]
+    },
+    {
+      "id": "q-recall-081",
+      "family": "recall",
+      "category": "recall",
+      "pattern": "multi",
+      "prompt": "Fact: X6 = GRANITE-6. F7=V7. F8=V8. F9=V9. F10=V10. F11=V11.\nQuestion: What is X6? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "GRANITE-6"
+        }
+      ]
+    },
+    {
+      "id": "q-recall-082",
+      "family": "recall",
+      "category": "recall",
+      "pattern": "multi",
+      "prompt": "Fact: X7 = HOLLY-7. F8=V8. F9=V9. F10=V10. F11=V11. F12=V12.\nQuestion: What is X7? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "HOLLY-7"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "name": "balanced-comprehension",
+  "items": [
+    {
+      "id": "q-comprehension-001",
+      "family": "comprehension",
+      "category": "comprehension",
+      "pattern": "time",
+      "prompt": "The ferry departs at 2 o'clock.\nQuestion: At what hour does the ferry leave? Reply with only the number.",
+      "checks": [
+        {
+          "number": 2,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-comprehension-002",
+      "family": "comprehension",
+      "category": "comprehension",
+      "pattern": "time",
+      "prompt": "The bus departs at 3 o'clock.\nQuestion: At what hour does the bus leave? Reply with only the number.",
+      "checks": [
+        {
+          "number": 3,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-comprehension-003",
+      "family": "comprehension",
+      "category": "comprehension",
+      "pattern": "time",
+      "prompt": "The tram departs at 4 o'clock.\nQuestion: At what hour does the tram leave? Reply with only the number.",
+      "checks": [
+        {
+          "number": 4,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-comprehension-006",
+      "family": "comprehension",
+      "category": "comprehension",
+      "pattern": "time",
+      "prompt": "The cable car departs at 7 o'clock.\nQuestion: At what hour does the cable car leave? Reply with only the number.",
+      "checks": [
+        {
+          "number": 7,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-comprehension-012",
+      "family": "comprehension",
+      "category": "comprehension",
+      "pattern": "time",
+      "prompt": "The coach leaves at 1 o'clock.\nQuestion: At what hour does the coach leave? Reply with only the number.",
+      "checks": [
+        {
+          "number": 1,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-comprehension-013",
+      "family": "comprehension",
+      "category": "comprehension",
+      "pattern": "time",
+      "prompt": "The minibus leaves at 2 o'clock.\nQuestion: At what hour does the minibus leave? Reply with only the number.",
+      "checks": [
+        {
+          "number": 2,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-comprehension-014",
+      "family": "comprehension",
+      "category": "comprehension",
+      "pattern": "time",
+      "prompt": "The cable car leaves at 3 o'clock.\nQuestion: At what hour does the cable car leave? Reply with only the number.",
+      "checks": [
+        {
+          "number": 3,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-comprehension-016",
+      "family": "comprehension",
+      "category": "comprehension",
+      "pattern": "time",
+      "prompt": "The train sets off at 5 o'clock.\nQuestion: At what hour does the train leave? Reply with only the number.",
+      "checks": [
+        {
+          "number": 5,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-comprehension-025",
+      "family": "comprehension",
+      "category": "comprehension",
+      "pattern": "time_extra",
+      "prompt": "The train departs at 1 o'clock and arrives two hours later.\nQuestion: At what hour does the train depart? Reply with only the number.",
+      "checks": [
+        {
+          "number": 1,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-comprehension-026",
+      "family": "comprehension",
+      "category": "comprehension",
+      "pattern": "time_extra",
+      "prompt": "The ferry departs at 2 o'clock and arrives two hours later.\nQuestion: At what hour does the ferry depart? Reply with only the number.",
+      "checks": [
+        {
+          "number": 2,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-comprehension-000",
+      "family": "comprehension",
+      "category": "comprehension",
+      "pattern": "time",
+      "prompt": "The train departs at 1 o'clock.\nQuestion: At what hour does the train leave? Reply with only the number.",
+      "checks": [
+        {
+          "number": 1,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-comprehension-004",
+      "family": "comprehension",
+      "category": "comprehension",
+      "pattern": "time",
+      "prompt": "The coach departs at 5 o'clock.\nQuestion: At what hour does the coach leave? Reply with only the number.",
+      "checks": [
+        {
+          "number": 5,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-comprehension-005",
+      "family": "comprehension",
+      "category": "comprehension",
+      "pattern": "time",
+      "prompt": "The minibus departs at 6 o'clock.\nQuestion: At what hour does the minibus leave? Reply with only the number.",
+      "checks": [
+        {
+          "number": 6,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-comprehension-007",
+      "family": "comprehension",
+      "category": "comprehension",
+      "pattern": "time",
+      "prompt": "The shuttle departs at 8 o'clock.\nQuestion: At what hour does the shuttle leave? Reply with only the number.",
+      "checks": [
+        {
+          "number": 8,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-comprehension-008",
+      "family": "comprehension",
+      "category": "comprehension",
+      "pattern": "time",
+      "prompt": "The train leaves at 9 o'clock.\nQuestion: At what hour does the train leave? Reply with only the number.",
+      "checks": [
+        {
+          "number": 9,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-comprehension-009",
+      "family": "comprehension",
+      "category": "comprehension",
+      "pattern": "time",
+      "prompt": "The ferry leaves at 10 o'clock.\nQuestion: At what hour does the ferry leave? Reply with only the number.",
+      "checks": [
+        {
+          "number": 10,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-comprehension-010",
+      "family": "comprehension",
+      "category": "comprehension",
+      "pattern": "time",
+      "prompt": "The bus leaves at 11 o'clock.\nQuestion: At what hour does the bus leave? Reply with only the number.",
+      "checks": [
+        {
+          "number": 11,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-comprehension-011",
+      "family": "comprehension",
+      "category": "comprehension",
+      "pattern": "time",
+      "prompt": "The tram leaves at 12 o'clock.\nQuestion: At what hour does the tram leave? Reply with only the number.",
+      "checks": [
+        {
+          "number": 12,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-comprehension-015",
+      "family": "comprehension",
+      "category": "comprehension",
+      "pattern": "time",
+      "prompt": "The shuttle leaves at 4 o'clock.\nQuestion: At what hour does the shuttle leave? Reply with only the number.",
+      "checks": [
+        {
+          "number": 4,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-comprehension-017",
+      "family": "comprehension",
+      "category": "comprehension",
+      "pattern": "time",
+      "prompt": "The ferry sets off at 6 o'clock.\nQuestion: At what hour does the ferry leave? Reply with only the number.",
+      "checks": [
+        {
+          "number": 6,
+          "tol": 0.001
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+ "name": "external-coding",
+ "items": [
+  {
+   "id": "ext-coding-0",
+   "family": "coding",
+   "category": "coding",
+   "prompt": "Write a JavaScript function named slugifyTitle that converts a title into a URL slug: lowercase and spaces become dashes. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "slugifyTitle",
+      "cases": [
+       {
+        "args": "Hello World",
+        "expect": "hello-world"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ext-coding-1",
+   "family": "coding",
+   "category": "coding",
+   "prompt": "Write a JavaScript function named sumDigits that returns the sum of the digits of a non-negative integer. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "sumDigits",
+      "cases": [
+       {
+        "args": 123,
+        "expect": 6
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ext-coding-2",
+   "family": "coding",
+   "category": "coding",
+   "prompt": "Write a JavaScript function named secondLargest that returns the second largest distinct number in an array of numbers. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "secondLargest",
+      "cases": [
+       {
+        "args": [
+         1,
+         5,
+         3,
+         5,
+         2
+        ],
+        "expect": 3
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

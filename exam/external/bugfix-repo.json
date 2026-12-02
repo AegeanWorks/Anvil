@@ -1,0 +1,38 @@
+{
+ "name": "external-bugfix-repo",
+ "items": [
+  {
+   "id": "ext-bugfix-repo-0",
+   "family": "coding",
+   "category": "bugfix-repo",
+   "prompt": "This query is broken: db.query(\"SELEC * FROM users\")\nFix the SQL keyword. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "SELECT * FROM users"
+    }
+   ]
+  },
+  {
+   "id": "ext-bugfix-repo-1",
+   "family": "coding",
+   "category": "bugfix-repo",
+   "prompt": "This guard is wrong: if(user = null)\nFix the comparison. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "=== null"
+    }
+   ]
+  },
+  {
+   "id": "ext-bugfix-repo-2",
+   "family": "coding",
+   "category": "bugfix-repo",
+   "prompt": "This timer is wrong: setTimeout(send, 1000 * 60 * 60)\nFix it to run in one second. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "setTimeout(send, 1000)"
+    }
+   ]
+  }
+ ]
+}

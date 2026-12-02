@@ -1,0 +1,475 @@
+{
+  "name": "balanced-bugfix-long",
+  "items": [
+    {
+      "id": "q-bugfix-long-002",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count2(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count2",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-003",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count3(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count3",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-006",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count6(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count6",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-008",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count8(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count8",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-009",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count9(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count9",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-010",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count10(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count10",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-011",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count11(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count11",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-012",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count12(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count12",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-013",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count13(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count13",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-014",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count14(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count14",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-000",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count0(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count0",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-001",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count1(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count1",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-004",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count4(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count4",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-005",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count5(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count5",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-007",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count7(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count7",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-045",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "evensum",
+      "prompt": "Return only JavaScript code. Define function even0(n) that returns the sum of even numbers from 1 to n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "even0",
+            "cases": [
+              {
+                "args": [
+                  10
+                ],
+                "expect": 30
+              },
+              {
+                "args": [
+                  6
+                ],
+                "expect": 12
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-046",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "evensum",
+      "prompt": "Return only JavaScript code. Define function even1(n) that returns the sum of even numbers from 1 to n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "even1",
+            "cases": [
+              {
+                "args": [
+                  10
+                ],
+                "expect": 30
+              },
+              {
+                "args": [
+                  6
+                ],
+                "expect": 12
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-047",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "evensum",
+      "prompt": "Return only JavaScript code. Define function even2(n) that returns the sum of even numbers from 1 to n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "even2",
+            "cases": [
+              {
+                "args": [
+                  10
+                ],
+                "expect": 30
+              },
+              {
+                "args": [
+                  6
+                ],
+                "expect": 12
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-048",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "evensum",
+      "prompt": "Return only JavaScript code. Define function even3(n) that returns the sum of even numbers from 1 to n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "even3",
+            "cases": [
+              {
+                "args": [
+                  10
+                ],
+                "expect": 30
+              },
+              {
+                "args": [
+                  6
+                ],
+                "expect": 12
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-049",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "evensum",
+      "prompt": "Return only JavaScript code. Define function even4(n) that returns the sum of even numbers from 1 to n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "even4",
+            "cases": [
+              {
+                "args": [
+                  10
+                ],
+                "expect": 30
+              },
+              {
+                "args": [
+                  6
+                ],
+                "expect": 12
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

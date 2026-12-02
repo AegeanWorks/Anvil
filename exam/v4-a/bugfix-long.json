@@ -1,0 +1,1471 @@
+{
+  "name": "v4-a-bugfix-long",
+  "items": [
+    {
+      "id": "q-bugfix-long-000",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count0(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count0",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-002",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count2(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count2",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-004",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count4(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count4",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-006",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count6(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count6",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-008",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count8(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count8",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-010",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count10(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count10",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-012",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count12(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count12",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-014",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count14(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count14",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-016",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count16(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count16",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-018",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count18(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count18",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-020",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count20(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count20",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-022",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count22(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count22",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-024",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "offby",
+      "prompt": "Return only JavaScript code. Define function count24(n) that returns the sum 1..n inclusive using a for loop with i <= n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "count24",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-026",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "product",
+      "prompt": "Return only JavaScript code. Define function prod1(n) that returns the product 1*2*...*n using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "prod1",
+            "cases": [
+              {
+                "args": [
+                  4
+                ],
+                "expect": 24
+              },
+              {
+                "args": [
+                  5
+                ],
+                "expect": 120
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-028",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "product",
+      "prompt": "Return only JavaScript code. Define function prod3(n) that returns the product 1*2*...*n using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "prod3",
+            "cases": [
+              {
+                "args": [
+                  4
+                ],
+                "expect": 24
+              },
+              {
+                "args": [
+                  5
+                ],
+                "expect": 120
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-030",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "product",
+      "prompt": "Return only JavaScript code. Define function prod5(n) that returns the product 1*2*...*n using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "prod5",
+            "cases": [
+              {
+                "args": [
+                  4
+                ],
+                "expect": 24
+              },
+              {
+                "args": [
+                  5
+                ],
+                "expect": 120
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-032",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "product",
+      "prompt": "Return only JavaScript code. Define function prod7(n) that returns the product 1*2*...*n using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "prod7",
+            "cases": [
+              {
+                "args": [
+                  4
+                ],
+                "expect": 24
+              },
+              {
+                "args": [
+                  5
+                ],
+                "expect": 120
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-034",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "product",
+      "prompt": "Return only JavaScript code. Define function prod9(n) that returns the product 1*2*...*n using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "prod9",
+            "cases": [
+              {
+                "args": [
+                  4
+                ],
+                "expect": 24
+              },
+              {
+                "args": [
+                  5
+                ],
+                "expect": 120
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-036",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "product",
+      "prompt": "Return only JavaScript code. Define function prod11(n) that returns the product 1*2*...*n using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "prod11",
+            "cases": [
+              {
+                "args": [
+                  4
+                ],
+                "expect": 24
+              },
+              {
+                "args": [
+                  5
+                ],
+                "expect": 120
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-038",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "product",
+      "prompt": "Return only JavaScript code. Define function prod13(n) that returns the product 1*2*...*n using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "prod13",
+            "cases": [
+              {
+                "args": [
+                  4
+                ],
+                "expect": 24
+              },
+              {
+                "args": [
+                  5
+                ],
+                "expect": 120
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-040",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "product",
+      "prompt": "Return only JavaScript code. Define function prod15(n) that returns the product 1*2*...*n using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "prod15",
+            "cases": [
+              {
+                "args": [
+                  4
+                ],
+                "expect": 24
+              },
+              {
+                "args": [
+                  5
+                ],
+                "expect": 120
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-042",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "product",
+      "prompt": "Return only JavaScript code. Define function prod17(n) that returns the product 1*2*...*n using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "prod17",
+            "cases": [
+              {
+                "args": [
+                  4
+                ],
+                "expect": 24
+              },
+              {
+                "args": [
+                  5
+                ],
+                "expect": 120
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-044",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "product",
+      "prompt": "Return only JavaScript code. Define function prod19(n) that returns the product 1*2*...*n using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "prod19",
+            "cases": [
+              {
+                "args": [
+                  4
+                ],
+                "expect": 24
+              },
+              {
+                "args": [
+                  5
+                ],
+                "expect": 120
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-046",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "evensum",
+      "prompt": "Return only JavaScript code. Define function even1(n) that returns the sum of even numbers from 1 to n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "even1",
+            "cases": [
+              {
+                "args": [
+                  10
+                ],
+                "expect": 30
+              },
+              {
+                "args": [
+                  6
+                ],
+                "expect": 12
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-048",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "evensum",
+      "prompt": "Return only JavaScript code. Define function even3(n) that returns the sum of even numbers from 1 to n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "even3",
+            "cases": [
+              {
+                "args": [
+                  10
+                ],
+                "expect": 30
+              },
+              {
+                "args": [
+                  6
+                ],
+                "expect": 12
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-050",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "evensum",
+      "prompt": "Return only JavaScript code. Define function even5(n) that returns the sum of even numbers from 1 to n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "even5",
+            "cases": [
+              {
+                "args": [
+                  10
+                ],
+                "expect": 30
+              },
+              {
+                "args": [
+                  6
+                ],
+                "expect": 12
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-052",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "evensum",
+      "prompt": "Return only JavaScript code. Define function even7(n) that returns the sum of even numbers from 1 to n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "even7",
+            "cases": [
+              {
+                "args": [
+                  10
+                ],
+                "expect": 30
+              },
+              {
+                "args": [
+                  6
+                ],
+                "expect": 12
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-054",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "evensum",
+      "prompt": "Return only JavaScript code. Define function even9(n) that returns the sum of even numbers from 1 to n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "even9",
+            "cases": [
+              {
+                "args": [
+                  10
+                ],
+                "expect": 30
+              },
+              {
+                "args": [
+                  6
+                ],
+                "expect": 12
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-056",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "evensum",
+      "prompt": "Return only JavaScript code. Define function even11(n) that returns the sum of even numbers from 1 to n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "even11",
+            "cases": [
+              {
+                "args": [
+                  10
+                ],
+                "expect": 30
+              },
+              {
+                "args": [
+                  6
+                ],
+                "expect": 12
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-058",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "evensum",
+      "prompt": "Return only JavaScript code. Define function even13(n) that returns the sum of even numbers from 1 to n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "even13",
+            "cases": [
+              {
+                "args": [
+                  10
+                ],
+                "expect": 30
+              },
+              {
+                "args": [
+                  6
+                ],
+                "expect": 12
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-060",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "evensum",
+      "prompt": "Return only JavaScript code. Define function even15(n) that returns the sum of even numbers from 1 to n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "even15",
+            "cases": [
+              {
+                "args": [
+                  10
+                ],
+                "expect": 30
+              },
+              {
+                "args": [
+                  6
+                ],
+                "expect": 12
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-062",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "evensum",
+      "prompt": "Return only JavaScript code. Define function even17(n) that returns the sum of even numbers from 1 to n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "even17",
+            "cases": [
+              {
+                "args": [
+                  10
+                ],
+                "expect": 30
+              },
+              {
+                "args": [
+                  6
+                ],
+                "expect": 12
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-064",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "evensum",
+      "prompt": "Return only JavaScript code. Define function even19(n) that returns the sum of even numbers from 1 to n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "even19",
+            "cases": [
+              {
+                "args": [
+                  10
+                ],
+                "expect": 30
+              },
+              {
+                "args": [
+                  6
+                ],
+                "expect": 12
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-066",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "countdown",
+      "prompt": "Return only JavaScript code. Define function down1(n) that returns an array counting down from n to 1:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "down1",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": [
+                  3,
+                  2,
+                  1
+                ]
+              },
+              {
+                "args": [
+                  1
+                ],
+                "expect": [
+                  1
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-068",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "countdown",
+      "prompt": "Return only JavaScript code. Define function down3(n) that returns an array counting down from n to 1:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "down3",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": [
+                  3,
+                  2,
+                  1
+                ]
+              },
+              {
+                "args": [
+                  1
+                ],
+                "expect": [
+                  1
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-070",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "countdown",
+      "prompt": "Return only JavaScript code. Define function down5(n) that returns an array counting down from n to 1:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "down5",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": [
+                  3,
+                  2,
+                  1
+                ]
+              },
+              {
+                "args": [
+                  1
+                ],
+                "expect": [
+                  1
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-072",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "countdown",
+      "prompt": "Return only JavaScript code. Define function down7(n) that returns an array counting down from n to 1:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "down7",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": [
+                  3,
+                  2,
+                  1
+                ]
+              },
+              {
+                "args": [
+                  1
+                ],
+                "expect": [
+                  1
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-074",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "countdown",
+      "prompt": "Return only JavaScript code. Define function down9(n) that returns an array counting down from n to 1:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "down9",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": [
+                  3,
+                  2,
+                  1
+                ]
+              },
+              {
+                "args": [
+                  1
+                ],
+                "expect": [
+                  1
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-076",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "countdown",
+      "prompt": "Return only JavaScript code. Define function down11(n) that returns an array counting down from n to 1:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "down11",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": [
+                  3,
+                  2,
+                  1
+                ]
+              },
+              {
+                "args": [
+                  1
+                ],
+                "expect": [
+                  1
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-078",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "countdown",
+      "prompt": "Return only JavaScript code. Define function down13(n) that returns an array counting down from n to 1:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "down13",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": [
+                  3,
+                  2,
+                  1
+                ]
+              },
+              {
+                "args": [
+                  1
+                ],
+                "expect": [
+                  1
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-080",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "countdown",
+      "prompt": "Return only JavaScript code. Define function down15(n) that returns an array counting down from n to 1:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "down15",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": [
+                  3,
+                  2,
+                  1
+                ]
+              },
+              {
+                "args": [
+                  1
+                ],
+                "expect": [
+                  1
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-082",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "countdown",
+      "prompt": "Return only JavaScript code. Define function down17(n) that returns an array counting down from n to 1:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "down17",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": [
+                  3,
+                  2,
+                  1
+                ]
+              },
+              {
+                "args": [
+                  1
+                ],
+                "expect": [
+                  1
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-084",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "countdown",
+      "prompt": "Return only JavaScript code. Define function down19(n) that returns an array counting down from n to 1:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "down19",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": [
+                  3,
+                  2,
+                  1
+                ]
+              },
+              {
+                "args": [
+                  1
+                ],
+                "expect": [
+                  1
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-086",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "oddeven",
+      "prompt": "Return only JavaScript code. Define function oddeven1(n) that returns the sum of odd numbers from 1 to n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "oddeven1",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  10
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-088",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "oddeven",
+      "prompt": "Return only JavaScript code. Define function oddeven3(n) that returns the sum of odd numbers from 1 to n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "oddeven3",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  10
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-090",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "oddeven",
+      "prompt": "Return only JavaScript code. Define function oddeven5(n) that returns the sum of odd numbers from 1 to n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "oddeven5",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  10
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-092",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "oddeven",
+      "prompt": "Return only JavaScript code. Define function oddeven7(n) that returns the sum of odd numbers from 1 to n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "oddeven7",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  10
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-094",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "oddeven",
+      "prompt": "Return only JavaScript code. Define function oddeven9(n) that returns the sum of odd numbers from 1 to n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "oddeven9",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  10
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-096",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "oddeven",
+      "prompt": "Return only JavaScript code. Define function oddeven11(n) that returns the sum of odd numbers from 1 to n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "oddeven11",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  10
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-098",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "oddeven",
+      "prompt": "Return only JavaScript code. Define function oddeven13(n) that returns the sum of odd numbers from 1 to n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "oddeven13",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  10
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-100",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "oddeven",
+      "prompt": "Return only JavaScript code. Define function oddeven15(n) that returns the sum of odd numbers from 1 to n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "oddeven15",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  10
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-102",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "oddeven",
+      "prompt": "Return only JavaScript code. Define function oddeven17(n) that returns the sum of odd numbers from 1 to n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "oddeven17",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  10
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-long-104",
+      "family": "coding",
+      "category": "bugfix-long",
+      "pattern": "oddeven",
+      "prompt": "Return only JavaScript code. Define function oddeven19(n) that returns the sum of odd numbers from 1 to n:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "oddeven19",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  10
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

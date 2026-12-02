@@ -1,0 +1,68 @@
+{
+ "name": "external-public-code",
+ "items": [
+  {
+   "id": "ext-public-code-0",
+   "family": "coding",
+   "category": "public-code",
+   "prompt": "Write a JavaScript function named isPalindrome that returns true when the lowercase input reads the same backwards. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "isPalindrome",
+      "cases": [
+       {
+        "args": [
+         "RaceCar"
+        ],
+        "expect": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ext-public-code-1",
+   "family": "coding",
+   "category": "public-code",
+   "prompt": "Write a JavaScript function named countVowels that counts a, e, i, o, u in a string. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "countVowels",
+      "cases": [
+       {
+        "args": [
+         "hello world",
+         3
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ext-public-code-2",
+   "family": "coding",
+   "category": "public-code",
+   "prompt": "Write a JavaScript function named reverseWords that returns the words of a sentence in reverse order. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "reverseWords",
+      "cases": [
+       {
+        "args": [
+         "a b c",
+         "c b a"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

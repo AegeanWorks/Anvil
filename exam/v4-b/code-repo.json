@@ -1,0 +1,1755 @@
+{
+  "name": "v4-b-code-repo",
+  "items": [
+    {
+      "id": "q-code-repo-001",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "sum",
+      "prompt": "Return only JavaScript code. Define function sum1(arr) that returns the sum of array elements using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sum1",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ]
+                ],
+                "expect": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-003",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "sum",
+      "prompt": "Return only JavaScript code. Define function sum3(arr) that returns the sum of array elements using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sum3",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ]
+                ],
+                "expect": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-005",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "sum",
+      "prompt": "Return only JavaScript code. Define function sum5(arr) that returns the sum of array elements using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sum5",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ]
+                ],
+                "expect": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-007",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "sum",
+      "prompt": "Return only JavaScript code. Define function sum7(arr) that returns the sum of array elements using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sum7",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ]
+                ],
+                "expect": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-009",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "sum",
+      "prompt": "Return only JavaScript code. Define function sum9(arr) that returns the sum of array elements using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sum9",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ]
+                ],
+                "expect": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-011",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "sum",
+      "prompt": "Return only JavaScript code. Define function sum11(arr) that returns the sum of array elements using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sum11",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ]
+                ],
+                "expect": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-013",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "sum",
+      "prompt": "Return only JavaScript code. Define function sum13(arr) that returns the sum of array elements using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sum13",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ]
+                ],
+                "expect": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-015",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "sum",
+      "prompt": "Return only JavaScript code. Define function sum15(arr) that returns the sum of array elements using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sum15",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ]
+                ],
+                "expect": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-017",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "sum",
+      "prompt": "Return only JavaScript code. Define function sum17(arr) that returns the sum of array elements using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sum17",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ]
+                ],
+                "expect": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-019",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "sum",
+      "prompt": "Return only JavaScript code. Define function sum19(arr) that returns the sum of array elements using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sum19",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ]
+                ],
+                "expect": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-021",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "max",
+      "prompt": "Return only JavaScript code. Define function max1(arr) that returns the largest number in arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "max1",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    5,
+                    2
+                  ]
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  [
+                    9,
+                    3
+                  ]
+                ],
+                "expect": 9
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-023",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "max",
+      "prompt": "Return only JavaScript code. Define function max3(arr) that returns the largest number in arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "max3",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    5,
+                    2
+                  ]
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  [
+                    9,
+                    3
+                  ]
+                ],
+                "expect": 9
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-025",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "max",
+      "prompt": "Return only JavaScript code. Define function max5(arr) that returns the largest number in arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "max5",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    5,
+                    2
+                  ]
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  [
+                    9,
+                    3
+                  ]
+                ],
+                "expect": 9
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-027",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "max",
+      "prompt": "Return only JavaScript code. Define function max7(arr) that returns the largest number in arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "max7",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    5,
+                    2
+                  ]
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  [
+                    9,
+                    3
+                  ]
+                ],
+                "expect": 9
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-029",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "max",
+      "prompt": "Return only JavaScript code. Define function max9(arr) that returns the largest number in arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "max9",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    5,
+                    2
+                  ]
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  [
+                    9,
+                    3
+                  ]
+                ],
+                "expect": 9
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-031",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "max",
+      "prompt": "Return only JavaScript code. Define function max11(arr) that returns the largest number in arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "max11",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    5,
+                    2
+                  ]
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  [
+                    9,
+                    3
+                  ]
+                ],
+                "expect": 9
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-033",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "max",
+      "prompt": "Return only JavaScript code. Define function max13(arr) that returns the largest number in arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "max13",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    5,
+                    2
+                  ]
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  [
+                    9,
+                    3
+                  ]
+                ],
+                "expect": 9
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-035",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "max",
+      "prompt": "Return only JavaScript code. Define function max15(arr) that returns the largest number in arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "max15",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    5,
+                    2
+                  ]
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  [
+                    9,
+                    3
+                  ]
+                ],
+                "expect": 9
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-037",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "max",
+      "prompt": "Return only JavaScript code. Define function max17(arr) that returns the largest number in arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "max17",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    5,
+                    2
+                  ]
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  [
+                    9,
+                    3
+                  ]
+                ],
+                "expect": 9
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-039",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "max",
+      "prompt": "Return only JavaScript code. Define function max19(arr) that returns the largest number in arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "max19",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    5,
+                    2
+                  ]
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  [
+                    9,
+                    3
+                  ]
+                ],
+                "expect": 9
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-041",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "contains",
+      "prompt": "Return only JavaScript code. Define function has1(arr,x) that returns true if arr contains x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "has1",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  2
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  9
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-043",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "contains",
+      "prompt": "Return only JavaScript code. Define function has3(arr,x) that returns true if arr contains x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "has3",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  2
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  9
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-045",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "contains",
+      "prompt": "Return only JavaScript code. Define function has5(arr,x) that returns true if arr contains x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "has5",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  2
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  9
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-047",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "contains",
+      "prompt": "Return only JavaScript code. Define function has7(arr,x) that returns true if arr contains x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "has7",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  2
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  9
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-049",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "contains",
+      "prompt": "Return only JavaScript code. Define function has9(arr,x) that returns true if arr contains x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "has9",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  2
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  9
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-051",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "contains",
+      "prompt": "Return only JavaScript code. Define function has11(arr,x) that returns true if arr contains x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "has11",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  2
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  9
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-053",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "contains",
+      "prompt": "Return only JavaScript code. Define function has13(arr,x) that returns true if arr contains x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "has13",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  2
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  9
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-055",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "contains",
+      "prompt": "Return only JavaScript code. Define function has15(arr,x) that returns true if arr contains x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "has15",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  2
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  9
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-057",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "contains",
+      "prompt": "Return only JavaScript code. Define function has17(arr,x) that returns true if arr contains x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "has17",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  2
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  9
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-059",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "contains",
+      "prompt": "Return only JavaScript code. Define function has19(arr,x) that returns true if arr contains x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "has19",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  2
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  9
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-061",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "last",
+      "prompt": "Return only JavaScript code. Define function last1(arr) that returns the last element of arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "last1",
+            "cases": [
+              {
+                "args": [
+                  [
+                    7,
+                    8,
+                    9
+                  ]
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  [
+                    5
+                  ]
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-063",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "last",
+      "prompt": "Return only JavaScript code. Define function last3(arr) that returns the last element of arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "last3",
+            "cases": [
+              {
+                "args": [
+                  [
+                    7,
+                    8,
+                    9
+                  ]
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  [
+                    5
+                  ]
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-065",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "last",
+      "prompt": "Return only JavaScript code. Define function last5(arr) that returns the last element of arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "last5",
+            "cases": [
+              {
+                "args": [
+                  [
+                    7,
+                    8,
+                    9
+                  ]
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  [
+                    5
+                  ]
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-067",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "last",
+      "prompt": "Return only JavaScript code. Define function last7(arr) that returns the last element of arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "last7",
+            "cases": [
+              {
+                "args": [
+                  [
+                    7,
+                    8,
+                    9
+                  ]
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  [
+                    5
+                  ]
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-069",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "last",
+      "prompt": "Return only JavaScript code. Define function last9(arr) that returns the last element of arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "last9",
+            "cases": [
+              {
+                "args": [
+                  [
+                    7,
+                    8,
+                    9
+                  ]
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  [
+                    5
+                  ]
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-071",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "last",
+      "prompt": "Return only JavaScript code. Define function last11(arr) that returns the last element of arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "last11",
+            "cases": [
+              {
+                "args": [
+                  [
+                    7,
+                    8,
+                    9
+                  ]
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  [
+                    5
+                  ]
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-073",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "last",
+      "prompt": "Return only JavaScript code. Define function last13(arr) that returns the last element of arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "last13",
+            "cases": [
+              {
+                "args": [
+                  [
+                    7,
+                    8,
+                    9
+                  ]
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  [
+                    5
+                  ]
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-075",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "last",
+      "prompt": "Return only JavaScript code. Define function last15(arr) that returns the last element of arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "last15",
+            "cases": [
+              {
+                "args": [
+                  [
+                    7,
+                    8,
+                    9
+                  ]
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  [
+                    5
+                  ]
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-077",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "last",
+      "prompt": "Return only JavaScript code. Define function last17(arr) that returns the last element of arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "last17",
+            "cases": [
+              {
+                "args": [
+                  [
+                    7,
+                    8,
+                    9
+                  ]
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  [
+                    5
+                  ]
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-079",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "last",
+      "prompt": "Return only JavaScript code. Define function last19(arr) that returns the last element of arr:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "last19",
+            "cases": [
+              {
+                "args": [
+                  [
+                    7,
+                    8,
+                    9
+                  ]
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  [
+                    5
+                  ]
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-081",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "countpos",
+      "prompt": "Return only JavaScript code. Define function pos1(arr) that returns how many elements of arr are positive:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pos1",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    -2,
+                    3
+                  ]
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  [
+                    -1,
+                    -2
+                  ]
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-083",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "countpos",
+      "prompt": "Return only JavaScript code. Define function pos3(arr) that returns how many elements of arr are positive:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pos3",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    -2,
+                    3
+                  ]
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  [
+                    -1,
+                    -2
+                  ]
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-085",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "countpos",
+      "prompt": "Return only JavaScript code. Define function pos5(arr) that returns how many elements of arr are positive:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pos5",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    -2,
+                    3
+                  ]
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  [
+                    -1,
+                    -2
+                  ]
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-087",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "countpos",
+      "prompt": "Return only JavaScript code. Define function pos7(arr) that returns how many elements of arr are positive:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pos7",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    -2,
+                    3
+                  ]
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  [
+                    -1,
+                    -2
+                  ]
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-089",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "countpos",
+      "prompt": "Return only JavaScript code. Define function pos9(arr) that returns how many elements of arr are positive:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pos9",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    -2,
+                    3
+                  ]
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  [
+                    -1,
+                    -2
+                  ]
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-091",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "countpos",
+      "prompt": "Return only JavaScript code. Define function pos11(arr) that returns how many elements of arr are positive:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pos11",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    -2,
+                    3
+                  ]
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  [
+                    -1,
+                    -2
+                  ]
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-093",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "countpos",
+      "prompt": "Return only JavaScript code. Define function pos13(arr) that returns how many elements of arr are positive:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pos13",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    -2,
+                    3
+                  ]
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  [
+                    -1,
+                    -2
+                  ]
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-095",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "countpos",
+      "prompt": "Return only JavaScript code. Define function pos15(arr) that returns how many elements of arr are positive:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pos15",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    -2,
+                    3
+                  ]
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  [
+                    -1,
+                    -2
+                  ]
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-097",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "countpos",
+      "prompt": "Return only JavaScript code. Define function pos17(arr) that returns how many elements of arr are positive:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pos17",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    -2,
+                    3
+                  ]
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  [
+                    -1,
+                    -2
+                  ]
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-099",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "countpos",
+      "prompt": "Return only JavaScript code. Define function pos19(arr) that returns how many elements of arr are positive:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pos19",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    -2,
+                    3
+                  ]
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  [
+                    -1,
+                    -2
+                  ]
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-101",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "countpos",
+      "prompt": "Return only JavaScript code. Define function pos21(arr) that returns how many elements of arr are positive:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pos21",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    -2,
+                    3
+                  ]
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  [
+                    -1,
+                    -2
+                  ]
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-repo-103",
+      "family": "coding",
+      "category": "code-repo",
+      "pattern": "countpos",
+      "prompt": "Return only JavaScript code. Define function pos23(arr) that returns how many elements of arr are positive:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pos23",
+            "cases": [
+              {
+                "args": [
+                  [
+                    1,
+                    -2,
+                    3
+                  ]
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  [
+                    -1,
+                    -2
+                  ]
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+ "name": "external-recall",
+ "items": [
+  {
+   "id": "ext-recall-0",
+   "family": "recall",
+   "category": "recall",
+   "prompt": "What is the largest planet in the solar system? Reply with only the name.",
+   "checks": [
+    {
+     "containsNormalized": "jupiter"
+    }
+   ]
+  },
+  {
+   "id": "ext-recall-1",
+   "family": "recall",
+   "category": "recall",
+   "prompt": "How many continents are there? Reply with only the number.",
+   "checks": [
+    {
+     "containsNormalized": "7"
+    }
+   ]
+  },
+  {
+   "id": "ext-recall-2",
+   "family": "recall",
+   "category": "recall",
+   "prompt": "What gas do plants absorb from the air? Reply with only the name.",
+   "checks": [
+    {
+     "containsNormalized": "carbon dioxide"
+    }
+   ]
+  }
+ ]
+}

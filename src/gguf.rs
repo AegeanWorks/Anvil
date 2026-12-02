@@ -69,6 +69,46 @@ impl<'a> Cursor<'a> {
         std::str::from_utf8(b).map(|_| ()).map_err(|_| "Why: GGUF key/tensor name is not UTF-8.".into())
     }
 
+    // Fast path for GGUF arrays of strings (element type 8). The generic
+    // fallback calls skip_string() once per element, paying for two take()
+    // calls (checked_add + slice + bounds check + cursor write) plus a UTF-8
+    // validation. Here each length-prefixed body is walked with a local index
+    // and direct loads, collapsing the two take() calls into one checked end
+    // offset per element. Truncation and overflow errors, their offsets, and
+    // the UTF-8 error are reproduced byte-for-byte from take()/skip_string().
+    fn skip_string_array(&mut self, count: u64) -> Result<(), String> {
+        let bytes = self.bytes;
+        let len = bytes.len();
+        let mut pos = self.pos;
+        for _ in 0..count {
+            // Length prefix: exactly what take(8) + u64::from_le_bytes reads.
+            let prefix_end = pos
+                .checked_add(8)
+                .ok_or_else(|| "Why: GGUF offset overflow.".to_string())?;
+            if prefix_end > len {
+                return Err(format!("Why: GGUF truncated at offset {pos} (need 8 bytes)."));
+            }
+            let n = u64::from_le_bytes([
+                bytes[pos], bytes[pos + 1], bytes[pos + 2], bytes[pos + 3],
+                bytes[pos + 4], bytes[pos + 5], bytes[pos + 6], bytes[pos + 7],
+            ]) as usize;
+            // Body: exactly what take(n) reads, with the same truncation and
+            // overflow errors and the same body-relative offset.
+            let end = prefix_end
+                .checked_add(n)
+                .ok_or_else(|| "Why: GGUF offset overflow.".to_string())?;
+            if end > len {
+                return Err(format!("Why: GGUF truncated at offset {prefix_end} (need {n} bytes)."));
+            }
+            if std::str::from_utf8(&bytes[prefix_end..end]).is_err() {
+                return Err("Why: GGUF key/tensor name is not UTF-8.".to_string());
+            }
+            pos = end;
+        }
+        self.pos = pos;
+        Ok(())
+    }
+
     fn skip_value(&mut self, kind: u32) -> Result<(), String> {
         match kind {
             0 | 7 => { self.u8()?; }
@@ -80,13 +120,17 @@ impl<'a> Cursor<'a> {
             9 => {
                 let element = self.u32()?;
                 let count = self.u64()?;
-                let width = match element { 0 | 1 | 7 => 1, 2 | 3 => 2, 4 | 5 | 6 => 4, 10 | 11 | 12 => 8, _ => 0 };
-                let total = (count as usize).checked_mul(width).filter(|_| count <= usize::MAX as u64);
-                match total {
-                    // Fixed-width arrays that fit are skipped in one step; a short or
-                    // other array falls back to per-element skipping for identical errors.
-                    Some(total) if width > 0 && self.bytes.len() - self.pos >= total => { self.take(total)?; }
-                    _ => for _ in 0..count { self.skip_value(element)?; },
+                if element == 8 {
+                    self.skip_string_array(count)?;
+                } else {
+                    let width = match element { 0 | 1 | 7 => 1, 2 | 3 => 2, 4 | 5 | 6 => 4, 10 | 11 | 12 => 8, _ => 0 };
+                    let total = (count as usize).checked_mul(width).filter(|_| count <= usize::MAX as u64);
+                    match total {
+                        // Fixed-width arrays that fit are skipped in one step; a short or
+                        // other array falls back to per-element skipping for identical errors.
+                        Some(total) if width > 0 && self.bytes.len() - self.pos >= total => { self.take(total)?; }
+                        _ => for _ in 0..count { self.skip_value(element)?; },
+                    }
                 }
             }
             other => return Err(format!("Why: unsupported GGUF metadata type {other}. Fix: use a standard GGUF file.")),
@@ -141,7 +185,10 @@ pub fn f16_to_f32(h: u16) -> f32 {
             let mut m = mant;
             let mut e = exp;
             while m & 0x0400 == 0 { m <<= 1; e -= 1; }
-            sign | (((e + 127) as u32) << 23) | ((m & 0x03ff) << 13)
+            // A half subnormal is (mant / 1024) * 2^-14. After normalization the
+            // value is (m / 1024) * 2^(e - 14), so the biased f32 exponent is
+            // e - 14 + 127 = e + 113, not e + 127.
+            sign | (((e + 113) as u32) << 23) | ((m & 0x03ff) << 13)
         }
     } else if exp == 31 {
         sign | 0x7f80_0000 | (mant << 13)
@@ -164,8 +211,11 @@ pub fn f32_to_f16(value: f32) -> u16 {
         return sign | 0x7c00; // infinity
     }
     if exp < -14 {
-        if exp < -24 { return sign; }
-        let shift = 14 - exp;
+        // Half subnormals have a 2^-24 granularity: the mantissa with its
+        // implicit bit is M * 2^(exp - 23), so the encoded half mantissa is
+        // round(M / 2^(-exp - 1)). exp < -25 lies below half an ulp.
+        if exp < -25 { return sign; }
+        let shift = (-exp - 1) as u32;
         let rounded = ((mant | 0x0080_0000) + (1u32 << (shift - 1))) >> shift;
         return sign | rounded as u16;
     }
@@ -201,6 +251,12 @@ pub fn matrix_for_tensor(name: &str) -> Matrix {
         Matrix::UpProj
     } else if name.ends_with("attn_output.weight") {
         Matrix::OProj
+    } else if name.ends_with("attn_q.weight") {
+        Matrix::QProj
+    } else if name.ends_with("attn_k.weight") {
+        Matrix::KProj
+    } else if name.ends_with("attn_v.weight") {
+        Matrix::VProj
     } else {
         Matrix::DownProj
     }
@@ -212,6 +268,9 @@ pub fn matrix_label(matrix: Matrix) -> &'static str {
         Matrix::GateProj => "gate_proj",
         Matrix::UpProj => "up_proj",
         Matrix::OProj => "o_proj",
+        Matrix::QProj => "q_proj",
+        Matrix::KProj => "k_proj",
+        Matrix::VProj => "v_proj",
     }
 }
 
@@ -240,7 +299,11 @@ fn edit_quantized_report(
     if end > bytes.len() {
         return Err("Why: quantized tensor data runs past the file. Fix: use a complete GGUF.".into());
     }
-    if !spec.iter().any(|edit| edit.matrix() == matrix && edit.value() == Value::Mean) {
+    // Mean and true-input-coordinate edits are not block-local under the
+    // blockwise fast path, so they go through the full dequantize/apply path.
+    let needs_full = spec.iter().any(|edit| edit.matrix() == matrix
+        && (edit.value() == Value::Mean || edit.axis() == Axis::GgufCol));
+    if !needs_full {
         return edit_quantized_blockwise(bytes, info, spec, start, blocks, size, matrix);
     }
     let dtype = info.dtype;
@@ -357,6 +420,10 @@ fn edit_quantized_blockwise(
                 Axis::Col => {
                     for row in 0..rows { touched[(row * cols + index) / BLOCK] = true; }
                 }
+                // True input coordinates are routed to the full-dequant path, so
+                // this arm is unreachable; marking everything keeps it safe if a
+                // future caller forgets that routing.
+                Axis::GgufCol => touched.fill(true),
             }
         }
     }    let dtype = info.dtype;
@@ -406,6 +473,9 @@ fn apply_block_edits(values: &mut [f32; BLOCK], first: usize, cols: usize, plan:
                     for value in &mut values[begin - first..end - first] { apply_op(value, edit.value, times); }
                 }
             }
+            // Unreachable: edit_quantized_report sends GgufCol specs to the full
+            // dequantize/apply path, which uses Tensor::apply.
+            Axis::GgufCol => {}
             Axis::Col => {
                 let mut col = first % cols;
                 for value in values.iter_mut() {
@@ -627,4 +697,134 @@ pub fn edit_tensor_patch(
         }
     }
     Ok((TensorPatch { offset: start, bytes: out }, PrecisionReport { dtype: info.dtype, max_abs_error: 0.0 }))
+}
+
+#[cfg(test)]
+mod string_array_tests {
+    use super::*;
+
+    // Same header shape as tests/suite/gguf_metadata.rs: metadata followed by
+    // one minimal 2x2 tensor table entry, so a truncated metadata buffer ends
+    // exactly at the cut offset.
+    fn gguf_with(metadata: &[u8], kv_count: u64) -> Vec<u8> {
+        let mut bytes = Vec::new();
+        bytes.extend_from_slice(b"GGUF");
+        bytes.extend_from_slice(&3u32.to_le_bytes());
+        bytes.extend_from_slice(&1u64.to_le_bytes());
+        bytes.extend_from_slice(&kv_count.to_le_bytes());
+        bytes.extend_from_slice(metadata);
+        bytes.extend_from_slice(&1u64.to_le_bytes());
+        bytes.extend_from_slice(b"w");
+        bytes.extend_from_slice(&2u32.to_le_bytes());
+        bytes.extend_from_slice(&2u64.to_le_bytes());
+        bytes.extend_from_slice(&2u64.to_le_bytes());
+        bytes.extend_from_slice(&0u32.to_le_bytes());
+        bytes.extend_from_slice(&0u64.to_le_bytes());
+        bytes
+    }
+
+    // An array-of-strings metadata value: kind 9, element 8, then the given
+    // count of length-prefixed strings.
+    fn str_array(out: &mut Vec<u8>, name: &str, count: u64) {
+        out.extend_from_slice(&(name.len() as u64).to_le_bytes());
+        out.extend_from_slice(name.as_bytes());
+        out.extend_from_slice(&9u32.to_le_bytes());
+        out.extend_from_slice(&8u32.to_le_bytes());
+        out.extend_from_slice(&count.to_le_bytes());
+    }
+
+    fn string(out: &mut Vec<u8>, value: &[u8]) {
+        out.extend_from_slice(&(value.len() as u64).to_le_bytes());
+        out.extend_from_slice(value);
+    }
+
+    #[test]
+    fn string_array_fast_path_accepts_valid_strings() {
+        let mut meta = Vec::new();
+        str_array(&mut meta, "tokens", 3);
+        for token in ["a", "bé", ""] { string(&mut meta, token.as_bytes()); }
+        let gguf = parse(&gguf_with(&meta, 1)).unwrap();
+        assert_eq!(gguf.tensors.len(), 1);
+        assert_eq!(gguf.tensors[0].name, "w");
+        assert_eq!(gguf.tensors[0].dims, vec![2, 2]);
+
+        // A tokenizer-sized array exercises the tight loop repeatedly.
+        let mut meta = Vec::new();
+        str_array(&mut meta, "tokens", 1000);
+        for i in 0..1000 { string(&mut meta, format!("token_{i}").as_bytes()); }
+        let gguf = parse(&gguf_with(&meta, 1)).unwrap();
+        assert_eq!(gguf.tensors.len(), 1);
+        assert_eq!(gguf.tensors[0].name, "w");
+    }
+
+    #[test]
+    fn string_array_truncated_length_prefix_keeps_exact_error() {
+        let mut meta = Vec::new();
+        str_array(&mut meta, "tokens", 2);
+        string(&mut meta, b"a");
+        meta.extend_from_slice(&[1u8, 2, 3]); // partial prefix for element 1
+        let prefix_pos = 24 + meta.len() - 3; // 24-byte GGUF header
+        let mut bytes = gguf_with(&meta, 1);
+        bytes.truncate(prefix_pos + 3);
+        assert_eq!(
+            parse(&bytes).unwrap_err(),
+            format!("Why: GGUF truncated at offset {prefix_pos} (need 8 bytes).")
+        );
+    }
+
+    #[test]
+    fn string_array_truncated_body_keeps_exact_error() {
+        let mut meta = Vec::new();
+        str_array(&mut meta, "tokens", 1);
+        let n = 10u64;
+        meta.extend_from_slice(&n.to_le_bytes());
+        meta.extend_from_slice(b"short"); // 5 of the declared 10 bytes
+        let body_pos = 24 + meta.len() - 5; // 24-byte GGUF header
+        let mut bytes = gguf_with(&meta, 1);
+        bytes.truncate(body_pos + 5);
+        assert_eq!(
+            parse(&bytes).unwrap_err(),
+            format!("Why: GGUF truncated at offset {body_pos} (need {n} bytes).")
+        );
+    }
+
+    #[test]
+    fn string_array_invalid_utf8_keeps_exact_error() {
+        let mut meta = Vec::new();
+        str_array(&mut meta, "tokens", 2);
+        string(&mut meta, b"ok");
+        string(&mut meta, &[0xff, 0xfe]);
+        assert_eq!(
+            parse(&gguf_with(&meta, 1)).unwrap_err(),
+            "Why: GGUF key/tensor name is not UTF-8."
+        );
+    }
+}
+
+#[cfg(test)]
+mod half_conversion_tests {
+    use super::{f16_to_f32, f32_to_f16};
+
+    #[test]
+    fn subnormal_half_scales_round_trip() {
+        let ulp = 2f32.powi(-24);
+        for (bits, units) in [(0x0001u16, 1.0f32), (0x0200, 512.0), (0x03fd, 1021.0), (0x03ff, 1023.0)] {
+            let expected = units * ulp;
+            let decoded = f16_to_f32(bits);
+            assert!(
+                (decoded - expected).abs() <= expected.abs() * 1e-6,
+                "{bits:#06x}: decoded {decoded} expected {expected}"
+            );
+            assert_eq!(f32_to_f16(expected), bits, "{bits:#06x} re-encode");
+        }
+        assert_eq!(f16_to_f32(0x8001), -ulp);
+        assert_eq!(f32_to_f16(-ulp), 0x8001);
+    }
+
+    #[test]
+    fn normal_half_values_are_unchanged() {
+        for bits in [0x3c00u16, 0xbc00, 0x7bff, 0x0400, 0x3555] {
+            assert_eq!(f32_to_f16(f16_to_f32(bits)), bits, "{bits:#06x}");
+        }
+    }
 }

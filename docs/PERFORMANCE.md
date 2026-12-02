@@ -12,7 +12,7 @@ On 10 identical curated comprehension items, with the same Node grader and zero 
 |---|---:|
 | Original: Python probe process per item + Node grader process per item | 3884.38 ms |
 | Optimized: Rust HTTP + one batch grader + 4 concurrent requests | 429.61 ms |
-| **Speedup** | **9.04×** |
+| **Speedup** | **9.04���-** |
 
 Outcomes, category counts, passed checks and totals were identical. The fixed exam is a tuning
 surface; this benchmark measures loop latency, not unbiased model quality.
@@ -21,18 +21,18 @@ surface; this benchmark measures loop latency, not unbiased model quality.
 
 | change | workload | before | after | speedup |
 |---|---|---:|---:|---:|
-| Batch grading | 20 short-answer items, fake probe | 4641.52 ms | 737.78 ms | 6.29× |
-| Rust HTTP transport | 20 real model items | 4400.16 ms | 563.75 ms | 7.81× |
-| Four HTTP jobs | 20 real model items | 525.28 ms | 236.03 ms | 2.23× |
-| Four HTTP jobs, project binary rerun | 20 real model items | 513.58 ms | 266.03 ms | 1.93× |
-| Four HTTP jobs + batch grading | 10 real exam items | 740.84 ms | 428.46 ms | 1.73× |
-| Full optimized loop | 10 real exam items | 3884.38 ms | 429.61 ms | 9.04× |
-| Fully optimized cached gate | 10-item repeat gate | 2311.80 ms | 486.76 ms | 4.75× |
-| Validated baseline reuse | 10-item repeat gate | 2311.80 ms | 1446.53 ms | 1.60× |
-| Allocation-safe GGUF edit | one-row edit, 144 MB model | 1133.50 ms | 1106.53 ms | 1.02× |
-| Fingerprint sidecar | 10-item cached gate | 1119.18 ms | 571.65 ms | 1.96× |
-| Rust-first grading | 10 real exam items | 355.84 ms | 271.14 ms | 1.31× |
-| Automatic HTTP jobs | 30 generated comprehension items | 2454.87 ms | 1129.97 ms | 2.17× |
+| Batch grading | 20 short-answer items, fake probe | 4641.52 ms | 737.78 ms | 6.29���- |
+| Rust HTTP transport | 20 real model items | 4400.16 ms | 563.75 ms | 7.81���- |
+| Four HTTP jobs | 20 real model items | 525.28 ms | 236.03 ms | 2.23���- |
+| Four HTTP jobs, project binary rerun | 20 real model items | 513.58 ms | 266.03 ms | 1.93���- |
+| Four HTTP jobs + batch grading | 10 real exam items | 740.84 ms | 428.46 ms | 1.73���- |
+| Full optimized loop | 10 real exam items | 3884.38 ms | 429.61 ms | 9.04���- |
+| Fully optimized cached gate | 10-item repeat gate | 2311.80 ms | 486.76 ms | 4.75���- |
+| Validated baseline reuse | 10-item repeat gate | 2311.80 ms | 1446.53 ms | 1.60���- |
+| Allocation-safe GGUF edit | one-row edit, 144 MB model | 1133.50 ms | 1106.53 ms | 1.02���- |
+| Fingerprint sidecar | 10-item cached gate | 1119.18 ms | 571.65 ms | 1.96���- |
+| Rust-first grading | 10 real exam items | 355.84 ms | 271.14 ms | 1.31���- |
+| Automatic HTTP jobs | 30 generated comprehension items | 2454.87 ms | 1129.97 ms | 2.17���- |
 
 The startup microbenchmark measured Python probe startup at **266.76 ms median/item** and Node
 grader startup at **490.68 ms median/item** under load. Those fixed costs explained most of the
@@ -222,9 +222,9 @@ bugfix exam at four jobs/slots, ABBA-ordered so host drift cancels:
 | setting | median tok/s | median item latency | aggregate throughput |
 |---|---:|---:|---:|
 | `-t 4` (historical default) | 118.4 | 595 ms | 7.74 items/s |
-| `-t 6` | 126.7 | 566 ms | — |
+| `-t 6` | 126.7 | 566 ms | ���?" |
 | `-t 8` (adopted) | 131.6 | 548 ms | 7.77 items/s |
-| `-t 10` | 131.8 (20-item runs) | 534 ms | — |
+| `-t 10` | 131.8 (20-item runs) | 534 ms | ���?" |
 | 8 slots at `-t 8` | 88.3 (per request) | 797 ms | 7.77 items/s |
 
 Eight threads raise decode throughput by about 11% and cut item latency by about 8% versus four
@@ -336,7 +336,7 @@ The null control is the important one: an unchanged model measured exactly zero 
 eleven families identical, so the instrument invents no gain. The screen rule requires a gain to
 advance, so rejecting a tie is correct behaviour rather than a false positive. The negative control
 lost 7 points and was rejected, so real harm is detected; the loss spread over four families
-(bugfix-long −4.762pp, bugfix-repo −4.762pp, context −3.810pp, smaller drops elsewhere), which is
+(bugfix-long ���^'4.762pp, bugfix-repo ���^'4.762pp, context ���^'3.810pp, smaller drops elsewhere), which is
 why the v4 total must stay in the decision alongside the per-family floor. An AA gate on the
 corrected exams scores 652 before and 651 after with ten of eleven families flat, so run-to-run noise on the full surface is one item.
 
@@ -393,3 +393,133 @@ first two seeds stopped on a two-item recall dip and a one-item comprehension di
 generation while gaining public-code and recall on the authored exams. Small-dip stops are cheap
 but they end the run before a binding family is reached, which is exactly what a resolution-aware
 stop prevents.
+
+## Wave 28-31: measurement-log scans and baseline save
+
+Four smaller levers were measured after the 27-wave track. Two were kept and two
+were reverted because the measurement did not support the hypothesis.
+
+| wave | change | workload | before | after | speedup | verdict |
+|---|---|---|---|---:|---:|---:|---|
+| 28 | FNV prompt fingerprints in itemgen dedup | 120-item reasoning generation, ABBA 8 pairs | 0.056 ms | 0.059 ms | 0.94x | rejected |
+| 29 | one-pass baseline cache text | 11 exams x 1244 outcomes, in process, 5 runs | 1.3052 ms | 0.7894 ms | 1.65x | kept |
+| 30 | direct `write_str` in `ItemSet::hash` | 500 items x 3 checks, ABBA 8 pairs | 0.084 ms | 0.083 ms | 1.01x | rejected |
+| 31 | flat-object fast path for log scans | 5,000-line log, in process, 5 runs | 4.60 ms | 2.59 ms | 1.78x | kept |
+
+Wave 31 also speeds `confirm_wall` from 2.81 ms to 1.22 ms (2.61x on the same
+5,000-line log). Both functions fall back to the unchanged `Json::parse` path
+for any escaped string, exponent-form number, nested value, array, trailing
+comma or malformed line, so error strings and defaults are identical. A
+30-line differential corpus pins that parity.
+
+Wave 28 is worth recording as a negative result: hashing every drawn prompt is
+more expensive than early-exit string equality on prompts that differ early, so
+the 120 removed clones were not the dominant cost. Wave 30 is inside the host's
+noise band. Evidence: `runs/speedwave28-itemgen-ab.txt`,
+`runs/speedwave29-baseline-save.txt`, `runs/speedwave30-itemset-ab.txt`,
+`runs/speedwave31-logscan.txt` and SCI-036 to SCI-039.
+
+Waves 32-35 extended the same reader to the rest of the evidence loop:
+
+| wave | change | workload | before | after | speedup | verdict |
+|---|---|---|---|---:|---:|---:|---|
+| 32 | `verify_claims` digest read through the scanner | 2,000 lines x 2,000 claims, ABBA 8 pairs | 1.766 ms | 0.967 ms | 1.83x | kept |
+| 33 | `log_line_with_family` fast path | 5,000 tagged lines, 5 runs | 2.8936 ms | 1.0122 ms | 2.68x | kept |
+| 34 | `feedback_factor` / `retire_unconfirmed` | 5,000 lines, 5 runs | 2.5048 / 2.9965 ms | 0.8739 / 1.1463 ms | 2.86x / 2.56x | kept |
+| 35 | unused before index on complete gates | 1,244 outcomes, 5 runs | 0.0761 ms | 0 (not built) | redundant work removed | kept |
+| 36 | allocation-free `BaselineCache::validate` | 1,244 outcomes, 5 runs | 0.0465 ms | 0.0212 ms | 2.19x | kept |
+| 37 | one-pass byte-wise JSON string writer | 698 KB exam, ABBA 6 pairs | 0.502 ms | 0.348 ms | 1.44x | kept |
+| 38 | probe/grading pipeline | synthetic 3x10 gate | 24.3 s | 29.3 s | no gain | reverted |
+| 39 | borrowed HTTP response body | 4 KB response, 5 runs | 0.5 us | 0.2 us | 2.5x slice | kept (micro) |
+| 42 | fast completion extractor | 3.7 KB response, 5 runs | 3.9 us | 2.8 us | 1.39-1.82x | kept (micro) |
+| 43 | direct HTTP body append | 4 KB body, 5 runs | 0.4 us | 0.2 us | 2.0-2.5x | kept (micro) |
+| 44 | bulk HTTP header scan | ~500 B header, 5 runs | 3.8 us | 0.1 us | 27-44x slice | kept (micro) |
+| 45 | reused HTTP read buffers | header + 4 KB body, 5 runs | 0.2 us | 0.1 us | 2.0x slice | kept (micro) |
+| 46 | direct chunked body append | header + 4 KB chunk, 5 runs | 0.4 us | 0.1 us | 4.0x slice | kept (micro) |
+
+Wave 35 is a pure redundant-work removal: the index is still built for
+`--stop-on-floor`, so the early-stop report is unchanged. Evidence:
+`runs/speedwave32-verify.txt`, `runs/speedwave33-tag.txt`,
+`runs/speedwave34-analyst.txt`, `runs/speedwave35-gate-index.txt`, `runs/speedwave36-validate.txt`,
+`runs/speedwave37-json-writer.txt`, `runs/speedwave39-http-body.txt` and SCI-040 to SCI-047.
+Wave 38/41 were a concurrency pipeline that could not beat host noise and were reverted. Wave 39
+removes the per-response body copy (about 0.3 ms over 1,244 responses); wave 42 replaces the full
+completion Json tree with a strict scanner and one-pass unescape (about 1.4-2.9 ms over 1,244
+responses); wave 43 appends the HTTP body straight into the response buffer instead of a
+temporary Vec (about 0.25-0.5 ms over 1,244 responses); wave 44 scans each header block in bulk
+instead of byte by byte (about 4.6 ms over 1,244 responses); wave 45 reuses the 8 KiB read buffer
+and raw response Vec per thread (about 0.12 ms and 10 MiB of allocator churn removed); wave 46
+appends chunked bodies directly into that buffer. These are allocation/parse hygiene, not gate wall
+time.
+Wave 37 also cuts the escaped-string
+`quote` path 1.26x and the 1,000-item grader batch payload 1.26x.
+
+## GPU backend: Vulkan versus CPU (2026-11-30)
+
+Hardware: AMD Radeon RX 9060 XT (RDNA4, 16 GB), llama.cpp build b12521, incumbent
+`adopt-current.gguf` (Q8_0, 145 MB). The model is 145 MB, so all layers fit in VRAM.
+
+| workload | CPU | Vulkan | ratio |
+|---|---:|---:|---:|
+| 10 comprehension items, median tok/s | 268.4 | 554.2 | 2.07x |
+| same, median item latency | 70.9 ms | 28.3 ms | 2.51x |
+| 135 comprehension items, tok/s | 250.2 | 586.3 | 2.34x |
+| 139 reasoning items, tok/s | 252.4 | 607.4 | 2.41x |
+
+Quality on the same two families was flat within noise: comprehension 47/135 -> 44/135
+(-2.222pp, McNemar p=0.453125), reasoning 38/139 -> 42/139 (+2.878pp, p=0.218750).
+The full 11-family v4 gate (1,244 items, both arms fresh, jobs=1, validated grader)
+scored **663 vs 663**, `Tradeoff`, pooled p=1.000000; every family p=1.000000 except
+recall (98 -> 87, -8.462pp, p=0.139984). No family changed significantly, so G-003
+lets speed decide: Vulkan is the preferred backend.
+
+Backend identity is kept separate from model identity by ports: CPU uses 8270/8271,
+Vulkan uses 8290/8291 unless `ANVIL_PORT_*` is set. A baseline cache recorded on one
+backend therefore cannot be reused on the other. `ANVIL_BACKEND=auto|cpu|vulkan`
+(default auto, Vulkan when the build exists) selects the server; `anvil-backend`
+measures two live endpoints with ABBA rounds and prints tok/s, wall and winner:
+
+```
+anvil-backend --cpu http://127.0.0.1:8270/v1/chat/completions \
+             --gpu http://127.0.0.1:8290/v1/chat/completions --rounds 3
+```
+
+Caveat: the backends differ in a few individual item outcomes because GPU kernels use
+different floating-point reductions. Compare two arms only when both use the same
+backend; do not mix a CPU baseline with a Vulkan candidate, and do not quote absolute
+pass counts across backends without a fresh paired run. Evidence:
+`runs/wave40/backend-gate.json` and the probe reports in this section's runs.
+
+## Probe/grading overlap (ADR-168)
+
+A gate used to finish probing an exam before grading it, leaving the persistent grader idle through
+inference. When no early-stop floor is set, the unchanged serial probe loop now runs on one thread and
+grading of exam N overlaps probing of exam N+1; `--stop-on-floor` keeps the synchronous path.
+
+345-item v4 subset, Vulkan, cached before arm, ABBA serial/pipeline:
+
+| grader | serial | pipeline | speedup |
+|---|---:|---:|---:|
+| real (`grade_checks.mjs`, Rust-first, batch, persistent) | 18,878 ms | 18,269 ms | 1.033x |
+| 6 s CPU-bound per 105-item batch (amplifier) | 42,022 ms | 33,210 ms | 1.265x |
+
+All eight reports had identical outcomes, `Tradeoff` and pooled p=1.000000. The gain scales with
+grading time: about 3% under the current Rust-first grader, about 27% when grading is heavy.
+Evidence: `runs/speedwave47-pipeline.txt` and SCI-055.
+
+## Canonical gate benchmark
+
+`scripts/gate-benchmark.ps1` is the one end-to-end number. It reuses a validated cached before arm,
+discards one warmup run, pins the gate process to a fixed affinity mask, then runs ABBA blocks and
+records wall, summed probe time and summed grade time from `ANVIL_GATE_TIMING`, plus verdict and
+pooled p per run. `-BinaryB` compares two builds; without it the script measures one.
+Example:
+
+```powershell
+powershell -File scripts\gate-benchmark.ps1 -BeforeHttp http://127.0.0.1:8290/v1/chat/completions ^
+  -AfterHttp http://127.0.0.1:8291/v1/chat/completions -Cache runs\wave48\vk-baseline.json ^
+  -Blocks 2 -OutDir runs\bench
+```
+
+Use this, not a microbenchmark, when quoting gate speed. The probe/grade split separates inference
+from grading and shows whether the pipeline has anything to overlap.

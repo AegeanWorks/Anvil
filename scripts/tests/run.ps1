@@ -10,7 +10,7 @@ Set-Location $repo
 cargo +stable-x86_64-pc-windows-gnu test
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-foreach ($suite in 'decide-rules.ps1', 'promote-preflight.ps1') {
+foreach ($suite in 'decide-rules.ps1', 'promote-preflight.ps1', 'lib-shadow.ps1') {
     & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot $suite)
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }

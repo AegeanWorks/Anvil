@@ -1,0 +1,265 @@
+{
+  "name": "balanced-reasoning",
+  "items": [
+    {
+      "id": "q-reasoning-000",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "add",
+      "prompt": "What is 6 + 3? Reply with only the number.",
+      "checks": [
+        {
+          "number": 9,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-001",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "add",
+      "prompt": "What is 9 + 4? Reply with only the number.",
+      "checks": [
+        {
+          "number": 13,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-003",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "add",
+      "prompt": "What is 8 + 5? Reply with only the number.",
+      "checks": [
+        {
+          "number": 13,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-004",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "add",
+      "prompt": "What is 15 + 6? Reply with only the number.",
+      "checks": [
+        {
+          "number": 21,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-005",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "add",
+      "prompt": "What is 11 + 8? Reply with only the number.",
+      "checks": [
+        {
+          "number": 19,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-006",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "add",
+      "prompt": "What is 14 + 9? Reply with only the number.",
+      "checks": [
+        {
+          "number": 23,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-007",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "add",
+      "prompt": "What is 18 + 7? Reply with only the number.",
+      "checks": [
+        {
+          "number": 25,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-009",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "add",
+      "prompt": "What is 16 + 11? Reply with only the number.",
+      "checks": [
+        {
+          "number": 27,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-010",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul",
+      "prompt": "What is 12 times 13? Reply with only the number.",
+      "checks": [
+        {
+          "number": 156,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-014",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul",
+      "prompt": "What is 21 times 6? Reply with only the number.",
+      "checks": [
+        {
+          "number": 126,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-002",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "add",
+      "prompt": "What is 12 + 7? Reply with only the number.",
+      "checks": [
+        {
+          "number": 19,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-008",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "add",
+      "prompt": "What is 21 + 8? Reply with only the number.",
+      "checks": [
+        {
+          "number": 29,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-011",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul",
+      "prompt": "What is 7 times 19? Reply with only the number.",
+      "checks": [
+        {
+          "number": 133,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-012",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul",
+      "prompt": "What is 15 times 8? Reply with only the number.",
+      "checks": [
+        {
+          "number": 120,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-013",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul",
+      "prompt": "What is 9 times 17? Reply with only the number.",
+      "checks": [
+        {
+          "number": 153,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-015",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul",
+      "prompt": "What is 11 times 14? Reply with only the number.",
+      "checks": [
+        {
+          "number": 154,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-016",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul",
+      "prompt": "What is 18 times 4? Reply with only the number.",
+      "checks": [
+        {
+          "number": 72,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-017",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul",
+      "prompt": "What is 13 times 16? Reply with only the number.",
+      "checks": [
+        {
+          "number": 208,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-018",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul",
+      "prompt": "What is 8 times 22? Reply with only the number.",
+      "checks": [
+        {
+          "number": 176,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-019",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul",
+      "prompt": "What is 17 times 9? Reply with only the number.",
+      "checks": [
+        {
+          "number": 153,
+          "tol": 0.001
+        }
+      ]
+    }
+  ]
+}

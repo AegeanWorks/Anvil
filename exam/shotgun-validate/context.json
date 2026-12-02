@@ -1,0 +1,135 @@
+{
+  "name": "shotgun-validate-context",
+  "items": [
+    {
+      "id": "q-context-010",
+      "family": "recall",
+      "category": "context",
+      "pattern": "plain",
+      "prompt": "Ledger: row 10: tree 60 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 60,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-011",
+      "family": "recall",
+      "category": "context",
+      "pattern": "plain",
+      "prompt": "Ledger: row 11: tree 61 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 61,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-012",
+      "family": "recall",
+      "category": "context",
+      "pattern": "plain",
+      "prompt": "Ledger: row 12: tree 62 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 62,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-013",
+      "family": "recall",
+      "category": "context",
+      "pattern": "plain",
+      "prompt": "Ledger: row 13: tree 63 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 63,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-014",
+      "family": "recall",
+      "category": "context",
+      "pattern": "plain",
+      "prompt": "Ledger: row 14: tree 64 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 64,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-015",
+      "family": "recall",
+      "category": "context",
+      "pattern": "plain",
+      "prompt": "Ledger: row 15: tree 65 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 65,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-016",
+      "family": "recall",
+      "category": "context",
+      "pattern": "plain",
+      "prompt": "Ledger: row 16: tree 66 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 66,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-017",
+      "family": "recall",
+      "category": "context",
+      "pattern": "plain",
+      "prompt": "Ledger: row 17: tree 67 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 67,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-018",
+      "family": "recall",
+      "category": "context",
+      "pattern": "plain",
+      "prompt": "Ledger: row 18: tree 68 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 68,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-019",
+      "family": "recall",
+      "category": "context",
+      "pattern": "plain",
+      "prompt": "Ledger: row 19: tree 69 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 69,
+          "tol": 0.001
+        }
+      ]
+    }
+  ]
+}

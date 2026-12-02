@@ -23,6 +23,8 @@ pub struct GateResult {
     /// Descriptive deltas for every observed family. Underpowered rows are
     /// included for explainability but never contribute to the verdict.
     pub categories: Vec<CategoryDelta>,
+    /// Holm-adjusted per-family p-values from the powered sweep.
+    pub category_p: Vec<(String, f64)>,
 }
 
 /// Validate both reports and produce one verdict. A report with failed probes
@@ -49,6 +51,9 @@ pub fn evaluate(before: &ProbeReport, after: &ProbeReport) -> Result<GateResult,
         complete: result.complete,
         pooled_p: result.pooled_p,
         skipped_categories: result.skipped_categories,
+        category_p: result.categories.iter()
+            .map(|row| (row.category.clone(), row.holm_p))
+            .collect(),
         categories: result.category_deltas,
     })
 }

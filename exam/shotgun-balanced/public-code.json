@@ -1,0 +1,633 @@
+{
+  "name": "balanced-public-code",
+  "items": [
+    {
+      "id": "q-public-code-000",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "gcd",
+      "prompt": "Return only JavaScript code. Define function gcd0(a,b) using Euclid's algorithm and return a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "gcd0",
+            "cases": [
+              {
+                "args": [
+                  12,
+                  8
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  7,
+                  13
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-001",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "gcd",
+      "prompt": "Return only JavaScript code. Define function gcd1(a,b) using Euclid's algorithm and return a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "gcd1",
+            "cases": [
+              {
+                "args": [
+                  12,
+                  8
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  7,
+                  13
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-002",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "gcd",
+      "prompt": "Return only JavaScript code. Define function gcd2(a,b) using Euclid's algorithm and return a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "gcd2",
+            "cases": [
+              {
+                "args": [
+                  12,
+                  8
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  7,
+                  13
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-003",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "gcd",
+      "prompt": "Return only JavaScript code. Define function gcd3(a,b) using Euclid's algorithm and return a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "gcd3",
+            "cases": [
+              {
+                "args": [
+                  12,
+                  8
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  7,
+                  13
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-004",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "gcd",
+      "prompt": "Return only JavaScript code. Define function gcd4(a,b) using Euclid's algorithm and return a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "gcd4",
+            "cases": [
+              {
+                "args": [
+                  12,
+                  8
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  7,
+                  13
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-005",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "gcd",
+      "prompt": "Return only JavaScript code. Define function gcd5(a,b) using Euclid's algorithm and return a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "gcd5",
+            "cases": [
+              {
+                "args": [
+                  12,
+                  8
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  7,
+                  13
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-007",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "gcd",
+      "prompt": "Return only JavaScript code. Define function gcd7(a,b) using Euclid's algorithm and return a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "gcd7",
+            "cases": [
+              {
+                "args": [
+                  12,
+                  8
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  7,
+                  13
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-008",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "gcd",
+      "prompt": "Return only JavaScript code. Define function gcd8(a,b) using Euclid's algorithm and return a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "gcd8",
+            "cases": [
+              {
+                "args": [
+                  12,
+                  8
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  7,
+                  13
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-009",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "gcd",
+      "prompt": "Return only JavaScript code. Define function gcd9(a,b) using Euclid's algorithm and return a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "gcd9",
+            "cases": [
+              {
+                "args": [
+                  12,
+                  8
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  7,
+                  13
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-011",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "gcd",
+      "prompt": "Return only JavaScript code. Define function gcd11(a,b) using Euclid's algorithm and return a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "gcd11",
+            "cases": [
+              {
+                "args": [
+                  12,
+                  8
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  7,
+                  13
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-006",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "gcd",
+      "prompt": "Return only JavaScript code. Define function gcd6(a,b) using Euclid's algorithm and return a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "gcd6",
+            "cases": [
+              {
+                "args": [
+                  12,
+                  8
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  7,
+                  13
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-010",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "gcd",
+      "prompt": "Return only JavaScript code. Define function gcd10(a,b) using Euclid's algorithm and return a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "gcd10",
+            "cases": [
+              {
+                "args": [
+                  12,
+                  8
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  7,
+                  13
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-018",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "gcd",
+      "prompt": "Return only JavaScript code. Define function gcd18(a,b) using Euclid's algorithm and return a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "gcd18",
+            "cases": [
+              {
+                "args": [
+                  12,
+                  8
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  7,
+                  13
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-020",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "fib",
+      "prompt": "Return only JavaScript code. Define function fib0(n) with fib(0)=0, fib(1)=1:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fib0",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  8
+                ],
+                "expect": 21
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-021",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "fib",
+      "prompt": "Return only JavaScript code. Define function fib1(n) with fib(0)=0, fib(1)=1:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fib1",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  8
+                ],
+                "expect": 21
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-022",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "fib",
+      "prompt": "Return only JavaScript code. Define function fib2(n) with fib(0)=0, fib(1)=1:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fib2",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  8
+                ],
+                "expect": 21
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-023",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "fib",
+      "prompt": "Return only JavaScript code. Define function fib3(n) with fib(0)=0, fib(1)=1:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fib3",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  8
+                ],
+                "expect": 21
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-024",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "fib",
+      "prompt": "Return only JavaScript code. Define function fib4(n) with fib(0)=0, fib(1)=1:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fib4",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  8
+                ],
+                "expect": 21
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-025",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "fib",
+      "prompt": "Return only JavaScript code. Define function fib5(n) with fib(0)=0, fib(1)=1:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fib5",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  8
+                ],
+                "expect": 21
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-026",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "fib",
+      "prompt": "Return only JavaScript code. Define function fib6(n) with fib(0)=0, fib(1)=1:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fib6",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  8
+                ],
+                "expect": 21
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

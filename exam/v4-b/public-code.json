@@ -1,0 +1,1621 @@
+{
+  "name": "v4-b-public-code",
+  "items": [
+    {
+      "id": "q-public-code-001",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "gcd",
+      "prompt": "Return only JavaScript code. Define function gcd1(a,b) using Euclid's algorithm and return a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "gcd1",
+            "cases": [
+              {
+                "args": [
+                  12,
+                  8
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  7,
+                  13
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-003",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "gcd",
+      "prompt": "Return only JavaScript code. Define function gcd3(a,b) using Euclid's algorithm and return a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "gcd3",
+            "cases": [
+              {
+                "args": [
+                  12,
+                  8
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  7,
+                  13
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-005",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "gcd",
+      "prompt": "Return only JavaScript code. Define function gcd5(a,b) using Euclid's algorithm and return a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "gcd5",
+            "cases": [
+              {
+                "args": [
+                  12,
+                  8
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  7,
+                  13
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-007",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "gcd",
+      "prompt": "Return only JavaScript code. Define function gcd7(a,b) using Euclid's algorithm and return a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "gcd7",
+            "cases": [
+              {
+                "args": [
+                  12,
+                  8
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  7,
+                  13
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-009",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "gcd",
+      "prompt": "Return only JavaScript code. Define function gcd9(a,b) using Euclid's algorithm and return a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "gcd9",
+            "cases": [
+              {
+                "args": [
+                  12,
+                  8
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  7,
+                  13
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-011",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "gcd",
+      "prompt": "Return only JavaScript code. Define function gcd11(a,b) using Euclid's algorithm and return a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "gcd11",
+            "cases": [
+              {
+                "args": [
+                  12,
+                  8
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  7,
+                  13
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-013",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "gcd",
+      "prompt": "Return only JavaScript code. Define function gcd13(a,b) using Euclid's algorithm and return a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "gcd13",
+            "cases": [
+              {
+                "args": [
+                  12,
+                  8
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  7,
+                  13
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-015",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "gcd",
+      "prompt": "Return only JavaScript code. Define function gcd15(a,b) using Euclid's algorithm and return a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "gcd15",
+            "cases": [
+              {
+                "args": [
+                  12,
+                  8
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  7,
+                  13
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-017",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "gcd",
+      "prompt": "Return only JavaScript code. Define function gcd17(a,b) using Euclid's algorithm and return a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "gcd17",
+            "cases": [
+              {
+                "args": [
+                  12,
+                  8
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  7,
+                  13
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-019",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "gcd",
+      "prompt": "Return only JavaScript code. Define function gcd19(a,b) using Euclid's algorithm and return a:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "gcd19",
+            "cases": [
+              {
+                "args": [
+                  12,
+                  8
+                ],
+                "expect": 4
+              },
+              {
+                "args": [
+                  7,
+                  13
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-021",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "fib",
+      "prompt": "Return only JavaScript code. Define function fib1(n) with fib(0)=0, fib(1)=1:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fib1",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  8
+                ],
+                "expect": 21
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-023",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "fib",
+      "prompt": "Return only JavaScript code. Define function fib3(n) with fib(0)=0, fib(1)=1:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fib3",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  8
+                ],
+                "expect": 21
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-025",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "fib",
+      "prompt": "Return only JavaScript code. Define function fib5(n) with fib(0)=0, fib(1)=1:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fib5",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  8
+                ],
+                "expect": 21
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-027",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "fib",
+      "prompt": "Return only JavaScript code. Define function fib7(n) with fib(0)=0, fib(1)=1:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fib7",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  8
+                ],
+                "expect": 21
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-029",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "fib",
+      "prompt": "Return only JavaScript code. Define function fib9(n) with fib(0)=0, fib(1)=1:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fib9",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  8
+                ],
+                "expect": 21
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-031",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "fib",
+      "prompt": "Return only JavaScript code. Define function fib11(n) with fib(0)=0, fib(1)=1:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fib11",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  8
+                ],
+                "expect": 21
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-033",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "fib",
+      "prompt": "Return only JavaScript code. Define function fib13(n) with fib(0)=0, fib(1)=1:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fib13",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  8
+                ],
+                "expect": 21
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-035",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "fib",
+      "prompt": "Return only JavaScript code. Define function fib15(n) with fib(0)=0, fib(1)=1:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fib15",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  8
+                ],
+                "expect": 21
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-037",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "fib",
+      "prompt": "Return only JavaScript code. Define function fib17(n) with fib(0)=0, fib(1)=1:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fib17",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  8
+                ],
+                "expect": 21
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-039",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "fib",
+      "prompt": "Return only JavaScript code. Define function fib19(n) with fib(0)=0, fib(1)=1:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fib19",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  8
+                ],
+                "expect": 21
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-041",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "isprime",
+      "prompt": "Return only JavaScript code. Define function prime1(n) that returns true if n is prime:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "prime1",
+            "cases": [
+              {
+                "args": [
+                  7
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  8
+                ],
+                "expect": false
+              },
+              {
+                "args": [
+                  2
+                ],
+                "expect": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-043",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "isprime",
+      "prompt": "Return only JavaScript code. Define function prime3(n) that returns true if n is prime:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "prime3",
+            "cases": [
+              {
+                "args": [
+                  7
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  8
+                ],
+                "expect": false
+              },
+              {
+                "args": [
+                  2
+                ],
+                "expect": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-045",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "isprime",
+      "prompt": "Return only JavaScript code. Define function prime5(n) that returns true if n is prime:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "prime5",
+            "cases": [
+              {
+                "args": [
+                  7
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  8
+                ],
+                "expect": false
+              },
+              {
+                "args": [
+                  2
+                ],
+                "expect": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-047",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "isprime",
+      "prompt": "Return only JavaScript code. Define function prime7(n) that returns true if n is prime:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "prime7",
+            "cases": [
+              {
+                "args": [
+                  7
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  8
+                ],
+                "expect": false
+              },
+              {
+                "args": [
+                  2
+                ],
+                "expect": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-049",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "isprime",
+      "prompt": "Return only JavaScript code. Define function prime9(n) that returns true if n is prime:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "prime9",
+            "cases": [
+              {
+                "args": [
+                  7
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  8
+                ],
+                "expect": false
+              },
+              {
+                "args": [
+                  2
+                ],
+                "expect": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-051",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "isprime",
+      "prompt": "Return only JavaScript code. Define function prime11(n) that returns true if n is prime:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "prime11",
+            "cases": [
+              {
+                "args": [
+                  7
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  8
+                ],
+                "expect": false
+              },
+              {
+                "args": [
+                  2
+                ],
+                "expect": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-053",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "isprime",
+      "prompt": "Return only JavaScript code. Define function prime13(n) that returns true if n is prime:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "prime13",
+            "cases": [
+              {
+                "args": [
+                  7
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  8
+                ],
+                "expect": false
+              },
+              {
+                "args": [
+                  2
+                ],
+                "expect": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-055",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "isprime",
+      "prompt": "Return only JavaScript code. Define function prime15(n) that returns true if n is prime:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "prime15",
+            "cases": [
+              {
+                "args": [
+                  7
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  8
+                ],
+                "expect": false
+              },
+              {
+                "args": [
+                  2
+                ],
+                "expect": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-057",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "isprime",
+      "prompt": "Return only JavaScript code. Define function prime17(n) that returns true if n is prime:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "prime17",
+            "cases": [
+              {
+                "args": [
+                  7
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  8
+                ],
+                "expect": false
+              },
+              {
+                "args": [
+                  2
+                ],
+                "expect": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-059",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "isprime",
+      "prompt": "Return only JavaScript code. Define function prime19(n) that returns true if n is prime:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "prime19",
+            "cases": [
+              {
+                "args": [
+                  7
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  8
+                ],
+                "expect": false
+              },
+              {
+                "args": [
+                  2
+                ],
+                "expect": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-061",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "pow",
+      "prompt": "Return only JavaScript code. Define function pw1(a,b) that returns a raised to power b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pw1",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  3
+                ],
+                "expect": 8
+              },
+              {
+                "args": [
+                  5,
+                  2
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-063",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "pow",
+      "prompt": "Return only JavaScript code. Define function pw3(a,b) that returns a raised to power b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pw3",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  3
+                ],
+                "expect": 8
+              },
+              {
+                "args": [
+                  5,
+                  2
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-065",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "pow",
+      "prompt": "Return only JavaScript code. Define function pw5(a,b) that returns a raised to power b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pw5",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  3
+                ],
+                "expect": 8
+              },
+              {
+                "args": [
+                  5,
+                  2
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-067",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "pow",
+      "prompt": "Return only JavaScript code. Define function pw7(a,b) that returns a raised to power b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pw7",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  3
+                ],
+                "expect": 8
+              },
+              {
+                "args": [
+                  5,
+                  2
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-069",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "pow",
+      "prompt": "Return only JavaScript code. Define function pw9(a,b) that returns a raised to power b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pw9",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  3
+                ],
+                "expect": 8
+              },
+              {
+                "args": [
+                  5,
+                  2
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-071",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "pow",
+      "prompt": "Return only JavaScript code. Define function pw11(a,b) that returns a raised to power b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pw11",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  3
+                ],
+                "expect": 8
+              },
+              {
+                "args": [
+                  5,
+                  2
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-073",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "pow",
+      "prompt": "Return only JavaScript code. Define function pw13(a,b) that returns a raised to power b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pw13",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  3
+                ],
+                "expect": 8
+              },
+              {
+                "args": [
+                  5,
+                  2
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-075",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "pow",
+      "prompt": "Return only JavaScript code. Define function pw15(a,b) that returns a raised to power b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pw15",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  3
+                ],
+                "expect": 8
+              },
+              {
+                "args": [
+                  5,
+                  2
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-077",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "pow",
+      "prompt": "Return only JavaScript code. Define function pw17(a,b) that returns a raised to power b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pw17",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  3
+                ],
+                "expect": 8
+              },
+              {
+                "args": [
+                  5,
+                  2
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-079",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "pow",
+      "prompt": "Return only JavaScript code. Define function pw19(a,b) that returns a raised to power b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pw19",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  3
+                ],
+                "expect": 8
+              },
+              {
+                "args": [
+                  5,
+                  2
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-081",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "palindrome",
+      "prompt": "Return only JavaScript code. Define function pal1(s) that returns true if s reads the same forwards and backwards:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pal1",
+            "cases": [
+              {
+                "args": [
+                  "racecar"
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-083",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "palindrome",
+      "prompt": "Return only JavaScript code. Define function pal3(s) that returns true if s reads the same forwards and backwards:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pal3",
+            "cases": [
+              {
+                "args": [
+                  "racecar"
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-085",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "palindrome",
+      "prompt": "Return only JavaScript code. Define function pal5(s) that returns true if s reads the same forwards and backwards:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pal5",
+            "cases": [
+              {
+                "args": [
+                  "racecar"
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-087",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "palindrome",
+      "prompt": "Return only JavaScript code. Define function pal7(s) that returns true if s reads the same forwards and backwards:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pal7",
+            "cases": [
+              {
+                "args": [
+                  "racecar"
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-089",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "palindrome",
+      "prompt": "Return only JavaScript code. Define function pal9(s) that returns true if s reads the same forwards and backwards:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pal9",
+            "cases": [
+              {
+                "args": [
+                  "racecar"
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-091",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "palindrome",
+      "prompt": "Return only JavaScript code. Define function pal11(s) that returns true if s reads the same forwards and backwards:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pal11",
+            "cases": [
+              {
+                "args": [
+                  "racecar"
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-093",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "palindrome",
+      "prompt": "Return only JavaScript code. Define function pal13(s) that returns true if s reads the same forwards and backwards:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pal13",
+            "cases": [
+              {
+                "args": [
+                  "racecar"
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-095",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "palindrome",
+      "prompt": "Return only JavaScript code. Define function pal15(s) that returns true if s reads the same forwards and backwards:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pal15",
+            "cases": [
+              {
+                "args": [
+                  "racecar"
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-097",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "palindrome",
+      "prompt": "Return only JavaScript code. Define function pal17(s) that returns true if s reads the same forwards and backwards:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pal17",
+            "cases": [
+              {
+                "args": [
+                  "racecar"
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-099",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "palindrome",
+      "prompt": "Return only JavaScript code. Define function pal19(s) that returns true if s reads the same forwards and backwards:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pal19",
+            "cases": [
+              {
+                "args": [
+                  "racecar"
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-101",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "palindrome",
+      "prompt": "Return only JavaScript code. Define function pal21(s) that returns true if s reads the same forwards and backwards:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pal21",
+            "cases": [
+              {
+                "args": [
+                  "racecar"
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-public-code-103",
+      "family": "coding",
+      "category": "public-code",
+      "pattern": "palindrome",
+      "prompt": "Return only JavaScript code. Define function pal23(s) that returns true if s reads the same forwards and backwards:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "pal23",
+            "cases": [
+              {
+                "args": [
+                  "racecar"
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

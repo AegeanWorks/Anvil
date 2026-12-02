@@ -1,0 +1,1567 @@
+{
+  "name": "v4-b-coding",
+  "items": [
+    {
+      "id": "q-coding-001",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "mul",
+      "prompt": "Return only JavaScript code. Define function m1(x) { return x * 3; } exactly:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "m1",
+            "cases": [
+              {
+                "args": [
+                  2
+                ],
+                "expect": 6
+              },
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-003",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "mul",
+      "prompt": "Return only JavaScript code. Define function m3(x) { return x * 5; } exactly:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "m3",
+            "cases": [
+              {
+                "args": [
+                  2
+                ],
+                "expect": 10
+              },
+              {
+                "args": [
+                  5
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-005",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "mul",
+      "prompt": "Return only JavaScript code. Define function m5(x) { return x * 7; } exactly:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "m5",
+            "cases": [
+              {
+                "args": [
+                  2
+                ],
+                "expect": 14
+              },
+              {
+                "args": [
+                  5
+                ],
+                "expect": 35
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-007",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "mul",
+      "prompt": "Return only JavaScript code. Define function m7(x) { return x * 3; } exactly:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "m7",
+            "cases": [
+              {
+                "args": [
+                  2
+                ],
+                "expect": 6
+              },
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-009",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "mul",
+      "prompt": "Return only JavaScript code. Define function m9(x) { return x * 5; } exactly:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "m9",
+            "cases": [
+              {
+                "args": [
+                  2
+                ],
+                "expect": 10
+              },
+              {
+                "args": [
+                  5
+                ],
+                "expect": 25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-011",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "mul",
+      "prompt": "Return only JavaScript code. Define function m11(x) { return x * 7; } exactly:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "m11",
+            "cases": [
+              {
+                "args": [
+                  2
+                ],
+                "expect": 14
+              },
+              {
+                "args": [
+                  5
+                ],
+                "expect": 35
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-013",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "mul",
+      "prompt": "Return only JavaScript code. Define function m13(x) { return x * 3; } exactly:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "m13",
+            "cases": [
+              {
+                "args": [
+                  2
+                ],
+                "expect": 6
+              },
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-015",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "max",
+      "prompt": "Return only JavaScript code. Define function mx0(a,b) that returns the larger of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "mx0",
+            "cases": [
+              {
+                "args": [
+                  3,
+                  7
+                ],
+                "expect": 7
+              },
+              {
+                "args": [
+                  9,
+                  2
+                ],
+                "expect": 9
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-017",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "max",
+      "prompt": "Return only JavaScript code. Define function mx2(a,b) that returns the larger of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "mx2",
+            "cases": [
+              {
+                "args": [
+                  3,
+                  7
+                ],
+                "expect": 7
+              },
+              {
+                "args": [
+                  9,
+                  2
+                ],
+                "expect": 9
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-019",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "max",
+      "prompt": "Return only JavaScript code. Define function mx4(a,b) that returns the larger of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "mx4",
+            "cases": [
+              {
+                "args": [
+                  3,
+                  7
+                ],
+                "expect": 7
+              },
+              {
+                "args": [
+                  9,
+                  2
+                ],
+                "expect": 9
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-021",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "max",
+      "prompt": "Return only JavaScript code. Define function mx6(a,b) that returns the larger of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "mx6",
+            "cases": [
+              {
+                "args": [
+                  3,
+                  7
+                ],
+                "expect": 7
+              },
+              {
+                "args": [
+                  9,
+                  2
+                ],
+                "expect": 9
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-023",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "max",
+      "prompt": "Return only JavaScript code. Define function mx8(a,b) that returns the larger of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "mx8",
+            "cases": [
+              {
+                "args": [
+                  3,
+                  7
+                ],
+                "expect": 7
+              },
+              {
+                "args": [
+                  9,
+                  2
+                ],
+                "expect": 9
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-025",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "max",
+      "prompt": "Return only JavaScript code. Define function mx10(a,b) that returns the larger of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "mx10",
+            "cases": [
+              {
+                "args": [
+                  3,
+                  7
+                ],
+                "expect": 7
+              },
+              {
+                "args": [
+                  9,
+                  2
+                ],
+                "expect": 9
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-027",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "max",
+      "prompt": "Return only JavaScript code. Define function mx12(a,b) that returns the larger of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "mx12",
+            "cases": [
+              {
+                "args": [
+                  3,
+                  7
+                ],
+                "expect": 7
+              },
+              {
+                "args": [
+                  9,
+                  2
+                ],
+                "expect": 9
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-029",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "max",
+      "prompt": "Return only JavaScript code. Define function mx14(a,b) that returns the larger of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "mx14",
+            "cases": [
+              {
+                "args": [
+                  3,
+                  7
+                ],
+                "expect": 7
+              },
+              {
+                "args": [
+                  9,
+                  2
+                ],
+                "expect": 9
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-031",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "rev",
+      "prompt": "Return only JavaScript code. Define function rev1(s) that returns the input string reversed:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "rev1",
+            "cases": [
+              {
+                "args": [
+                  "abc"
+                ],
+                "expect": "cba"
+              },
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": "olleh"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-033",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "rev",
+      "prompt": "Return only JavaScript code. Define function rev3(s) that returns the input string reversed:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "rev3",
+            "cases": [
+              {
+                "args": [
+                  "abc"
+                ],
+                "expect": "cba"
+              },
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": "olleh"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-035",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "rev",
+      "prompt": "Return only JavaScript code. Define function rev5(s) that returns the input string reversed:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "rev5",
+            "cases": [
+              {
+                "args": [
+                  "abc"
+                ],
+                "expect": "cba"
+              },
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": "olleh"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-037",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "rev",
+      "prompt": "Return only JavaScript code. Define function rev7(s) that returns the input string reversed:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "rev7",
+            "cases": [
+              {
+                "args": [
+                  "abc"
+                ],
+                "expect": "cba"
+              },
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": "olleh"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-039",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "rev",
+      "prompt": "Return only JavaScript code. Define function rev9(s) that returns the input string reversed:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "rev9",
+            "cases": [
+              {
+                "args": [
+                  "abc"
+                ],
+                "expect": "cba"
+              },
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": "olleh"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-041",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "rev",
+      "prompt": "Return only JavaScript code. Define function rev11(s) that returns the input string reversed:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "rev11",
+            "cases": [
+              {
+                "args": [
+                  "abc"
+                ],
+                "expect": "cba"
+              },
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": "olleh"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-043",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "rev",
+      "prompt": "Return only JavaScript code. Define function rev13(s) that returns the input string reversed:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "rev13",
+            "cases": [
+              {
+                "args": [
+                  "abc"
+                ],
+                "expect": "cba"
+              },
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": "olleh"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-045",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "vowel",
+      "prompt": "Return only JavaScript code. Define function vow0(s) that counts vowels (a,e,i,o,u) in s:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "vow0",
+            "cases": [
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  "aeiou"
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-047",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "vowel",
+      "prompt": "Return only JavaScript code. Define function vow2(s) that counts vowels (a,e,i,o,u) in s:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "vow2",
+            "cases": [
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  "aeiou"
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-049",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "vowel",
+      "prompt": "Return only JavaScript code. Define function vow4(s) that counts vowels (a,e,i,o,u) in s:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "vow4",
+            "cases": [
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  "aeiou"
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-051",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "vowel",
+      "prompt": "Return only JavaScript code. Define function vow6(s) that counts vowels (a,e,i,o,u) in s:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "vow6",
+            "cases": [
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  "aeiou"
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-053",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "vowel",
+      "prompt": "Return only JavaScript code. Define function vow8(s) that counts vowels (a,e,i,o,u) in s:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "vow8",
+            "cases": [
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  "aeiou"
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-055",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "vowel",
+      "prompt": "Return only JavaScript code. Define function vow10(s) that counts vowels (a,e,i,o,u) in s:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "vow10",
+            "cases": [
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  "aeiou"
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-057",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "vowel",
+      "prompt": "Return only JavaScript code. Define function vow12(s) that counts vowels (a,e,i,o,u) in s:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "vow12",
+            "cases": [
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  "aeiou"
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-059",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "vowel",
+      "prompt": "Return only JavaScript code. Define function vow14(s) that counts vowels (a,e,i,o,u) in s:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "vow14",
+            "cases": [
+              {
+                "args": [
+                  "hello"
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  "aeiou"
+                ],
+                "expect": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-061",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "fact",
+      "prompt": "Return only JavaScript code. Define function fact1(n) that returns n factorial (n!):",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fact1",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": 6
+              },
+              {
+                "args": [
+                  5
+                ],
+                "expect": 120
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-063",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "fact",
+      "prompt": "Return only JavaScript code. Define function fact3(n) that returns n factorial (n!):",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fact3",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": 6
+              },
+              {
+                "args": [
+                  5
+                ],
+                "expect": 120
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-065",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "fact",
+      "prompt": "Return only JavaScript code. Define function fact5(n) that returns n factorial (n!):",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fact5",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": 6
+              },
+              {
+                "args": [
+                  5
+                ],
+                "expect": 120
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-067",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "fact",
+      "prompt": "Return only JavaScript code. Define function fact7(n) that returns n factorial (n!):",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fact7",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": 6
+              },
+              {
+                "args": [
+                  5
+                ],
+                "expect": 120
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-069",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "fact",
+      "prompt": "Return only JavaScript code. Define function fact9(n) that returns n factorial (n!):",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fact9",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": 6
+              },
+              {
+                "args": [
+                  5
+                ],
+                "expect": 120
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-071",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "fact",
+      "prompt": "Return only JavaScript code. Define function fact11(n) that returns n factorial (n!):",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fact11",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": 6
+              },
+              {
+                "args": [
+                  5
+                ],
+                "expect": 120
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-073",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "fact",
+      "prompt": "Return only JavaScript code. Define function fact13(n) that returns n factorial (n!):",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fact13",
+            "cases": [
+              {
+                "args": [
+                  3
+                ],
+                "expect": 6
+              },
+              {
+                "args": [
+                  5
+                ],
+                "expect": 120
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-075",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "clamp",
+      "prompt": "Return only JavaScript code. Define function clamp0(x) that returns 0 if x<0, x if 0<=x<=10, else 10:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "clamp0",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  15
+                ],
+                "expect": 10
+              },
+              {
+                "args": [
+                  -3
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-077",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "clamp",
+      "prompt": "Return only JavaScript code. Define function clamp2(x) that returns 0 if x<0, x if 0<=x<=10, else 10:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "clamp2",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  15
+                ],
+                "expect": 10
+              },
+              {
+                "args": [
+                  -3
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-079",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "clamp",
+      "prompt": "Return only JavaScript code. Define function clamp4(x) that returns 0 if x<0, x if 0<=x<=10, else 10:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "clamp4",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  15
+                ],
+                "expect": 10
+              },
+              {
+                "args": [
+                  -3
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-081",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "clamp",
+      "prompt": "Return only JavaScript code. Define function clamp6(x) that returns 0 if x<0, x if 0<=x<=10, else 10:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "clamp6",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  15
+                ],
+                "expect": 10
+              },
+              {
+                "args": [
+                  -3
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-083",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "clamp",
+      "prompt": "Return only JavaScript code. Define function clamp8(x) that returns 0 if x<0, x if 0<=x<=10, else 10:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "clamp8",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  15
+                ],
+                "expect": 10
+              },
+              {
+                "args": [
+                  -3
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-085",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "clamp",
+      "prompt": "Return only JavaScript code. Define function clamp10(x) that returns 0 if x<0, x if 0<=x<=10, else 10:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "clamp10",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  15
+                ],
+                "expect": 10
+              },
+              {
+                "args": [
+                  -3
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-087",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "clamp",
+      "prompt": "Return only JavaScript code. Define function clamp12(x) that returns 0 if x<0, x if 0<=x<=10, else 10:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "clamp12",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  15
+                ],
+                "expect": 10
+              },
+              {
+                "args": [
+                  -3
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-089",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "clamp",
+      "prompt": "Return only JavaScript code. Define function clamp14(x) that returns 0 if x<0, x if 0<=x<=10, else 10:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "clamp14",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  15
+                ],
+                "expect": 10
+              },
+              {
+                "args": [
+                  -3
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-091",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "isEven",
+      "prompt": "Return only JavaScript code. Define function even1(n) that returns true if n is even:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "even1",
+            "cases": [
+              {
+                "args": [
+                  4
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-093",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "isEven",
+      "prompt": "Return only JavaScript code. Define function even3(n) that returns true if n is even:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "even3",
+            "cases": [
+              {
+                "args": [
+                  4
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-095",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "isEven",
+      "prompt": "Return only JavaScript code. Define function even5(n) that returns true if n is even:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "even5",
+            "cases": [
+              {
+                "args": [
+                  4
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-097",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "isEven",
+      "prompt": "Return only JavaScript code. Define function even7(n) that returns true if n is even:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "even7",
+            "cases": [
+              {
+                "args": [
+                  4
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-099",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "isEven",
+      "prompt": "Return only JavaScript code. Define function even9(n) that returns true if n is even:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "even9",
+            "cases": [
+              {
+                "args": [
+                  4
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-101",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "isEven",
+      "prompt": "Return only JavaScript code. Define function even11(n) that returns true if n is even:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "even11",
+            "cases": [
+              {
+                "args": [
+                  4
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-coding-103",
+      "family": "coding",
+      "category": "coding",
+      "pattern": "isEven",
+      "prompt": "Return only JavaScript code. Define function even13(n) that returns true if n is even:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "even13",
+            "cases": [
+              {
+                "args": [
+                  4
+                ],
+                "expect": true
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": false
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

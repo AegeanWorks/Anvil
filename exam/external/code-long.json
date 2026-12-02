@@ -1,0 +1,85 @@
+{
+ "name": "external-code-long",
+ "items": [
+  {
+   "id": "ext-code-long-0",
+   "family": "coding",
+   "category": "code-long",
+   "prompt": "Write a JavaScript function named flattenDepth that flattens a nested array up to the given depth (1 flattens one level). Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "flattenDepth",
+      "cases": [
+       {
+        "args": [
+         [
+          [
+           1,
+           [
+            2
+           ]
+          ],
+          [
+           3
+          ]
+         ],
+         2
+        ],
+        "expect": [
+         1,
+         2,
+         3
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ext-code-long-1",
+   "family": "coding",
+   "category": "code-long",
+   "prompt": "Write a JavaScript function named chunkArray that splits an array into consecutive chunks of the given size, keeping any final shorter chunk. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "chunkArray",
+      "cases": [
+       {
+        "args": [
+         1,
+         2,
+         3,
+         4,
+         5
+        ],
+        "expect": 2
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ext-code-long-2",
+   "family": "coding",
+   "category": "code-long",
+   "prompt": "Write a JavaScript function named toSeconds that takes hours, minutes and seconds and returns the total number of seconds. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "toSeconds",
+      "cases": [
+       {
+        "args": 1,
+        "expect": 2
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -140,3 +140,21 @@ pub fn quantize_block_into(dtype: u32, values: &[f32], out: &mut [u8; MAX_BLOCK_
     }
     Ok(size)
 }
+
+#[cfg(test)]
+mod subnormal_scale_tests {
+    use super::*;
+
+    #[test]
+    fn q8_block_with_subnormal_scale_round_trips() {
+        let mut block = [0u8; 34];
+        block[0..2].copy_from_slice(&0x03FDu16.to_le_bytes());
+        for i in 0..32 {
+            block[2 + i] = if i == 0 { 127 } else { (i as i8 - 16) as u8 };
+        }
+        let values = dequantize_block(8, &block).unwrap();
+        assert!((values[0] - 127.0 * f16_to_f32(0x03FD)).abs() < 1e-12);
+        let encoded = quantize_block(8, &values).unwrap();
+        assert_eq!(encoded, block.to_vec());
+    }
+}

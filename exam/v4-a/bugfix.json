@@ -1,0 +1,1524 @@
+{
+  "name": "v4-a-bugfix",
+  "items": [
+    {
+      "id": "q-bugfix-000",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "operator",
+      "prompt": "Return only JavaScript code. Define function fix0(a,b) { return a * b; } which multiplies a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fix0",
+            "cases": [
+              {
+                "args": [
+                  3,
+                  2
+                ],
+                "expect": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-002",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "operator",
+      "prompt": "Return only JavaScript code. Define function fix2(a,b) { return a * b; } which multiplies a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fix2",
+            "cases": [
+              {
+                "args": [
+                  3,
+                  4
+                ],
+                "expect": 12
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-004",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "operator",
+      "prompt": "Return only JavaScript code. Define function fix4(a,b) { return a * b; } which multiplies a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fix4",
+            "cases": [
+              {
+                "args": [
+                  3,
+                  6
+                ],
+                "expect": 18
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-006",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "operator",
+      "prompt": "Return only JavaScript code. Define function fix6(a,b) { return a * b; } which multiplies a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fix6",
+            "cases": [
+              {
+                "args": [
+                  3,
+                  8
+                ],
+                "expect": 24
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-008",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "operator",
+      "prompt": "Return only JavaScript code. Define function fix8(a,b) { return a * b; } which multiplies a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fix8",
+            "cases": [
+              {
+                "args": [
+                  3,
+                  3
+                ],
+                "expect": 9
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-010",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "operator",
+      "prompt": "Return only JavaScript code. Define function fix10(a,b) { return a * b; } which multiplies a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fix10",
+            "cases": [
+              {
+                "args": [
+                  3,
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-012",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "operator",
+      "prompt": "Return only JavaScript code. Define function fix12(a,b) { return a * b; } which multiplies a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fix12",
+            "cases": [
+              {
+                "args": [
+                  3,
+                  7
+                ],
+                "expect": 21
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-014",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "operator",
+      "prompt": "Return only JavaScript code. Define function fix14(a,b) { return a * b; } which multiplies a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fix14",
+            "cases": [
+              {
+                "args": [
+                  3,
+                  2
+                ],
+                "expect": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-016",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "operator",
+      "prompt": "Return only JavaScript code. Define function fix16(a,b) { return a * b; } which multiplies a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fix16",
+            "cases": [
+              {
+                "args": [
+                  3,
+                  4
+                ],
+                "expect": 12
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-018",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "operator",
+      "prompt": "Return only JavaScript code. Define function fix18(a,b) { return a * b; } which multiplies a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fix18",
+            "cases": [
+              {
+                "args": [
+                  3,
+                  6
+                ],
+                "expect": 18
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-020",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "operator",
+      "prompt": "Return only JavaScript code. Define function fix20(a,b) { return a * b; } which multiplies a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fix20",
+            "cases": [
+              {
+                "args": [
+                  3,
+                  8
+                ],
+                "expect": 24
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-022",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "operator",
+      "prompt": "Return only JavaScript code. Define function fix22(a,b) { return a * b; } which multiplies a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fix22",
+            "cases": [
+              {
+                "args": [
+                  3,
+                  3
+                ],
+                "expect": 9
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-024",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "operator",
+      "prompt": "Return only JavaScript code. Define function fix24(a,b) { return a * b; } which multiplies a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "fix24",
+            "cases": [
+              {
+                "args": [
+                  3,
+                  5
+                ],
+                "expect": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-026",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "abs",
+      "prompt": "Return only JavaScript code. Define function abs1(x) that returns the absolute value of x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "abs1",
+            "cases": [
+              {
+                "args": [
+                  -5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-028",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "abs",
+      "prompt": "Return only JavaScript code. Define function abs3(x) that returns the absolute value of x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "abs3",
+            "cases": [
+              {
+                "args": [
+                  -5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-030",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "abs",
+      "prompt": "Return only JavaScript code. Define function abs5(x) that returns the absolute value of x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "abs5",
+            "cases": [
+              {
+                "args": [
+                  -5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-032",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "abs",
+      "prompt": "Return only JavaScript code. Define function abs7(x) that returns the absolute value of x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "abs7",
+            "cases": [
+              {
+                "args": [
+                  -5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-034",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "abs",
+      "prompt": "Return only JavaScript code. Define function abs9(x) that returns the absolute value of x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "abs9",
+            "cases": [
+              {
+                "args": [
+                  -5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-036",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "abs",
+      "prompt": "Return only JavaScript code. Define function abs11(x) that returns the absolute value of x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "abs11",
+            "cases": [
+              {
+                "args": [
+                  -5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-038",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "abs",
+      "prompt": "Return only JavaScript code. Define function abs13(x) that returns the absolute value of x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "abs13",
+            "cases": [
+              {
+                "args": [
+                  -5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-040",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "abs",
+      "prompt": "Return only JavaScript code. Define function abs15(x) that returns the absolute value of x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "abs15",
+            "cases": [
+              {
+                "args": [
+                  -5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-042",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "abs",
+      "prompt": "Return only JavaScript code. Define function abs17(x) that returns the absolute value of x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "abs17",
+            "cases": [
+              {
+                "args": [
+                  -5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-044",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "abs",
+      "prompt": "Return only JavaScript code. Define function abs19(x) that returns the absolute value of x:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "abs19",
+            "cases": [
+              {
+                "args": [
+                  -5
+                ],
+                "expect": 5
+              },
+              {
+                "args": [
+                  3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-046",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "sign",
+      "prompt": "Return only JavaScript code. Define function sign1(n) that returns 1 if n>0, -1 if n<0, else 0:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sign1",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 1
+              },
+              {
+                "args": [
+                  -2
+                ],
+                "expect": -1
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-048",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "sign",
+      "prompt": "Return only JavaScript code. Define function sign3(n) that returns 1 if n>0, -1 if n<0, else 0:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sign3",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 1
+              },
+              {
+                "args": [
+                  -2
+                ],
+                "expect": -1
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-050",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "sign",
+      "prompt": "Return only JavaScript code. Define function sign5(n) that returns 1 if n>0, -1 if n<0, else 0:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sign5",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 1
+              },
+              {
+                "args": [
+                  -2
+                ],
+                "expect": -1
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-052",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "sign",
+      "prompt": "Return only JavaScript code. Define function sign7(n) that returns 1 if n>0, -1 if n<0, else 0:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sign7",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 1
+              },
+              {
+                "args": [
+                  -2
+                ],
+                "expect": -1
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-054",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "sign",
+      "prompt": "Return only JavaScript code. Define function sign9(n) that returns 1 if n>0, -1 if n<0, else 0:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sign9",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 1
+              },
+              {
+                "args": [
+                  -2
+                ],
+                "expect": -1
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-056",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "sign",
+      "prompt": "Return only JavaScript code. Define function sign11(n) that returns 1 if n>0, -1 if n<0, else 0:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sign11",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 1
+              },
+              {
+                "args": [
+                  -2
+                ],
+                "expect": -1
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-058",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "sign",
+      "prompt": "Return only JavaScript code. Define function sign13(n) that returns 1 if n>0, -1 if n<0, else 0:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sign13",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 1
+              },
+              {
+                "args": [
+                  -2
+                ],
+                "expect": -1
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-060",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "sign",
+      "prompt": "Return only JavaScript code. Define function sign15(n) that returns 1 if n>0, -1 if n<0, else 0:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sign15",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 1
+              },
+              {
+                "args": [
+                  -2
+                ],
+                "expect": -1
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-062",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "sign",
+      "prompt": "Return only JavaScript code. Define function sign17(n) that returns 1 if n>0, -1 if n<0, else 0:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sign17",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 1
+              },
+              {
+                "args": [
+                  -2
+                ],
+                "expect": -1
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-064",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "sign",
+      "prompt": "Return only JavaScript code. Define function sign19(n) that returns 1 if n>0, -1 if n<0, else 0:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "sign19",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 1
+              },
+              {
+                "args": [
+                  -2
+                ],
+                "expect": -1
+              },
+              {
+                "args": [
+                  0
+                ],
+                "expect": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-066",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "max2",
+      "prompt": "Return only JavaScript code. Define function big1(a,b) that returns the larger of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "big1",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  9
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  7,
+                  3
+                ],
+                "expect": 7
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-068",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "max2",
+      "prompt": "Return only JavaScript code. Define function big3(a,b) that returns the larger of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "big3",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  9
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  7,
+                  3
+                ],
+                "expect": 7
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-070",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "max2",
+      "prompt": "Return only JavaScript code. Define function big5(a,b) that returns the larger of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "big5",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  9
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  7,
+                  3
+                ],
+                "expect": 7
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-072",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "max2",
+      "prompt": "Return only JavaScript code. Define function big7(a,b) that returns the larger of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "big7",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  9
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  7,
+                  3
+                ],
+                "expect": 7
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-074",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "max2",
+      "prompt": "Return only JavaScript code. Define function big9(a,b) that returns the larger of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "big9",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  9
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  7,
+                  3
+                ],
+                "expect": 7
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-076",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "max2",
+      "prompt": "Return only JavaScript code. Define function big11(a,b) that returns the larger of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "big11",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  9
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  7,
+                  3
+                ],
+                "expect": 7
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-078",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "max2",
+      "prompt": "Return only JavaScript code. Define function big13(a,b) that returns the larger of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "big13",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  9
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  7,
+                  3
+                ],
+                "expect": 7
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-080",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "max2",
+      "prompt": "Return only JavaScript code. Define function big15(a,b) that returns the larger of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "big15",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  9
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  7,
+                  3
+                ],
+                "expect": 7
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-082",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "max2",
+      "prompt": "Return only JavaScript code. Define function big17(a,b) that returns the larger of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "big17",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  9
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  7,
+                  3
+                ],
+                "expect": 7
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-084",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "max2",
+      "prompt": "Return only JavaScript code. Define function big19(a,b) that returns the larger of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "big19",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  9
+                ],
+                "expect": 9
+              },
+              {
+                "args": [
+                  7,
+                  3
+                ],
+                "expect": 7
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-086",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "min2",
+      "prompt": "Return only JavaScript code. Define function small1(a,b) that returns the smaller of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "small1",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  9
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  7,
+                  3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-088",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "min2",
+      "prompt": "Return only JavaScript code. Define function small3(a,b) that returns the smaller of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "small3",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  9
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  7,
+                  3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-090",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "min2",
+      "prompt": "Return only JavaScript code. Define function small5(a,b) that returns the smaller of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "small5",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  9
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  7,
+                  3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-092",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "min2",
+      "prompt": "Return only JavaScript code. Define function small7(a,b) that returns the smaller of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "small7",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  9
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  7,
+                  3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-094",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "min2",
+      "prompt": "Return only JavaScript code. Define function small9(a,b) that returns the smaller of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "small9",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  9
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  7,
+                  3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-096",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "min2",
+      "prompt": "Return only JavaScript code. Define function small11(a,b) that returns the smaller of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "small11",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  9
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  7,
+                  3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-098",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "min2",
+      "prompt": "Return only JavaScript code. Define function small13(a,b) that returns the smaller of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "small13",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  9
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  7,
+                  3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-100",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "min2",
+      "prompt": "Return only JavaScript code. Define function small15(a,b) that returns the smaller of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "small15",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  9
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  7,
+                  3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-102",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "min2",
+      "prompt": "Return only JavaScript code. Define function small17(a,b) that returns the smaller of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "small17",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  9
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  7,
+                  3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-bugfix-104",
+      "family": "coding",
+      "category": "bugfix",
+      "pattern": "min2",
+      "prompt": "Return only JavaScript code. Define function small19(a,b) that returns the smaller of a and b:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "small19",
+            "cases": [
+              {
+                "args": [
+                  2,
+                  9
+                ],
+                "expect": 2
+              },
+              {
+                "args": [
+                  7,
+                  3
+                ],
+                "expect": 3
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

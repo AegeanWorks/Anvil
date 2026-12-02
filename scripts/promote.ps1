@@ -119,10 +119,12 @@ if ($liveHash -eq $hash -and (Test-Path $identityPath)) {
     }
     # The reference sets change together, so they are archived together: a
     # tuning directory that exists means a real set is being replaced.
-    $tuning = Join-Path $ArchiveRoot 'tuning'
-    if (Test-Path $tuning) {
+    # $tuningDir, not $tuning: PowerShell variables are case-insensitive and
+    # lib.ps1 already owns $Tuning (the live baseline directory).
+    $tuningDir = Join-Path $ArchiveRoot 'tuning'
+    if (Test-Path $tuningDir) {
         New-Item -ItemType Directory -Force $ArchiveRoot | Out-Null
-        Copy-Item $tuning $tuningArchive -Recurse -Force
+        Copy-Item $tuningDir $tuningArchive -Recurse -Force
         if (Test-Path $V4Baseline) { Copy-Item $V4Baseline $v4Archive -Force }
     }
     $identity = [ordered]@{ version = $Version; sha256 = $hash; source = $Model; adopted = (Get-Date).ToString('s'); size = $size }

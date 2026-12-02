@@ -66,6 +66,33 @@ fn row_and_col_edits_hit_different_weights() {
 }
 
 #[test]
+fn gguf_col_targets_a_true_input_coordinate() {
+    // dims[0]=4 is the contiguous axis, dims[1]=2 the neuron axis. A true input
+    // coordinate i holds the flat values {i, i + dims[0]} = {i, i + 4}. The
+    // historical Col steps by dims[1] = 2 instead, so on a non-square matrix the
+    // two axes touch different weights; only on square matrices do they agree.
+    let data = vec![1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0];
+    let mut gguf = Tensor::new(4, 2, data.clone()).unwrap();
+    let mut col = Tensor::new(4, 2, data).unwrap();
+    gguf.apply(Axis::GgufCol, &[1], Value::Scale(0.5)).unwrap();
+    col.apply(Axis::Col, &[1], Value::Scale(0.5)).unwrap();
+    // GgufCol: flat 1 and 5 -> 2 becomes 1, 6 becomes 3.
+    assert_eq!(gguf.data(), &[1.0, 1.0, 3.0, 4.0, 5.0, 3.0, 7.0, 8.0]);
+    // Col: flat 1, 3, 5, 7 -> 2, 4, 6, 8 halve.
+    assert_eq!(col.data(), &[1.0, 1.0, 3.0, 2.0, 5.0, 3.0, 7.0, 4.0]);
+    // Square: both axes are the same input coordinate.
+    let square = vec![1.0, 2.0, 3.0, 4.0];
+    let mut a = Tensor::new(2, 2, square.clone()).unwrap();
+    let mut b = Tensor::new(2, 2, square).unwrap();
+    a.apply(Axis::GgufCol, &[1], Value::Zero).unwrap();
+    b.apply(Axis::Col, &[1], Value::Zero).unwrap();
+    assert_eq!(a.data(), b.data());
+    // Out-of-range input coordinates are refused.
+    let mut t = Tensor::new(4, 2, vec![0.0; 8]).unwrap();
+    assert!(t.apply(Axis::GgufCol, &[4], Value::Zero).is_err());
+}
+
+#[test]
 fn quality_per_sec_rewards_speed_instead_of_inverting_it() {
     let m = Metrics { passed: 12, total: 20, median_tok_s: 20.0 };
     assert!((m.quality_per_sec() - 12.0).abs() < 1e-9);

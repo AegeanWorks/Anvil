@@ -1,0 +1,38 @@
+{
+ "name": "external-bugfix-long",
+ "items": [
+  {
+   "id": "ext-bugfix-long-0",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: for (let i=0; i<arr.length-1; i++) sum+=arr[i];\nFix it so it visits every element. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<arr.length"
+    }
+   ]
+  },
+  {
+   "id": "ext-bugfix-long-1",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This picker is wrong: function pickFirst(rows){ return rows[1]; }\nFix it so it returns the first row. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "rows[0]"
+    }
+   ]
+  },
+  {
+   "id": "ext-bugfix-long-2",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This sort mutates the input: function sorted(arr){ return arr.sort(); }\nFix it so the input is untouched. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "[...arr].sort"
+    }
+   ]
+  }
+ ]
+}

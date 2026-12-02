@@ -8,17 +8,36 @@
 #   ANVIL_LLAMA_SERVER  path to llama-server.exe
 #   ANVIL_INCUMBENT     path to a specific incumbent GGUF (default
 #                       <model store>/adopt-current.gguf)
-#   ANVIL_PORT_INCUMBENT / ANVIL_PORT_CANDIDATE  server ports (default 8270/8271)
+#   ANVIL_BACKEND       auto | cpu | vulkan (default auto: Vulkan when its
+#                       build exists, else CPU). Vulkan and CPU use different
+#                       default ports so a baseline cache is never reused
+#                       across backends.
+#   ANVIL_PORT_INCUMBENT / ANVIL_PORT_CANDIDATE  server ports (default 8270/8271
+#                       for CPU, 8290/8291 for Vulkan)
 $ErrorActionPreference = 'Stop'
 $Root = (Resolve-Path "$PSScriptRoot\..").Path
 $Anvil = Join-Path $Root 'target\release\anvil.exe'
 
+$Engines = Join-Path (Split-Path $Root -Parent) 'modelduck\engines\bin'
+$CpuServer = Join-Path $Engines 'llama.cpp-cpu\llama-server.exe'
+$VulkanServer = Join-Path $Engines 'llama.cpp-vulkan\llama-server.exe'
+$Backend = if ($env:ANVIL_BACKEND) { $env:ANVIL_BACKEND.ToLowerInvariant() } else { 'auto' }
 $Server = if ($env:ANVIL_LLAMA_SERVER) {
     $env:ANVIL_LLAMA_SERVER
+} elseif ($Backend -eq 'cpu') {
+    $CpuServer
+} elseif ($Backend -eq 'vulkan') {
+    if (-not (Test-Path $VulkanServer)) { throw "ANVIL_BACKEND=vulkan but '$VulkanServer' is missing" }
+    $VulkanServer
+} elseif (Test-Path $VulkanServer) {
+    # Measured on this host: Vulkan 554-607 tok/s versus CPU 250-268 tok/s,
+    # with comprehension -2.2pp (p=0.45) and reasoning +2.9pp (p=0.22).
+    $VulkanServer
 } else {
-    # Local development default: the modelduck engine build beside this project.
-    Join-Path (Split-Path $Root -Parent) 'modelduck\engines\bin\llama.cpp-cpu\llama-server.exe'
+    $CpuServer
 }
+$IsVulkan = $Server -match 'vulkan'
+$env:ANVIL_BACKEND_NAME = if ($IsVulkan) { 'vulkan' } else { 'cpu' }
 $ModelsDir = if ($env:ANVIL_MODELS_DIR) { $env:ANVIL_MODELS_DIR } else { 'E:\CodingWorkspace\AI-Models\Anvil-Models' }
 # adopt-current.gguf is the one incumbent path every script reads. It is a
 # plain copy, replaced (never edited in place) when a candidate is adopted, so
@@ -26,8 +45,10 @@ $ModelsDir = if ($env:ANVIL_MODELS_DIR) { $env:ANVIL_MODELS_DIR } else { 'E:\Cod
 # versioned sibling, e.g. adopt-r144-l1down50-r72-87.gguf, is the provenance
 # copy named in the ADR (ADR-149).
 $Incumbent = if ($env:ANVIL_INCUMBENT) { $env:ANVIL_INCUMBENT } else { Join-Path $ModelsDir 'adopt-current.gguf' }
-$IncumbentPort = if ($env:ANVIL_PORT_INCUMBENT) { [int]$env:ANVIL_PORT_INCUMBENT } else { 8270 }
-$CandidatePort = if ($env:ANVIL_PORT_CANDIDATE) { [int]$env:ANVIL_PORT_CANDIDATE } else { 8271 }
+# Separate default ports keep CPU and Vulkan baseline caches distinct; a
+# cache proves the model, exam and probe identity, not the backend build.
+$IncumbentPort = if ($env:ANVIL_PORT_INCUMBENT) { [int]$env:ANVIL_PORT_INCUMBENT } elseif ($IsVulkan) { 8290 } else { 8270 }
+$CandidatePort = if ($env:ANVIL_PORT_CANDIDATE) { [int]$env:ANVIL_PORT_CANDIDATE } elseif ($IsVulkan) { 8291 } else { 8271 }
 $Slots = 4
 $Tuning = Join-Path $Root 'runs\wave11\tuning'
 $V4Baseline = Join-Path $Root 'runs\wave11\incumbent-v4-baseline.json'
@@ -62,6 +83,7 @@ function Start-Llama([string]$Model, [int]$Port, [int]$Threads = 8, [int]$SlotCo
     $log = Join-Path $logDir "server-$Port.log"
     $args = @('-m', $Model, '--host', '127.0.0.1', '--port', "$Port", '-t', "$Threads", '-np', "$SlotCount",
         '-c', "$(1024 * $SlotCount)", '--no-webui')
+    if ($Server -match 'vulkan') { $args += @('-ngl', '99') }
     $process = Start-Process -FilePath $Server -ArgumentList $args -PassThru -WindowStyle Hidden `
         -RedirectStandardOutput $log -RedirectStandardError "$log.err"
     $deadline = (Get-Date).AddSeconds(120)

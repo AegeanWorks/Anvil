@@ -6,6 +6,7 @@ pub mod analyst;
 pub mod answerkey;
 pub mod baseline;
 pub mod bench;
+pub mod chain;
 pub mod gate;
 pub mod gguf;
 pub mod grading;
@@ -13,6 +14,7 @@ pub mod itemgen;
 pub mod quant;
 pub mod harness;
 pub mod json;
+pub mod logging;
 pub mod shell;
 pub mod stats;
 pub mod state;
@@ -25,6 +27,9 @@ pub enum Matrix {
     GateProj,
     UpProj,
     OProj,
+    QProj,
+    KProj,
+    VProj,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -33,6 +38,10 @@ pub enum Axis {
     /// address down_proj rows, not columns (the crucible row/column defect).
     Row,
     Col,
+    /// A true GGUF input coordinate: flat indices `i + k * dims[0]`. The
+    /// historical `Col` steps by dims[1], which is only the same axis on square
+    /// matrices, so FFN input coordinates were previously inexpressible.
+    GgufCol,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -156,6 +165,9 @@ impl Tensor {
                 Axis::Col if i >= self.cols => {
                     return Err(format!("Why: column {i} outside 0..{}. Fix: correct the edit.", self.cols));
                 }
+                Axis::GgufCol if i >= self.rows => {
+                    return Err(format!("Why: input coordinate {i} outside 0..{}. Fix: correct the edit.", self.rows));
+                }
                 _ => {}
             }
         }
@@ -164,21 +176,24 @@ impl Tensor {
                 Value::Zero => match axis {
                     Axis::Row => for c in 0..self.cols { self.data[i * self.cols + c] = 0.0; },
                     Axis::Col => for r in 0..self.rows { self.data[r * self.cols + i] = 0.0; },
+                    Axis::GgufCol => for k in 0..self.cols { self.data[i + k * self.rows] = 0.0; },
                 },
                 Value::Scale(f) => match axis {
                     Axis::Row => for c in 0..self.cols { self.data[i * self.cols + c] *= f; },
                     Axis::Col => for r in 0..self.rows { self.data[r * self.cols + i] *= f; },
+                    Axis::GgufCol => for k in 0..self.cols { self.data[i + k * self.rows] *= f; },
                 },
                 Value::Mean => {
-                    let sum = match axis {
-                        Axis::Row => (0..self.cols).map(|c| self.data[i * self.cols + c]).sum::<f32>(),
-                        Axis::Col => (0..self.rows).map(|r| self.data[r * self.cols + i]).sum::<f32>(),
+                    let (sum, count) = match axis {
+                        Axis::Row => ((0..self.cols).map(|c| self.data[i * self.cols + c]).sum::<f32>(), self.cols),
+                        Axis::Col => ((0..self.rows).map(|r| self.data[r * self.cols + i]).sum::<f32>(), self.rows),
+                        Axis::GgufCol => ((0..self.cols).map(|k| self.data[i + k * self.rows]).sum::<f32>(), self.cols),
                     };
-                    let count = if axis == Axis::Row { self.cols } else { self.rows };
                     let mean = sum / count as f32;
                     match axis {
                         Axis::Row => for c in 0..self.cols { self.data[i * self.cols + c] = mean; },
                         Axis::Col => for r in 0..self.rows { self.data[r * self.cols + i] = mean; },
+                        Axis::GgufCol => for k in 0..self.cols { self.data[i + k * self.rows] = mean; },
                     }
                 }
             }
@@ -271,11 +286,15 @@ pub fn spec_from_json(root: &json::Json) -> Result<EditSpec, String> {
             "gate_proj" => Matrix::GateProj,
             "up_proj" => Matrix::UpProj,
             "o_proj" => Matrix::OProj,
+            "q_proj" => Matrix::QProj,
+            "k_proj" => Matrix::KProj,
+            "v_proj" => Matrix::VProj,
             other => return Err(format!("Why: edits[{i}] names unknown matrix {other:?}. Fix: use down_proj|gate_proj|up_proj|o_proj.")),
         };
         let axis = match item.get("axis").and_then(|v| v.as_str()).unwrap_or("col") {
             "row" => Axis::Row,
             "col" => Axis::Col,
+            "col-gguf" | "input" => Axis::GgufCol,
             other => return Err(format!("Why: edits[{i}] names unknown axis {other:?}. Fix: use row or col.")),
         };
         let values = item.get("indices").and_then(|v| v.as_array())

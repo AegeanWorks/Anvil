@@ -16,7 +16,7 @@ use crate::harness::{
     log_line_with_family, manifest_from_json, manifest_text, metrics_from_probe_stdout,
     parse_probe_output, regrade_with_speed, verify_claims, wall_text, ItemSet, Report,
 };
-use crate::json::Json;
+use crate::json::{self, Json};
 use crate::stats::{analyze, final_verdict, outcomes_from_json, sweep, Verdict as SweepVerdict};
 use crate::gate::{evaluate, ProbeReport};
 use crate::grading::{grade as rust_grade, requires_external};
@@ -169,6 +169,53 @@ fn valid_fingerprint(value: &str) -> bool {
     value.len() == 32 && value.bytes().all(|byte| byte.is_ascii_hexdigit())
 }
 
+/// Validate a fingerprint sidecar against the current metadata of its model.
+/// The cached value is returned only when every field still matches, so a stale
+/// size, mtime, identity or truncated fingerprint can never mask a changed file.
+pub fn validate_fingerprint_sidecar(text: &str, metadata: &fs::Metadata) -> Option<String> {
+    let root = Json::parse(text).ok()?;
+    let cached = root.get("fingerprint").and_then(Json::as_str)?;
+    let identity = file_identity(metadata);
+    let modified = modified_ns(metadata).ok()?;
+    if root.get("schema_version").and_then(Json::as_u64) != Some(1)
+        || root.get("size").and_then(Json::as_u64) != Some(metadata.len())
+        || root.get("identity").and_then(Json::as_str) != Some(identity.as_str())
+        || root.get("modified_ns").and_then(Json::as_u64).map(|value| value as u128) != Some(modified)
+        || !valid_fingerprint(cached)
+    {
+        return None;
+    }
+    Some(cached.to_string())
+}
+
+/// The exact one-line sidecar payload (with trailing newline) shared by the
+/// reader's own writes and by candidates that emit it at build time.
+fn fingerprint_sidecar_text(
+    metadata: &fs::Metadata, identity: &str, modified: u128, fingerprint: &str,
+) -> String {
+    let root = Json::Obj(vec![
+        ("schema_version".into(), Json::Int(1)),
+        ("size".into(), Json::Int(metadata.len() as i128)),
+        ("identity".into(), Json::Str(identity.to_string())),
+        ("modified_ns".into(), Json::Int(modified as i128)),
+        ("fingerprint".into(), Json::Str(fingerprint.to_string())),
+    ]);
+    format!("{}\n", root.to_text())
+}
+
+/// Emit the fingerprint sidecar for a model that was just written. Metadata is
+/// read here, after the final model write, so the cached identity and mtime
+/// describe the exact bytes on disk. Best-effort: the caller warns on failure
+/// and keeps the build.
+pub fn emit_model_fingerprint_sidecar(path: &str, fingerprint: &str) -> Result<(), String> {
+    let metadata = fs::metadata(path)
+        .map_err(|e| format!("Why: cannot stat model {path:?}: {e}. Fix: check the output path."))?;
+    let identity = file_identity(&metadata);
+    let modified = modified_ns(&metadata)?;
+    let sidecar = format!("{path}.anvil-fingerprint.json");
+    write_atomic(&sidecar, &fingerprint_sidecar_text(&metadata, &identity, modified, fingerprint))
+}
+
 fn model_fingerprint(path: &str) -> Result<String, String> {
     let metadata = fs::metadata(path)
         .map_err(|e| format!("Why: cannot stat baseline model {path:?}: {e}. Fix: check --baseline-model."))?;
@@ -176,16 +223,8 @@ fn model_fingerprint(path: &str) -> Result<String, String> {
     let modified = modified_ns(&metadata)?;
     let sidecar = format!("{path}.anvil-fingerprint.json");
     if let Ok(text) = fs::read_to_string(&sidecar) {
-        if let Ok(root) = Json::parse(&text) {
-            let cached = root.get("fingerprint").and_then(Json::as_str);
-            if root.get("schema_version").and_then(Json::as_u64) == Some(1)
-                && root.get("size").and_then(Json::as_u64) == Some(metadata.len())
-                && root.get("identity").and_then(Json::as_str) == Some(identity.as_str())
-                && root.get("modified_ns").and_then(Json::as_u64).map(|value| value as u128) == Some(modified)
-                && cached.map(valid_fingerprint).unwrap_or(false)
-            {
-                return Ok(cached.unwrap().to_string());
-            }
+        if let Some(cached) = validate_fingerprint_sidecar(&text, &metadata) {
+            return Ok(cached);
         }
     }
 
@@ -214,14 +253,8 @@ fn model_fingerprint(path: &str) -> Result<String, String> {
         return Err(format!("Why: cannot hash baseline model {path:?}: {error}."));
     }
     let value = fingerprint.finish();
-    let sidecar_json = Json::Obj(vec![
-        ("schema_version".into(), Json::Int(1)),
-        ("size".into(), Json::Int(metadata.len() as i128)),
-        ("identity".into(), Json::Str(identity)),
-        ("modified_ns".into(), Json::Int(modified as i128)),
-        ("fingerprint".into(), Json::Str(value.clone())),
-    ]);
-    if let Err(error) = write_atomic(&sidecar, &format!("{}\n", sidecar_json.to_text())) {
+    let sidecar_text = fingerprint_sidecar_text(&metadata, &identity, modified, &value);
+    if let Err(error) = write_atomic(&sidecar, &sidecar_text) {
         eprintln!("Why: fingerprint sidecar could not be written for {path:?}: {error}");
     }
     Ok(value)
@@ -260,25 +293,11 @@ fn load_baseline(path: &str) -> Result<BaselineCache, String> {
     if metadata.len() > 16 * 1024 * 1024 {
         return Err("Why: baseline cache exceeds 16 MiB. Fix: regenerate a smaller cache.".into());
     }
-    BaselineCache::from_json(&json_from_path(path)?)
+    BaselineCache::from_json_owned(json_from_path(path)?)
 }
 
 fn json_str(text: &str) -> String {
-    let mut out = String::with_capacity(text.len() + 2);
-    out.push('"');
-    for c in text.chars() {
-        match c {
-            '"' => out.push_str("\\\""),
-            '\\' => out.push_str("\\\\"),
-            '\n' => out.push_str("\\n"),
-            '\r' => out.push_str("\\r"),
-            '\t' => out.push_str("\\t"),
-            c if (c as u32) < 0x20 => out.push_str(&format!("\\u{:04x}", c as u32)),
-            c => out.push(c),
-        }
-    }
-    out.push('"');
-    out
+    json::quote(text)
 }
 
 fn flag<'a>(args: &'a [String], name: &str) -> Option<&'a str> {
@@ -577,17 +596,56 @@ fn prestart_grader(
     if let Some(command) = grader { *worker = Some(PersistentGrader::start(command, timeout_ms)); }
 }
 
+/// Version-1 batch payload, built without cloning ids, answers or checks.
+pub fn batch_payload_text(items: &[(&str, &str, &[Json])]) -> String {
+    let mut out = String::with_capacity(96usize.saturating_add(items.len().saturating_mul(128)));
+    out.push_str("{\"version\":1,\"items\":[");
+    for (i, (id, answer, checks)) in items.iter().enumerate() {
+        if i > 0 { out.push(','); }
+        out.push_str("{\"id\":");
+        json::append_quoted(&mut out, id);
+        out.push_str(",\"answer\":");
+        json::append_quoted(&mut out, answer);
+        out.push_str(",\"checks\":[");
+        for (j, check) in checks.iter().enumerate() {
+            if j > 0 { out.push(','); }
+            json::append_text(&mut out, check);
+        }
+        out.push_str("]}");
+    }
+    out.push_str("]}");
+    out
+}
+
+/// Serialize probe-exam outcomes into a single preallocated buffer: one
+/// `{"id":<quoted>,"category":<quoted>,"passed":true|false}` per item,
+/// joined by commas. Byte-identical to formatting each item with `json_str`
+/// and `join(",")`, but without the two quote allocations or the second copy
+/// into a `Vec<String>`. `append_quoted` is byte-identical to `json::quote`.
+pub fn outcomes_text(items: &[(&str, &str, bool)]) -> String {
+    let capacity = items.iter().fold(0usize, |total, (id, category, _)| {
+        total.saturating_add(id.len()).saturating_add(category.len()).saturating_add(40)
+    });
+    let mut out = String::with_capacity(capacity);
+    for (i, (id, category, passed)) in items.iter().enumerate() {
+        if i > 0 { out.push(','); }
+        out.push_str("{\"id\":");
+        json::append_quoted(&mut out, id);
+        out.push_str(",\"category\":");
+        json::append_quoted(&mut out, category);
+        out.push_str(",\"passed\":");
+        out.push_str(if *passed { "true" } else { "false" });
+        out.push('}');
+    }
+    out
+}
+
 fn run_grader_batch(command: &str, pending: &[PendingGrade], timeout_ms: u64, persistent_mode: bool, worker: &mut Option<Result<PersistentGrader, String>>) -> Result<Vec<(usize, usize)>, String> {
     if pending.is_empty() { return Ok(Vec::new()); }
-    let items = pending.iter().map(|item| Json::Obj(vec![
-        ("id".into(), Json::Str(item.id.clone())),
-        ("answer".into(), Json::Str(item.answer.clone())),
-        ("checks".into(), Json::Arr(item.checks.clone())),
-    ])).collect();
-    let payload = Json::Obj(vec![
-        ("version".into(), Json::Int(1)),
-        ("items".into(), Json::Arr(items)),
-    ]).to_text();
+    let rows: Vec<(&str, &str, &[Json])> = pending.iter()
+        .map(|item| (item.id.as_str(), item.answer.as_str(), item.checks.as_slice()))
+        .collect();
+    let payload = batch_payload_text(&rows);
     let text = if persistent_mode {
         if worker.is_none() { *worker = Some(PersistentGrader::start(command, timeout_ms)); }
         worker.as_mut().unwrap().as_mut().map_err(|e| e.clone())?.request(payload, timeout_ms)?
@@ -1004,6 +1062,9 @@ pub fn run(args: &[String]) -> Result<(), String> {
                     model_fingerprint: model_fingerprint(model_path)?,
                     probe_identity: before_source.identity(),
                     model_id: model.to_string(),
+                    backend: std::env::var("ANVIL_BACKEND_NAME")
+                        .or_else(|_| std::env::var("ANVIL_BACKEND"))
+                        .unwrap_or_else(|_| "unknown".into()),
                     max_tokens,
                     timeout_ms,
                     jobs,
@@ -1061,15 +1122,22 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 let mut items = 0usize;
                 let mut failed = 0usize;
                 let mut early = None;
-                for (exam_index, exam) in exams.iter().enumerate() {
-                    prestart_grader(grader.as_deref(), overlap_grading, rust_grading, &exam.items, timeout_ms, &mut worker);
-                    let (probed, _wall_ms) = probe_items(&exam.items, source, jobs, timeout_ms);
+                let timing = std::env::var_os("ANVIL_GATE_TIMING").is_some();
+
+                let mut process_exam = |exam_index: usize,
+                                        exam: &crate::bench::FrozenExam,
+                                        probed: Vec<ProbeResult>,
+                                        worker: &mut Option<Result<PersistentGrader, String>>,
+                                        outcomes: &mut Vec<Json>,
+                                        items: &mut usize,
+                                        failed: &mut usize,
+                                        early: &mut Option<EarlyStop>| -> bool {
                     let mut pending = Vec::with_capacity(probed.len());
                     for (item, result) in exam.items.iter().zip(probed) {
                         let (answer, speed, duration_ms) = match result {
                             Ok(value) => value,
                             Err(why) => {
-                                failed += 1;
+                                *failed += 1;
                                 eprintln!("Why: gate probe failed for {} on arm {}: {}", item.id, source.name(), why);
                                 (String::new(), None, 0.0)
                             }
@@ -1083,10 +1151,14 @@ pub fn run(args: &[String]) -> Result<(), String> {
                             duration_ms: 0.0,
                         });
                     }
+                    let grade_started = std::time::Instant::now();
                     let (grades, grader_failures) = grade_pending(
-                        grader.as_deref(), batch_grading, rust_grading, &pending, timeout_ms, persistent_grading, &mut worker,
+                        grader.as_deref(), batch_grading, rust_grading, &pending, timeout_ms, persistent_grading, worker,
                     );
-                    failed += grader_failures;
+                    if timing {
+                        eprintln!("gate-grade arm={} exam={} ms={:.0}", source.name(), exam.name, grade_started.elapsed().as_secs_f64() * 1000.0);
+                    }
+                    *failed += grader_failures;
                     let mut exam_counts: std::collections::BTreeMap<String, (usize, usize, usize)> = std::collections::BTreeMap::new();
                     for (item, checks) in exam.items.iter().zip(grades) {
                         let passed = checks.1 > 0 && checks.0 == checks.1;
@@ -1101,12 +1173,9 @@ pub fn run(args: &[String]) -> Result<(), String> {
                             ("category".into(), Json::Str(item.category.clone())),
                             ("passed".into(), Json::Bool(passed)),
                         ]));
-                        items += 1;
+                        *items += 1;
                     }
                     if let Some((_, floor)) = stop {
-                        // A gate file may hold several families; the complete
-                        // gate applies its floor per family, so the stop must
-                        // trip on the failing family rather than a blend.
                         let tripped = exam_counts.iter()
                             .filter(|(_, (n, _, _))| *n > 0)
                             .map(|(category, (n, before, after))| {
@@ -1116,7 +1185,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                             .filter(|(_, _, _, _, delta)| *delta <= floor)
                             .min_by(|a, b| a.4.partial_cmp(&b.4).unwrap_or(std::cmp::Ordering::Equal));
                         if let Some((category, n, before_pass, after_pass, delta_pp)) = tripped {
-                            early = Some(EarlyStop {
+                            *early = Some(EarlyStop {
                                 exam: exam.name.clone(),
                                 category: category.clone(),
                                 n,
@@ -1125,6 +1194,47 @@ pub fn run(args: &[String]) -> Result<(), String> {
                                 delta_pp,
                                 skipped_exams: exams.len() - exam_index - 1,
                             });
+                            return true;
+                        }
+                    }
+                    false
+                };
+
+                if stop.is_none() && exams.len() > 1 {
+                    if overlap_grading {
+                        if let Some(first) = exams.first() {
+                            prestart_grader(grader.as_deref(), overlap_grading, rust_grading, &first.items, timeout_ms, &mut worker);
+                        }
+                    }
+                    let (tx, rx) = std::sync::mpsc::sync_channel::<(usize, Vec<ProbeResult>)>(2);
+                    std::thread::scope(|scope| {
+                        let exams_ref = &exams;
+                        let producer = scope.spawn(move || {
+                            for (exam_index, exam) in exams_ref.iter().enumerate() {
+                                let probe_started = std::time::Instant::now();
+                                let (probed, _wall_ms) = probe_items(&exam.items, source, jobs, timeout_ms);
+                                if timing {
+                                    eprintln!("gate-probe arm={} exam={} ms={:.0}", source.name(), exam.name, probe_started.elapsed().as_secs_f64() * 1000.0);
+                                }
+                                if tx.send((exam_index, probed)).is_err() { break; }
+                            }
+                        });
+                        while let Ok((exam_index, probed)) = rx.recv() {
+                            let exam = &exams[exam_index];
+                            prestart_grader(grader.as_deref(), overlap_grading, rust_grading, &exam.items, timeout_ms, &mut worker);
+                            process_exam(exam_index, exam, probed, &mut worker, &mut outcomes, &mut items, &mut failed, &mut early);
+                        }
+                        producer.join().expect("probe producer panicked");
+                    });
+                } else {
+                    for (exam_index, exam) in exams.iter().enumerate() {
+                        prestart_grader(grader.as_deref(), overlap_grading, rust_grading, &exam.items, timeout_ms, &mut worker);
+                        let probe_started = std::time::Instant::now();
+                        let (probed, _wall_ms) = probe_items(&exam.items, source, jobs, timeout_ms);
+                        if timing {
+                            eprintln!("gate-probe arm={} exam={} ms={:.0}", source.name(), exam.name, probe_started.elapsed().as_secs_f64() * 1000.0);
+                        }
+                        if process_exam(exam_index, exam, probed, &mut worker, &mut outcomes, &mut items, &mut failed, &mut early) {
                             break;
                         }
                     }
@@ -1160,15 +1270,25 @@ pub fn run(args: &[String]) -> Result<(), String> {
                             .to_vec(),
                         _ => return Err("Why: baseline report outcomes are invalid.".into()),
                     };
-                    let cache = BaselineCache::new(context.clone(), baseline_exams.clone(), outcomes, 0);
-                    write_atomic(cache_path, &format!("{}\n", cache.to_json().to_text()))?;
+                    let (_cache, text) = BaselineCache::new_text(context.clone(), baseline_exams.clone(), outcomes, 0);
+                    write_atomic(cache_path, &format!("{text}\n"))?;
                 }
                 (report, "probed")
             };
-            let before_index: std::collections::HashMap<String, bool> =
-                crate::stats::outcomes_from_json_value(&before.outcomes)?
-                    .into_iter().map(|outcome| (outcome.id, outcome.passed)).collect();
-            let (after, early) = run_arm(&after_source, stop_on_floor.map(|floor| (&before_index, floor)))?;
+            // The index exists only for the early-stop check. A complete gate
+            // used to build it and never read it, duplicating the parse that
+            // gate::evaluate performs; keep the work only when a floor is set.
+            let before_index: Option<std::collections::HashMap<String, bool>> = if stop_on_floor.is_some() {
+                Some(crate::stats::outcomes_from_json_value(&before.outcomes)?
+                    .into_iter().map(|outcome| (outcome.id, outcome.passed)).collect())
+            } else {
+                None
+            };
+            let stop = match (&before_index, stop_on_floor) {
+                (Some(index), Some(floor)) => Some((index, floor)),
+                _ => None,
+            };
+            let (after, early) = run_arm(&after_source, stop)?;
             if let Some(stop) = early {
                 // A screen stop is evidence that the observed family fell below
                 // the floor, not a verdict from a complete run: report which
@@ -1178,7 +1298,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 for outcome in &observed {
                     let entry = groups.entry(outcome.category.clone()).or_insert((0, 0, 0));
                     entry.0 += 1;
-                    if before_index.get(&outcome.id).copied().unwrap_or(false) { entry.1 += 1; }
+                    if before_index.as_ref().and_then(|i| i.get(&outcome.id)).copied().unwrap_or(false) { entry.1 += 1; }
                     if outcome.passed { entry.2 += 1; }
                 }
                 let rows = groups.iter().map(|(category, (n, before_pass, after_pass))| {
@@ -1211,9 +1331,12 @@ pub fn run(args: &[String]) -> Result<(), String> {
                     json_str(&row.category), row.n, row.before_pass, row.after_pass, row.delta_pp
                 ));
             }
+            let p_rows: Vec<String> = result.category_p.iter()
+                .map(|(name, p)| format!("{{\"category\":{},\"p\":{:.6}}}", json_str(name), p))
+                .collect();
             let text = format!(
-                "{{\"verdict\":\"{verdict}\",\"baseline_source\":\"{baseline_source}\",\"deterministic\":{deterministic},\"stopped_early\":false,\"rust_grading\":{},\"persistent_grading\":{},\"overlap_grading\":{},\"complete\":{},\"pooled_p\":{:.6},\"skipped_categories\":{},\"jobs\":{},\"items\":{},\"categories\":[{}]}}\n",
-                rust_grading, persistent_grading, overlap_grading, result.complete, result.pooled_p, result.skipped_categories, jobs, before.items, rows.join(",")
+                "{{\"verdict\":\"{verdict}\",\"baseline_source\":\"{baseline_source}\",\"deterministic\":{deterministic},\"stopped_early\":false,\"rust_grading\":{},\"persistent_grading\":{},\"overlap_grading\":{},\"complete\":{},\"pooled_p\":{:.6},\"skipped_categories\":{},\"jobs\":{},\"items\":{},\"categories\":[{}],\"category_p\":[{}]}}\n",
+                rust_grading, persistent_grading, overlap_grading, result.complete, result.pooled_p, result.skipped_categories, jobs, before.items, rows.join(","), p_rows.join(",")
             );
             perform(Effect::WriteSpec { path: out, text: text.clone() });
             println!("{text}");
@@ -1252,6 +1375,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             let usage = "anvil edit --spec examples/spec.json --gguf model.gguf --tensor w --out edited.gguf";
             let spec_text = read_text(require(args, "--spec", usage)?)?;
             let gguf = require(args, "--gguf", usage)?;
+            crate::chain::check_edit_parent(gguf)?;
             let tensor = require(args, "--tensor", usage)?;
             let out = require(args, "--out", usage)?.to_string();
             let mapped = mmap::Mmap::open(gguf)?;
@@ -1265,6 +1389,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             let usage = "anvil full --spec <f> --gguf <f> --tensor <n> --out <f> --probe '<cmd>' --base <f> --candidate <f>";
             let spec_text = read_text(require(args, "--spec", usage)?)?;
             let gguf = require(args, "--gguf", usage)?;
+            crate::chain::check_edit_parent(gguf)?;
             let mapped = mmap::Mmap::open(gguf)?;
             let tensor = require(args, "--tensor", usage)?;
             let out = require(args, "--out", usage)?.to_string();
@@ -1303,6 +1428,52 @@ pub fn run(args: &[String]) -> Result<(), String> {
             let (flow, effect) = flow.report(report)?;
             perform_with_family(effect, flag(args, "--family"));
             println!("state: {}", flow.state_name());
+            Ok(())
+        }
+        Some("gen-exam") => {
+            // Write generator output as a gate-ready exam directory. A fresh
+            // surface is the only way to confirm a wave-selected candidate
+            // independently of exam/v4-split (ADR-184).
+            let usage = "anvil gen-exam --out <dir> (--seed <n> | --random-seed) [--count N] [--calibrated] [--categories a,b,...]";
+            let out = require(args, "--out", usage)?.to_string();
+            let seed = if args.iter().any(|a| a == "--random-seed") {
+                os_random_u64()?
+            } else {
+                require(args, "--seed", usage)?.parse::<u64>()
+                    .map_err(|_| "Why: --seed must be an integer.".to_string())?
+            };
+            let count = flag(args, "--count").and_then(|v| v.parse::<usize>().ok()).unwrap_or(60);
+            let calibrated = args.iter().any(|a| a == "--calibrated");
+            let categories: Vec<String> = match flag(args, "--categories") {
+                Some(list) => list.split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect(),
+                None => crate::chain::EXPECTED_CATEGORIES.iter().map(|s| s.to_string()).collect(),
+            };
+            fs::create_dir_all(&out).map_err(|e| format!("Why: cannot create {out}: {e}."))?;
+            let mut written = 0usize;
+            let mut total = 0usize;
+            for category in &categories {
+                let items = if calibrated { generate_calibrated(category, seed, count) } else { generate(category, seed, count) };
+                if items.is_empty() {
+                    return Err(format!("Why: no generator for category {category:?}. Fix: use a listed category."));
+                }
+                let rows: Vec<Json> = items.iter().map(|item| Json::Obj(vec![
+                    ("id".into(), Json::Str(item.id.clone())),
+                    ("family".into(), Json::Str(item.family.clone())),
+                    ("category".into(), Json::Str(item.category.clone())),
+                    ("prompt".into(), Json::Str(item.prompt.clone())),
+                    ("checks".into(), Json::Arr(item.checks.clone())),
+                ])).collect();
+                let doc = Json::Obj(vec![
+                    ("name".into(), Json::Str(format!("fresh-{category}-{seed}"))),
+                    ("items".into(), Json::Arr(rows)),
+                ]);
+                let path = std::path::Path::new(&out).join(format!("{category}.json"));
+                fs::write(&path, format!("{}\n", doc.to_text()))
+                    .map_err(|e| format!("Why: cannot write {}: {e}.", path.display()))?;
+                written += 1;
+                total += items.len();
+            }
+            println!("{{\"files\":{written},\"items\":{total},\"seed\":{seed},\"dir\":\"{}\"}}", out.replace('\\', "/"));
             Ok(())
         }
         Some("probe-exam") => {
@@ -1414,17 +1585,14 @@ pub fn run(args: &[String]) -> Result<(), String> {
             );
             failed_probes += grader_failures;
             let mut results = Vec::new();
-            let mut outcomes = Vec::new();
+            let mut outcomes: Vec<(&str, &str, bool)> = Vec::with_capacity(selected.len());
             let mut per_category: std::collections::HashMap<&str, (usize, usize)> = std::collections::HashMap::new();
             for ((item, probed), checks) in selected.iter().zip(&pending).zip(grades) {
                 let entry = per_category.entry(&item.category).or_insert((0, 0));
                 entry.0 += checks.0;
                 entry.1 += checks.1;
                 let passed = checks.1 > 0 && checks.0 == checks.1;
-                outcomes.push(format!(
-                    "{{\"id\":{},\"category\":{},\"passed\":{}}}",
-                    json_str(&item.id), json_str(&item.category), passed
-                ));
+                outcomes.push((&item.id, &item.category, passed));
                 results.push((checks.0, checks.1, probed.speed));
             }
             let durations_ms: Vec<f64> = pending.iter().map(|item| item.duration_ms).collect();
@@ -1439,7 +1607,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             let text = format!(
                 "{{\"exam\":\"{}\",\"exam_hash\":{},\"generator\":\"{}\",\"seed\":{},\"jobs\":{},\"deterministic\":{},\"rust_grading\":{},\"persistent_grading\":{},\"overlap_grading\":{},\"wall_elapsed_ms\":{:.3},\"wall_items_per_sec\":{:.3},\"items\":{},\"failed_probes\":{},\"checks_passed\":{},\"checks_total\":{},\"median_tok_s\":{:.3},\"median_item_ms\":{:.3},\"items_per_sec\":{:.3},\"qualityPerSec\":{:.3},\"outcomes\":[{}],\"categories\":[{}]}}\n",
                 exam.name, exam.hash(), generator, seed_used, jobs, deterministic, rust_grading, persistent_grading, overlap_grading, wall_ms, wall_items_per_sec, results.len(), failed_probes, passed, total, median_tok_s,
-                median_item_ms, items_per_sec, rate * median_tok_s, outcomes.join(","), categories.join(",")
+                median_item_ms, items_per_sec, rate * median_tok_s, outcomes_text(&outcomes), categories.join(",")
             );
             perform(Effect::WriteSpec { path: out, text: text.clone() });
             println!("{text}");
@@ -1689,6 +1857,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             }
             let text = read_text(require(args, "--signals", usage)?)?;
             let gguf = require(args, "--gguf", usage)?;
+            crate::chain::check_edit_parent(gguf)?;
             let mapped = mmap::Mmap::open(gguf)?;
             let tensor = require(args, "--tensor", usage)?;
             let out = require(args, "--out", usage)?.to_string();
@@ -1834,6 +2003,67 @@ mod tests {
     }
 
     #[test]
+    fn outcomes_text_empty_is_empty() {
+        let items: &[(&str, &str, bool)] = &[];
+        assert_eq!(outcomes_text(items), "");
+    }
+
+    #[test]
+    fn outcomes_text_single_item() {
+        let items: &[(&str, &str, bool)] = &[("q1", "reasoning", true)];
+        assert_eq!(outcomes_text(items), r#"{"id":"q1","category":"reasoning","passed":true}"#);
+    }
+
+    #[test]
+    fn outcomes_text_multiple_items_preserve_order_and_bools() {
+        let items: &[(&str, &str, bool)] = &[
+            ("a", "x", true),
+            ("b", "y", false),
+            ("c", "z", true),
+        ];
+        assert_eq!(
+            outcomes_text(items),
+            concat!(
+                r#"{"id":"a","category":"x","passed":true},"#,
+                r#"{"id":"b","category":"y","passed":false},"#,
+                r#"{"id":"c","category":"z","passed":true}"#,
+            )
+        );
+    }
+
+    #[test]
+    fn outcomes_text_pins_unicode_and_escaped_strings() {
+        let items: &[(&str, &str, bool)] = &[
+            ("a\"b\\c", "x\ny\tz\rw", true),
+            ("é中😀", "\u{0001}\u{001f}", false),
+        ];
+        assert_eq!(
+            outcomes_text(items),
+            concat!(
+                r#"{"id":"a\"b\\c","category":"x\ny\tz\rw","passed":true},"#,
+                r#"{"id":"é中😀","category":"\u0001\u001f","passed":false}"#,
+            )
+        );
+    }
+
+    #[test]
+    fn outcomes_text_matches_legacy_per_item_format() {
+        let items: &[(&str, &str, bool)] = &[
+            ("plain", "family", true),
+            ("a\"b\\c", "x\ny\tz\rw", false),
+            ("é中😀", "\u{0001}\u{001f}", true),
+            ("", "", false),
+        ];
+        let legacy = items.iter().map(|(id, category, passed)| {
+            format!(
+                "{{\"id\":{},\"category\":{},\"passed\":{}}}",
+                json_str(id), json_str(category), passed
+            )
+        }).collect::<Vec<_>>().join(",");
+        assert_eq!(outcomes_text(items), legacy);
+    }
+
+    #[test]
     fn jobs_parser_preserves_legacy_fallback_and_adds_auto() {
         assert_eq!(jobs_from_args(&[]).unwrap(), (1, false));
         assert_eq!(jobs_from_args(&["--jobs".into(), "4".into()]).unwrap(), (4, false));
@@ -1865,6 +2095,56 @@ mod tests {
         let expected = model_fingerprint(&path).unwrap();
         fs::write(format!("{path}.anvil-fingerprint.json"), "not json").unwrap();
         assert_eq!(model_fingerprint(&path).unwrap(), expected);
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn synthetic_child_fingerprint_matches_disk_hash_and_sidecar() {
+        let (dir, _) = temp_model("synthetic");
+        let source = b"0123456789abcdef0123456789abcdef".to_vec();
+        let patch = crate::gguf::TensorPatch { offset: 4, bytes: b"ZZZZZ".to_vec() };
+        let edited = patch.apply_to(&source);
+        let child = dir.join("child.bin");
+        fs::write(&child, &edited).unwrap();
+        let child_path = child.to_str().unwrap().to_string();
+        let patched_end = patch.offset + patch.bytes.len();
+        let fp = crate::baseline::fingerprint_segments(&[
+            &source[..patch.offset], &patch.bytes, &source[patched_end..],
+        ]);
+        // Direct hash of exactly the bytes written to disk must agree.
+        let mut direct = Fingerprint::new();
+        direct.update(&fs::read(&child).unwrap());
+        assert_eq!(fp, direct.finish());
+        // The emitted sidecar carries that value and passes shell validation.
+        emit_model_fingerprint_sidecar(&child_path, &fp).unwrap();
+        let sidecar = format!("{child_path}.anvil-fingerprint.json");
+        let text = fs::read_to_string(&sidecar).unwrap();
+        let metadata = fs::metadata(&child).unwrap();
+        assert_eq!(validate_fingerprint_sidecar(&text, &metadata), Some(fp.clone()));
+        // Forcing shell.rs to hash from disk yields the very same value.
+        fs::remove_file(&sidecar).unwrap();
+        assert_eq!(model_fingerprint(&child_path).unwrap(), fp);
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn sidecar_with_wrong_size_or_mtime_is_rejected() {
+        let (dir, path) = temp_model("validate");
+        let fp = model_fingerprint(&path).unwrap();
+        let metadata = fs::metadata(&path).unwrap();
+        let identity = file_identity(&metadata);
+        let modified = modified_ns(&metadata).unwrap();
+        let valid = fingerprint_sidecar_text(&metadata, &identity, modified, &fp);
+        assert_eq!(validate_fingerprint_sidecar(&valid, &metadata), Some(fp.clone()));
+        let wrong_size = valid.replace(
+            &format!("\"size\":{}", metadata.len()),
+            &format!("\"size\":{}", metadata.len() + 1),
+        );
+        assert_ne!(wrong_size, valid);
+        assert_eq!(validate_fingerprint_sidecar(&wrong_size, &metadata), None);
+        let wrong_mtime = valid.replace(&format!("\"modified_ns\":{modified}"), "\"modified_ns\":0");
+        assert_ne!(wrong_mtime, valid);
+        assert_eq!(validate_fingerprint_sidecar(&wrong_mtime, &metadata), None);
         fs::remove_dir_all(dir).unwrap();
     }
 }

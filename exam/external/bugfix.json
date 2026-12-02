@@ -1,0 +1,38 @@
+{
+ "name": "external-bugfix",
+ "items": [
+  {
+   "id": "ext-bugfix-0",
+   "family": "coding",
+   "category": "bugfix",
+   "prompt": "function lastChar(s){ return s[s.length]; }\nFix it so it returns the last character. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "s[s.length-1]"
+    }
+   ]
+  },
+  {
+   "id": "ext-bugfix-1",
+   "family": "coding",
+   "category": "bugfix",
+   "prompt": "function max(a,b){ if(a>b) return a; else return a; }\nFix it so it returns the larger value. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "return b"
+    }
+   ]
+  },
+  {
+   "id": "ext-bugfix-2",
+   "family": "coding",
+   "category": "bugfix",
+   "prompt": "function average(nums){ return nums[0]/nums.length; }\nFix it to return the mean of all numbers. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "reduce"
+    }
+   ]
+  }
+ ]
+}

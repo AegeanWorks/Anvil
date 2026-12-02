@@ -82,8 +82,9 @@ fn code_answer(prompt: &str, args: &[Json]) -> Option<f64> {
 /// Check types anvil's grader actually implements. Anything else is a typo
 /// or an unsupported check and must fail closed — otherwise it scores zero
 /// and looks like a model failure.
-const DECLARED_KEYS: [&str; 9] = [
-    "exact", "contains", "number", "choice", "oneOf", "regex", "jsSyntax", "jsTests", "type",
+const DECLARED_KEYS: [&str; 10] = [
+    "exact", "contains", "containsNormalized", "number", "choice", "oneOf", "regex", "jsSyntax",
+    "jsTests", "type",
 ];
 
 fn check_item(item: &ExamItem, report: &mut ValidationReport) -> Result<(), String> {

@@ -1,0 +1,914 @@
+{
+  "name": "v4-b-reasoning",
+  "items": [
+    {
+      "id": "q-reasoning-001",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "add",
+      "prompt": "What is 9 + 4? Reply with only the number.",
+      "checks": [
+        {
+          "number": 13,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-003",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "add",
+      "prompt": "What is 8 + 5? Reply with only the number.",
+      "checks": [
+        {
+          "number": 13,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-005",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "add",
+      "prompt": "What is 11 + 8? Reply with only the number.",
+      "checks": [
+        {
+          "number": 19,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-007",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "add",
+      "prompt": "What is 18 + 7? Reply with only the number.",
+      "checks": [
+        {
+          "number": 25,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-009",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "add",
+      "prompt": "What is 16 + 11? Reply with only the number.",
+      "checks": [
+        {
+          "number": 27,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-011",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul",
+      "prompt": "What is 7 times 19? Reply with only the number.",
+      "checks": [
+        {
+          "number": 133,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-013",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul",
+      "prompt": "What is 9 times 17? Reply with only the number.",
+      "checks": [
+        {
+          "number": 153,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-015",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul",
+      "prompt": "What is 11 times 14? Reply with only the number.",
+      "checks": [
+        {
+          "number": 154,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-017",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul",
+      "prompt": "What is 13 times 16? Reply with only the number.",
+      "checks": [
+        {
+          "number": 208,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-019",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul",
+      "prompt": "What is 17 times 9? Reply with only the number.",
+      "checks": [
+        {
+          "number": 153,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-021",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul",
+      "prompt": "What is 14 times 12? Reply with only the number.",
+      "checks": [
+        {
+          "number": 168,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-023",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul",
+      "prompt": "What is 23 times 7? Reply with only the number.",
+      "checks": [
+        {
+          "number": 161,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-025",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul",
+      "prompt": "What is 16 times 15? Reply with only the number.",
+      "checks": [
+        {
+          "number": 240,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-027",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul",
+      "prompt": "What is 20 times 13? Reply with only the number.",
+      "checks": [
+        {
+          "number": 260,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-029",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul",
+      "prompt": "What is 9 times 25? Reply with only the number.",
+      "checks": [
+        {
+          "number": 225,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-031",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul_add",
+      "prompt": "What is 11 times 6, plus 14? Reply with only the number.",
+      "checks": [
+        {
+          "number": 80,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-033",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul_add",
+      "prompt": "What is 17 times 4, plus 21? Reply with only the number.",
+      "checks": [
+        {
+          "number": 89,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-035",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul_add",
+      "prompt": "What is 19 times 7, plus 11? Reply with only the number.",
+      "checks": [
+        {
+          "number": 144,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-037",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul_add",
+      "prompt": "What is 9 times 14, plus 6? Reply with only the number.",
+      "checks": [
+        {
+          "number": 132,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-039",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul_add",
+      "prompt": "What is 21 times 8, plus 17? Reply with only the number.",
+      "checks": [
+        {
+          "number": 185,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-041",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul_add",
+      "prompt": "What is 12 times 13, plus 11? Reply with only the number.",
+      "checks": [
+        {
+          "number": 167,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-043",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul_add",
+      "prompt": "What is 18 times 6, plus 12? Reply with only the number.",
+      "checks": [
+        {
+          "number": 120,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-045",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "mul_add",
+      "prompt": "What is 10 times 12, plus 7? Reply with only the number.",
+      "checks": [
+        {
+          "number": 127,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-047",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "chain",
+      "prompt": "Start with 22. Add 11. Subtract 9. Reply with only the number.",
+      "checks": [
+        {
+          "number": 24,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-049",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "chain",
+      "prompt": "Start with 18. Add 14. Subtract 7. Reply with only the number.",
+      "checks": [
+        {
+          "number": 25,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-051",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "chain",
+      "prompt": "Start with 40. Add 15. Subtract 22. Reply with only the number.",
+      "checks": [
+        {
+          "number": 33,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-053",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "chain",
+      "prompt": "Start with 28. Add 6. Subtract 19. Reply with only the number.",
+      "checks": [
+        {
+          "number": 15,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-055",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "chain",
+      "prompt": "Start with 19. Add 23. Subtract 11. Reply with only the number.",
+      "checks": [
+        {
+          "number": 31,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-057",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "chain",
+      "prompt": "Start with 27. Add 18. Subtract 15. Reply with only the number.",
+      "checks": [
+        {
+          "number": 30,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-059",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "chain",
+      "prompt": "Start with 16. Add 29. Subtract 13. Reply with only the number.",
+      "checks": [
+        {
+          "number": 32,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-061",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "chain",
+      "prompt": "Start with 60. Add 25. Subtract 40. Reply with only the number.",
+      "checks": [
+        {
+          "number": 45,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-063",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "compare",
+      "prompt": "Which is larger: 15 or 9? Reply with only the larger number.",
+      "checks": [
+        {
+          "number": 15,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-065",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "compare",
+      "prompt": "Which is larger: 18 or 18? Reply with only the larger number.",
+      "checks": [
+        {
+          "number": 18,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-067",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "compare",
+      "prompt": "Which is larger: 6 or 11? Reply with only the larger number.",
+      "checks": [
+        {
+          "number": 11,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-069",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "compare",
+      "prompt": "Which is larger: 33 or 19? Reply with only the larger number.",
+      "checks": [
+        {
+          "number": 33,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-071",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "compare",
+      "prompt": "Which is larger: 50 or 48? Reply with only the larger number.",
+      "checks": [
+        {
+          "number": 50,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-073",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "divide",
+      "prompt": "What is 72 divided by 9? Reply with only the number.",
+      "checks": [
+        {
+          "number": 8,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-075",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "divide",
+      "prompt": "What is 64 divided by 8? Reply with only the number.",
+      "checks": [
+        {
+          "number": 8,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-077",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "divide",
+      "prompt": "What is 36 divided by 4? Reply with only the number.",
+      "checks": [
+        {
+          "number": 9,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-079",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "divide",
+      "prompt": "What is 90 divided by 10? Reply with only the number.",
+      "checks": [
+        {
+          "number": 9,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-081",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "divide",
+      "prompt": "What is 78 divided by 6? Reply with only the number.",
+      "checks": [
+        {
+          "number": 13,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-083",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "divide",
+      "prompt": "What is 84 divided by 12? Reply with only the number.",
+      "checks": [
+        {
+          "number": 7,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-085",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "percent",
+      "prompt": "What is 15% of 25? Reply with only the number.",
+      "checks": [
+        {
+          "number": 3.75,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-087",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "percent",
+      "prompt": "What is 10% of 15? Reply with only the number.",
+      "checks": [
+        {
+          "number": 1.5,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-089",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "percent",
+      "prompt": "What is 35% of 35? Reply with only the number.",
+      "checks": [
+        {
+          "number": 12.25,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-091",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "percent",
+      "prompt": "What is 80% of 10? Reply with only the number.",
+      "checks": [
+        {
+          "number": 8,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-093",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "percent",
+      "prompt": "What is 44% of 56? Reply with only the number.",
+      "checks": [
+        {
+          "number": 24.64,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-095",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "sequence",
+      "prompt": "What number comes next in this sequence: 2, 5, 8, 11, 14, 17, 20? Reply with only the number.",
+      "checks": [
+        {
+          "number": 23,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-097",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "sequence",
+      "prompt": "What number comes next in this sequence: 2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32? Reply with only the number.",
+      "checks": [
+        {
+          "number": 35,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-099",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "sequence",
+      "prompt": "What number comes next in this sequence: 2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35, 38, 41, 44? Reply with only the number.",
+      "checks": [
+        {
+          "number": 47,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-101",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "sequence",
+      "prompt": "What number comes next in this sequence: 2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35, 38, 41, 44, 47, 50, 53, 56? Reply with only the number.",
+      "checks": [
+        {
+          "number": 59,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-103",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "sequence",
+      "prompt": "What number comes next in this sequence: 2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35, 38, 41, 44, 47, 50, 53, 56, 59, 62, 65, 68? Reply with only the number.",
+      "checks": [
+        {
+          "number": 71,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-105",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "pyth",
+      "prompt": "A rectangle is 5 by 12. What is its area? Reply with only the number.",
+      "checks": [
+        {
+          "number": 60,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-107",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "pyth",
+      "prompt": "A rectangle is 9 by 10. What is its area? Reply with only the number.",
+      "checks": [
+        {
+          "number": 90,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-109",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "pyth",
+      "prompt": "A rectangle is 8 by 15. What is its area? Reply with only the number.",
+      "checks": [
+        {
+          "number": 120,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-111",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "pyth",
+      "prompt": "A rectangle is 12 by 16. What is its area? Reply with only the number.",
+      "checks": [
+        {
+          "number": 192,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-reasoning-113",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "pyth",
+      "prompt": "A rectangle is 15 by 20. What is its area? Reply with only the number.",
+      "checks": [
+        {
+          "number": 300,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "qbal-reasoning-001",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "percent",
+      "prompt": "What is 30% of 30? Reply with only the number.",
+      "checks": [
+        {
+          "number": 9,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 0.52
+    },
+    {
+      "id": "qbal-reasoning-003",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "percent",
+      "prompt": "What is 50% of 50? Reply with only the number.",
+      "checks": [
+        {
+          "number": 25,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 0.52
+    },
+    {
+      "id": "qbal-reasoning-005",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "percent",
+      "prompt": "What is 70% of 70? Reply with only the number.",
+      "checks": [
+        {
+          "number": 49,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 0.52
+    },
+    {
+      "id": "qbal-reasoning-007",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "percent",
+      "prompt": "What is 90% of 30? Reply with only the number.",
+      "checks": [
+        {
+          "number": 27,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 0.52
+    },
+    {
+      "id": "qbal-reasoning-009",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "percent",
+      "prompt": "What is 30% of 50? Reply with only the number.",
+      "checks": [
+        {
+          "number": 15,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 0.52
+    },
+    {
+      "id": "qbal-reasoning-011",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "percent",
+      "prompt": "What is 50% of 70? Reply with only the number.",
+      "checks": [
+        {
+          "number": 35,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 0.52
+    },
+    {
+      "id": "qbal-reasoning-013",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "percent",
+      "prompt": "What is 70% of 30? Reply with only the number.",
+      "checks": [
+        {
+          "number": 21,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 0.52
+    },
+    {
+      "id": "qbal-reasoning-015",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "percent",
+      "prompt": "What is 90% of 50? Reply with only the number.",
+      "checks": [
+        {
+          "number": 45,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 0.52
+    },
+    {
+      "id": "qbal-reasoning-017",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "percent",
+      "prompt": "What is 30% of 70? Reply with only the number.",
+      "checks": [
+        {
+          "number": 21,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 0.52
+    },
+    {
+      "id": "qbal-reasoning-019",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "percent",
+      "prompt": "What is 50% of 30? Reply with only the number.",
+      "checks": [
+        {
+          "number": 15,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 0.52
+    },
+    {
+      "id": "qbal-reasoning-021",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "percent",
+      "prompt": "What is 70% of 50? Reply with only the number.",
+      "checks": [
+        {
+          "number": 35,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 0.52
+    },
+    {
+      "id": "qbal-reasoning-023",
+      "family": "reasoning",
+      "category": "reasoning",
+      "pattern": "percent",
+      "prompt": "What is 90% of 70? Reply with only the number.",
+      "checks": [
+        {
+          "number": 63,
+          "tol": 0.001
+        }
+      ],
+      "pilot_rate": 0.52
+    }
+  ]
+}

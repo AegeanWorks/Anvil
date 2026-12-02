@@ -1,0 +1,38 @@
+{
+ "name": "external-comprehension",
+ "items": [
+  {
+   "id": "ext-comprehension-0",
+   "family": "reasoning",
+   "category": "comprehension",
+   "prompt": "What is the value at index 2 of this returned array? function f(){ return [1,2,3].map(x=>x*x); } Reply with only the number.",
+   "checks": [
+    {
+     "containsNormalized": "9"
+    }
+   ]
+  },
+  {
+   "id": "ext-comprehension-1",
+   "family": "reasoning",
+   "category": "comprehension",
+   "prompt": "What does x equal here? const x = [10,20,30].reduce((a,b)=>a+b,0); Reply with only the number.",
+   "checks": [
+    {
+     "containsNormalized": "60"
+    }
+   ]
+  },
+  {
+   "id": "ext-comprehension-2",
+   "family": "reasoning",
+   "category": "comprehension",
+   "prompt": "What does this expression evaluate to? typeof [] Reply with only the word.",
+   "checks": [
+    {
+     "containsNormalized": "object"
+    }
+   ]
+  }
+ ]
+}

@@ -1,8 +1,9 @@
 //! Pure analyst adapter: rank structured evidence into a bounded EditSpec.
-//! It never calls a model or reads a file — an external analyst supplies the
+//! It never calls a model or reads a file �?" an external analyst supplies the
 //! structured signals, and this module is the auditable, testable boundary.
 
 use crate::bench::{ArmDelta, Verdict as BenchVerdict};
+use crate::harness::{fast_log_fields, log_fields_from_json};
 use crate::json::Json;
 use crate::{Axis, Edit, EditSpec, Matrix, Value, MAX_EDITS};
 
@@ -27,6 +28,9 @@ fn matrix_of(name: &str) -> Result<Matrix, String> {
         "gate_proj" => Ok(Matrix::GateProj),
         "up_proj" => Ok(Matrix::UpProj),
         "o_proj" => Ok(Matrix::OProj),
+        "q_proj" => Ok(Matrix::QProj),
+        "k_proj" => Ok(Matrix::KProj),
+        "v_proj" => Ok(Matrix::VProj),
         other => Err(format!("Why: unknown analyst matrix {other:?}. Fix: use a supported matrix name.")),
     }
 }
@@ -124,9 +128,17 @@ fn value_json(value: Value) -> String {
 pub fn feedback_factor(log_text: &str) -> f64 {
     let mut factor = 1.0;
     for line in log_text.lines().map(str::trim).filter(|l| !l.is_empty()) {
-        if let Ok(root) = Json::parse(line) {
-            let verdict = root.get("verdict").and_then(|v| v.as_str()).unwrap_or("");
-            factor *= match verdict {
+        // Malformed lines are skipped, exactly like the old `if let Ok`.
+        let parsed;
+        let fields = match fast_log_fields(line) {
+            Some(fields) => Some(fields),
+            None => match Json::parse(line) {
+                Ok(root) => { parsed = root; Some(log_fields_from_json(&parsed)) }
+                Err(_) => None,
+            },
+        };
+        if let Some(fields) = fields {
+            factor *= match fields.verdict.unwrap_or("") {
                 "Adopt" => 1.1,
                 "Tradeoff" => 0.8,
                 "Reject" => 0.5,
@@ -142,11 +154,18 @@ pub fn feedback_factor(log_text: &str) -> f64 {
 pub fn retire_unconfirmed(log_text: &str, threshold: usize) -> Result<Vec<String>, String> {
     let mut counts: std::collections::HashMap<String, (usize, usize)> = std::collections::HashMap::new();
     for line in log_text.lines().map(str::trim).filter(|l| !l.is_empty()) {
-        let root = Json::parse(line)?;
-        let family = root.get("family").and_then(|v| v.as_str())
+        let parsed;
+        let fields = match fast_log_fields(line) {
+            Some(fields) => fields,
+            None => {
+                parsed = Json::parse(line)?;
+                log_fields_from_json(&parsed)
+            }
+        };
+        let family = fields.family
             .ok_or_else(|| "Why: a measurement line has no 'family' tag. Fix: tag every arm.".to_string())?;
         let entry = counts.entry(family.to_string()).or_insert((0, 0));
-        match root.get("verdict").and_then(|v| v.as_str()).unwrap_or("") {
+        match fields.verdict.unwrap_or("") {
             "Adopt" => entry.0 += 1,
             "Reject" | "Tradeoff" => entry.1 += 1,
             _ => {}
@@ -242,6 +261,9 @@ pub fn spec_text(spec: &EditSpec) -> String {
             Matrix::GateProj => "gate_proj",
             Matrix::UpProj => "up_proj",
             Matrix::OProj => "o_proj",
+            Matrix::QProj => "q_proj",
+            Matrix::KProj => "k_proj",
+            Matrix::VProj => "v_proj",
         };
         let axis = if e.axis() == Axis::Row { "row" } else { "col" };
         let indices = e.indices().iter().map(|i| i.to_string()).collect::<Vec<_>>().join(",");
@@ -249,4 +271,75 @@ pub fn spec_text(spec: &EditSpec) -> String {
             e.layer(), value_json(e.value()))
     }).collect::<Vec<_>>().join(",");
     format!("{{\"edits\":[{entries}]}}\n")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn legacy_feedback_factor(log_text: &str) -> f64 {
+        let mut factor = 1.0;
+        for line in log_text.lines().map(str::trim).filter(|l| !l.is_empty()) {
+            if let Ok(root) = Json::parse(line) {
+                let verdict = root.get("verdict").and_then(|v| v.as_str()).unwrap_or("");
+                factor *= match verdict {
+                    "Adopt" => 1.1,
+                    "Tradeoff" => 0.8,
+                    "Reject" => 0.5,
+                    _ => 1.0,
+                };
+            }
+        }
+        factor
+    }
+
+    fn legacy_retire_unconfirmed(log_text: &str, threshold: usize) -> Result<Vec<String>, String> {
+        let mut counts: std::collections::HashMap<String, (usize, usize)> = std::collections::HashMap::new();
+        for line in log_text.lines().map(str::trim).filter(|l| !l.is_empty()) {
+            let root = Json::parse(line)?;
+            let family = root.get("family").and_then(|v| v.as_str())
+                .ok_or_else(|| "Why: a measurement line has no 'family' tag. Fix: tag every arm.".to_string())?;
+            let entry = counts.entry(family.to_string()).or_insert((0, 0));
+            match root.get("verdict").and_then(|v| v.as_str()).unwrap_or("") {
+                "Adopt" => entry.0 += 1,
+                "Reject" | "Tradeoff" => entry.1 += 1,
+                _ => {}
+            }
+        }
+        let mut retired: Vec<String> = counts.into_iter()
+            .filter(|(_, (adopts, rejects))| *adopts == 0 && *rejects >= threshold)
+            .map(|(family, _)| family)
+            .collect();
+        retired.sort();
+        Ok(retired)
+    }
+
+    #[test]
+    fn fast_log_reader_matches_the_parser_in_analyst_paths() {
+        let lines = [
+            r#"{"family":"a","verdict":"Adopt"}"#,
+            r#"{"family":"b","verdict":"Reject"}"#,
+            r#"{"family":"c","verdict":"Tradeoff"}"#,
+            r#"{"family":"a","verdict":"Reject"}"#,
+            r#"{"family":42,"verdict":"Adopt"}"#,
+            r#"{"family":"d","family":"e","verdict":"Adopt"}"#,
+            r#"{"family":7,"family":"e","verdict":"Adopt"}"#,
+            r#"{"verdict":"Adopt"}"#,
+            r#"{"family":"Ǹ","verdict":"Reject"}"#,
+            r#"{"family":"esc\ape","verdict":"Adopt"}"#,
+            r#"{"family":"nested","verdict":{"a":1}}"#,
+            r#"not json"#,
+            r#"[]"#,
+            r#"{}"#,
+        ];
+        for text in [lines.join("\n"), lines[..8].join("\n"), String::new()] {
+            assert_eq!(feedback_factor(&text), legacy_feedback_factor(&text));
+            assert_eq!(retire_unconfirmed(&text, 1), legacy_retire_unconfirmed(&text, 1));
+            assert_eq!(retire_unconfirmed(&text, 2), legacy_retire_unconfirmed(&text, 2));
+        }
+        for line in lines {
+            assert_eq!(feedback_factor(line), legacy_feedback_factor(line), "feedback {line}");
+            assert_eq!(retire_unconfirmed(line, 1), legacy_retire_unconfirmed(line, 1), "retire {line}");
+        }
+    }
 }

@@ -1,0 +1,72 @@
+{
+ "name": "external-code-repo",
+ "items": [
+  {
+   "id": "ext-code-repo-0",
+   "family": "coding",
+   "category": "code-repo",
+   "prompt": "This cart is wrong: function cartTotal(items){ let t=0; for(const i of items) t+=i.price*2; return t; }\nFix it so each item is counted once. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "cartTotal",
+      "cases": [
+       {
+        "args": [
+         {
+          "price": 5
+         }
+        ],
+        "expect": 5
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ext-code-repo-1",
+   "family": "coding",
+   "category": "code-repo",
+   "prompt": "This helper is wrong: function firstN(arr,n){ return arr.slice(0,n-1); }\nFix it so it returns the first n items. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "firstN",
+      "cases": [
+       {
+        "args": [
+         7,
+         8,
+         9
+        ],
+        "expect": 2
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ext-code-repo-2",
+   "family": "coding",
+   "category": "code-repo",
+   "prompt": "This check is wrong: function isAdult(age){ return age > 18; }\nFix it so age 18 passes. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "isAdult",
+      "cases": [
+       {
+        "args": [
+         18,
+         true
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

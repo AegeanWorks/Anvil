@@ -18,24 +18,95 @@ pub struct FrozenExam {
     pub items: Vec<ExamItem>,
 }
 
+/// Incremental FNV-1a sink. Implements `fmt::Write` so `write!` streams bytes
+/// straight into the accumulator, with no canonical String and no per-item
+/// `format!` temporaries. Byte-for-byte identical to the old two-pass hash.
+struct FnvHasher {
+    h: u64,
+}
+
+impl FnvHasher {
+    fn new() -> Self {
+        Self { h: 0xcbf29ce484222325u64 }
+    }
+
+    fn push_byte(&mut self, b: u8) {
+        self.h ^= b as u64;
+        self.h = self.h.wrapping_mul(0x100000001b3);
+    }
+}
+
+impl std::fmt::Write for FnvHasher {
+    fn write_str(&mut self, s: &str) -> std::fmt::Result {
+        for &b in s.as_bytes() {
+            self.push_byte(b);
+        }
+        Ok(())
+    }
+}
+
+/// Move the first occurrence of each requested key out of a parsed object in
+/// one pass. Only the first entry for a key is captured: later duplicates are
+/// skipped even when the first value has the wrong type, exactly like
+/// Json::get(key) followed by as_str/as_array. A non-object yields empty
+/// slots, matching get returning None on every key for a non-object.
+fn object_fields<const N: usize>(value: Json, keys: [&str; N]) -> [Option<Json>; N] {
+    let mut slots: [Option<Json>; N] = std::array::from_fn(|_| None);
+    if let Json::Obj(entries) = value {
+        for (key, val) in entries {
+            let mut target = None;
+            for (i, wanted) in keys.iter().enumerate() {
+                if slots[i].is_none() && key == *wanted {
+                    target = Some(i);
+                    break;
+                }
+            }
+            if let Some(i) = target {
+                slots[i] = Some(val);
+            }
+        }
+    }
+    slots
+}
+
+/// Consume a value and move its owned String out, mirroring as_str.
+fn take_str(value: Option<Json>) -> Option<String> {
+    match value { Some(Json::Str(s)) => Some(s), _ => None }
+}
+
+/// Consume a value and move its owned Vec<Json> out, mirroring as_array.
+fn take_arr(value: Option<Json>) -> Option<Vec<Json>> {
+    match value { Some(Json::Arr(a)) => Some(a), _ => None }
+}
+
 impl FrozenExam {
     pub fn from_json(text: &str) -> Result<Self, String> {
-        let root = Json::parse(text)?;
-        let name = root.get("name").and_then(|v| v.as_str()).unwrap_or("unnamed").to_string();
-        let arr = root.get("items").and_then(|v| v.as_array())
+        Self::from_json_owned(Json::parse(text)?)
+    }
+
+    /// Build a frozen exam from an already-parsed Json, moving the field
+    /// strings and check arrays out of root instead of copying them. Value
+    /// selection, defaults and error strings are identical to the old
+    /// get(...).and_then(...) chain.
+    pub fn from_json_owned(root: Json) -> Result<Self, String> {
+        let [name_value, items_value] = object_fields(root, ["name", "items"]);
+        let name = take_str(name_value).unwrap_or_else(|| "unnamed".to_string());
+        let arr = take_arr(items_value)
             .ok_or_else(|| "Why: frozen exam needs an 'items' array.".to_string())?;
-        let mut items = Vec::new();
-        for (i, entry) in arr.iter().enumerate() {
-            let id = entry.get("id").and_then(|v| v.as_str())
-                .ok_or_else(|| format!("Why: exam item {i} has no id."))?.to_string();
-            let family = entry.get("family").and_then(|v| v.as_str())
-                .ok_or_else(|| format!("Why: exam item {id} has no family."))?.to_string();
+        let mut items = Vec::with_capacity(arr.len());
+        for (i, entry) in arr.into_iter().enumerate() {
+            let [id_value, family_value, category_value, prompt_value, checks_value] =
+                object_fields(entry, ["id", "family", "category", "prompt", "checks"]);
+            let id = take_str(id_value)
+                .ok_or_else(|| format!("Why: exam item {i} has no id."))?;
+            let family = take_str(family_value)
+                .ok_or_else(|| format!("Why: exam item {id} has no family."))?;
             if !matches!(family.as_str(), "coding" | "comprehension" | "recall" | "reasoning") {
                 return Err(format!("Why: item {id} has unknown family {family:?}. Fix: use coding, comprehension, recall or reasoning."));
             }
-            let category = entry.get("category").and_then(|v| v.as_str()).unwrap_or(&family).to_string();
-            let prompt = entry.get("prompt").and_then(|v| v.as_str()).unwrap_or("").to_string();
-            let checks = entry.get("checks").and_then(|v| v.as_array()).unwrap_or(&[]).to_vec();
+            let category = take_str(category_value).unwrap_or_else(|| family.clone());
+            let prompt = take_str(prompt_value).unwrap_or_default();
+            let checks = take_arr(checks_value).unwrap_or_default();
             items.push(ExamItem { id, family, category, prompt, checks });
         }
         Ok(Self { name, items })
@@ -53,16 +124,16 @@ impl FrozenExam {
     }
 
     pub fn hash(&self) -> u64 {
-        let mut canonical = self.name.clone();
+        use std::fmt::Write as _;
+        let mut w = FnvHasher::new();
+        // Same byte stream as the old canonical String, fed straight to FNV.
+        w.write_str(&self.name).expect("FnvHasher::write_str is infallible");
         for i in &self.items {
-            canonical.push_str(&format!("\u{1f}{}\u{1e}{}\u{1e}{}\u{1e}{}\u{1e}{:?}", i.id, i.family, i.category, i.prompt, i.checks));
+            write!(w, "\u{1f}{}\u{1e}{}\u{1e}{}\u{1e}{}\u{1e}{:?}",
+                i.id, i.family, i.category, i.prompt, i.checks)
+                .expect("FnvHasher::write_str is infallible");
         }
-        let mut h = 0xcbf29ce484222325u64;
-        for b in canonical.as_bytes() {
-            h ^= *b as u64;
-            h = h.wrapping_mul(0x100000001b3);
-        }
-        h
+        w.h
     }
 }
 

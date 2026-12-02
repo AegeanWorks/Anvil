@@ -79,11 +79,16 @@ fn js_test_check(entry: &str, args: Vec<Json>, expect: Json) -> Vec<Json> {
 }
 
 /// One of 32 distinct names, so an item index maps to a unique syllogism.
-fn syllogism_name(index: u64) -> String {
-    const PREFIX: [&str; 8] = ["Al", "Bo", "Cy", "Da", "Ed", "Fi", "Gu", "Ha"];
-    const SUFFIX: [&str; 4] = ["n", "ra", "mo", "li"];
-    let index = (index % 32) as usize;
-    format!("{}{}", PREFIX[index / 4], SUFFIX[index % 4])
+/// Precomputed as literals: the old formatting path allocated a String on
+/// every call (about five per generated item), while the 32 names are fixed.
+fn syllogism_name(index: u64) -> &'static str {
+    const NAMES: [&str; 32] = [
+        "Aln", "Alra", "Almo", "Alli", "Bon", "Bora", "Bomo", "Boli",
+        "Cyn", "Cyra", "Cymo", "Cyli", "Dan", "Dara", "Damo", "Dali",
+        "Edn", "Edra", "Edmo", "Edli", "Fin", "Fira", "Fimo", "Fili",
+        "Gun", "Gura", "Gumo", "Guli", "Han", "Hara", "Hamo", "Hali",
+    ];
+    NAMES[(index % 32) as usize]
 }
 
 fn rollup(category: &str) -> Option<&'static str> {
@@ -154,7 +159,7 @@ pub fn generate(category: &str, seed: u64, count: usize) -> Vec<ExamItem> {
                     if tall == mid || mid == short || tall == short { return None; }
                     Some((format!("{} is taller than {}. {} is taller than {}. Who is shortest? Reply with only the name.",
                             syllogism_name(tall), syllogism_name(mid), syllogism_name(mid), syllogism_name(short)),
-                        check("containsNormalized", &syllogism_name(short))))
+                        check("containsNormalized", syllogism_name(short))))
                 }),
             },
             "recall" | "context" => {
@@ -379,4 +384,26 @@ pub fn generate_calibrated(category: &str, seed: u64, count: usize) -> Vec<ExamI
         });
     }
     items
+}
+
+#[cfg(test)]
+mod tests {
+    use super::syllogism_name;
+
+    /// Pins all 32 names byte-for-byte, including modulo wrap for indices
+    /// beyond 31. The generated-output fingerprints pin the same names as
+    /// they appear in reasoning prompts and checks.
+    #[test]
+    fn syllogism_names_are_exactly_pinned() {
+        const EXPECTED: [&str; 32] = [
+            "Aln", "Alra", "Almo", "Alli", "Bon", "Bora", "Bomo", "Boli",
+            "Cyn", "Cyra", "Cymo", "Cyli", "Dan", "Dara", "Damo", "Dali",
+            "Edn", "Edra", "Edmo", "Edli", "Fin", "Fira", "Fimo", "Fili",
+            "Gun", "Gura", "Gumo", "Guli", "Han", "Hara", "Hamo", "Hali",
+        ];
+        for (index, expected) in EXPECTED.iter().enumerate() {
+            assert_eq!(syllogism_name(index as u64), *expected, "name {index}");
+            assert_eq!(syllogism_name(index as u64 + 32), *expected, "wrapped name {index}");
+        }
+    }
 }

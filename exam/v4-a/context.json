@@ -1,0 +1,679 @@
+{
+  "name": "v4-a-context",
+  "items": [
+    {
+      "id": "q-context-000",
+      "family": "recall",
+      "category": "context",
+      "pattern": "plain",
+      "prompt": "Ledger: row 0: tree 50 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 50,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-002",
+      "family": "recall",
+      "category": "context",
+      "pattern": "plain",
+      "prompt": "Ledger: row 2: tree 52 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 52,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-004",
+      "family": "recall",
+      "category": "context",
+      "pattern": "plain",
+      "prompt": "Ledger: row 4: tree 54 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 54,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-006",
+      "family": "recall",
+      "category": "context",
+      "pattern": "plain",
+      "prompt": "Ledger: row 6: tree 56 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 56,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-008",
+      "family": "recall",
+      "category": "context",
+      "pattern": "plain",
+      "prompt": "Ledger: row 8: tree 58 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 58,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-010",
+      "family": "recall",
+      "category": "context",
+      "pattern": "plain",
+      "prompt": "Ledger: row 10: tree 60 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 60,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-012",
+      "family": "recall",
+      "category": "context",
+      "pattern": "plain",
+      "prompt": "Ledger: row 12: tree 62 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 62,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-014",
+      "family": "recall",
+      "category": "context",
+      "pattern": "plain",
+      "prompt": "Ledger: row 14: tree 64 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 64,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-016",
+      "family": "recall",
+      "category": "context",
+      "pattern": "plain",
+      "prompt": "Ledger: row 16: tree 66 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 66,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-018",
+      "family": "recall",
+      "category": "context",
+      "pattern": "plain",
+      "prompt": "Ledger: row 18: tree 68 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 68,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-020",
+      "family": "recall",
+      "category": "context",
+      "pattern": "plain",
+      "prompt": "Ledger: row 20: tree 70 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 70,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-022",
+      "family": "recall",
+      "category": "context",
+      "pattern": "plain",
+      "prompt": "Ledger: row 22: tree 72 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 72,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-024",
+      "family": "recall",
+      "category": "context",
+      "pattern": "plain",
+      "prompt": "Ledger: row 24: tree 74 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 74,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-026",
+      "family": "recall",
+      "category": "context",
+      "pattern": "noise3",
+      "prompt": "Ledger: row 1: tree 2 holds the oak nest. row 2: tree 3 holds the oak nest. row 3: tree 4 holds the oak nest. row 10: tree 71 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 71,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-028",
+      "family": "recall",
+      "category": "context",
+      "pattern": "noise3",
+      "prompt": "Ledger: row 3: tree 4 holds the oak nest. row 4: tree 5 holds the oak nest. row 5: tree 6 holds the oak nest. row 12: tree 73 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 73,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-030",
+      "family": "recall",
+      "category": "context",
+      "pattern": "noise3",
+      "prompt": "Ledger: row 5: tree 6 holds the oak nest. row 6: tree 7 holds the oak nest. row 7: tree 8 holds the oak nest. row 14: tree 75 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 75,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-032",
+      "family": "recall",
+      "category": "context",
+      "pattern": "noise3",
+      "prompt": "Ledger: row 7: tree 8 holds the oak nest. row 8: tree 9 holds the oak nest. row 9: tree 10 holds the oak nest. row 16: tree 77 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 77,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-034",
+      "family": "recall",
+      "category": "context",
+      "pattern": "noise3",
+      "prompt": "Ledger: row 9: tree 10 holds the oak nest. row 10: tree 11 holds the oak nest. row 11: tree 12 holds the oak nest. row 18: tree 79 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 79,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-036",
+      "family": "recall",
+      "category": "context",
+      "pattern": "noise3",
+      "prompt": "Ledger: row 11: tree 12 holds the oak nest. row 12: tree 13 holds the oak nest. row 13: tree 14 holds the oak nest. row 20: tree 81 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 81,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-038",
+      "family": "recall",
+      "category": "context",
+      "pattern": "noise3",
+      "prompt": "Ledger: row 13: tree 14 holds the oak nest. row 14: tree 15 holds the oak nest. row 15: tree 16 holds the oak nest. row 22: tree 83 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 83,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-040",
+      "family": "recall",
+      "category": "context",
+      "pattern": "noise3",
+      "prompt": "Ledger: row 15: tree 16 holds the oak nest. row 16: tree 17 holds the oak nest. row 17: tree 18 holds the oak nest. row 24: tree 85 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 85,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-042",
+      "family": "recall",
+      "category": "context",
+      "pattern": "noise3",
+      "prompt": "Ledger: row 17: tree 18 holds the oak nest. row 18: tree 19 holds the oak nest. row 19: tree 20 holds the oak nest. row 26: tree 87 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 87,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-044",
+      "family": "recall",
+      "category": "context",
+      "pattern": "noise3",
+      "prompt": "Ledger: row 19: tree 20 holds the oak nest. row 20: tree 21 holds the oak nest. row 21: tree 22 holds the oak nest. row 28: tree 89 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 89,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-046",
+      "family": "recall",
+      "category": "context",
+      "pattern": "noise3",
+      "prompt": "Ledger: row 21: tree 22 holds the oak nest. row 22: tree 23 holds the oak nest. row 23: tree 24 holds the oak nest. row 30: tree 91 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 91,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-048",
+      "family": "recall",
+      "category": "context",
+      "pattern": "noise3",
+      "prompt": "Ledger: row 23: tree 24 holds the oak nest. row 24: tree 25 holds the oak nest. row 25: tree 26 holds the oak nest. row 32: tree 93 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 93,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-050",
+      "family": "recall",
+      "category": "context",
+      "pattern": "noise6",
+      "prompt": "Ledger: row 0: tree 1 holds the ash nest. row 1: tree 2 holds the oak nest. row 2: tree 3 holds the ash nest. row 3: tree 4 holds the oak nest. row 4: tree 5 holds the ash nest. row 5: tree 6 holds the oak nest. row 20: tree 90 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 90,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-052",
+      "family": "recall",
+      "category": "context",
+      "pattern": "noise6",
+      "prompt": "Ledger: row 2: tree 3 holds the ash nest. row 3: tree 4 holds the oak nest. row 4: tree 5 holds the ash nest. row 5: tree 6 holds the oak nest. row 6: tree 7 holds the ash nest. row 7: tree 8 holds the oak nest. row 22: tree 92 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 92,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-054",
+      "family": "recall",
+      "category": "context",
+      "pattern": "noise6",
+      "prompt": "Ledger: row 4: tree 5 holds the ash nest. row 5: tree 6 holds the oak nest. row 6: tree 7 holds the ash nest. row 7: tree 8 holds the oak nest. row 8: tree 9 holds the ash nest. row 9: tree 10 holds the oak nest. row 24: tree 94 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 94,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-056",
+      "family": "recall",
+      "category": "context",
+      "pattern": "noise6",
+      "prompt": "Ledger: row 6: tree 7 holds the ash nest. row 7: tree 8 holds the oak nest. row 8: tree 9 holds the ash nest. row 9: tree 10 holds the oak nest. row 10: tree 11 holds the ash nest. row 11: tree 12 holds the oak nest. row 26: tree 96 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 96,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-058",
+      "family": "recall",
+      "category": "context",
+      "pattern": "noise6",
+      "prompt": "Ledger: row 8: tree 9 holds the ash nest. row 9: tree 10 holds the oak nest. row 10: tree 11 holds the ash nest. row 11: tree 12 holds the oak nest. row 12: tree 13 holds the ash nest. row 13: tree 14 holds the oak nest. row 28: tree 98 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 98,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-060",
+      "family": "recall",
+      "category": "context",
+      "pattern": "noise6",
+      "prompt": "Ledger: row 10: tree 11 holds the ash nest. row 11: tree 12 holds the oak nest. row 12: tree 13 holds the ash nest. row 13: tree 14 holds the oak nest. row 14: tree 15 holds the ash nest. row 15: tree 16 holds the oak nest. row 30: tree 100 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 100,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-062",
+      "family": "recall",
+      "category": "context",
+      "pattern": "noise6",
+      "prompt": "Ledger: row 12: tree 13 holds the ash nest. row 13: tree 14 holds the oak nest. row 14: tree 15 holds the ash nest. row 15: tree 16 holds the oak nest. row 16: tree 17 holds the ash nest. row 17: tree 18 holds the oak nest. row 32: tree 102 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 102,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-064",
+      "family": "recall",
+      "category": "context",
+      "pattern": "noise6",
+      "prompt": "Ledger: row 14: tree 15 holds the ash nest. row 15: tree 16 holds the oak nest. row 16: tree 17 holds the ash nest. row 17: tree 18 holds the oak nest. row 18: tree 19 holds the ash nest. row 19: tree 20 holds the oak nest. row 34: tree 104 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 104,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-066",
+      "family": "recall",
+      "category": "context",
+      "pattern": "noise6",
+      "prompt": "Ledger: row 16: tree 17 holds the ash nest. row 17: tree 18 holds the oak nest. row 18: tree 19 holds the ash nest. row 19: tree 20 holds the oak nest. row 20: tree 21 holds the ash nest. row 21: tree 22 holds the oak nest. row 36: tree 106 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 106,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-068",
+      "family": "recall",
+      "category": "context",
+      "pattern": "noise6",
+      "prompt": "Ledger: row 18: tree 19 holds the ash nest. row 19: tree 20 holds the oak nest. row 20: tree 21 holds the ash nest. row 21: tree 22 holds the oak nest. row 22: tree 23 holds the ash nest. row 23: tree 24 holds the oak nest. row 38: tree 108 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 108,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-070",
+      "family": "recall",
+      "category": "context",
+      "pattern": "noise6",
+      "prompt": "Ledger: row 20: tree 21 holds the ash nest. row 21: tree 22 holds the oak nest. row 22: tree 23 holds the ash nest. row 23: tree 24 holds the oak nest. row 24: tree 25 holds the ash nest. row 25: tree 26 holds the oak nest. row 40: tree 110 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 110,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-072",
+      "family": "recall",
+      "category": "context",
+      "pattern": "noise6",
+      "prompt": "Ledger: row 22: tree 23 holds the ash nest. row 23: tree 24 holds the oak nest. row 24: tree 25 holds the ash nest. row 25: tree 26 holds the oak nest. row 26: tree 27 holds the ash nest. row 27: tree 28 holds the oak nest. row 42: tree 112 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 112,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-074",
+      "family": "recall",
+      "category": "context",
+      "pattern": "noise6",
+      "prompt": "Ledger: row 24: tree 25 holds the ash nest. row 25: tree 26 holds the oak nest. row 26: tree 27 holds the ash nest. row 27: tree 28 holds the oak nest. row 28: tree 29 holds the ash nest. row 29: tree 30 holds the oak nest. row 44: tree 114 holds the maple nest.\nQuestion: At which tree is the maple nest? Reply with only the number.",
+      "checks": [
+        {
+          "number": 114,
+          "tol": 0.001
+        }
+      ]
+    },
+    {
+      "id": "q-context-076",
+      "family": "recall",
+      "category": "context",
+      "pattern": "needle",
+      "prompt": "Registry: slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4. slot 10: value KEY-1013. slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4.\nQuestion: What value is at slot 10? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "KEY-1013"
+        }
+      ]
+    },
+    {
+      "id": "q-context-078",
+      "family": "recall",
+      "category": "context",
+      "pattern": "needle",
+      "prompt": "Registry: slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4. slot 12: value KEY-1039. slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4.\nQuestion: What value is at slot 12? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "KEY-1039"
+        }
+      ]
+    },
+    {
+      "id": "q-context-080",
+      "family": "recall",
+      "category": "context",
+      "pattern": "needle",
+      "prompt": "Registry: slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4. slot 14: value KEY-1065. slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4.\nQuestion: What value is at slot 14? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "KEY-1065"
+        }
+      ]
+    },
+    {
+      "id": "q-context-082",
+      "family": "recall",
+      "category": "context",
+      "pattern": "needle",
+      "prompt": "Registry: slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4. slot 16: value KEY-1091. slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4.\nQuestion: What value is at slot 16? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "KEY-1091"
+        }
+      ]
+    },
+    {
+      "id": "q-context-084",
+      "family": "recall",
+      "category": "context",
+      "pattern": "needle",
+      "prompt": "Registry: slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4. slot 18: value KEY-1117. slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4.\nQuestion: What value is at slot 18? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "KEY-1117"
+        }
+      ]
+    },
+    {
+      "id": "q-context-086",
+      "family": "recall",
+      "category": "context",
+      "pattern": "needle",
+      "prompt": "Registry: slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4. slot 20: value KEY-1143. slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4.\nQuestion: What value is at slot 20? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "KEY-1143"
+        }
+      ]
+    },
+    {
+      "id": "q-context-088",
+      "family": "recall",
+      "category": "context",
+      "pattern": "needle",
+      "prompt": "Registry: slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4. slot 22: value KEY-1169. slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4.\nQuestion: What value is at slot 22? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "KEY-1169"
+        }
+      ]
+    },
+    {
+      "id": "q-context-090",
+      "family": "recall",
+      "category": "context",
+      "pattern": "needle",
+      "prompt": "Registry: slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4. slot 24: value KEY-1195. slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4.\nQuestion: What value is at slot 24? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "KEY-1195"
+        }
+      ]
+    },
+    {
+      "id": "q-context-092",
+      "family": "recall",
+      "category": "context",
+      "pattern": "needle",
+      "prompt": "Registry: slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4. slot 26: value KEY-1221. slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4.\nQuestion: What value is at slot 26? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "KEY-1221"
+        }
+      ]
+    },
+    {
+      "id": "q-context-094",
+      "family": "recall",
+      "category": "context",
+      "pattern": "needle",
+      "prompt": "Registry: slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4. slot 28: value KEY-1247. slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4.\nQuestion: What value is at slot 28? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "KEY-1247"
+        }
+      ]
+    },
+    {
+      "id": "q-context-096",
+      "family": "recall",
+      "category": "context",
+      "pattern": "needle",
+      "prompt": "Registry: slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4. slot 30: value KEY-1273. slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4.\nQuestion: What value is at slot 30? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "KEY-1273"
+        }
+      ]
+    },
+    {
+      "id": "q-context-098",
+      "family": "recall",
+      "category": "context",
+      "pattern": "needle",
+      "prompt": "Registry: slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4. slot 32: value KEY-1299. slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4.\nQuestion: What value is at slot 32? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "KEY-1299"
+        }
+      ]
+    },
+    {
+      "id": "q-context-100",
+      "family": "recall",
+      "category": "context",
+      "pattern": "needle",
+      "prompt": "Registry: slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4. slot 34: value KEY-1325. slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4.\nQuestion: What value is at slot 34? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "KEY-1325"
+        }
+      ]
+    },
+    {
+      "id": "q-context-102",
+      "family": "recall",
+      "category": "context",
+      "pattern": "needle",
+      "prompt": "Registry: slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4. slot 36: value KEY-1351. slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4.\nQuestion: What value is at slot 36? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "KEY-1351"
+        }
+      ]
+    },
+    {
+      "id": "q-context-104",
+      "family": "recall",
+      "category": "context",
+      "pattern": "needle",
+      "prompt": "Registry: slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4. slot 38: value KEY-1377. slot 0: value V0. slot 1: value V1. slot 2: value V2. slot 3: value V3. slot 4: value V4.\nQuestion: What value is at slot 38? Reply with only the value.",
+      "checks": [
+        {
+          "contains": "KEY-1377"
+        }
+      ]
+    }
+  ]
+}

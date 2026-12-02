@@ -40,6 +40,39 @@ fn frozen_hash_is_stable_and_detects_an_item_change() {
 }
 
 #[test]
+fn itemset_hash_pins_legacy_byte_stream_value() {
+    // Pinned from the old two-pass canonical-String hash. The incremental
+    // FNV-1a writer must stream identical bytes for every check kind and
+    // separator, including f64 formatting edges (42.0 -> "42", 0.0 -> "0").
+    let set = anvil::harness::ItemSet {
+        items: vec![
+            anvil::harness::Item {
+                id: "alpha".into(),
+                prompt: "what is 2+2?".into(),
+                checks: vec![
+                    anvil::harness::Check::Exact("4".into()),
+                    anvil::harness::Check::Contains("answer".into()),
+                    anvil::harness::Check::Numeric { expected: 3.5, tol: 0.25 },
+                    anvil::harness::Check::Numeric { expected: 42.0, tol: 0.5 },
+                    anvil::harness::Check::Numeric { expected: -1.5, tol: 0.0 },
+                ],
+            },
+            anvil::harness::Item {
+                id: "beta".into(),
+                prompt: "say hi".into(),
+                checks: vec![anvil::harness::Check::Exact("hi".into())],
+            },
+            anvil::harness::Item {
+                id: "gamma".into(),
+                prompt: String::new(),
+                checks: vec![],
+            },
+        ],
+    };
+    assert_eq!(set.hash(), 15_980_293_065_609_821_991u64);
+}
+
+#[test]
 fn regrade_requires_exact_coverage_and_computes_metrics() {
     let (items, manifest, gens) = setup();
     let m = regrade(&items, &manifest, &gens).expect("full coverage");

@@ -2,7 +2,7 @@
   "created": "2026-11-22",
   "gate_outputs": [],
   "gates": {
-    "evidence": "cargo +stable-x86_64-pc-windows-gnu run --quiet -- delivery-check --log examples/measurements.jsonl --adr .aikit/decisions.md --min-families 2"
+    "evidence": "cargo +stable-x86_64-pc-windows-gnu run --quiet --bin anvil -- delivery-check --log runs/measurements.jsonl --adr .aikit/decisions.md --min-families 2"
   },
   "has_ui": false,
   "map_coverage": "skip",
@@ -26,7 +26,7 @@
     "machine-learning",
     "model-optimization"
   ],
-  "ui_checked_at": "2026-11-28",
+  "ui_checked_at": "2026-12-01",
   "ui_evidence": [],
   "ui_kind": "library",
   "ui_required": false,

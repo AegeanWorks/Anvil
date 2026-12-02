@@ -1,0 +1,38 @@
+{
+ "name": "external-reasoning",
+ "items": [
+  {
+   "id": "ext-reasoning-0",
+   "family": "reasoning",
+   "category": "reasoning",
+   "prompt": "A train leaves at 14:45 and arrives at 16:10. How many minutes is the trip? Reply with only the number.",
+   "checks": [
+    {
+     "number": 85
+    }
+   ]
+  },
+  {
+   "id": "ext-reasoning-1",
+   "family": "reasoning",
+   "category": "reasoning",
+   "prompt": "A shirt costs 40 after a 20% discount. What was the original price? Reply with only the number.",
+   "checks": [
+    {
+     "number": 50
+    }
+   ]
+  },
+  {
+   "id": "ext-reasoning-2",
+   "family": "reasoning",
+   "category": "reasoning",
+   "prompt": "A rectangle is 3.5 by 8. What is its perimeter? Reply with only the number.",
+   "checks": [
+    {
+     "number": 23
+    }
+   ]
+  }
+ ]
+}

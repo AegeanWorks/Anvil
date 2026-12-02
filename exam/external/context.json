@@ -1,0 +1,38 @@
+{
+ "name": "external-context",
+ "items": [
+  {
+   "id": "ext-context-0",
+   "family": "recall",
+   "category": "context",
+   "prompt": "At the market, buy: chalk, twine, and a brass hinge. Question: which item comes last alphabetically? Reply with only the word.",
+   "checks": [
+    {
+     "containsNormalized": "twine"
+    }
+   ]
+  },
+  {
+   "id": "ext-context-1",
+   "family": "recall",
+   "category": "context",
+   "prompt": "Boarding pass: seat 14A, gate B7, flight QN-302. Question: which gate? Reply with only the gate.",
+   "checks": [
+    {
+     "containsNormalized": "B7"
+    }
+   ]
+  },
+  {
+   "id": "ext-context-2",
+   "family": "recall",
+   "category": "context",
+   "prompt": "The recipe needs saffron before cardamom. Question: which spice goes first? Reply with only the word.",
+   "checks": [
+    {
+     "containsNormalized": "saffron"
+    }
+   ]
+  }
+ ]
+}

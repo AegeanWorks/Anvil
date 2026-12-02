@@ -1,0 +1,285 @@
+{
+  "name": "shotgun-code-long",
+  "items": [
+    {
+      "id": "q-code-long-000",
+      "family": "coding",
+      "category": "code-long",
+      "pattern": "sum",
+      "prompt": "Return only JavaScript code. Define function total0(n) that returns 1+2+...+n using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "total0",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              },
+              {
+                "args": [
+                  10
+                ],
+                "expect": 55
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-long-001",
+      "family": "coding",
+      "category": "code-long",
+      "pattern": "sum",
+      "prompt": "Return only JavaScript code. Define function total1(n) that returns 1+2+...+n using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "total1",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              },
+              {
+                "args": [
+                  10
+                ],
+                "expect": 55
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-long-002",
+      "family": "coding",
+      "category": "code-long",
+      "pattern": "sum",
+      "prompt": "Return only JavaScript code. Define function total2(n) that returns 1+2+...+n using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "total2",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              },
+              {
+                "args": [
+                  10
+                ],
+                "expect": 55
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-long-003",
+      "family": "coding",
+      "category": "code-long",
+      "pattern": "sum",
+      "prompt": "Return only JavaScript code. Define function total3(n) that returns 1+2+...+n using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "total3",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              },
+              {
+                "args": [
+                  10
+                ],
+                "expect": 55
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-long-004",
+      "family": "coding",
+      "category": "code-long",
+      "pattern": "sum",
+      "prompt": "Return only JavaScript code. Define function total4(n) that returns 1+2+...+n using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "total4",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              },
+              {
+                "args": [
+                  10
+                ],
+                "expect": 55
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-long-005",
+      "family": "coding",
+      "category": "code-long",
+      "pattern": "sum",
+      "prompt": "Return only JavaScript code. Define function total5(n) that returns 1+2+...+n using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "total5",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              },
+              {
+                "args": [
+                  10
+                ],
+                "expect": 55
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-long-006",
+      "family": "coding",
+      "category": "code-long",
+      "pattern": "sum",
+      "prompt": "Return only JavaScript code. Define function total6(n) that returns 1+2+...+n using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "total6",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              },
+              {
+                "args": [
+                  10
+                ],
+                "expect": 55
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-long-007",
+      "family": "coding",
+      "category": "code-long",
+      "pattern": "sum",
+      "prompt": "Return only JavaScript code. Define function total7(n) that returns 1+2+...+n using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "total7",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              },
+              {
+                "args": [
+                  10
+                ],
+                "expect": 55
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-long-008",
+      "family": "coding",
+      "category": "code-long",
+      "pattern": "sum",
+      "prompt": "Return only JavaScript code. Define function total8(n) that returns 1+2+...+n using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "total8",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              },
+              {
+                "args": [
+                  10
+                ],
+                "expect": 55
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-code-long-009",
+      "family": "coding",
+      "category": "code-long",
+      "pattern": "sum",
+      "prompt": "Return only JavaScript code. Define function total9(n) that returns 1+2+...+n using a loop:",
+      "checks": [
+        {
+          "jsTests": {
+            "entry": "total9",
+            "cases": [
+              {
+                "args": [
+                  5
+                ],
+                "expect": 15
+              },
+              {
+                "args": [
+                  10
+                ],
+                "expect": 55
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
