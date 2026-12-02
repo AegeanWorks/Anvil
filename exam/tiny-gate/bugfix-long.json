@@ -1,0 +1,445 @@
+{
+ "name": "fresh-bugfix-long-20261204",
+ "items": [
+  {
+   "id": "bugfix-long-20261204-0",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let acc=0; for (let i=3; i<len; i++) acc+=i;\nFix it so it includes len. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=len"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-1",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let sum=0; for (let i=4; i<n; i++) sum+=i;\nFix it so it includes n. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=n"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-2",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let q=0; for (let i=9; i<n; i++) q+=i;\nFix it so it includes n. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=n"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-3",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let s=0; for (let i=9; i<end; i++) s+=i;\nFix it so it includes end. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=end"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-4",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let total=0; for (let i=7; i<max; i++) total+=i;\nFix it so it includes max. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=max"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-5",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let out=0; for (let i=4; i<count; i++) out+=i;\nFix it so it includes count. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=count"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-6",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let s=0; for (let i=3; i<count; i++) s+=i;\nFix it so it includes count. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=count"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-7",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let sum=0; for (let i=3; i<end; i++) sum+=i;\nFix it so it includes end. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=end"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-8",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let sum=0; for (let i=1; i<len; i++) sum+=i;\nFix it so it includes len. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=len"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-9",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let out=0; for (let i=4; i<top; i++) out+=i;\nFix it so it includes top. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=top"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-10",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let acc=0; for (let i=1; i<n; i++) acc+=i;\nFix it so it includes n. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=n"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-11",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let out=0; for (let i=3; i<len; i++) out+=i;\nFix it so it includes len. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=len"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-12",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let out=0; for (let i=7; i<n; i++) out+=i;\nFix it so it includes n. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=n"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-13",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let sum=0; for (let i=6; i<len; i++) sum+=i;\nFix it so it includes len. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=len"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-14",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let acc=0; for (let i=2; i<n; i++) acc+=i;\nFix it so it includes n. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=n"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-15",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let total=0; for (let i=4; i<max; i++) total+=i;\nFix it so it includes max. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=max"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-16",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let s=0; for (let i=7; i<n; i++) s+=i;\nFix it so it includes n. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=n"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-17",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let s=0; for (let i=8; i<max; i++) s+=i;\nFix it so it includes max. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=max"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-18",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let acc=0; for (let i=9; i<top; i++) acc+=i;\nFix it so it includes top. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=top"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-19",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let total=0; for (let i=3; i<top; i++) total+=i;\nFix it so it includes top. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=top"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-20",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let s=0; for (let i=7; i<len; i++) s+=i;\nFix it so it includes len. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=len"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-21",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let out=0; for (let i=3; i<max; i++) out+=i;\nFix it so it includes max. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=max"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-22",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let q=0; for (let i=5; i<max; i++) q+=i;\nFix it so it includes max. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=max"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-23",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let sum=0; for (let i=4; i<top; i++) sum+=i;\nFix it so it includes top. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=top"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-24",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let q=0; for (let i=8; i<end; i++) q+=i;\nFix it so it includes end. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=end"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-25",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let sum=0; for (let i=1; i<top; i++) sum+=i;\nFix it so it includes top. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=top"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-26",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let sum=0; for (let i=5; i<n; i++) sum+=i;\nFix it so it includes n. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=n"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-27",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let out=0; for (let i=3; i<end; i++) out+=i;\nFix it so it includes end. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=end"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-28",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let out=0; for (let i=3; i<top; i++) out+=i;\nFix it so it includes top. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=top"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-29",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let acc=0; for (let i=2; i<top; i++) acc+=i;\nFix it so it includes top. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=top"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-30",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let total=0; for (let i=9; i<n; i++) total+=i;\nFix it so it includes n. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=n"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-31",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let s=0; for (let i=3; i<max; i++) s+=i;\nFix it so it includes max. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=max"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-32",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let total=0; for (let i=8; i<top; i++) total+=i;\nFix it so it includes top. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=top"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-33",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let acc=0; for (let i=6; i<n; i++) acc+=i;\nFix it so it includes n. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=n"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-34",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let acc=0; for (let i=2; i<end; i++) acc+=i;\nFix it so it includes end. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=end"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-35",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let s=0; for (let i=2; i<end; i++) s+=i;\nFix it so it includes end. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=end"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-36",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let acc=0; for (let i=8; i<end; i++) acc+=i;\nFix it so it includes end. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=end"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-37",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let out=0; for (let i=6; i<n; i++) out+=i;\nFix it so it includes n. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=n"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-38",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let sum=0; for (let i=3; i<top; i++) sum+=i;\nFix it so it includes top. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=top"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-39",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let q=0; for (let i=5; i<len; i++) q+=i;\nFix it so it includes len. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=len"
+    }
+   ]
+  }
+ ]
+}
