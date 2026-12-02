@@ -25,10 +25,10 @@ def main():
     ap.add_argument('--tokenizer', default=DEFAULT_TOKDIR)
     ap.add_argument('--exams', default='exam/v6-big')
     ap.add_argument('--k', type=int, default=4)
-    ap.add_argument('--layer', type=int, default=0)
+    ap.add_argument('--layers', default='0')
     ap.add_argument('--theta', type=float, default=10000.0)
     ap.add_argument('--last', type=int, default=24)
-    ap.add_argument('--out', default='runs/wave133/category_rank.json')
+    ap.add_argument('--out', default='runs/wave133/category_rank.json')  # layer tag appended per --layers
     args = ap.parse_args()
 
     import gguf
@@ -43,18 +43,10 @@ def main():
     embd = int(f.parts[-1][0])
     f = meta.get(f'{arch}.attention.layer_norm_rms_epsilon')
     eps = float(np.frombuffer(f.parts[-1].tobytes(), dtype=np.float32)[0]) if f else 1e-5
-    L = args.layer
+    layers = [int(x) for x in args.layers.split(',') if x.strip()]
     head_dim = embd // n_heads
     kv_dim = head_dim * n_kv
-
-    Wq = read_tensor(reader, f'blk.{L}.attn_q.weight').reshape(embd, embd)
-    Wk = read_tensor(reader, f'blk.{L}.attn_k.weight').reshape(kv_dim, embd)
-    Wv = read_tensor(reader, f'blk.{L}.attn_v.weight').reshape(kv_dim, embd)
-    Wo = read_tensor(reader, f'blk.{L}.attn_output.weight').reshape(embd, embd)
     E = read_tensor(reader, 'token_embd.weight').reshape(-1, embd)
-    Wg = read_tensor(reader, f'blk.{L}.ffn_gate.weight').reshape(-1, embd)
-    Wu = read_tensor(reader, f'blk.{L}.ffn_up.weight').reshape(-1, embd)
-    n_ffn = Wg.shape[0]
 
     from tokenizers import Tokenizer
     tok = Tokenizer.from_file(f'{args.tokenizer}/tokenizer.json')
@@ -76,7 +68,7 @@ def main():
     fam_head = {}
     fam_pos = {}
     for fam, prompts in fam_prompts.items():
-        acc = np.zeros(n_ffn, dtype=np.float64)
+        acc = np.zeros(1536, dtype=np.float64)
         hacc = np.zeros(n_heads, dtype=np.float64)
         npos = 0
         for prompt in prompts:
@@ -85,35 +77,42 @@ def main():
             X = E[np.asarray(ids)]
             X = X / np.sqrt(np.mean(X * X, axis=-1, keepdims=True) + eps)
             T = len(ids)
-            Hg = silu(X @ Wg.T) * (X @ Wu.T)
-            acc += np.abs(Hg).sum(axis=0)
             cos, sin, _ = rope(args.theta, pos, head_dim)
-            Q = apply_rope((X @ Wq.T).reshape(T, n_heads, head_dim).transpose(1, 0, 2), cos, sin)
-            K = apply_rope((X @ Wk.T).reshape(T, n_kv, head_dim).transpose(1, 0, 2), cos, sin)
-            V = (X @ Wv.T).reshape(T, n_kv, head_dim).transpose(1, 0, 2)
-            rep = n_heads // n_kv
-            if rep > 1:
-                K = np.repeat(K, rep, axis=0)
-                V = np.repeat(V, rep, axis=0)
-            logits = np.einsum('htd,hsd->hts', Q, K) / math.sqrt(head_dim)
-            mask = np.triu(np.ones((T, T), dtype=bool), 1)
-            logits[:, mask] = -1e30
-            A = np.exp(logits - logits.max(axis=-1, keepdims=True))
-            A /= A.sum(axis=-1, keepdims=True)
-            O = np.einsum('hts,hsd->htd', A, V)
-            Wo_h = Wo.reshape(embd, n_heads, head_dim)
-            contrib = np.einsum('htd,ehd->hte', O, Wo_h)
-            hacc += np.abs(contrib).sum(axis=(1, 2))
+            for L in layers:
+                Wq = read_tensor(reader, f'blk.{L}.attn_q.weight').reshape(embd, embd)
+                Wk = read_tensor(reader, f'blk.{L}.attn_k.weight').reshape(kv_dim, embd)
+                Wv = read_tensor(reader, f'blk.{L}.attn_v.weight').reshape(kv_dim, embd)
+                Wo = read_tensor(reader, f'blk.{L}.attn_output.weight').reshape(embd, embd)
+                Wg = read_tensor(reader, f'blk.{L}.ffn_gate.weight').reshape(-1, embd)
+                Wu = read_tensor(reader, f'blk.{L}.ffn_up.weight').reshape(-1, embd)
+                Hg = silu(X @ Wg.T) * (X @ Wu.T)
+                acc += np.abs(Hg).sum(axis=0)
+                Q = apply_rope((X @ Wq.T).reshape(T, n_heads, head_dim).transpose(1, 0, 2), cos, sin)
+                K = apply_rope((X @ Wk.T).reshape(T, n_kv, head_dim).transpose(1, 0, 2), cos, sin)
+                V = (X @ Wv.T).reshape(T, n_kv, head_dim).transpose(1, 0, 2)
+                rep = n_heads // n_kv
+                if rep > 1:
+                    K = np.repeat(K, rep, axis=0)
+                    V = np.repeat(V, rep, axis=0)
+                logits = np.einsum('htd,hsd->hts', Q, K) / math.sqrt(head_dim)
+                mask = np.triu(np.ones((T, T), dtype=bool), 1)
+                logits[:, mask] = -1e30
+                A = np.exp(logits - logits.max(axis=-1, keepdims=True))
+                A /= A.sum(axis=-1, keepdims=True)
+                O = np.einsum('hts,hsd->htd', A, V)
+                Wo_h = Wo.reshape(embd, n_heads, head_dim)
+                contrib = np.einsum('htd,ehd->hte', O, Wo_h)
+                hacc += np.abs(contrib).sum(axis=(1, 2))
             npos += T
-        fam_ffn[fam] = acc / npos
-        fam_head[fam] = hacc / npos
+        fam_ffn[fam] = acc / (npos * len(layers))
+        fam_head[fam] = hacc / (npos * len(layers))
         fam_pos[fam] = npos
 
     families = sorted(fam_ffn)
     global_ffn = np.mean([fam_ffn[f] for f in families], axis=0)
     global_head = np.mean([fam_head[f] for f in families], axis=0)
 
-    out = {'model': args.model, 'layer': L, 'k_per_family': args.k,
+    out = {'model': args.model, 'layers': layers, 'k_per_family': args.k,
            'families': families, 'positions_per_family': fam_pos, 'per_family': {}}
     for fam in families:
         order = np.argsort(-fam_ffn[fam])
@@ -144,6 +143,8 @@ def main():
         specific[fam] = hits
     out['category_specific'] = specific
     with open(args.out, 'w', encoding='utf-8') as handle:
+        if len(layers) > 1:
+            args.out = args.out.replace('.json', f'-l{layers[0]}-{layers[-1]}.json')
         json.dump(out, handle, indent=1)
 
     for fam in families:
