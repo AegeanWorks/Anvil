@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `3`
+- **Total Python Modules**: `4`
 - **Total Classes**: `0`
-- **Total Top-Level Functions**: `19`
+- **Total Top-Level Functions**: `20`
 - **Total Class Methods**: `0`
-- **Total Source Lines**: `584`
+- **Total Source Lines**: `741`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`3` module(s))
+- **Indexed**: python (`4` module(s))
 - **Not indexed by this map**: rust (`81` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -31,6 +31,14 @@
 - `def w_out_in(reader, name, out_dim, in_dim)`
 - `def rope(theta, pos, d)`
 - `def apply_rope(x, cos, sin)`
+- `def main()`
+
+---
+
+### [`probes/category_rank.py`](probes/category_rank.py)
+**Size**: `157` lines
+
+**Functions:**
 - `def main()`
 
 ---

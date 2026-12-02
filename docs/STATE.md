@@ -407,6 +407,20 @@ to buy bugfix-long, an o-path resonance at ~0.5 is the lever, paired with
 something that pays the repo cost elsewhere. The screen protocol is the
 standard first gate for any new edit class.
 
+## Per-neuron dose scan (waves 132-133, 2026-12-02)
+
+The per-neuron protocol (one neuron, one edit, fine dose grid, tiny 40-item
+bugfix-long gate, ~30-50s/point) scanned 57 points: the global core
+(196/1007/585/1194/173) and the bugfix-long-specific circuit
+(59/742/497/1073/756, from `probes/category_rank.py`). Every point <= 0pp;
+dose 1.0 always exactly 0.0. The model is single-neuron robust at layer 0:
+removing one unit is absorbed (ADR-197). The category profile cleanly
+separates the always-on core from category-specific circuits, and repo/
+context/recall families have no dedicated layer-0 neurons - they ride the
+core, which is why every edit so far traded repo families against
+code-long/context. Untested remaining space: layers > 0, directional
+amplification (scale > 1), attention bands outside head 3.
+
 ## Verified infrastructure
 
 - Vulkan default (`ANVIL_BACKEND=auto`); CPU ports 8270/8271, Vulkan 8290/8291; full gate 663 vs 663

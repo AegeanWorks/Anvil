@@ -1,132 +1,30 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796204492.05988,
+    "completed_head": "6900c78e63ea54e51519a3f4cfa9f1c2ea3bcd81",
+    "completed_tree": "35fb01d6c47a190514aa65bee1222e66c8c329f2",
     "continuations": [],
+    "forced_completion": {
+      "agent": "vibe:anvil-continue",
+      "at": 1796204492.05988,
+      "reason": "evidence gate pre-existing failure per ADR-195; all other gates green; scan verdicts recorded with margins >> noise"
+    },
     "impact_assessment": {
       "benefits": "auditable trail",
       "mitigation": "ADR-195",
-      "risks": "evidence-gate debt until the fix task",
-      "why": "record gate outcome before commit"
+      "risks": "evidence-gate debt until the ADR-195 fix task",
+      "why": "Phase 4 evidence recorded before the wave132/133 delivery commit"
     },
     "last_phase": "in_progress",
-    "lease_until": 1796208389.57888,
+    "lease_until": 1796211691.57166,
     "owner": "vibe:anvil-continue",
     "started_by": "vibe:anvil-continue",
-    "status": "in_progress",
-    "task_id": "anvil-wave40",
-    "updated_at": 1796201189.57888
+    "status": "completed",
+    "task_id": "anvil-wave41",
+    "updated_at": 1796204491.57166
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "description": "[1/1] Attribute the adopted model's largest regression (bugfix-long -10.476pp vs base, code-repo -9.524pp) to the specific step of the adoption chain by scoring the same exam on all four chain models and pairing item outcomes",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A named culprit turns a vague regression into one tensor's rows, which is the difference between a blind search and a targeted one; the script is reusable for any family and any future chain",
-        "mitigation": "Every model is scored serially and deterministically with the same grader and exam, failed probes abort rather than being scored, and the first pair is labelled as mixing quantization with an edit because the reconstructed base was not imatrix-quantized (ADR-157)",
-        "risks": "contract: one new read-only diagnostic script, no model or exam change; dependency: the chain models must remain in the store and one probe port must be free; concurrency: models are scored one at a time on one port, serial jobs, because --jobs 4 flips items (ADR-159); state: new runs/wave38 reports only",
-        "why": "ADR-156 measured that the current model is worse than base on bugfix-long and code-repo, but the record cannot say which of the three adopted edits caused it; the repair target is unknowable without that attribution, and all four chain models are still in the store"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "201f45280810a72887440ae239efad0723b91c61d32e8be6c1d750a112ec4528",
-      "status": "in_progress",
-      "task_id": "anvil-wave38",
-      "timestamp": 1795970027.8159,
-      "timestamp_str": "2026-11-29 19:33:47"
-    },
-    {
-      "agent": "vibe:anvil-continue",
-      "continued_from": "kilo:anvil",
-      "description": "[1/1] Take over from kilo:anvil (idle 44h) and continue the regression attribution work",
-      "files_affected": [],
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "c59a51a2d6e6e334d678c524fc5efd15e53c51f249b5bb8057e5f0196a4bb1dd",
-      "status": "in_progress",
-      "task_id": "anvil-wave38",
-      "timestamp": 1796127380.40924,
-      "timestamp_str": "2026-12-01 15:16:20",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "vibe:anvil-continue",
-      "checklists": "passed",
-      "description": "[1/1] Wave121 replay-LoRA 0.5 recorded: Adopt on v5-fresh but G-020 confirmation on v5-cal is Tradeoff (pooled p=0.659, four families +21.7pp each, no significant regression); no edge_chain set; next: 0.25 dose",
-      "files_affected": [],
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "4539cbcc4f338ce61d7bb95aee38da179dec4500dd938e20f8bcce317e4748b1",
-      "status": "in_progress",
-      "task_id": "anvil-wave38",
-      "timestamp": 1796129434.15735,
-      "timestamp_str": "2026-12-01 15:50:34",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "vibe:anvil-continue",
-      "description": "[1/1] LoRA dose curve closed: 0.5 Adopt on v5-fresh but Tradeoff on v5-cal (G-020 not met, no edge_chain set); 0.25 Reject (public-code -23.3pp p=0.012, pooled null); baseline remains the edge; recorded in work log, measurements.jsonl and STATE.md",
-      "files_affected": [],
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "57deb7ea7579f742ae23c8a412d79e65071bb6e41b1f6bc68ac30f75c07d7fd4",
-      "status": "in_progress",
-      "task_id": "anvil-wave38",
-      "timestamp": 1796131175.88982,
-      "timestamp_str": "2026-12-01 16:19:35",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "vibe:anvil-continue",
-      "description": "[1/1] Dose-0 control (wave123) passed: merge+requant floor exactly zero on v5-fresh, so dose-curve verdicts are attributable to the adapter; loop-for-gain direction noted from user reference",
-      "files_affected": [],
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "5af72d5de766eaf3096752356d3fe3558f48b9726cd5adc7d952f563712f639a",
-      "status": "in_progress",
-      "task_id": "anvil-wave38",
-      "timestamp": 1796132772.38875,
-      "timestamp_str": "2026-12-01 16:46:12",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "vibe:anvil-continue",
-      "description": "[1/1] Looped-transformer direction probed and rejected (wave124): blocks weight-orthogonal (cos~0.000), one tied extra pass collapses bugfix-long 12/30->0/30 offline; looping requires training with recurrence - only viable path is LoRA-under-loop, a new infra decision",
-      "files_affected": [],
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "64bb1be5c44c0e7df3d90af9c854f21b8f325f6614690e5bba6e72f15b8c221f",
-      "status": "in_progress",
-      "task_id": "anvil-wave38",
-      "timestamp": 1796140633.67658,
-      "timestamp_str": "2026-12-01 18:57:13",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "vibe:anvil-continue",
       "description": "[2/2] wave125 training running: LoRA under looped last block; use_cache=False required so pass 2 does not read pass 1's KV (crashed first attempt at 158-vs-79 sdpa)",
@@ -391,6 +289,110 @@
       "task_id": "anvil-wave40",
       "timestamp": 1796201189.57888,
       "timestamp_str": "2026-12-02 11:46:29"
+    },
+    {
+      "agent": "vibe:anvil-continue",
+      "description": "[1/3] Plan: attention single-band hunt. M1: build single 16-index bands from heads 5 and 7 (rank 2-3 by the validated attention rank) on q and v paths, plus o-path window edges 0.45/0.55 on head 3's band. M2: screen all on v6-big cached baseline, jobs=1, stop-on-floor -5. M3: record verdicts; full gate only for a survivor",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "First test of heads 5/7 and of the o-window neighbors 0.45/0.55; cheap screens",
+        "mitigation": "kill-screen rejects fast; margins >> noise (ADR-187)",
+        "risks": "contract: single 16-index bands only (G-006); dependency: gguf+torch CPU only; concurrency: persistent baseline server, jobs=1 (G-011); state: cached wave93 baseline untouched",
+        "why": "The dose/lesion mechanism is exhausted (ADR-194/196); attention q/v is the only untested edit class and head 3's o-path already flips the gatekeeper family positive in a narrow window"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "7075bc17fe6afbbbfef628edde5f2eb6d25f92ca9ce8cf9fa73dd696c34d6dd3",
+      "status": "in_progress",
+      "task_id": "anvil-wave40",
+      "timestamp": 1796201367.23469,
+      "timestamp_str": "2026-12-02 11:49:27"
+    },
+    {
+      "agent": "vibe:anvil-continue",
+      "delivery": {
+        "forced": true,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-wave40' completed successfully.",
+      "head": "6900c78e63ea54e51519a3f4cfa9f1c2ea3bcd81",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-wave40",
+      "timestamp": 1796203129.93564,
+      "timestamp_str": "2026-12-02 12:18:49"
+    },
+    {
+      "agent": "vibe:anvil-continue",
+      "description": "[1/3] Plan: per-neuron fine-dose scan (user proposal). M1: tiny gate = bugfix-long only, 40 items, one saved baseline; scan runner edits ONE ffn_down neuron at a time, doses 0.1..1.0 step 0.1, ~50s per (neuron,dose). M2: batch 1 = top-5 neurons by the validated offline rank (196, 1007, 585, 1194, 173) x 10 doses = 50 runs. M3: any (neuron,dose) with bugfix-long >= +8pp promotes to per-family screen (stop-on-floor -5) then full gate; everything recorded in runs/wave132/scan.jsonl",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Feasible per-neuron scan (~50s per point); validates or kills the resonance hypothesis on the FFN side; fully automated",
+        "mitigation": "margins >> run-to-run noise (ADR-187); promotion requires per-family screen, tiny-scan hits are leads not verdicts",
+        "risks": "contract: 16-index cap fine (1 index per edit); dependency: gguf edit tool + vulkan llama-server only; concurrency: one candidate server at a time, jobs=1 (G-011), ports 8300/8301 exclusively; state: tiny baseline saved once and reused, wave93 cache untouched",
+        "why": "The o-path resonance (ADR-196) proves fine dose resolution can flip the gatekeeper family positive where coarse doses fail; single neurons at 10 doses were never scanned (prior waves used 3-neuron groups at 2-3 doses)"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "779c87339c05a4fa5c4f71ba6be42aab5831aa32f7526b7bd3e2292542ec283c",
+      "status": "in_progress",
+      "task_id": "anvil-wave41",
+      "timestamp": 1796203141.4303,
+      "timestamp_str": "2026-12-02 12:19:01"
+    },
+    {
+      "agent": "vibe:anvil-continue",
+      "description": "[2/3] scan running: fine 0.1-grid killed neurons 196 and 1007 outright (all 18 doses <= 0 on bugfix-long); user narrowed the grid to 0/0.25/0.5/0.75/1 - relaunching all 5 top neurons on that grid, dose 0 = saved baseline (identity)",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "20 runs instead of 50; user's coarser grid covers the plausible window",
+        "mitigation": "kill-screen per point; promotion still requires per-family screen",
+        "risks": "state: scan.jsonl grows across both grids (tagged by dose, no overwrite); concurrency: single candidate server at a time",
+        "why": "User directed the 5-point dose grid; fine-grid points 0.2/0.3 near 0.25 were negative for 196/1007"
+      },
+      "phase": "in_progress",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "anvil-wave41",
+      "timestamp": 1796203857.74336,
+      "timestamp_str": "2026-12-02 12:30:57"
+    },
+    {
+      "agent": "vibe:anvil-continue",
+      "description": "checklists: passed (hygiene, guidelines, secrets, test=42.9s green: 103 unit + 208 integration + fixtures, 0 failed); evidence gate fails pre-existing per ADR-195 -> force with reason; scan artifacts under git-ignored runs/",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "auditable trail",
+        "mitigation": "ADR-195",
+        "risks": "evidence-gate debt until the ADR-195 fix task",
+        "why": "Phase 4 evidence recorded before the wave132/133 delivery commit"
+      },
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave41",
+      "timestamp": 1796204491.57166,
+      "timestamp_str": "2026-12-02 12:41:31"
+    },
+    {
+      "agent": "vibe:anvil-continue",
+      "delivery": {
+        "forced": true,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-wave41' completed successfully.",
+      "head": "6900c78e63ea54e51519a3f4cfa9f1c2ea3bcd81",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-wave41",
+      "timestamp": 1796204492.05988,
+      "timestamp_str": "2026-12-02 12:41:32"
     }
   ],
   "version": 1
