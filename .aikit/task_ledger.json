@@ -1,104 +1,30 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796204492.05988,
-    "completed_head": "6900c78e63ea54e51519a3f4cfa9f1c2ea3bcd81",
-    "completed_tree": "35fb01d6c47a190514aa65bee1222e66c8c329f2",
+    "completed_at": 1796207989.68568,
+    "completed_head": "bd76194cecb36a457c661b0a0f49a529d30ca2a9",
+    "completed_tree": "e3267efa6bd133a7d6371e88dcf6829f1d86a47b",
     "continuations": [],
     "forced_completion": {
       "agent": "vibe:anvil-continue",
-      "at": 1796204492.05988,
-      "reason": "evidence gate pre-existing failure per ADR-195; all other gates green; scan verdicts recorded with margins >> noise"
+      "at": 1796207989.68568,
+      "reason": "evidence gate pre-existing failure per ADR-195; all other gates green; scan verdicts recorded"
     },
     "impact_assessment": {
       "benefits": "auditable trail",
       "mitigation": "ADR-195",
       "risks": "evidence-gate debt until the ADR-195 fix task",
-      "why": "Phase 4 evidence recorded before the wave132/133 delivery commit"
+      "why": "Phase 4 evidence before the wave134 delivery commit"
     },
     "last_phase": "in_progress",
-    "lease_until": 1796211691.57166,
+    "lease_until": 1796215189.27059,
     "owner": "vibe:anvil-continue",
     "started_by": "vibe:anvil-continue",
     "status": "completed",
-    "task_id": "anvil-wave41",
-    "updated_at": 1796204491.57166
+    "task_id": "anvil-wave42",
+    "updated_at": 1796207989.27059
   },
   "checkpoints": [
-    {
-      "agent": "vibe:anvil-continue",
-      "description": "[2/2] wave125 training running: LoRA under looped last block; use_cache=False required so pass 2 does not read pass 1's KV (crashed first attempt at 158-vs-79 sdpa)",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "anvil-wave38",
-      "timestamp": 1796142156.77688,
-      "timestamp_str": "2026-12-01 19:22:36",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "vibe:anvil-continue",
-      "description": "[2/2] wave125 loop-trained LoRA gates: dose 1.0 Reject (hijack: bugfix-long 15->60 but all five coding families 0/60, pooled p=0.23); dose 0.5 total collapse (9 families 0/60) - the loop removes the dose knob; direction closed at tested configs",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "anvil-wave38",
-      "timestamp": 1796144659.1875,
-      "timestamp_str": "2026-12-01 20:04:19",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "vibe:anvil-continue",
-      "description": "[2/2] wave126: replay-0.5 on v6-big (1650 items) - Reject with structure resolved: four bugfix/code families +123 items (repo +40.7pp each, p<1e-5), diffuse losses were noise, ONE real regression recall 78->52 p=0.0013; wave127 launched: mlp-only LoRA (attention untouched) to hold recall",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "anvil-wave38",
-      "timestamp": 1796145477.52474,
-      "timestamp_str": "2026-12-01 20:17:57",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
-    {
-      "agent": "vibe:anvil-continue",
-      "description": "[3/3] wave128 composite kill-screen: c1/c2/c3 all rejected by screen (context -11.3pp, code-long -23.3pp / -7.3pp); stacking non-additive; ADR-194 closes composite stacking; work_log 198, measurements 1280; servers stopped",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "~50 min saved vs three full gates; direction resolved with recorded evidence",
-        "mitigation": "per-family floor stop caught every regression early; margins >> run-to-run noise (ADR-187)",
-        "risks": "state: screen uses cached baseline so before-arm is fixed; contract: deterministic flag not passed (deterministic:false recorded); concurrency: three anvil.exe strays killed before runs",
-        "why": "Close out the approved 4-part speedup plan: kill-screen verdicts for the three stacked composites had to be measured and recorded before the direction can be written off"
-      },
-      "phase": "in_progress",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "anvil-wave38",
-      "timestamp": 1796196101.20226,
-      "timestamp_str": "2026-12-02 10:21:41",
-      "workspaces": [
-        {
-          "name": "anvil",
-          "path": "projects/anvil"
-        }
-      ]
-    },
     {
       "agent": "vibe:anvil-continue",
       "description": "checklists: test gate passed (103 unit + 208 integration, 0 failed); guidelines/secrets/KB gates passed after README tree fix; evidence gate failed pre-existing (ADR-195, confirmation wall vs raw mixed log, reproduced on pre-wave128 log) -> commit with --force --reason per PRINCIPLE-001 R8",
@@ -393,6 +319,75 @@
       "task_id": "anvil-wave41",
       "timestamp": 1796204492.05988,
       "timestamp_str": "2026-12-02 12:41:32"
+    },
+    {
+      "agent": "vibe:anvil-continue",
+      "description": "[1/3] Plan: exact per-layer profiles. M1: probes/forward_rank.py - full numpy forward pass of SmolLM2-135M from the GGUF (embeddings, 30 x attn+ffn, lm_head), validated argmax-for-argmax against the vulkan llama-server on chat-wrapped prompts. M2: exact per-layer, per-family neuron/head profiles on v6-big items (k=3/family). M3: dose-scan the top category-specific (layer, neuron) targets with the per-neuron protocol; promote >= +8pp to per-family screen",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "One validated instrument covers all 30 layers; exact targeting ends proxy-driven misdirection",
+        "mitigation": "argmax parity check on >=5 prompts is the gate for using the instrument; discrepancies stop the wave",
+        "risks": "contract: numpy forward must match llama.cpp RoPE/normalization exactly or profiles mislead - validated before use; dependency: numpy only; concurrency: validation needs the 8300 server briefly; state: none",
+        "why": "The embedding proxy degrades with depth (layers 1-3 show near-zero specificity under it); exact activations remove the confound and give exact targeting for the remaining untested layers"
+      },
+      "phase": "in_progress",
+      "phase_num": 2,
+      "plan_digest": "4e82167f81529a3442f82e867777062547abfa5c8518bba5953485dc1e633811",
+      "status": "in_progress",
+      "task_id": "anvil-wave42",
+      "timestamp": 1796204679.17805,
+      "timestamp_str": "2026-12-02 12:44:39"
+    },
+    {
+      "agent": "vibe:anvil-continue",
+      "description": "[2/3] exact forward pass validated: PARITY 5/5 against the vulkan server (root causes fixed: rope.freq_base=100000 not 10000; SmolLM2 LM head is tied to token_embd; server chat template prepends the SmolLM system prompt); exact per-layer profiles layers 0-5 computed - bugfix-long-specific circuits found at every layer; dose-scan of the per-layer gatekeeper circuits running in background (160 runs)",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "exact instrument covers all 30 layers; two real instrument bugs fixed (theta key, tied head)",
+        "mitigation": "profiles are only valid under the parity gate; promotion still requires the per-family screen",
+        "risks": "state: none (probe + scan are local); contract: tie allowance <0.05 logits documented in the probe; concurrency: scan uses ports 8300/8301 exclusively",
+        "why": "M1 gate passed, M2 profile computed, M3 scan launched"
+      },
+      "phase": "in_progress",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "anvil-wave42",
+      "timestamp": 1796206301.28475,
+      "timestamp_str": "2026-12-02 13:11:41"
+    },
+    {
+      "agent": "vibe:anvil-continue",
+      "description": "checklists: passed (hygiene, guidelines, secrets, test=50.4s green: 103 unit + 208 integration + fixtures); evidence gate fails pre-existing per ADR-195 -> force with reason; wave134 140 runs recorded",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "auditable trail",
+        "mitigation": "ADR-195",
+        "risks": "evidence-gate debt until the ADR-195 fix task",
+        "why": "Phase 4 evidence before the wave134 delivery commit"
+      },
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave42",
+      "timestamp": 1796207989.27059,
+      "timestamp_str": "2026-12-02 13:39:49"
+    },
+    {
+      "agent": "vibe:anvil-continue",
+      "delivery": {
+        "forced": true,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-wave42' completed successfully.",
+      "head": "bd76194cecb36a457c661b0a0f49a529d30ca2a9",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-wave42",
+      "timestamp": 1796207989.68568,
+      "timestamp_str": "2026-12-02 13:39:49"
     }
   ],
   "version": 1

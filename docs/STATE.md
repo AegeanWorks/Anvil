@@ -421,6 +421,21 @@ core, which is why every edit so far traded repo families against
 code-long/context. Untested remaining space: layers > 0, directional
 amplification (scale > 1), attention bands outside head 3.
 
+## Exact per-layer profiles and the deep scan (wave134, 2026-12-02)
+
+`probes/forward_rank.py` is a full numpy forward pass, argmax-parity 5/5
+with the vulkan server (tie allowance <0.05 logits). Instrument bugs fixed
+on the way: rope.freq_base is 100000; the LM head is tied to token_embd;
+the server chat template prepends the SmolLM system prompt. Exact profiles
+for layers 0-5: bugfix-long-specific circuits exist at every layer
+(L1 329/408/100/1384, L3 322/117/564, L4 1500/23/1343,
+L5 18/217/603/1236; code-long L5 669@3.6x, L4 504/1491), repo/context/
+recall stay core-only. 140-run per-neuron dose scan of those circuits:
+max +5pp (2 items, noise). Single-neuron FFN attenuation is closed at
+layers 0-5 (ADR-197 extended); the scan grid default is now the 5-point
+0/0.25/0.5/0.75/1. Remaining untested: directional amplification (scale>1),
+attention bands per layer, layers 6-29.
+
 ## Verified infrastructure
 
 - Vulkan default (`ANVIL_BACKEND=auto`); CPU ports 8270/8271, Vulkan 8290/8291; full gate 663 vs 663

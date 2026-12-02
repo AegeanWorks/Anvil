@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `4`
-- **Total Classes**: `0`
-- **Total Top-Level Functions**: `20`
-- **Total Class Methods**: `0`
-- **Total Source Lines**: `741`
+- **Total Python Modules**: `5`
+- **Total Classes**: `1`
+- **Total Top-Level Functions**: `22`
+- **Total Class Methods**: `3`
+- **Total Source Lines**: `980`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`4` module(s))
+- **Indexed**: python (`5` module(s))
 - **Not indexed by this map**: rust (`81` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -36,9 +36,24 @@
 ---
 
 ### [`probes/category_rank.py`](probes/category_rank.py)
-**Size**: `157` lines
+**Size**: `158` lines
 
 **Functions:**
+- `def main()`
+
+---
+
+### [`probes/forward_rank.py`](probes/forward_rank.py)
+**Size**: `238` lines
+
+**Classes:**
+- `class SmolLM2` - *Full numpy forward pass. Weights are dequantized once; activations*
+  - Method `.__init__(gguf_path)`
+  - Method `.rms(x, w)`
+  - Method `.forward(ids, collect)` - *ids: token ids. collect: set of layer indices whose per-unit FFN*
+
+**Functions:**
+- `def server_argmax(ids, port)`
 - `def main()`
 
 ---

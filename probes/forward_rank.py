@@ -140,7 +140,8 @@ def main():
 
     if args.validate:
         m = SmolLM2(args.model)
-        prompts = json.load(open('runs/prompts.json', encoding='utf-8'))[:args.nval]
+        with open('runs/prompts.json', encoding='utf-8') as fh:
+            prompts = json.load(fh)[:args.nval]
         ok = 0
         for p in prompts:
             ids = tok.encode(chat_wrap(p['prompt'])).ids
@@ -168,7 +169,8 @@ def main():
     fam_prompts = {}
     for path in sorted(glob.glob(f'{args.exams}/*.json')):
         fam = os.path.splitext(os.path.basename(path))[0]
-        exam = json.load(open(path, encoding='utf-8'))
+        with open(path, encoding='utf-8') as fh:
+            exam = json.load(fh)
         items = exam['items'] if isinstance(exam, dict) else exam
         fam_prompts[fam] = [it['prompt'] for it in items[:args.k]]
 
