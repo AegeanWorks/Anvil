@@ -388,6 +388,25 @@ from a different mechanism, not larger doses of this one. The screen protocol
 (cached baseline + stop-on-floor -5 + per-family regression check) is the
 standard first gate; full 1650-item gates run only for screen survivors.
 
+## Attention class screens (wave129, 2026-12-02)
+
+`probes/attention_rank.py` ranks heads by the ADR-190 layer-0 protocol
+(validated: FFN unit 196 still rank 1 on the same prompts). Head 3 leads.
+Three single 16-index bands from head 3 on v6-big (cached baseline,
+jobs=1, stop-on-floor -5), all rejected:
+
+- q rows 192-207 @0.5: killed at bugfix-long 45->34 (-7.3pp, 150 items)
+- v cols 64-79 @0.5: killed at bugfix 115->106 (-6pp, 450 items)
+- o cols 192-207 @0.5: killed at bugfix-repo 31->15 (-10.7pp, 300 items)
+  but bugfix-long flipped POSITIVE 45->58 (+8.7pp) - the first edit to do so
+
+The o-path dose response is non-monotonic (0.25: bugfix-long -16pp;
+0.5: +8.7pp; 0.7: all-negative). A resonance this narrow is not adoptable
+(ADR-196): the 0.5 point still rejects pooled. If a future mechanism needs
+to buy bugfix-long, an o-path resonance at ~0.5 is the lever, paired with
+something that pays the repo cost elsewhere. The screen protocol is the
+standard first gate for any new edit class.
+
 ## Verified infrastructure
 
 - Vulkan default (`ANVIL_BACKEND=auto`); CPU ports 8270/8271, Vulkan 8290/8291; full gate 663 vs 663

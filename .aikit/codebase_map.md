@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `2`
+- **Total Python Modules**: `3`
 - **Total Classes**: `0`
-- **Total Top-Level Functions**: `13`
+- **Total Top-Level Functions**: `19`
 - **Total Class Methods**: `0`
-- **Total Source Lines**: `387`
+- **Total Source Lines**: `584`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`2` module(s))
+- **Indexed**: python (`3` module(s))
 - **Not indexed by this map**: rust (`81` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -21,6 +21,19 @@
 ---
 
 ## 📦 Modules & Exported Symbols
+
+### [`probes/attention_rank.py`](probes/attention_rank.py)
+**Size**: `197` lines
+
+**Functions:**
+- `def dequant_q8_0(data, n_elems)`
+- `def read_tensor(reader, name)`
+- `def w_out_in(reader, name, out_dim, in_dim)`
+- `def rope(theta, pos, d)`
+- `def apply_rope(x, cos, sin)`
+- `def main()`
+
+---
 
 ### [`probes/llama_cpp_probe.py`](probes/llama_cpp_probe.py)
 > *Real local-model probe for anvil.*
