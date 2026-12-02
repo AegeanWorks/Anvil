@@ -1,6 +1,9 @@
 {
   "active_task": {
-    "active_phase": 3,
+    "active_phase": 5,
+    "completed_at": 1796197683.62367,
+    "completed_head": "5d9866c91b5f1a6c585da0ffe6a4add542a6e3e6",
+    "completed_tree": "d1afd07814c2a4dd710c06643e8a7a5aefbcb475",
     "continuations": [
       {
         "agent": "vibe:anvil-continue",
@@ -9,18 +12,18 @@
       }
     ],
     "impact_assessment": {
-      "benefits": "auditable trail; delivery unblocked with documented debt",
-      "mitigation": "ADR-195 records the fix plan; no wave128 verdict relies on the wall",
-      "risks": "evidence-gate debt persists until the ADR-195 fix task",
-      "why": "Gate outcome must be recorded before the commit; evidence gate blocked by pre-existing wall-vs-log inconsistency"
+      "benefits": "auditable gate trail; task closeable",
+      "mitigation": "ADR-195; no wave128 verdict relies on the wall",
+      "risks": "evidence-gate debt remains until the ADR-195 fix task",
+      "why": "Phase 4 evidence must be recorded before --complete"
     },
     "last_phase": "in_progress",
-    "lease_until": 1796204460.43932,
+    "lease_until": 1796204736.34068,
     "owner": "vibe:anvil-continue",
     "started_by": "kilo:anvil",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "anvil-wave38",
-    "updated_at": 1796197260.43932,
+    "updated_at": 1796197536.34068,
     "workspaces": [
       {
         "name": "anvil",
@@ -29,36 +32,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:anvil",
-      "description": "[1/1] Give the adopted model a publishable card and a byte-level provenance check, and record the reconstructed baseline's limitation",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A reader or downloader can verify the edit themselves, the Apache-2.0 attribution travels with the weights, and the base comparison's limits are documented instead of implied",
-        "mitigation": "The verifier was run to exit 0 on the exact 288-byte result and exit 1 on a size mismatch and on the reconstruction; gates pass 5/5 and the README tree lists the new script",
-        "risks": "contract: one new script and one new document, no code path change; dependency: Python 3 standard library only; concurrency: none, read-only over the store; state: MODEL_CARD.md and scripts/verify-adopted.py, README link",
-        "why": "The model is the project's only publishable artifact and the last edit's provenance was only narrative; the base comparison's baseline was reconstructed, which needed to be checked and stated precisely"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "d69abc920c33c6ab092106ca8bb1b1c8136a37911a7d2fdd68a67e1382cdd9ab",
-      "status": "in_progress",
-      "task_id": "anvil-wave36",
-      "timestamp": 1795967588.10768,
-      "timestamp_str": "2026-11-29 18:53:08"
-    },
-    {
-      "agent": "kilo:anvil",
-      "checklists": "passed",
-      "description": "[milestone 1/1] ADR-157 complete: MODEL_CARD.md with base repository, Apache-2.0 attribution, the three edits and both comparison tables; scripts/verify-adopted.py proves the last edit is exactly 288 block-scale bytes in blk.1.ffn_down rows 72-87 and nothing else; the reconstructed baseline's imatrix difference is recorded; README links the card and lists the verifier; 5/5 gates pass",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave36",
-      "timestamp": 1795967607.82543,
-      "timestamp_str": "2026-11-29 18:53:27"
-    },
     {
       "agent": "kilo:anvil",
       "delivery": {
@@ -376,6 +349,46 @@
           "path": "projects/anvil"
         }
       ]
+    },
+    {
+      "agent": "vibe:anvil-continue",
+      "description": "checklists: passed (hygiene, guidelines, secrets, test=44.1s green: 103 unit + 208 integration, 0 failed); evidence gate failed pre-existing per ADR-195 (confirmation wall vs raw mixed log), force with reason",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "auditable gate trail; task closeable",
+        "mitigation": "ADR-195; no wave128 verdict relies on the wall",
+        "risks": "evidence-gate debt remains until the ADR-195 fix task",
+        "why": "Phase 4 evidence must be recorded before --complete"
+      },
+      "phase": "in_progress",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave38",
+      "timestamp": 1796197536.34068,
+      "timestamp_str": "2026-12-02 10:45:36",
+      "workspaces": [
+        {
+          "name": "anvil",
+          "path": "projects/anvil"
+        }
+      ]
+    },
+    {
+      "agent": "vibe:anvil-continue",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anvil-wave38' completed successfully.",
+      "head": "5d9866c91b5f1a6c585da0ffe6a4add542a6e3e6",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anvil-wave38",
+      "timestamp": 1796197683.62367,
+      "timestamp_str": "2026-12-02 10:48:03"
     }
   ],
   "version": 1
