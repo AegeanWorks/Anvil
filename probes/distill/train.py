@@ -2,6 +2,7 @@
 # Config-driven port of the wave125 recipe. Resumable per batch: adapter
 # checkpoint per batch under state_dir/adapter-b<N>.
 import argparse
+import json
 import os
 import random
 import sys
@@ -69,26 +70,28 @@ def main():
         ids = tok(text, return_tensors='pt', truncation=True, max_length=1024)
         return ids
 
+    prompt_lens = [tok(r['messages'][0]['content'], return_tensors='pt')['input_ids'].shape[1]
+                   for r in data]
+
     class DS(torch.utils.data.Dataset):
         def __len__(self):
             return len(data)
 
         def __getitem__(self, i):
-            return encode(data[i])
+            return encode(data[i]), prompt_lens[i]
 
     def collate(b):
         import torch as T
-        maxlen = max(x['input_ids'].shape[1] for x in b)
-        input_ids = T.stack([T.nn.functional.pad(x['input_ids'][0], (0, maxlen - x['input_ids'].shape[1]),
+        maxlen = max(x[0]['input_ids'].shape[1] for x in b)
+        input_ids = T.stack([T.nn.functional.pad(x[0]['input_ids'][0], (0, maxlen - x[0]['input_ids'].shape[1]),
                                                  value=tok.pad_token_id or 0) for x in b])
-        attn = T.stack([T.nn.functional.pad(x['attention_mask'][0], (0, maxlen - x['attention_mask'].shape[1]),
+        attn = T.stack([T.nn.functional.pad(x[0]['attention_mask'][0], (0, maxlen - x[0]['attention_mask'].shape[1]),
                                             value=0) for x in b])
         labels = input_ids.clone()
         labels[attn == 0] = -100
         # mask the prompt tokens: train on assistant tokens only
-        for i, row_ in enumerate(data):
-            u = tok(row_['messages'][0]['content'], return_tensors='pt')['input_ids'].shape[1]
-            labels[i, :min(u, maxlen)] = -100
+        for i, (_, plen) in enumerate(b):
+            labels[i, :min(plen, maxlen)] = -100
         return {"input_ids": input_ids, "attention_mask": attn, "labels": labels}
 
     dl = DataLoader(DS(), batch_size=4, shuffle=True, collate_fn=collate)

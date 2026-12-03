@@ -21,7 +21,7 @@ def main():
     if not os.path.exists(adapter):
         raise SystemExit(f"Why: no adapter at {adapter}. Fix: run the train stage first.")
 
-    from transformers import AutoModelForCausalLM
+    from transformers import AutoModelForCausalLM, AutoTokenizer
     from peft import PeftModel
 
     torch.set_num_threads(8)
@@ -32,6 +32,8 @@ def main():
     merged.eval()
     merged_dir = os.path.join(state_dir, f"merged-b{args.batch}")
     merged.save_pretrained(merged_dir)
+    tok = AutoTokenizer.from_pretrained(cfg['student']['hf_name'])
+    tok.save_pretrained(merged_dir)  # conversion needs the fast tokenizer files
 
     conv = cfg['paths']['convert_script']
     out_gguf = cfg['paths']['out_gguf'] + f"-b{args.batch}.gguf"

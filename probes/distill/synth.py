@@ -7,6 +7,7 @@ import argparse
 import json
 import os
 import random
+import re
 import sys
 import time
 
@@ -15,6 +16,35 @@ from common import ROOT, chat, batch_grade, append_state, read_done  # noqa: E40
 
 VALID_CHECK_KEYS = ("jsTests", "containsNormalized", "number", "exact", "contains",
                     "oneOf", "choice", "regex", "jsSyntax")
+
+
+def salvage_items(raw):
+    """Recover items from a malformed donor JSON array: escape raw control
+    characters inside JSON strings, then per-object brace-match salvage."""
+    s = raw[raw.index('['):raw.rindex(']') + 1]
+
+    def esc(m):
+        return m.group(0).replace('\n', '\\n').replace('\t', '\\t').replace('\r', '')
+
+    fixed = re.sub(r'"(?:[^"\\]|\\.)*"', esc, s, flags=re.S)
+    try:
+        arr = json.loads(fixed)
+        return arr if isinstance(arr, list) else []
+    except Exception:
+        objs, depth, start = [], 0, None
+        for i, ch in enumerate(fixed):
+            if ch == '{':
+                if depth == 0:
+                    start = i
+                depth += 1
+            elif ch == '}':
+                depth -= 1
+                if depth == 0 and start is not None:
+                    try:
+                        objs.append(json.loads(fixed[start:i + 1]))
+                    except Exception:
+                        pass
+        return objs
 
 
 def valid_checks(checks):
@@ -50,6 +80,14 @@ def answers_map(state_dir, name):
     return out
 
 
+def clean_answer(text):
+    """Strip JS module artifacts that confuse the grader (export lines, import
+    lines) from a student answer. Content is unchanged - this is normalization
+    only. Keeps the answer faithful to the exam prompt."""
+    text = re.sub(r'(?m)^\s*(?:import|export)\s.*$', '', text)
+    return text
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--config', required=True)
@@ -58,8 +96,22 @@ def main():
     donor_port = cfg['donor']['port']
     student_port = cfg['student']['port']
     state_dir = cfg['paths']['state_dir']
+    # advisory lock: two concurrent writers corrupt id pairing (wave47 lesson)
+    os.makedirs(state_dir, exist_ok=True)
+    lock = os.path.join(state_dir, '.lock')
+    try:
+        if os.path.exists(lock) and time.time() - os.path.getmtime(lock) < 7200:
+            raise SystemExit("Why: another synth run holds the state lock (<2h old). "
+                             "Fix: wait or delete the stale .lock file.")
+        with open(lock, 'w') as fh:
+            fh.write(str(os.getpid()))
+    except SystemExit:
+        raise
+    except Exception:
+        pass
     per_family = cfg['synth']['per_family']
     rnd = random.Random(cfg.get('seed', 47))
+    run = cfg.get('run', 'r0')  # run salt: ids never collide across state wipes
 
     rows_path = os.path.join(state_dir, 'distill-rows.jsonl')
     have_rows = set()
@@ -96,12 +148,8 @@ def main():
                        f"{{\"jsTests\": {{\"entry\": \"fn\", \"cases\": [{{\"args\": [...], \"expect\": ...}}]}}}}. "
                        f"The check must be objectively gradeable from the answer text.")
                 raw = chat(donor_port, ask, temp=0.9, max_tokens=2400)
-                try:
-                    s = raw[raw.index('['):raw.rindex(']') + 1]
-                    batch_items = json.loads(s)
-                except Exception:
-                    continue
-                if not isinstance(batch_items, list):
+                batch_items = salvage_items(raw)
+                if not batch_items:
                     continue
                 for item in batch_items:
                     if made >= per_family:
@@ -109,7 +157,7 @@ def main():
                     try:
                         key = item.get('prompt', '')[:80]
                         if valid_checks(item.get('checks')) and item.get('prompt') and key not in seen:
-                            iid = f"synth-{fam}-{made:03d}"
+                            iid = f"synth-{fam}-{run}-{made:03d}"
                             item.update({'id': iid, 'family': fam, 'category': fam, 'origin': 'donor-synth'})
                             append_state(state_dir, 'synth-items.jsonl', item)
                             seen.add(key)
