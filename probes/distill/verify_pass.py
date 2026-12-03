@@ -16,7 +16,8 @@ def load(name):
     p = os.path.join(STATE, name)
     if not os.path.exists(p):
         return []
-    return [json.loads(l) for l in open(p, encoding='utf-8') if l.strip()]
+    with open(p, encoding='utf-8') as fh:
+        return [json.loads(l) for l in fh if l.strip()]
 
 
 def clean_answer(text):
@@ -45,7 +46,7 @@ def main():
     # train rows = donor pass, student fail (with the cleaned student answer)
     both = sum(1 for r in rows if r['id'] in ans and r['id'] in stu)
     print(f"graded pairs: {both}")
-    print(f"=> TRAIN rows (donor pass, student fail): {dp - (both and sp)} ... recompute: donor {dp}, student {sp}, overlap unknown")
+    print(f"=> TRAIN rows (donor pass, student fail): recompute from per-row grades - donor {dp}, student {sp}")
 
 
 if __name__ == '__main__':

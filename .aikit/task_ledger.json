@@ -19,67 +19,6 @@
       "phase_num": 2,
       "status": "in_progress",
       "task_id": "anvil-wave44",
-      "timestamp": 1796232485.42345,
-      "timestamp_str": "2026-12-02 20:28:05"
-    },
-    {
-      "agent": "vibe:anvil-close",
-      "description": "M1 COMPLETE - gate audit: parity 5/5 exact (gap 0.0000, process 14518f76 output; two real bugs fixed first: Qwen2.5 v-bias omission 0/5->4/5, and decode/re-encode BPE-merge fake mismatch, gate now reads next-token id from completion_probabilities); profiles + activation ranking written (runs/wave136/qwen_forward_rank.json, 11 families); feasibility pre-check: bugfix-repo/code-repo/recall/context have ZERO activation-mediated neurons (retrieval-mediated, ADR-199 caveat confirmed) - only headroom family passing = reasoning (106 specific neurons, max spec 3.6, layers 3-5, headroom 32/60 unsaturated); gatekeeper committed = reasoning; tiny gate 72 items seed 136 written; baseline gate saved (51/72=70.8%, pooled_p=1.0, deterministic=false matches validated wave134 condition); baseline tok/s measured 266-288 GPU tok/s on the fixed 64-token probe. M2 launch awaits user sign-off on the reasoning gatekeeper per plan.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "instrument validated failing-first; gatekeeper chosen on evidence not headroom alone; scan cost table grounded in measured tok/s",
-        "mitigation": "tiny gate + tok/s probe measured before any edit; edge-pursuit stops grid at +8pp; exit B pre-defined (scaling-law ADR -> fine-tuning line)",
-        "risks": "contract: reasoning is the sole feasible headroom family - if its scan rejects, Part 1 steering has no target on 0.5B (exit B); measurement: baseline deterministic=false inherited; concurrency: ports 8300/8301 exclusive jobs=1; state: baseline cache fingerprinted in runs/wave136/base-tiny-reasoning.json",
-        "why": "M1 deliverables complete: validated instrument, profiles, gatekeeper with feasibility evidence, tiny gate, baseline cache + tok/s reference"
-      },
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave44",
-      "timestamp": 1796234479.79785,
-      "timestamp_str": "2026-12-02 21:01:19"
-    },
-    {
-      "agent": "vibe:anvil-close",
-      "description": "",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave44",
-      "timestamp": 1796239636.64165,
-      "timestamp_str": "2026-12-02 22:27:16"
-    },
-    {
-      "agent": "vibe:anvil-close",
-      "description": "",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 2,
-      "status": "in_progress",
-      "task_id": "anvil-wave44",
-      "timestamp": 1796239912.9947,
-      "timestamp_str": "2026-12-02 22:31:52"
-    },
-    {
-      "agent": "vibe:anvil-close",
-      "description": "",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave44",
-      "timestamp": 1796243386.86329,
-      "timestamp_str": "2026-12-02 23:29:46"
-    },
-    {
-      "agent": "vibe:anvil-close",
-      "description": "",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 2,
-      "status": "in_progress",
-      "task_id": "anvil-wave44",
       "timestamp": 1796243444.57875,
       "timestamp_str": "2026-12-02 23:30:44"
     },
@@ -281,6 +220,79 @@
       "task_id": "reforge:run-1",
       "timestamp": 1796323228.57363,
       "timestamp_str": "2026-12-03 21:40:28"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 2: run-1 stage 2: window 6, 3 commit(s), 5 file(s) reviewed (unreviewed), 27 finding(s), 0 repaired, empty — nothing to commit (reliability=27)",
+      "files_affected": [
+        "probes/distill/synth.py",
+        "probes/distill/merge.py",
+        "probes/distill/rebuild_rows.py",
+        "probes/distill/train.py",
+        "probes/distill/verify_pass.py"
+      ],
+      "operator_task": "anvil-wave47",
+      "phase": "reforge stage 2",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-1",
+      "timestamp": 1796323257.96195,
+      "timestamp_str": "2026-12-03 21:40:57"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 2: stage 2 host review reviewed; run active; coverage 19/19",
+      "files_affected": [],
+      "operator_task": "anvil-wave47",
+      "phase": "reforge stage 2",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-1",
+      "timestamp": 1796323364.69515,
+      "timestamp_str": "2026-12-03 21:42:44"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 2: stage 2 host review partial; run active; coverage 0/19",
+      "files_affected": [],
+      "operator_task": "anvil-wave47",
+      "phase": "reforge stage 2",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-1",
+      "timestamp": 1796323397.85521,
+      "timestamp_str": "2026-12-03 21:43:17"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 2: stage 2 host review reviewed; run active; coverage 19/19",
+      "files_affected": [],
+      "operator_task": "anvil-wave47",
+      "phase": "reforge stage 2",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-1",
+      "timestamp": 1796323423.52077,
+      "timestamp_str": "2026-12-03 21:43:43"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 3: run-1 stage 3: window 9, 3 commit(s), 11 file(s) reviewed (unreviewed), 13 finding(s), 0 repaired, empty — nothing to commit (reliability=13)",
+      "files_affected": [
+        "probes/distill/adopt.py",
+        "probes/distill/common.py",
+        "probes/distill/gate.py",
+        "probes/distill/merge.py",
+        "probes/distill/synth.py",
+        "probes/distill/train.py"
+      ],
+      "operator_task": "anvil-wave47",
+      "phase": "reforge stage 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-1",
+      "timestamp": 1796323427.91424,
+      "timestamp_str": "2026-12-03 21:43:47"
     }
   ],
   "version": 1

@@ -16,7 +16,8 @@ def load(name):
     p = os.path.join(STATE, name)
     if not os.path.exists(p):
         return []
-    return [json.loads(l) for l in open(p, encoding='utf-8') if l.strip()]
+    with open(p, encoding='utf-8') as fh:
+        return [json.loads(l) for l in fh if l.strip()]
 
 
 def clean_answer(text):
@@ -27,7 +28,6 @@ def main():
     items = load('synth-items.jsonl')
     ans = {x['id']: x['answer'] for x in load('donor-answers.jsonl')}
     stu = {x['id']: x['answer'] for x in load('student-answers.jsonl')}
-    seen_prompts = {i['id']: i for i in items}
 
     # dedupe: last item per id wins, answers keyed by id
     uniq = {}

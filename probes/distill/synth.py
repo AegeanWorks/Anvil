@@ -44,6 +44,7 @@ def salvage_items(raw):
                 if depth == 0 and start is not None:
                     try:
                         objs.append(json.loads(fixed[start:i + 1]))
+                    # hygiene: allow salvage is best-effort; unparseable objects are skipped
                     except Exception:
                         pass
         return objs
@@ -64,10 +65,11 @@ def load_items(state_dir):
     items = {}
     p = os.path.join(state_dir, 'synth-items.jsonl')
     if os.path.exists(p):
-        for line in open(p, encoding='utf-8'):
-            if line.strip():
-                it = json.loads(line)
-                items[it['id']] = it
+        with open(p, encoding='utf-8') as fh:
+            for line in fh:
+                if line.strip():
+                    it = json.loads(line)
+                    items[it['id']] = it
     return items
 
 
@@ -75,10 +77,11 @@ def answers_map(state_dir, name):
     p = os.path.join(state_dir, name)
     out = {}
     if os.path.exists(p):
-        for line in open(p, encoding='utf-8'):
-            if line.strip():
-                d = json.loads(line)
-                out[d['id']] = d['answer']
+        with open(p, encoding='utf-8') as fh:
+            for line in fh:
+                if line.strip():
+                    d = json.loads(line)
+                    out[d['id']] = d['answer']
     return out
 
 
@@ -94,7 +97,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--config', required=True)
     args = ap.parse_args()
-    cfg = json.load(open(args.config, encoding='utf-8'))
+    with open(args.config, encoding='utf-8') as fh:
+        cfg = json.load(fh)
     donor_port = cfg['donor']['port']
     student_port = cfg['student']['port']
     state_dir = cfg['paths']['state_dir']
@@ -105,12 +109,18 @@ def main():
         if os.path.exists(lock) and time.time() - os.path.getmtime(lock) < 7200:
             raise SystemExit("Why: another synth run holds the state lock (<2h old). "
                              "Fix: wait or delete the stale .lock file.")
-        with open(lock, 'w') as fh:
+        if os.path.exists(lock):
+            os.remove(lock)  # stale beyond the 2h window: reclaim it
+        fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        with os.fdopen(fd, 'w') as fh:
             fh.write(str(os.getpid()))
     except SystemExit:
         raise
-    except Exception:
-        pass
+    except FileExistsError:
+        raise SystemExit("Why: another synth run created the state lock first. "
+                         "Fix: wait or delete the stale .lock file.")
+    except OSError:
+        pass  # hygiene: allow advisory lock is best-effort; never fail a run on an exotic FS
     per_family = cfg['synth']['per_family']
     rnd = random.Random(cfg.get('seed', 47))
     run = cfg.get('run', 'r0')  # run salt: ids never collide across state wipes
@@ -118,9 +128,10 @@ def main():
     rows_path = os.path.join(state_dir, 'distill-rows.jsonl')
     have_rows = set()
     if os.path.exists(rows_path):
-        for l in open(rows_path, encoding='utf-8'):
-            if l.strip():
-                have_rows.add(json.loads(l)['id'])
+        with open(rows_path, encoding='utf-8') as fh:
+            for l in fh:
+                if l.strip():
+                    have_rows.add(json.loads(l)['id'])
 
     def flush_rows(new_rows):
         with open(rows_path, 'a', encoding='utf-8', newline='\n') as fh:
@@ -200,9 +211,9 @@ def main():
                 append_state(state_dir, 'student-answers.jsonl', {"id": iid, "answer": stu_ans[iid]})
             if iid in have_rows:
                 continue
-            ok, sp = graded.get(iid, False), None
+            ok = graded.get(iid, False)
             sp_check = batch_grade([{"id": iid, "answer": stu_ans[iid], "checks": items[iid]['checks']}],
-                                   cfg['gate']['grader'])[iid]
+                                   cfg['gate']['grader']).get(iid, False)
             row = {"id": iid, "category": fam,
                    "messages": [{"role": "user", "content": items[iid]['prompt']},
                                 {"role": "assistant", "content": donor_ans[iid]}],
@@ -214,7 +225,8 @@ def main():
         rp = sum(1 for r in new_rows if r['student_pass'])
         print(f"{fam}: +{len(new_rows)} rows ({tr} train / {rp} replay)", flush=True)
 
-    rows = [json.loads(l) for l in open(rows_path, encoding='utf-8') if l.strip()]
+    with open(rows_path, encoding='utf-8') as fh:
+        rows = [json.loads(l) for l in fh if l.strip()]
     from collections import Counter
     print("FINAL training rows:", dict(Counter(r['category'] for r in rows if not r['student_pass'])), flush=True)
     print("FINAL replay rows:", dict(Counter(r['category'] for r in rows if r['student_pass'])), flush=True)
