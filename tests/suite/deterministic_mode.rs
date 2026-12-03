@@ -9,7 +9,7 @@ use std::io::{ErrorKind, Read, Write};
 use std::net::TcpListener;
 use std::process::Command;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
@@ -56,25 +56,40 @@ fn serve(listener: TcpListener) -> (Arc<AtomicBool>, thread::JoinHandle<usize>) 
     let flag = Arc::clone(&stop);
     let handle = thread::spawn(move || {
         listener.set_nonblocking(true).unwrap();
-        let mut concurrent = 0usize;
-        let mut in_flight = 0usize;
+        // One thread per connection, so the counter can actually exceed 1 and
+        // the deterministic-mode assertion is able to fail on a regression.
+        let in_flight = Arc::new(Mutex::new(0usize));
+        let peak = Arc::new(Mutex::new(0usize));
+        let mut conns = Vec::new();
         while !flag.load(Ordering::SeqCst) {
             match listener.accept() {
-                Ok((mut stream, _)) => {
+                Ok((stream, _)) => {
+                    let mut stream = stream;
                     stream.set_nonblocking(false).unwrap();
                     stream.set_read_timeout(Some(Duration::from_secs(5))).unwrap();
-                    in_flight += 1;
-                    concurrent = concurrent.max(in_flight);
-                    let _ = read_request(&mut stream);
-                    let body = "{\"choices\":[{\"message\":{\"content\":\"ok\"}}],\"timings\":{\"predicted_per_second\":1}}";
-                    write!(stream, "HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}", body.len(), body).unwrap();
-                    in_flight -= 1;
+                    let in_flight = Arc::clone(&in_flight);
+                    let peak = Arc::clone(&peak);
+                    conns.push(thread::spawn(move || {
+                        {
+                            let mut count = in_flight.lock().unwrap();
+                            *count += 1;
+                            let mut max = peak.lock().unwrap();
+                            if *count > *max { *max = *count; }
+                        }
+                        let _ = read_request(&mut stream);
+                        let body = "{\"choices\":[{\"message\":{\"content\":\"ok\"}}],\"timings\":{\"predicted_per_second\":1}}";
+                        let _ = write!(stream, "HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}", body.len(), body);
+                        let mut count = in_flight.lock().unwrap();
+                        *count -= 1;
+                    }));
                 }
                 Err(error) if error.kind() == ErrorKind::WouldBlock => thread::sleep(Duration::from_millis(2)),
                 Err(error) => panic!("mock accept failed: {error}"),
             }
         }
-        concurrent
+        for conn in conns { let _ = conn.join(); }
+        let max_seen = *peak.lock().unwrap();
+        max_seen
     });
     (stop, handle)
 }

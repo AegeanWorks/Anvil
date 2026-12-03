@@ -61,7 +61,6 @@ if (Test-Path $baselineProbe) {
 $generated = @('reasoning', 'recall', 'context', 'comprehension', 'coding', 'code-long', 'bugfix', 'bugfix-long', 'bugfix-repo', 'public-code', 'code-repo')
 $calibrated = @('reasoning', 'recall', 'context', 'comprehension', 'bugfix')
 $url = @{ before = "http://127.0.0.1:$IncumbentPort/v1/chat/completions"; after = "http://127.0.0.1:$CandidatePort/v1/chat/completions" }
-$resumedCategories = @()
 
 function Get-ResumePair([string]$Surface, [string]$Category) {
     if (-not $Resume) { return $null }
@@ -115,7 +114,6 @@ try {
             if ($pair) {
                 $reports = $pair.reports
                 $seed = $pair.seed
-                $resumedCategories += "$surface/$category"
             } else {
                 $order = if ($index % 2 -eq 0) { @('before', 'after') } else { @('after', 'before') }
                 $first = Arm $surface $category $order[0] $null

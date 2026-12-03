@@ -51,7 +51,8 @@ fn authored_exam_answer_keys_are_correct() {
         let p = item.prompt.as_str();
         #[cfg(test)] if checked < 3 { eprintln!("KEY {:?} {:?}", item.id, p); }
         let correct = if p.contains(", plus ") {
-            let n = digits_after("times ", p);
+            let head = &p[..p.find(", plus ").unwrap()];
+            let n = all_numbers(head);
             if n.len() < 2 { continue; }
             let c2 = digits_after(", plus ", p);
             if c2.is_empty() { continue; }
@@ -63,9 +64,11 @@ fn authored_exam_answer_keys_are_correct() {
             if after.is_empty() { continue; }
             before * after[0] as f64 / 100.0
         } else if p.contains(" times ") {
-            let n = digits_after("times ", p);
-            if n.len() < 2 { continue; }
-            (n[0] * n[1]) as f64
+            let head = &p[..p.find(" times ").unwrap()];
+            let n = all_numbers(head);
+            let tail = digits_after(" times ", p);
+            if n.is_empty() || tail.is_empty() { continue; }
+            (n[0] * tail[0]) as f64
         } else if p.contains(" + ") {
             let n = all_numbers(p);
             if n.len() < 2 { continue; }

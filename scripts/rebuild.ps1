@@ -23,7 +23,7 @@ $steps = @($c.chain)
 for ($k = 0; $k -lt $steps.Count; $k++) {
     $spec = Join-Path $dir "spec-$k.json"
     @{ edits = @($steps[$k].edits) } | ConvertTo-Json -Depth 6 -Compress | Set-Content -Path $spec -Encoding ascii
-    $stepOut = if ($k -eq $steps.Count - 1) { $target } else { Join-Path $dir "chain-$k.gguf" }
+    $stepOut = if ($k -eq $steps.Count - 1) { $target } else { Get-ModelPath ("_scratch\rebuild\{0}\f-{1}\chain-{2}.gguf" -f $Wave, $Name, $k) }
     Invoke-Anvil @('edit', '--spec', $spec, '--gguf', $source, '--tensor', $steps[$k].tensor, '--out', $stepOut) | Out-Null
     $source = $stepOut
 }

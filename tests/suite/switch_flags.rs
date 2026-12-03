@@ -46,6 +46,6 @@ fn calibrated_switch_counts_as_the_last_argument() {
 }
 
 #[test]
-fn generate_switch_counts_as_the_last_argument() {
+fn calibrated_switch_wins_even_when_generate_is_last() {
     assert!(exam_name("gen-last", &["--calibrated", "--generate"]).starts_with("calibrated-bugfix-"));
 }
