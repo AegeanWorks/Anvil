@@ -47,7 +47,6 @@ def main():
 
     conv = cfg['paths']['convert_script']
     out_gguf = cfg['paths']['out_gguf'] + f"-b{args.batch}.gguf"
-    r = subprocess_run = None
     import subprocess
     r = subprocess.run([sys.executable, conv, merged_dir, '--outfile', out_gguf, '--outtype', 'q8_0'],
                        capture_output=True, text=True, timeout=1800)

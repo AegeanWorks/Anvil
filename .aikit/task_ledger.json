@@ -13,53 +13,6 @@
   "checkpoints": [
     {
       "agent": "vibe:anvil-close",
-      "description": "",
-      "files_affected": [],
-      "phase": "in_progress",
-      "phase_num": 2,
-      "status": "in_progress",
-      "task_id": "anvil-wave44",
-      "timestamp": 1796243444.57875,
-      "timestamp_str": "2026-12-02 23:30:44"
-    },
-    {
-      "agent": "vibe:anvil-close",
-      "checklists": "passed",
-      "description": "Wave44 Part 1 complete: cross-family activation-targeted single-neuron screen run to completion - 63/63 points, all 7 category deltas exactly 0.0pp; destructive sanity control validated the instrument (-80..-100pp); ADR-200 written; SCI-060 concluded EXIT B; speed.json recorded (ngl 0 vs 99 A/B)",
-      "files_affected": [],
-      "handoff": {
-        "evidence": "runs/wave136/scan-mix.jsonl, runs/wave136/sanity-ablate-gate.json",
-        "failed": "none",
-        "next": "future work must change mechanism class (causal attribution or SFT/LoRA), not dose grids",
-        "open": "M2 whole-neuron sweep remains out of scope per user",
-        "state": "ADR-200 in .aikit/decisions.md, SCI-060 concluded, scan-mix.jsonl 63 rows, speed.json written"
-      },
-      "phase": "close-out",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave44",
-      "timestamp": 1796269092.80933,
-      "timestamp_str": "2026-12-03 06:38:12"
-    },
-    {
-      "agent": "vibe:anvil-close",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'anvil-wave44' completed successfully.",
-      "head": "2c2b1e1ae3fb596491797ba879437c9b44a4718c",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-wave44",
-      "timestamp": 1796269104.39568,
-      "timestamp_str": "2026-12-03 06:38:24"
-    },
-    {
-      "agent": "vibe:anvil-close",
       "description": "[1/5] wave46 donor distillation: 27B donor (Qwen3.8-27B-TURBO IQ2_M, on disk) -> verified dataset -> CPU LoRA on Qwen2.5-0.5B -> merge to GGUF -> gate with mixed+full v6-big -> adopt via chain. M1 error analysis; M2 distill dataset; M3 train; M4 merge+gate; M5 ADR-201+chain",
       "files_affected": [],
       "impact_assessment": {
@@ -293,6 +246,42 @@
       "task_id": "reforge:run-1",
       "timestamp": 1796323427.91424,
       "timestamp_str": "2026-12-03 21:43:47"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 3: stage 3 host review reviewed; run active; coverage 12/12",
+      "files_affected": [],
+      "operator_task": "anvil-wave47",
+      "phase": "reforge stage 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-1",
+      "timestamp": 1796323511.70821,
+      "timestamp_str": "2026-12-03 21:45:11"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 3: stage 3 host review partial; run active; coverage 0/12",
+      "files_affected": [],
+      "operator_task": "anvil-wave47",
+      "phase": "reforge stage 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-1",
+      "timestamp": 1796323542.00232,
+      "timestamp_str": "2026-12-03 21:45:42"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 3: stage 3 host review reviewed; run active; coverage 12/12",
+      "files_affected": [],
+      "operator_task": "anvil-wave47",
+      "phase": "reforge stage 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-1",
+      "timestamp": 1796323570.75549,
+      "timestamp_str": "2026-12-03 21:46:10"
     }
   ],
   "version": 1

@@ -120,7 +120,8 @@ def main():
         raise SystemExit("Why: another synth run created the state lock first. "
                          "Fix: wait or delete the stale .lock file.")
     except OSError:
-        pass  # hygiene: allow advisory lock is best-effort; never fail a run on an exotic FS
+        # hygiene: allow advisory lock is best-effort; never fail a run on an exotic FS
+        pass
     per_family = cfg['synth']['per_family']
     rnd = random.Random(cfg.get('seed', 47))
     run = cfg.get('run', 'r0')  # run salt: ids never collide across state wipes

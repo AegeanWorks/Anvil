@@ -21,7 +21,8 @@ def main():
     args = ap.parse_args()
     cfg = load_config(args.config)
     gate_path = os.path.join(ROOT, rf"runs\distill\gate-b{args.batch}.json")
-    res = json.load(open(gate_path, encoding='utf-8'))
+    with open(gate_path, encoding='utf-8') as fh:
+        res = json.load(fh)
     verdict = res.get('verdict')
     deltas = {c['category']: c['delta_pp'] for c in res.get('categories', [])}
     complete = res.get('complete', False)
@@ -40,6 +41,9 @@ def main():
     if regress:
         raise SystemExit(f"Why: protected-family regression {regress}. Fix: no adoption; "
                          "tune the merge scale or reject the batch.")
+    if not gains:
+        raise SystemExit("Why: no positive category delta to adopt on. "
+                         "Fix: no adoption; the incumbent stays.")
     best = max(gains, key=gains.get)
     if gains[best] < 8.0:
         raise SystemExit(f"Why: best gain {best} {gains[best]:.1f}pp is under the +8pp bar. "
@@ -49,7 +53,7 @@ def main():
     r = subprocess.run([os.path.join(ROOT, r"target\release\edge_chain.exe"), "set",
                         "--model", gguf, "--experiment", cfg['chain']['experiment'],
                         "--evidence", os.path.relpath(gate_path, ROOT)],
-                       cwd=ROOT, capture_output=True, text=True)
+                       cwd=ROOT, capture_output=True, text=True, timeout=600)
     if r.returncode != 0:
         raise SystemExit("Why: edge_chain refused the new root (G-010). Fix: " + (r.stderr or r.stdout)[-250:])
     append_state(cfg['paths']['state_dir'], 'adoptions.jsonl',

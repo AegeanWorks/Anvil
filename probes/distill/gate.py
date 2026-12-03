@@ -37,6 +37,8 @@ def main():
         raise SystemExit(f"Why: no merged GGUF at {gguf}. Fix: run the merge stage first.")
 
     with open(os.path.join(ROOT, r"runs\logs\server-distill.log"), "a") as log:
+        # hygiene: allow llama-server is a long-lived process; the gate subprocess
+        # below bounds the run and the finally block kills the server
         p = subprocess.Popen([SERVER, "-m", gguf, "--host", "127.0.0.1",
                               "--port", str(cfg['student']['port'] + 1),
                               "-t", "8", "-np", "1", "-c", "4096", "--no-webui", "-ngl", "99"],
