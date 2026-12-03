@@ -72,54 +72,6 @@
     },
     {
       "agent": "reforge",
-      "description": "Reforge stage 10: run-1 stage 10: window 30, 3 commit(s), 2 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, empty — nothing to commit",
-      "files_affected": [],
-      "operator_task": "anvil-wave47",
-      "phase": "reforge stage 10",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "reforge:run-1",
-      "timestamp": 1796325316.16844,
-      "timestamp_str": "2026-12-03 22:15:16"
-    },
-    {
-      "agent": "reforge",
-      "description": "Reforge stage 10: stage 10 host review reviewed; run active; coverage 3/3",
-      "files_affected": [],
-      "operator_task": "anvil-wave47",
-      "phase": "reforge stage 10",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "reforge:run-1",
-      "timestamp": 1796325325.70907,
-      "timestamp_str": "2026-12-03 22:15:25"
-    },
-    {
-      "agent": "reforge",
-      "description": "Reforge stage 11: run-1 stage 11: window 33, 3 commit(s), 3 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, empty — nothing to commit",
-      "files_affected": [],
-      "operator_task": "anvil-wave47",
-      "phase": "reforge stage 11",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "reforge:run-1",
-      "timestamp": 1796325326.94008,
-      "timestamp_str": "2026-12-03 22:15:26"
-    },
-    {
-      "agent": "reforge",
-      "description": "Reforge stage 11: stage 11 host review reviewed; run active; coverage 4/4",
-      "files_affected": [],
-      "operator_task": "anvil-wave47",
-      "phase": "reforge stage 11",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "reforge:run-1",
-      "timestamp": 1796325370.17921,
-      "timestamp_str": "2026-12-03 22:16:10"
-    },
-    {
-      "agent": "reforge",
       "description": "Reforge stage 12: run-1 stage 12: window 36, 3 commit(s), 4 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, empty — nothing to commit",
       "files_affected": [],
       "operator_task": "anvil-wave47",
@@ -261,6 +213,54 @@
       "task_id": "reforge:run-1",
       "timestamp": 1796325900.08382,
       "timestamp_str": "2026-12-03 22:25:00"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 15: run-1 stage 15: window 45, 3 commit(s), 9 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, empty — nothing to commit",
+      "files_affected": [],
+      "operator_task": "anvil-wave47",
+      "phase": "reforge stage 15",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-1",
+      "timestamp": 1796325906.92863,
+      "timestamp_str": "2026-12-03 22:25:06"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 15: stage 15 host review reviewed; run active; coverage 16/16",
+      "files_affected": [],
+      "operator_task": "anvil-wave47",
+      "phase": "reforge stage 15",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-1",
+      "timestamp": 1796325985.3629,
+      "timestamp_str": "2026-12-03 22:26:25"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 15: stage 15 host review partial; run active; coverage 0/16",
+      "files_affected": [],
+      "operator_task": "anvil-wave47",
+      "phase": "reforge stage 15",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-1",
+      "timestamp": 1796325990.9451,
+      "timestamp_str": "2026-12-03 22:26:30"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 15: stage 15 host review reviewed; run active; coverage 16/16",
+      "files_affected": [],
+      "operator_task": "anvil-wave47",
+      "phase": "reforge stage 15",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-1",
+      "timestamp": 1796325996.28041,
+      "timestamp_str": "2026-12-03 22:26:36"
     }
   ],
   "version": 1
