@@ -46,6 +46,8 @@ def main():
 
     name = cfg['student']['hf_name']
     tok = AutoTokenizer.from_pretrained(name)
+    if tok.pad_token_id is None:
+        tok.pad_token = tok.eos_token
     mdl = AutoModelForCausalLM.from_pretrained(name, torch_dtype=torch.float32)
     mdl.eval()
 
