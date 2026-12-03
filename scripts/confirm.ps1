@@ -12,8 +12,8 @@ param(
     # so the rest of the run cannot change the verdict and is skipped (same logic
     # as the gate's --stop-on-floor, ADR-107). -NoEarlyStop measures every family.
     [double]$StopOnFloor = -5.0,
-    # Items per family. 60 is the minimum at which a 5pp floor breach is always
-    # three items, which is exactly the stop rule's minimum, so the stop stage
+    # Items per family. 60 is ADR-131's minimum for adoptable evidence: decide.ps1
+    # refuses confirmation evidence measured below it, so the stop stage
     # and decide.ps1's rejection rule cannot disagree about what is resolvable
     # (ADR-131). Smaller counts are refused unless -NoEarlyStop is given.
     [int]$Items = 60,
@@ -32,7 +32,7 @@ if (-not $NoEarlyStop -and $StopOnFloor -gt -5.0) {
     throw "-StopOnFloor $StopOnFloor would stop before decide.ps1's -5pp rejection rule; use -5 or lower, or -NoEarlyStop"
 }
 if (-not $NoEarlyStop -and $Items -lt 60) {
-    throw "-Items $Items cannot resolve a $StopOnFloor pp floor: a breach would be fewer than three items, which scripts/decide.ps1 would reject while the stop rule calls it noise; use 60 or more, or -NoEarlyStop"
+    throw "-Items $Items cannot supply adoptable evidence: scripts/decide.ps1 refuses confirmation evidence below the 60 items per family that ADR-131 requires to resolve the -5pp floor; use 60 or more, or -NoEarlyStop"
 }
 $model = Get-ModelPath ("{0}\keep-{1}.gguf" -f $Wave, $Name)
 if (-not (Test-Path $model)) { throw "missing $model; rebuild it from its spec chain first (scripts/rebuild.ps1)" }
@@ -161,7 +161,7 @@ try {
                 $skipped | ConvertTo-Json -Depth 5 -Compress | Set-Content (Join-Path $dir "$other-sweep.json") -Encoding ascii
             }
             Write-Measurement ([ordered]@{ kind = 'fresh_confirmation_stopped'; candidate = $Name; surface = $surface; deterministic = (-not $AllowConcurrent)
-                items_per_family = $Items; seeds = $seeds; resumed_categories = $surfaceResumed; stop = $stopped; floor_limited = $floorLimited; host = 'windows'; ts = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() })
+                items_per_family = $Items; seeds = $seeds; resumed_categories = $surfaceResumed; stop = $stopped; floor_limited = @($floorLimited | Where-Object { $_.surface -eq $surface }); host = 'windows'; ts = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() })
             $summary += "$surface : stopped early at $($stopped.category) $($stopped.delta_pp)pp"
             break
         }
@@ -202,7 +202,7 @@ try {
             generator = $(if ($surface -eq 'gen') { $distinctGenerators | Select-Object -First 1 } else { '' })
             resumed_categories = $surfaceResumed
             before_ms = $beforeMs; after_ms = $afterMs; speed_ratio = $ratio; sweep = $sweep
-            floor_limited = $floorLimited
+            floor_limited = $surfaceLimited
             transport = $(if ($AllowConcurrent) { 'rust-http concurrent slots=4 ctx=1024/slot t=8 temp=0 max_tokens=160' } else { 'rust-http deterministic slots=4 ctx=1024/slot t=8 temp=0 max_tokens=160' })
             host = 'windows'; cpu = 'Intel i5-14400F'; ts = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
         }

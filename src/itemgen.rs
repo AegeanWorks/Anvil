@@ -38,7 +38,7 @@ fn first_unseen(
             last = Some(candidate);
         }
     }
-    // Space is ample for every family at 60 items (the smallest is 81 combos);
+    // Space is ample for every family at 60 items (the smallest is 225 combos);
     // returning the last draw would repeat a prompt, so fail loudly instead of
     // silently counting one sample twice.
     let (prompt, _) = last.unwrap_or((String::new(), Vec::new()));
