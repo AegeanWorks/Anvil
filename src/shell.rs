@@ -1729,7 +1729,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                     let tag = require(args, "--tag", usage)?.to_string();
                     let repeats = flag(args, "--repeats").and_then(|v| v.parse::<usize>().ok()).unwrap_or(3);
                     if repeats == 0 { return Err("Why: --repeats must be >= 1. Fix: use 3.".into()); }
-            let timeout_ms = flag(args, "--timeout-ms")
+                    let timeout_ms = flag(args, "--timeout-ms")
                         .and_then(|v| v.parse::<u64>().ok()).unwrap_or(30_000);
                     let mut durations = Vec::new();
                     let mut last_stdout = String::new();
