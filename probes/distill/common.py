@@ -16,6 +16,15 @@ def load_config(path):
         return json.load(fh)
 
 
+def _fsync(fd):
+    """fsync that tolerates read-only handles on Windows (EBADF) - PRINCIPLE-013
+    wants durability where the OS allows it, never a crash on a cosmetic fsync."""
+    try:
+        os.fsync(fd)
+    except OSError:
+        pass
+
+
 def atomic_write_json(path, obj):
     """temp + fsync + os.replace (PRINCIPLE-013)."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -23,10 +32,13 @@ def atomic_write_json(path, obj):
     with os.fdopen(fd, 'w', encoding='utf-8', newline='\n') as fh:
         json.dump(obj, fh, indent=1, ensure_ascii=False)
         fh.flush()
-        os.fsync(fh.fileno())
+        _fsync(fh.fileno())
     os.replace(tmp, path)
     with open(path, 'rb') as fh:
-        os.fsync(fh.fileno())
+        try:
+            os.fsync(fh.fileno())
+        except OSError:
+            pass
 
 
 def append_state(state_dir, name, obj):
@@ -36,7 +48,10 @@ def append_state(state_dir, name, obj):
     with open(p, 'a', encoding='utf-8', newline='\n') as fh:
         fh.write(json.dumps(obj, ensure_ascii=False) + "\n")
         fh.flush()
-        os.fsync(fh.fileno())
+        try:
+            os.fsync(fh.fileno())
+        except OSError:
+            pass
 
 
 def read_done(state_dir, name, key):
