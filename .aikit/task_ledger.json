@@ -1,37 +1,22 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796269104.39568,
-    "completed_head": "2c2b1e1ae3fb596491797ba879437c9b44a4718c",
-    "completed_tree": "8e651363515f1651047134445d8fb58821e3fd20",
+    "active_phase": 2,
     "continuations": [],
-    "last_phase": "close-out",
-    "lease_until": 1796276292.80933,
+    "impact_assessment": {
+      "benefits": "first method in the chain that injects capability rather than steering existing weights; targets the exact failing items; reuses wave125 train/merge pipeline and the existing grader as data filter",
+      "mitigation": "model risk: LoRA could regress strong families - full-gate no-regression rule plus merge-scale 0.5 fallback (wave125 precedent); donor risk: IQ2_M quantized teacher - every training row filtered by the real grader; state: atomic writes via existing tooling",
+      "risks": "contract: no anvil core changes; LoRA merge in HF land, chain root unchanged (G-009 untouched); dependency: needs HF safetensors of Qwen2.5-0.5B-Instruct, fallback GGUF->HF conversion if offline; concurrency: donor server on 8302, student on 8300, no port conflict, GPU contention affects tok/s telemetry only; state: baseline caches read-only inputs, new artifacts under runs/wave46/",
+      "why": "wave44 ADR-200 closed all steering classes; the only goal is model improvement, so the chain pivots to capability injection: distill the 27B donor into the 0.5B student on its exact failing items"
+    },
+    "last_phase": "planning",
+    "lease_until": 1796285274.39014,
     "owner": "vibe:anvil-close",
     "started_by": "vibe:anvil-close",
-    "status": "completed",
-    "task_id": "anvil-wave44",
-    "updated_at": 1796269092.80933
+    "status": "in_progress",
+    "task_id": "anvil-wave46",
+    "updated_at": 1796278074.39014
   },
   "checkpoints": [
-    {
-      "agent": "vibe:anvil-continue",
-      "description": "[1/3] Plan: exact per-layer profiles. M1: probes/forward_rank.py - full numpy forward pass of SmolLM2-135M from the GGUF (embeddings, 30 x attn+ffn, lm_head), validated argmax-for-argmax against the vulkan llama-server on chat-wrapped prompts. M2: exact per-layer, per-family neuron/head profiles on v6-big items (k=3/family). M3: dose-scan the top category-specific (layer, neuron) targets with the per-neuron protocol; promote >= +8pp to per-family screen",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "One validated instrument covers all 30 layers; exact targeting ends proxy-driven misdirection",
-        "mitigation": "argmax parity check on >=5 prompts is the gate for using the instrument; discrepancies stop the wave",
-        "risks": "contract: numpy forward must match llama.cpp RoPE/normalization exactly or profiles mislead - validated before use; dependency: numpy only; concurrency: validation needs the 8300 server briefly; state: none",
-        "why": "The embedding proxy degrades with depth (layers 1-3 show near-zero specificity under it); exact activations remove the confound and give exact targeting for the remaining untested layers"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "4e82167f81529a3442f82e867777062547abfa5c8518bba5953485dc1e633811",
-      "status": "in_progress",
-      "task_id": "anvil-wave42",
-      "timestamp": 1796204679.17805,
-      "timestamp_str": "2026-12-02 12:44:39"
-    },
     {
       "agent": "vibe:anvil-continue",
       "description": "[2/3] exact forward pass validated: PARITY 5/5 against the vulkan server (root causes fixed: rope.freq_base=100000 not 10000; SmolLM2 LM head is tied to token_embd; server chat template prepends the SmolLM system prompt); exact per-layer profiles layers 0-5 computed - bugfix-long-specific circuits found at every layer; dose-scan of the per-layer gatekeeper circuits running in background (160 runs)",
@@ -325,6 +310,24 @@
       "task_id": "anvil-wave44",
       "timestamp": 1796269104.39568,
       "timestamp_str": "2026-12-03 06:38:24"
+    },
+    {
+      "agent": "vibe:anvil-close",
+      "description": "[1/5] wave46 donor distillation: 27B donor (Qwen3.8-27B-TURBO IQ2_M, on disk) -> verified dataset -> CPU LoRA on Qwen2.5-0.5B -> merge to GGUF -> gate with mixed+full v6-big -> adopt via chain. M1 error analysis; M2 distill dataset; M3 train; M4 merge+gate; M5 ADR-201+chain",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "first method in the chain that injects capability rather than steering existing weights; targets the exact failing items; reuses wave125 train/merge pipeline and the existing grader as data filter",
+        "mitigation": "model risk: LoRA could regress strong families - full-gate no-regression rule plus merge-scale 0.5 fallback (wave125 precedent); donor risk: IQ2_M quantized teacher - every training row filtered by the real grader; state: atomic writes via existing tooling",
+        "risks": "contract: no anvil core changes; LoRA merge in HF land, chain root unchanged (G-009 untouched); dependency: needs HF safetensors of Qwen2.5-0.5B-Instruct, fallback GGUF->HF conversion if offline; concurrency: donor server on 8302, student on 8300, no port conflict, GPU contention affects tok/s telemetry only; state: baseline caches read-only inputs, new artifacts under runs/wave46/",
+        "why": "wave44 ADR-200 closed all steering classes; the only goal is model improvement, so the chain pivots to capability injection: distill the 27B donor into the 0.5B student on its exact failing items"
+      },
+      "phase": "planning",
+      "phase_num": 2,
+      "plan_digest": "4682e8fac559cac3cc40d1a8f8c5eb6505900cd05e6ba80e749b595051e9948b",
+      "status": "in_progress",
+      "task_id": "anvil-wave46",
+      "timestamp": 1796278074.39014,
+      "timestamp_str": "2026-12-03 09:07:54"
     }
   ],
   "version": 1
