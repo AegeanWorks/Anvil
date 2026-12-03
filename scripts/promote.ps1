@@ -58,7 +58,12 @@ function Get-GgufMagic([string]$Path) {
 }
 
 function Get-PortState([int]$Port) {
-    try { Invoke-RestMethod -Uri "http://127.0.0.1:$Port/health" -TimeoutSec 2 | Out-Null; "busy" } catch { "free" }
+    # A refused connection means nothing is listening; a timeout or an error
+    # status means something owns the port and it is not safely free.
+    try { Invoke-RestMethod -Uri "http://127.0.0.1:$Port/health" -TimeoutSec 2 | Out-Null; "busy" }
+    catch {
+        if ($_.Exception.Response -or "$($_.Exception.Status)" -eq 'Timeout') { "busy" } else { "free" }
+    }
 }
 
 $source = Resolve-InputModel $Model
