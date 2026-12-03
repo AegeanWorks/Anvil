@@ -12,7 +12,7 @@ On 10 identical curated comprehension items, with the same Node grader and zero 
 |---|---:|
 | Original: Python probe process per item + Node grader process per item | 3884.38 ms |
 | Optimized: Rust HTTP + one batch grader + 4 concurrent requests | 429.61 ms |
-| **Speedup** | **9.04���-** |
+| **Speedup** | **9.04×** |
 
 Outcomes, category counts, passed checks and totals were identical. The fixed exam is a tuning
 surface; this benchmark measures loop latency, not unbiased model quality.
@@ -21,18 +21,18 @@ surface; this benchmark measures loop latency, not unbiased model quality.
 
 | change | workload | before | after | speedup |
 |---|---|---:|---:|---:|
-| Batch grading | 20 short-answer items, fake probe | 4641.52 ms | 737.78 ms | 6.29���- |
-| Rust HTTP transport | 20 real model items | 4400.16 ms | 563.75 ms | 7.81���- |
-| Four HTTP jobs | 20 real model items | 525.28 ms | 236.03 ms | 2.23���- |
-| Four HTTP jobs, project binary rerun | 20 real model items | 513.58 ms | 266.03 ms | 1.93���- |
-| Four HTTP jobs + batch grading | 10 real exam items | 740.84 ms | 428.46 ms | 1.73���- |
-| Full optimized loop | 10 real exam items | 3884.38 ms | 429.61 ms | 9.04���- |
-| Fully optimized cached gate | 10-item repeat gate | 2311.80 ms | 486.76 ms | 4.75���- |
-| Validated baseline reuse | 10-item repeat gate | 2311.80 ms | 1446.53 ms | 1.60���- |
-| Allocation-safe GGUF edit | one-row edit, 144 MB model | 1133.50 ms | 1106.53 ms | 1.02���- |
-| Fingerprint sidecar | 10-item cached gate | 1119.18 ms | 571.65 ms | 1.96���- |
-| Rust-first grading | 10 real exam items | 355.84 ms | 271.14 ms | 1.31���- |
-| Automatic HTTP jobs | 30 generated comprehension items | 2454.87 ms | 1129.97 ms | 2.17���- |
+| Batch grading | 20 short-answer items, fake probe | 4641.52 ms | 737.78 ms | 6.29× |
+| Rust HTTP transport | 20 real model items | 4400.16 ms | 563.75 ms | 7.81× |
+| Four HTTP jobs | 20 real model items | 525.28 ms | 236.03 ms | 2.23× |
+| Four HTTP jobs, project binary rerun | 20 real model items | 513.58 ms | 266.03 ms | 1.93× |
+| Four HTTP jobs + batch grading | 10 real exam items | 740.84 ms | 428.46 ms | 1.73× |
+| Full optimized loop | 10 real exam items | 3884.38 ms | 429.61 ms | 9.04× |
+| Fully optimized cached gate | 10-item repeat gate | 2311.80 ms | 486.76 ms | 4.75× |
+| Validated baseline reuse | 10-item repeat gate | 2311.80 ms | 1446.53 ms | 1.60× |
+| Allocation-safe GGUF edit | one-row edit, 144 MB model | 1133.50 ms | 1106.53 ms | 1.02× |
+| Fingerprint sidecar | 10-item cached gate | 1119.18 ms | 571.65 ms | 1.96× |
+| Rust-first grading | 10 real exam items | 355.84 ms | 271.14 ms | 1.31× |
+| Automatic HTTP jobs | 30 generated comprehension items | 2454.87 ms | 1129.97 ms | 2.17× |
 
 The startup microbenchmark measured Python probe startup at **266.76 ms median/item** and Node
 grader startup at **490.68 ms median/item** under load. Those fixed costs explained most of the
@@ -222,9 +222,9 @@ bugfix exam at four jobs/slots, ABBA-ordered so host drift cancels:
 | setting | median tok/s | median item latency | aggregate throughput |
 |---|---:|---:|---:|
 | `-t 4` (historical default) | 118.4 | 595 ms | 7.74 items/s |
-| `-t 6` | 126.7 | 566 ms | ���?" |
+| `-t 6` | 126.7 | 566 ms | — |
 | `-t 8` (adopted) | 131.6 | 548 ms | 7.77 items/s |
-| `-t 10` | 131.8 (20-item runs) | 534 ms | ���?" |
+| `-t 10` | 131.8 (20-item runs) | 534 ms | — |
 | 8 slots at `-t 8` | 88.3 (per request) | 797 ms | 7.77 items/s |
 
 Eight threads raise decode throughput by about 11% and cut item latency by about 8% versus four
@@ -336,7 +336,7 @@ The null control is the important one: an unchanged model measured exactly zero 
 eleven families identical, so the instrument invents no gain. The screen rule requires a gain to
 advance, so rejecting a tie is correct behaviour rather than a false positive. The negative control
 lost 7 points and was rejected, so real harm is detected; the loss spread over four families
-(bugfix-long ���^'4.762pp, bugfix-repo ���^'4.762pp, context ���^'3.810pp, smaller drops elsewhere), which is
+(bugfix-long -4.762pp, bugfix-repo -4.762pp, context -3.810pp, smaller drops elsewhere), which is
 why the v4 total must stay in the decision alongside the per-family floor. An AA gate on the
 corrected exams scores 652 before and 651 after with ten of eleven families flat, so run-to-run noise on the full surface is one item.
 

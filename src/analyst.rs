@@ -1,5 +1,5 @@
 //! Pure analyst adapter: rank structured evidence into a bounded EditSpec.
-//! It never calls a model or reads a file �?" an external analyst supplies the
+//! It never calls a model or reads a file — an external analyst supplies the
 //! structured signals, and this module is the auditable, testable boundary.
 
 use crate::bench::{ArmDelta, Verdict as BenchVerdict};

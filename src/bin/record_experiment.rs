@@ -39,7 +39,13 @@ fn main() {
     }
     let root = Path::new(project_root());
     let log = root.join("runs/science/experiments.jsonl");
-    let added = append_unique(&log, &entries, |e| field_str(e, "id"));
+    let added = match append_unique(&log, &entries, |e| field_str(e, "id")) {
+        Ok(added) => added,
+        Err(message) => {
+            eprintln!("{message}");
+            std::process::exit(2);
+        }
+    };
     let all = read_jsonl(&log);
     let mut out = String::from(
         "# Anvil scientific experiment log\n\n\

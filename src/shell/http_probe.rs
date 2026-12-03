@@ -549,7 +549,7 @@ fn read_chunked_body_into(
                 if trailer == b"\r\n" { return Ok(()); }
             }
         }
-        if size > max_bytes {
+        if out.len().saturating_add(size) > max_bytes {
             return Err(ReadFailure::Fatal(format!(
                 "Why: local inference response exceeded {max_bytes} bytes. Fix: lower --max-tokens or raise --max-response-bytes deliberately."
             )));

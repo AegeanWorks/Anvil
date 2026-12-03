@@ -3,7 +3,8 @@ param([string]$Model = 'E:\CodingWorkspace\AI-Models\Anvil-Models\adopt-current.
 # ANVIL_PROMPT; this script applies the SmolLM2 chat template, runs one greedy
 # decode and prints the {"text","tok_s"} shape Anvil grades.
 # Escaping is deliberately Anvil-compatible: its minimal JSON reader accepts
-# \" \\ \/ \b \f \n \r \t but NOT \uXXXX, which ConvertTo-Json emits for apostrophes.
+# \" \\ \/ \b \f \n \r \t and, since ADR-191, \uXXXX (with surrogate pairs),
+# so non-ASCII output is safe; this escaper passes it through as raw UTF-8.
 $ErrorActionPreference = 'Stop'
 $Tge = 'E:\CodingWorkspace\ProgramFiles\AIKit\projects\aegean-tge\build\release\bin\tge.exe'
 function Esc-Anvil([string]$Value) {

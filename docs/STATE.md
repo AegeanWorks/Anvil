@@ -1,4 +1,4 @@
-# Current state (2026-12-01)
+# Current state (2026-12-02)
 
 Read this first when resuming. It is a snapshot; the append-only logs and ADRs remain authoritative.
 
@@ -229,33 +229,6 @@ configuration (no-training loop: collapse; trained-under-loop 1.0: hijack;
 0.5: collapse). A different training recipe (lower LR under the loop, fewer
 epochs, loop-aware regularization) is the only untried variant and would be a
 deliberate new decision.
-
-## LoRA trained UNDER the loop (wave125, gates) — direction closed
-
-The training-under-the-loop path was tried and rejected at both doses:
-
-- **wave125, dose 1.0**: LoRA r16 α32 (all 7 matrices) trained with the last
-  decoder layer applied twice per pass, on the full 856-pair replay set
-  (wave121 recipe, LR 5e-5, 2 epochs, final loss 0.149). Materialized exactly
-  as a 31-block GGUF (block 30 = copy of trained block 29), so llama-server
-  performs the trained recurrence. Gate on v5-fresh: bugfix-long 15→60,
-  comprehension 7→60, context 29→60, recall 38→59 — but coding 60→0,
-  code-long 59→0, public-code 56→0, code-repo 0, bugfix-repo 0. Pooled
-  p=0.228, **Reject**: the wave119 memorize-and-hijack pathology with the
-  loop's extra capacity.
-- **wave125b, dose 0.5**: the same adapter merged at 0.5 and materialized the
-  same way collapses completely — nine of eleven families at 0/60, pooled
-  p=0.0. Mechanism: training calibrates the head to the adapter's full delta
-  in *both* passes, so halving the merge leaves the last block out of
-  distribution. **Training under the loop removes the dose knob** that made
-  the plain LoRA's 0.5 the best point.
-
-Also required ADR-191: the JSON parser now decodes `\uXXXX` escapes (the
-loop-trained model emits non-ASCII; six probes failed on the old parser).
-
-The looped-transformer direction is closed for this model unless a new
-training recipe is deliberately chosen (lower LR under the loop, fewer
-epochs, or loop-aware regularization).
 
 ## Coding LoRA dose curve (waves 119-121) and the coding-gap map (wave118)
 

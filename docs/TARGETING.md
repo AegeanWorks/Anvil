@@ -59,12 +59,22 @@ measured yet.
 - **Sweeps** should be quoted in neuron counts in the wave title, e.g.
   "6-neuron groups of ffn_down" instead of "rows 0-15".
 
-## Not yet expressible
+## Input-coordinate columns: now expressible (ADR-188)
 
-A true input-coordinate column (stride `dims[0]`) and a real intermediate-unit
-lesion (one column of `ffn_down` plus one row of `ffn_up`/`ffn_gate`) cannot be
-written with the current `row`/`col` axes. They need a stride-aware axis. Until
-then, all clean lesions are *output-neuron groups* of a single matrix.
+A true input-coordinate column (stride `dims[0]`) is expressible since
+ADR-188: `Axis::GgufCol`, written as the spec axis `"col-gguf"` (alias
+`"input"`), touches flat indices `i + k*dims[0]` for `k` in `0..dims[1]` and
+validates `i < dims[0]`. A real intermediate-unit lesion (one column of
+`ffn_down` plus one row of `ffn_up`/`ffn_gate`) is expressible with it too,
+as one spec carrying two edits (one per matrix). Plain `col` still steps by
+`dims[1]`; it remains the stride-576 scatter above, not an input coordinate.
+
+Expressible is not adoptable: the first true FFN column edit (input
+coordinates 0-15 of `ffn_down` at 0.5) rejected on `exam/v6-big` at -105
+(p=0.000000, public-code -34.667), and the column family is negative on every
+matrix measured (ADR-188). Lesions beyond output-neuron groups are therefore
+available but carry the column-family verdicts recorded here and in
+docs/STATE.md.
 
 ## Energy ordering as a search prior
 
@@ -135,7 +145,7 @@ exactly one neuron** — no grouping constraint. That makes it the cleanest targ
 in the model: an arbitrary set of neurons can be written in one spec, at the same
 lesion size as the adopted edge (6 of 576).
 
-Per-layer row norms span 2.9x to 13.1x. Across the 30 layers, five rows recur as
+Per-layer row norms span 2.9x to 13.1x. Across the 30 layers, six rows recur as
 the lowest-energy targets:
 
 | row | layers where it is among the five lowest |

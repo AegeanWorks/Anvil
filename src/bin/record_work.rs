@@ -35,9 +35,15 @@ fn main() {
     }
     let root = Path::new(project_root());
     let log = root.join("runs/work_log.jsonl");
-    let added = append_unique(&log, &entries, |e| {
+    let added = match append_unique(&log, &entries, |e| {
         format!("{}|{}", field_str(e, "wave"), field_str(e, "title"))
-    });
+    }) {
+        Ok(added) => added,
+        Err(message) => {
+            eprintln!("{message}");
+            std::process::exit(2);
+        }
+    };
     let all = read_jsonl(&log);
     let mut out = String::from(
         "# Anvil work log (append-only evidence index)\n\n\

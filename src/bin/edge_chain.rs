@@ -130,7 +130,7 @@ fn main() -> Result<(), String> {
                 if let Err(error) = shell::emit_model_fingerprint_sidecar(out, &fingerprint) {
                     eprintln!("Why: fingerprint sidecar could not be written for {out:?}: {error}");
                 }
-                let edge = chain::load().unwrap();
+                let edge = chain::load().ok_or("Why: no declared edge is recorded. Fix: run edge_chain set first.")?;
                 let summary = flag(&args, "--summary").unwrap_or("child built from declared edge");
                 println!("{{\"wave\":{},\"track\":\"model\",\"title\":{},\"summary\":{},\"parent_model\":{},\"parent_experiment\":{},\"metrics\":{{\"spec_digest\":{},\"bytes\":{},\"precision_error\":{}}},\"artifacts\":[{}]}}",
                     json::Json::Str(wave.into()).to_text(),
@@ -145,7 +145,7 @@ fn main() -> Result<(), String> {
                 Ok(())
             }
         }
-        _ => Err("Why: unknown edge_chain command. Fix: use status, set or child.".into()),
+        _ => Err("Why: unknown edge_chain command. Fix: use status, root, set, significance, classify or child.".into()),
     };
     result
 }

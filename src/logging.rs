@@ -34,18 +34,26 @@ pub fn read_jsonl(path: &Path) -> Vec<Json> {
     }
 }
 
-pub fn append_unique(path: &Path, entries: &[Json], key: impl Fn(&Json) -> String) -> usize {
+/// Appends the entries whose key is not yet in the jsonl log and returns how
+/// many were new. Failures are reported, never swallowed: the append-only
+/// record must not silently lose entries while callers print "Recorded N new".
+pub fn append_unique(path: &Path, entries: &[Json], key: impl Fn(&Json) -> String) -> Result<usize, String> {
     let seen: HashSet<String> = read_jsonl(path).iter().map(&key).collect();
     let fresh: Vec<&Json> = entries.iter().filter(|e| !seen.contains(&key(e))).collect();
     if let Some(parent) = path.parent() {
-        let _ = fs::create_dir_all(parent);
+        fs::create_dir_all(parent).map_err(|e| {
+            format!("Why: cannot create log directory {}: {e}. Fix: check the runs/ path is writable.", parent.display())
+        })?;
     }
-    if let Ok(mut file) = OpenOptions::new().create(true).append(true).open(path) {
-        for entry in &fresh {
-            let _ = writeln!(file, "{}", entry.to_text());
-        }
+    let mut file = OpenOptions::new().create(true).append(true).open(path).map_err(|e| {
+        format!("Why: cannot open log {}: {e}. Fix: check the log file is writable.", path.display())
+    })?;
+    for entry in &fresh {
+        writeln!(file, "{}", entry.to_text()).map_err(|e| {
+            format!("Why: cannot append to log {}: {e}. Fix: check the log file is writable and not full.", path.display())
+        })?;
     }
-    fresh.len()
+    Ok(fresh.len())
 }
 
 pub fn field_str(value: &Json, key: &str) -> String {
