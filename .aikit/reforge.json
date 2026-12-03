@@ -135,7 +135,10 @@
     "5284d42a97e73fb8c45a2e09125c21a392751a74",
     "4d3dd4a6e63c0ea214425adec8c767fb7d59e9d4",
     "e3a97c481e69840894c46f661d398dc306e4e824",
-    "799997dfbc09c70559f33b396ab8f4829de004aa"
+    "799997dfbc09c70559f33b396ab8f4829de004aa",
+    "e0d45fb9bc2e16db7c343765165d42244abb2579",
+    "46367b5d84016bccc6336c3b1b954ff5ca2577a7",
+    "8e8159a21202130e810cf69dacc7a2701bfcbf12"
   ],
   "history": [],
   "last_audit": {
@@ -949,6 +952,24 @@
         "date": "2026-11-25T13:23:02+03:00",
         "sha": "799997dfbc09c70559f33b396ab8f4829de004aa",
         "subject": "docs(anvil): record giant batch rejection"
+      },
+      {
+        "author": "AI Assistant",
+        "date": "2026-11-25T09:14:19+03:00",
+        "sha": "e0d45fb9bc2e16db7c343765165d42244abb2579",
+        "subject": "chore(anvil): complete auto jobs work"
+      },
+      {
+        "author": "AI Assistant",
+        "date": "2026-11-25T09:11:54+03:00",
+        "sha": "46367b5d84016bccc6336c3b1b954ff5ca2577a7",
+        "subject": "perf(anvil): [milestone 1/2] discover http jobs automatically"
+      },
+      {
+        "author": "AI Assistant",
+        "date": "2026-11-25T08:08:26+03:00",
+        "sha": "8e8159a21202130e810cf69dacc7a2701bfcbf12",
+        "subject": "chore(anvil): complete combined benchmark task"
       }
     ],
     "counts": {},
@@ -963,9 +984,9 @@
     "findings": [],
     "gates": {},
     "new_commits": [
-      "4d3dd4a6e63c0ea214425adec8c767fb7d59e9d4",
-      "e3a97c481e69840894c46f661d398dc306e4e824",
-      "799997dfbc09c70559f33b396ab8f4829de004aa"
+      "e0d45fb9bc2e16db7c343765165d42244abb2579",
+      "46367b5d84016bccc6336c3b1b954ff5ca2577a7",
+      "8e8159a21202130e810cf69dacc7a2701bfcbf12"
     ],
     "prior_commits": [
       "43707d1c0f91e7691e073ab332d61cc263279e9c",
@@ -1099,177 +1120,175 @@
       "95985379a3d43a0b388694c00f8ccf2ffc46c18e",
       "5179573ad93c0401cbfc2815e1379a8947becb17",
       "3c850eaacbfd09fb1f8faed618921372ec0aa9d0",
-      "5284d42a97e73fb8c45a2e09125c21a392751a74"
+      "5284d42a97e73fb8c45a2e09125c21a392751a74",
+      "4d3dd4a6e63c0ea214425adec8c767fb7d59e9d4",
+      "e3a97c481e69840894c46f661d398dc306e4e824",
+      "799997dfbc09c70559f33b396ab8f4829de004aa"
     ],
     "repairs": [],
     "review": {
       "attestations": [
         {
-          "id": "799997dfbc09:.aikit/decisions.md#1",
-          "note": "Checked ADR-095 text for mojibake and confirmed the 7633.51/8231.91 medians and the Reject correction exist in runs/measurements.jsonl.",
-          "quote": "- **Decision**: Revert gate-wide flattening. Seven alternating full-exam mock-server runs measured 7633.51 ms with per-file batches versus 8231.91 ms with one giant batch (0.93x), despite identical reports. Keep the version-1 per-file batch protocol and pursue a persistent small-batch process instead."
+          "id": "46367b5d8401:.aikit/decisions.md#1",
+          "note": "Checked ADR-094 for mojibake and confirmed seed 1908871907820483098 with 2454.87/1129.97 ms and the 153-test claim in runs/measurements.jsonl.",
+          "quote": "- **Decision**: Add opt-in --jobs auto to probe-exam and gate. Query the loopback server's /props endpoint under the existing absolute deadline and a 256 KiB bound, require a positive integer total_slots, cap workers at 64 and the item count, and use the smaller slot count across differing gate arms. Identical gate endpoints are queried once. Command probes, empty selections and malformed metadata fail closed; explicit jobs and the serial default are unchanged. Auto baseline reuse uses the cached effective jobs for the offline incumbent and queries only the candidate endpoint."
         },
         {
-          "id": "799997dfbc09:docs/PERFORMANCE.md#1",
-          "note": "Verified the rejected-experiment section matches the logged gate_batch_benchmark numbers and the revert decision.",
-          "quote": "the JavaScript-heavy payload erased the startup saving. Seven alternating full-exam runs against"
+          "id": "46367b5d8401:README.md#1",
+          "note": "Verified the parallel-probing bullet documents --jobs auto with the 64-worker and item-count caps and smaller-arm rule.",
+          "quote": "- **Parallel HTTP probing**: `--jobs N` is supported for Rust HTTP probes only. Use `--jobs auto` to read llama.cpp’s configured slot count from `/props` (capped at 64 workers and the item count); differing gate arms use the smaller count. Reports add `jobs`, `wall_elapsed_ms` and `wall_items_per_sec` while preserving item order and the legacy latency metric."
         },
         {
-          "id": "4d3dd4a6e63c:.aikit/decisions.md#1",
-          "note": "Checked ADR-096 wording: lazy grader per arm, fail-closed protocol errors, mode in cache identity; consistent with the implementation at HEAD.",
-          "quote": "- **Decision**: Use newline-delimited version-1 batch requests over one lazy grader process per arm when --persistent-grading is selected, fail closed on protocol errors and deadlines, and include the mode in cache identity."
+          "id": "46367b5d8401:README.md#2",
+          "note": "Checked the tests count bump to 153 matches docs/TESTS.md at the same commit.",
+          "quote": "Full inventory and architecture invariants: [docs/TESTS.md](docs/TESTS.md). Run `cargo +stable-x86_64-pc-windows-gnu test` (153 tests)."
         },
         {
-          "id": "4d3dd4a6e63c:README.md#1",
-          "note": "Verified the persistent-grading bullet describes the newline-delimited version-1 protocol and fail-closed behaviour accurately.",
-          "quote": "- **Persistent grading**: `--persistent-grading --grader \"node probes/grade_checks.mjs\"` sends one version-1 JSON batch per line to a reusable child for each gate arm. It implies batch grading; malformed or timed-out responses fail closed, and cache identity records the mode."
+          "id": "46367b5d8401:docs/PERFORMANCE.md#1",
+          "note": "Confirmed the summary table row 2454.87 -> 1129.97 ms (2.17x) matches the auto_jobs_benchmark entry for the documented seed.",
+          "quote": "| Automatic HTTP jobs | 30 generated comprehension items | 2454.87 ms | 1129.97 ms | 2.17× |"
         },
         {
-          "id": "4d3dd4a6e63c:probes/grade_checks.mjs#1",
-          "note": "Reviewed the persistent loop and shared batch() helper; score() cannot throw so dropping the per-item try/catch loses no behaviour, and malformed lines fail closed with exit code 2.",
-          "quote": "    if (!item || typeof item.id !== 'string' || !Array.isArray(item.checks)) throw new Error('batch item requires string id and checks[]');"
+          "id": "46367b5d8401:docs/PERFORMANCE.md#2",
+          "note": "Reviewed the new Automatic HTTP jobs section: bounded /props query, positive-integer total_slots, caps, fail-closed metadata, endpoint dedup and the honest contention note.",
+          "quote": "`--jobs auto` replaces a manually repeated `-np N` value with one bounded loopback `GET /props`."
         },
         {
-          "id": "4d3dd4a6e63c:src/baseline.rs#1",
-          "note": "Confirmed persistent_grading sits in BaselineContext and participates in cache identity at HEAD.",
-          "quote": "    pub persistent_grading: bool,"
+          "id": "46367b5d8401:docs/PERFORMANCE.md#3",
+          "note": "Checked the next-candidate pointer was updated away from the now-shipped auto jobs.",
+          "quote": "  GGUF patching or a persistent batch grader across exam files."
         },
         {
-          "id": "4d3dd4a6e63c:src/baseline.rs#2",
-          "note": "Checked the loader tolerates legacy caches without persistent_grading but rejects a non-boolean value with a regenerate hint.",
-          "quote": "                Some(value) => value.as_bool().ok_or_else(|| \"Why: baseline persistent_grading must be boolean. Fix: regenerate the cache.\".to_string())?,"
+          "id": "46367b5d8401:docs/TESTS.md#1",
+          "note": "Verified the 153-test/40-binary claim is consistent with the commit's test additions.",
+          "quote": "Current result: **153 tests, 0 failed** (40 integration binaries). Behavior changes are"
         },
         {
-          "id": "4d3dd4a6e63c:src/baseline.rs#3",
-          "note": "Verified the payload writer serializes persistent_grading so saved caches pin the mode.",
-          "quote": "            (\"persistent_grading\".into(), Json::Bool(context.persistent_grading)),"
+          "id": "46367b5d8401:docs/TESTS.md#2",
+          "note": "Checked the auto-jobs coverage paragraph lists discovery, capping, dedup, smaller-arm and fail-closed tests that exist in tests/auto_jobs.rs.",
+          "quote": "invocations for supported checks, and one batched fallback for mixed exams. Auto-jobs tests"
         },
         {
-          "id": "4d3dd4a6e63c:src/baseline.rs#4",
-          "note": "Checked the fixture initialises the new field so the struct literal compiles.",
-          "quote": "            grader: Some(\"node grader\".into()), batch_grading: true, persistent_grading: false, rust_grading: false,"
+          "id": "46367b5d8401:docs/TESTS.md#3",
+          "note": "Confirmed the new tests/auto_jobs.rs inventory row with 10 tests matches the file's test count.",
+          "quote": "| `tests/auto_jobs.rs` | 10 | auto jobs read/cap llama.cpp slots, cap by items, deduplicate identical gate endpoints, use the smaller arm count, refuse invalid/empty/command inputs, bound metadata, and reuse baselines without contacting the incumbent |"
         },
         {
-          "id": "4d3dd4a6e63c:src/baseline.rs#5",
-          "note": "Verified a mutated persistent_grading makes validate fail, proving identity coverage.",
-          "quote": "        assert!(cache.validate(&changed, &[exam()]).is_err());"
+          "id": "46367b5d8401:docs/TESTS.md#4",
+          "note": "Verified the architecture-invariant wording now says network I/O lives in shell/ so http_probe is covered by the rule.",
+          "quote": "- Imperative shell: all process spawning, mmap, file writes, clock reads and network I/O live in"
         },
         {
-          "id": "4d3dd4a6e63c:src/shell.rs#1",
-          "note": "Confirmed the persistent module is declared and its grader type imported for the shell.",
-          "quote": "use persistent::PersistentGrader;"
+          "id": "46367b5d8401:probes/README.md#1",
+          "note": "Checked the parallel-probing instructions document auto mode's caps and the differing-arm rule without losing the serial-command-probe constraint.",
+          "quote": "a positive integer, caps workers at 64 and the item count, and uses the smaller count when gate"
         },
         {
-          "id": "4d3dd4a6e63c:src/shell.rs#2",
-          "note": "Checked run_grader_batch gained the persistent worker parameter and threads the payload through the worker request path.",
-          "quote": "fn run_grader_batch(command: &str, pending: &[PendingGrade], timeout_ms: u64, persistent_mode: bool, worker: &mut Option<Result<PersistentGrader, String>>) -> Result<Vec<(usize, usize)>, String> {"
+          "id": "46367b5d8401:probes/README.md#2",
+          "note": "Verified the baseline-reuse section explains that the cached effective jobs is reused and only the candidate endpoint is queried.",
+          "quote": "Reuse keeps the incumbent offline: its cached jobs value is used and only the candidate endpoint"
         },
         {
-          "id": "4d3dd4a6e63c:src/shell.rs#3",
-          "note": "Reviewed validate_batch extraction and the poison-on-invalid-response guard so a protocol failure kills the reusable child.",
-          "quote": "fn validate_batch(text: &str, pending: &[PendingGrade]) -> Result<Vec<(usize, usize)>, String> {"
+          "id": "46367b5d8401:src/shell.rs#1",
+          "note": "Reviewed jobs_from_args: auto sentinel, legacy invalid-falls-back-to-1 behaviour preserved, zero rejected with Why/Fix.",
+          "quote": "        return Err(\"Why: --jobs must be >= 1. Fix: use 1 for serial probing or auto for llama.cpp slots.\".into());"
         },
         {
-          "id": "4d3dd4a6e63c:src/shell.rs#4",
-          "note": "Confirmed grade_pending forwards persistent mode and the worker handle to run_grader_batch.",
-          "quote": "    worker: &mut Option<Result<PersistentGrader, String>>,"
+          "id": "46367b5d8401:src/shell.rs#2",
+          "note": "Checked gate now routes --jobs parsing through jobs_from_args so auto and zero handling are uniform.",
+          "quote": "            let usage = \"anvil gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--grader <cmd>] [--batch-grading] [--rust-grading] [--jobs N|auto] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--baseline-model <gguf>] [--save-baseline <f> | --reuse-before <f>] [--out <f>] [--timeout-ms N]\";"
         },
         {
-          "id": "4d3dd4a6e63c:src/shell.rs#5",
-          "note": "Checked the rust-grading fallback branch passes the worker through unchanged.",
-          "quote": "            return match run_grader_batch(command, &external, timeout_ms, persistent_mode, worker) {"
+          "id": "46367b5d8401:src/shell.rs#3",
+          "note": "Verified the misplaced jobs>1 HTTP guard was removed here and re-established after auto resolution in the later hunk.",
+          "quote": "                return Err(\"Why: --jobs > 1 requires --before-http and --after-http. Fix: use Rust HTTP probes or --jobs 1.\".into());"
         },
         {
-          "id": "4d3dd4a6e63c:src/shell.rs#6",
-          "note": "Verified the full-batch branch also forwards persistent mode and the worker.",
-          "quote": "        return match run_grader_batch(command, pending, timeout_ms, persistent_mode, worker) {"
+          "id": "46367b5d8401:src/shell.rs#4",
+          "note": "Checked the reused baseline cache is loaded once up front so auto-jobs resolution can consult the cached effective jobs.",
+          "quote": "            let reused_cache = reuse_before.map(load_baseline).transpose()?;"
         },
         {
-          "id": "4d3dd4a6e63c:src/shell.rs#7",
-          "note": "Checked the gate usage string advertises --persistent-grading.",
-          "quote": "            let usage = \"anvil gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--grader <cmd>] [--batch-grading] [--persistent-grading] [--rust-grading] [--jobs N|auto] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--baseline-model <gguf>] [--save-baseline <f> | --reuse-before <f>] [--out <f>] [--timeout-ms N]\";"
+          "id": "46367b5d8401:src/shell.rs#5",
+          "note": "Reviewed the gate auto-jobs block: HTTP-only enforcement, non-empty exams, cached incumbent jobs, candidate query, smaller-arm min with item cap and revalidation of the baseline context.",
+          "quote": "                    return Err(\"Why: --jobs auto requires --before-http and --after-http. Fix: use Rust HTTP probes or pass --jobs 1.\".into());"
         },
         {
-          "id": "4d3dd4a6e63c:src/shell.rs#8",
-          "note": "Verified --persistent-grading implies batch grading and still requires a grader command.",
-          "quote": "            let batch_grading = persistent_grading || args.iter().any(|a| a == \"--batch-grading\");"
+          "id": "46367b5d8401:src/shell.rs#6",
+          "note": "Confirmed baseline reuse now consumes the pre-loaded cache instead of reloading, keeping one validation path.",
+          "quote": "            let (before, baseline_source) = if let Some(cache) = reused_cache {"
         },
         {
-          "id": "4d3dd4a6e63c:src/shell.rs#9",
-          "note": "Confirmed the gate baseline context records persistent_grading for identity.",
-          "quote": "                    persistent_grading,"
+          "id": "46367b5d8401:src/shell.rs#7",
+          "note": "Checked the help synopsis advertises [--jobs N|auto] on both commands.",
+          "quote": "            println!(\"  gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--jobs N|auto] [--batch-grading] [--rust-grading] [--save-baseline <f> | --reuse-before <f>]\");"
         },
         {
-          "id": "4d3dd4a6e63c:src/shell.rs#10",
-          "note": "Checked the per-arm worker is created once before the exam loop so one grader serves the whole arm.",
-          "quote": "                let mut worker = None;"
+          "id": "46367b5d8401:src/shell.rs#8",
+          "note": "Verified the probe-exam usage string advertises auto consistently with gate.",
+          "quote": "            let usage = \"anvil probe-exam --exam <f> (--probe '<cmd>' | --probe-http <url>) --out <f> [--generate --category <c> (--seed <n> | --random-seed) [--calibrated]] [--grader 'node probes/grade_checks.mjs'] [--batch-grading] [--rust-grading] [--jobs N|auto] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--limit N] [--timeout-ms N]\";"
         },
         {
-          "id": "4d3dd4a6e63c:src/shell.rs#11",
-          "note": "Verified grade_pending receives the shared worker so every exam file reuses one grader per arm.",
-          "quote": "                        grader.as_deref(), batch_grading, rust_grading, &pending, timeout_ms, persistent_grading, &mut worker,"
+          "id": "46367b5d8401:src/shell.rs#9",
+          "note": "Checked probe-exam routes --jobs through jobs_from_args with the same zero rejection.",
+          "quote": "            let (mut jobs, auto_jobs) = jobs_from_args(args)?;"
         },
         {
-          "id": "4d3dd4a6e63c:src/shell.rs#12",
-          "note": "Confirmed the gate verdict JSON gained persistent_grading with aligned template and argument positions.",
-          "quote": "                \"{{\\\"verdict\\\":\\\"{verdict}\\\",\\\"baseline_source\\\":\\\"{baseline_source}\\\",\\\"rust_grading\\\":{},\\\"persistent_grading\\\":{},\\\"complete\\\":{},\\\"pooled_p\\\":{:.6},\\\"skipped_categories\\\":{},\\\"jobs\\\":{},\\\"items\\\":{},\\\"categories\\\":[{}]}}\\n\","
+          "id": "46367b5d8401:src/shell.rs#10",
+          "note": "Reviewed the probe-exam auto block: empty-selection refusal, HTTP-only transport guard, and jobs capped by the selected item count.",
+          "quote": "                    return Err(\"Why: --jobs auto requires at least one selected exam item. Fix: use a non-empty exam or a positive --limit.\".into());"
         },
         {
-          "id": "4d3dd4a6e63c:src/shell.rs#13",
-          "note": "Checked the help synopsis lines list --persistent-grading on both probe-exam and gate.",
-          "quote": "            println!(\"  gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--jobs N|auto] [--batch-grading] [--persistent-grading] [--rust-grading] [--save-baseline <f> | --reuse-before <f>]\");"
+          "id": "46367b5d8401:src/shell.rs#11",
+          "note": "Confirmed the unit test pins auto parsing, legacy invalid fallback and the zero error.",
+          "quote": "        assert_eq!(jobs_from_args(&[\"--jobs\".into(), \"invalid\".into()]).unwrap(), (1, false));"
         },
         {
-          "id": "4d3dd4a6e63c:src/shell.rs#14",
-          "note": "Verified the probe-exam usage string advertises the flag consistently.",
-          "quote": "            let usage = \"anvil probe-exam --exam <f> (--probe '<cmd>' | --probe-http <url>) --out <f> [--generate --category <c> (--seed <n> | --random-seed) [--calibrated]] [--grader 'node probes/grade_checks.mjs'] [--batch-grading] [--persistent-grading] [--rust-grading] [--jobs N|auto] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--limit N] [--timeout-ms N]\";"
+          "id": "46367b5d8401:src/shell/http_probe.rs#1",
+          "note": "Checked the new constants bound props size at 256 KiB and workers at 64.",
+          "quote": "use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr, TcpStream};"
         },
         {
-          "id": "4d3dd4a6e63c:src/shell.rs#15",
-          "note": "Checked probe-exam parses --persistent-grading and implies batch grading with the grader requirement.",
-          "quote": "            let batch_grading = persistent_grading || args.iter().any(|a| a == \"--batch-grading\");"
+          "id": "46367b5d8401:src/shell/http_probe.rs#2",
+          "note": "Verified probe() now shares connect() and host_header() with auto_jobs, keeping loopback-only enforcement and timeouts.",
+          "quote": "            self.path, self.host_header(), body.len(), body"
         },
         {
-          "id": "4d3dd4a6e63c:src/shell.rs#16",
-          "note": "Confirmed the probe-exam worker is created before grading so one child serves the exam.",
-          "quote": "                grader.as_deref(), batch_grading, rust_grading, &pending, timeout_ms, persistent_grading, &mut worker,"
+          "id": "46367b5d8401:src/shell/http_probe.rs#3",
+          "note": "Reviewed auto_jobs and helpers: bounded GET /props, strict integer total_slots parsing, connect_timeout over loopback-only addresses with deadline-aware retry, and no DNS resolution for hostnames other than localhost.",
+          "quote": "                        return Err(\"Why: local inference exceeded its HTTP timeout. Fix: raise --timeout-ms or check the server.\".into());"
         },
         {
-          "id": "4d3dd4a6e63c:src/shell.rs#17",
-          "note": "Verified the probe-exam report JSON records persistent_grading with matching placeholder and argument.",
-          "quote": "                \"{{\\\"exam\\\":\\\"{}\\\",\\\"exam_hash\\\":{},\\\"seed\\\":{},\\\"jobs\\\":{},\\\"rust_grading\\\":{},\\\"persistent_grading\\\":{},\\\"wall_elapsed_ms\\\":{:.3},\\\"wall_items_per_sec\\\":{:.3},\\\"items\\\":{},\\\"failed_probes\\\":{},\\\"checks_passed\\\":{},\\\"checks_total\\\":{},\\\"median_tok_s\\\":{:.3},\\\"median_item_ms\\\":{:.3},\\\"items_per_sec\\\":{:.3},\\\"qualityPerSec\\\":{:.3},\\\"outcomes\\\":[{}],\\\"categories\\\":[{}]}}\\n\","
+          "id": "46367b5d8401:src/shell/http_probe.rs#4",
+          "note": "Checked the unit tests pin the 64 cap, float/negative/zero rejection, and the localhost two-address loopback list with hostname refusal.",
+          "quote": "        assert_eq!(parse_slot_count(&Json::parse(r#\"{\"total_slots\":65}\"#).unwrap()).unwrap(), 64);"
         },
         {
-          "id": "4d3dd4a6e63c:src/shell/persistent.rs#1",
-          "note": "Reviewed the newline protocol: 16 MiB cap, UTF-8 check, deadline via recv_timeout, poisoning after any failure, and bounded taskkill teardown; the job-based Windows path arrived later and is covered by its own stage.",
-          "quote": "            if let Ok(mut killer) = std::process::Command::new(\"taskkill\").args([\"/PID\", &self.child.id().to_string(), \"/T\", \"/F\"]).stdout(Stdio::null()).stderr(Stdio::null()).spawn() {"
-        },
-        {
-          "id": "4d3dd4a6e63c:tests/batch_grading.rs#1",
-          "note": "Checked the reuse, multi-request, malformed and timeout tests exist under tests/suite/batch_grading.rs at HEAD and assert fail-closed counts.",
-          "quote": "    let second = fs::read_to_string(&exam).unwrap().replace(\"batch-tiny\", \"batch-second\").replace(\"\\\"a\\\"\", \"\\\"d\\\"\").replace(\"\\\"b\\\"\", \"\\\"e\\\"\").replace(\"\\\"c\\\"\", \"\\\"f\\\"\");"
+          "id": "46367b5d8401:tests/auto_jobs.rs#1",
+          "note": "Reviewed the new integration suite: mock /props servers assert slot discovery, capping, endpoint dedup, smaller-arm selection, baseline reuse keeping the incumbent offline, and fail-closed metadata; the file lives at tests/suite/auto_jobs.rs at HEAD.",
+          "quote": "        \"{{\\\"id\\\":\\\"i{index}\\\",\\\"family\\\":\\\"coding\\\",\\\"category\\\":\\\"coding\\\",\\\"prompt\\\":\\\"x\\\",\\\"checks\\\":[{{\\\"exact\\\":\\\"x\\\"}}]}}\""
         }
       ],
       "coverage": {
         "carried": [],
         "invalid": [],
         "missing": [],
-        "reported": 29,
-        "total": 29,
+        "reported": 28,
+        "total": 28,
         "unknown": []
       },
       "files": [
         ".aikit/decisions.md",
         "README.md",
-        "probes/grade_checks.mjs",
-        "src/baseline.rs",
+        "docs/PERFORMANCE.md",
+        "docs/TESTS.md",
+        "probes/README.md",
         "src/shell.rs",
-        "src/shell/persistent.rs",
-        "tests/batch_grading.rs",
-        "docs/PERFORMANCE.md"
+        "src/shell/http_probe.rs",
+        "tests/auto_jobs.rs"
       ],
       "findings": [],
-      "packet": ".aikit/reforge.reviews/stage-run-1-45-4d3dd4a6e63c.md",
+      "packet": ".aikit/reforge.reviews/stage-run-1-46-e0d45fb9bc2e.md",
       "redacted": 0,
       "rejected": [],
       "status": "reviewed"
@@ -1277,10 +1296,10 @@
     "reviewed": 8,
     "run": "run-1",
     "skipped": [],
-    "stage": 45,
+    "stage": 46,
     "tests": {},
-    "timestamp": "2026-12-04 00:55:52",
-    "window": 135
+    "timestamp": "2026-12-04 00:56:40",
+    "window": 138
   },
   "last_run": "run-1",
   "next_run_id": 2,
@@ -1421,7 +1440,10 @@
         "5284d42a97e73fb8c45a2e09125c21a392751a74",
         "4d3dd4a6e63c0ea214425adec8c767fb7d59e9d4",
         "e3a97c481e69840894c46f661d398dc306e4e824",
-        "799997dfbc09c70559f33b396ab8f4829de004aa"
+        "799997dfbc09c70559f33b396ab8f4829de004aa",
+        "e0d45fb9bc2e16db7c343765165d42244abb2579",
+        "46367b5d84016bccc6336c3b1b954ff5ca2577a7",
+        "8e8159a21202130e810cf69dacc7a2701bfcbf12"
       ],
       "base_head": "43707d1c0f91e7691e073ab332d61cc263279e9c",
       "created": "2026-12-03 21:32:36",
@@ -36510,6 +36532,1166 @@
           "tests": {},
           "timestamp": "2026-12-04 00:55:52",
           "window": 135
+        },
+        {
+          "commits": [
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T17:06:47+03:00",
+              "sha": "43707d1c0f91e7691e073ab332d61cc263279e9c",
+              "subject": "chore(ledger): wave47 batch-1 checkpoint"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T16:54:10+03:00",
+              "sha": "a9e28070feb57df506130383146cc255057835d3",
+              "subject": "fix(distill): fsync tolerant of read-only handles (Windows EBADF)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T16:37:53+03:00",
+              "sha": "fbe251edeb4570b0fadaf2427a94c8cc4d028cfc",
+              "subject": "fix(distill): missing sys import in gate stage"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T14:42:49+03:00",
+              "sha": "a747aefa4a0a6051d2a8d07f8059bf5a33e99348",
+              "subject": "fix(distill): salvage guards for non-array donor replies"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T14:36:23+03:00",
+              "sha": "6fd2bb169a41cc71903be69de680a1e55fe4ba0f",
+              "subject": "fix(distill): gate timeouts, student-answer normalization, row rebuild tool"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T10:19:24+03:00",
+              "sha": "7020776f780ced86837c2efabb7cc8199a76a9a9",
+              "subject": "feat(distill): pipelined per-family synth with batched item generation"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T09:37:32+03:00",
+              "sha": "01321119cf8c6cd36c3d11c145bfb34a4ba91193",
+              "subject": "chore(ledger): mark anvil-wave44 completed"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T09:26:04+03:00",
+              "sha": "a6c68d4d98f6657e2b7ef15203811651ba5f560e",
+              "subject": "chore(wave136): context-general exempt from no-regression rule (wave46 scope)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T09:20:15+03:00",
+              "sha": "bea97754c9f68b913dd72b33ec383ae3478296a5",
+              "subject": "chore(ledger): mark anvil-wave44 completed"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T06:38:27+03:00",
+              "sha": "85e639ec6b7f2f0f83db43acf57705cd44db4479",
+              "subject": "chore(ledger): mark anvil-wave44 completed"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T06:38:21+03:00",
+              "sha": "2c2b1e1ae3fb596491797ba879437c9b44a4718c",
+              "subject": "chore(wave136): close wave44 part 1 steering screen (null)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T19:55:30+03:00",
+              "sha": "c5416e0be818eaa543fe14c4d8323272727cd3d5",
+              "subject": "chore(ledger): refresh the task ledger after the wave43 amplification closure"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T19:55:19+03:00",
+              "sha": "f27937bed94ac93773048505e3692af659bcbf98",
+              "subject": "docs(anvil): wave135 amplification scan closed (ADR-199)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T13:40:03+03:00",
+              "sha": "285501ea5437ddf8e95a60d3ee8803fcc24b00ee",
+              "subject": "docs(anvil): wave134 deep scan - layer-0-5 attenuation closed (ADR-198)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T13:16:57+03:00",
+              "sha": "bd76194cecb36a457c661b0a0f49a529d30ca2a9",
+              "subject": "feat(anvil): validated numpy forward pass for exact per-layer profiles"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T12:41:47+03:00",
+              "sha": "bac6a2c95a5118808611f3af9261aa7c4388911a",
+              "subject": "feat(anvil): tiny bugfix-long gate (40 items) for the per-neuron dose scan"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T12:41:38+03:00",
+              "sha": "982c8fc84a1f6c1cbe4795d225718a151b24ef67",
+              "subject": "feat(anvil): category profiles and per-neuron dose scan (ADR-197)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T11:46:45+03:00",
+              "sha": "6900c78e63ea54e51519a3f4cfa9f1c2ea3bcd81",
+              "subject": "feat(anvil): attention screens, rank probe, o-path resonance (ADR-196)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T10:48:10+03:00",
+              "sha": "383d5ba05289966c7c0aa6364af34cc7127af3c5",
+              "subject": "chore(anvil): record the anvil-wave38 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T10:47:55+03:00",
+              "sha": "5d9866c91b5f1a6c585da0ffe6a4add542a6e3e6",
+              "subject": "docs(anvil): record ADR-195 evidence-gate debt from the wave38 delivery"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T10:42:30+03:00",
+              "sha": "7ce109cfa19a0365d88f5fc8fd58da0c3ae69805",
+              "subject": "feat(anvil): wave38 evidence - LoRA dose curve, loop probes, kill-screen"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T19:27:49+03:00",
+              "sha": "08b7c74dfaff4b74d3b8ca85449da27938d74d9e",
+              "subject": "chore(anvil): record the anvil-wave37 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T19:27:06+03:00",
+              "sha": "52202395f17e27ca0ec2e8b25001a87b607031aa",
+              "subject": "feat(anvil): refuse overlapping edits, keep evidence serial (ADR-159)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T18:53:47+03:00",
+              "sha": "5546b38b1ce7bdf00c1e5a943f12f18a5c28c564",
+              "subject": "chore(anvil): record the anvil-wave35 and anvil-wave36 tasks"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T18:52:50+03:00",
+              "sha": "80fbc2cfdc2a24494ede0ac4635ca356bbd0f027",
+              "subject": "feat(anvil): model card and byte-level provenance check (ADR-157, ADR-158)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T18:08:07+03:00",
+              "sha": "915cd699b94131ba0541525fa39894815d5de803",
+              "subject": "docs(anvil): record the adopted model and its base comparison in the README"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T18:00:34+03:00",
+              "sha": "be020a8b32f16779ccf71fc211bf233ca2c76669",
+              "subject": "chore(anvil): record the anvil-wave34 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T18:00:26+03:00",
+              "sha": "9ce28578634b7f9fbd8e22b9e59777df96b5cb57",
+              "subject": "docs(anvil): base-to-current comparison of the adopted model (ADR-156)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T17:50:23+03:00",
+              "sha": "5c85e42073e06474d254a01f580e058898aa5388",
+              "subject": "chore(anvil): record the anvil-wave33 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T17:49:40+03:00",
+              "sha": "b2705ba782ddb596913c0b4e637c9369d344883c",
+              "subject": "docs(anvil): close the mirror direction (ADR-155)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T16:53:06+03:00",
+              "sha": "9bb35fcbf6a30a66cb796d9121fdfee1e45b0817",
+              "subject": "chore(anvil): record the anvil-wave32 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T16:52:28+03:00",
+              "sha": "fe4f576a35ff5da340fc5d0338022e08f929d8d3",
+              "subject": "feat(anvil): authored-surface check for adoptions (ADR-154)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T16:14:00+03:00",
+              "sha": "c2dc3bbaad7905b1a022d42a5961bf12b2d8ff07",
+              "subject": "chore(anvil): record the anvil-wave31 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T16:10:03+03:00",
+              "sha": "eb1c0d6e982a37cdeb9b34f0a56c7136d010eea5",
+              "subject": "docs(anvil): state calibrated-exam provenance and current baselines"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T16:08:54+03:00",
+              "sha": "bd4adc1f9fe87abbf79bffe722bf3f02c031ab84",
+              "subject": "docs(anvil): close layer-2 replication and mean edits (ADR-153)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T15:35:28+03:00",
+              "sha": "3e40e4bf83b57b1f9fe4abf7551244ffd74e1c62",
+              "subject": "feat(anvil): adoption as one audited command (ADR-152)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T15:17:10+03:00",
+              "sha": "764fedce1afd0866c7db9987ef43dc0382003c3d",
+              "subject": "feat(anvil): adoption as one audited command (ADR-152)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T14:51:16+03:00",
+              "sha": "b4d69515004d2b96ca09a7bee7686a514b2e277e",
+              "subject": "chore(anvil): record the anvil-wave29 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T14:50:48+03:00",
+              "sha": "90c4829e69c6bd3705f98fb101df7337cb9b7388",
+              "subject": "docs(anvil): correct the wave-28 extension reading (ADR-151)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T14:40:23+03:00",
+              "sha": "35116f09c06a158482683760fa8744e17578d863",
+              "subject": "chore(anvil): record the anvil-wave28 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T14:39:20+03:00",
+              "sha": "ca8d3f1f32591052dc5a208ecb722de8d5ab41fc",
+              "subject": "docs(anvil): close the half-scale band edge (ADR-150)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T14:00:21+03:00",
+              "sha": "19849039f10452eca3afffa4ba4e2c4c688ccd27",
+              "subject": "chore(anvil): record the anvil-wave27 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T14:00:03+03:00",
+              "sha": "1e274f0c1e51f03c6399a487db34e505f7f3025f",
+              "subject": "feat(anvil): adopt the layer-1 down half-scale (ADR-149)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T12:31:09+03:00",
+              "sha": "21896556c8a84085c74180ab3097370583d34788",
+              "subject": "chore(anvil): record the anvil-wave26 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T12:30:45+03:00",
+              "sha": "ee33d6593a813be9835fd2d0e400286f0c7eb4e7",
+              "subject": "test(anvil): pin the adoption rules in the gate (ADR-148)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T12:07:32+03:00",
+              "sha": "32fb77a3870adec291dcf99a24d6d515964e99f7",
+              "subject": "feat(anvil): remove screen scratch after each candidate (ADR-147)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T11:56:47+03:00",
+              "sha": "4b103c0bfad4f9f511eba170c7159b15e62605db",
+              "subject": "chore(anvil): record the anvil-wave25 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T11:56:23+03:00",
+              "sha": "f09c96e626ad66497cdd45217951812fa8b8861f",
+              "subject": "feat(anvil): 30-item Q2 probe, layer-0 localisation (ADR-146)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T11:08:35+03:00",
+              "sha": "a50e3687f96decb8e46cc44549bb942d14f3e95a",
+              "subject": "chore(anvil): record the anvil-wave24 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T11:08:20+03:00",
+              "sha": "5372aa390a17bc88dc18ba95cf641e980da4ff19",
+              "subject": "docs(anvil): close the layer-1 down mechanism (ADR-145)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T10:51:56+03:00",
+              "sha": "ae27fcbbd0a33554fd4df7c9999d2e026fd5cee1",
+              "subject": "chore(anvil): record the anvil-wave23 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T10:51:43+03:00",
+              "sha": "59ffdfb1337b43ab0b33c5da8578524b004cf8c9",
+              "subject": "feat(anvil): significance-aware screen floor (ADR-144)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T10:15:39+03:00",
+              "sha": "12c1c95e31c2332783759513619ffef2d6477e1f",
+              "subject": "chore(anvil): record the anvil-wave22 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T10:15:04+03:00",
+              "sha": "c9cf351c4a11f4b2c73573382ff38598a35d2619",
+              "subject": "docs(anvil): close the n=120 lead with a resolved record (ADR-143)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T09:29:04+03:00",
+              "sha": "117c97a879e737108516a4a1d3a1f7735c892d50",
+              "subject": "feat(anvil): resumable confirmations and stale-evidence guards"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T08:58:26+03:00",
+              "sha": "bd8b0206f4099a417a08864dd36ee067e6b27b85",
+              "subject": "fix(anvil): bound each graded jsTests case (ADR-140)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T00:30:14+03:00",
+              "sha": "23ec4d5d0b21f7eedb738837b0fbd9bc11415102",
+              "subject": "feat(anvil): model store, one test binary, 120-item fix (ADR-137..139)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T18:23:05+03:00",
+              "sha": "379286ec41247430846660a42c18701f04593ad2",
+              "subject": "chore(anvil): record the anvil-wave21 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T18:22:29+03:00",
+              "sha": "2d691034932789bd0fe2c21ea5eb4e0ce6a215d2",
+              "subject": "feat(anvil): version the generated items and record the dose-response wave (ADR-135, ADR-136)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T16:34:28+03:00",
+              "sha": "30f5ea5311d9e9be50ffc58a412cee0f79e1c730",
+              "subject": "chore(anvil): record the anvil-wave20 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T16:34:04+03:00",
+              "sha": "219cfe032611d0e3980c0ecc142e9c42bb416190",
+              "subject": "docs(anvil): close the layer-1 ffn_down 72-95 band (ADR-134)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T15:18:09+03:00",
+              "sha": "a94f8d7794efb1e79011fb3d274437d074372efb",
+              "subject": "docs(anvil): list the generated assets directory in the tree"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T15:16:09+03:00",
+              "sha": "3bbee818a1c5faeca553f931e51df4f566f49123",
+              "subject": "chore(anvil): record the anvil-wave19 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T15:15:40+03:00",
+              "sha": "165c7c4a008d2c54005f149f0138f8f356677534",
+              "subject": "feat(anvil): probe code-generation collapse in the screen and localize the down-projection gain (ADR-130..133)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T09:44:02+03:00",
+              "sha": "4cba384e0df73a5d4dd570e54d8713d1c4ea0d25",
+              "subject": "chore(anvil): record the anvil-wave18 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T09:43:36+03:00",
+              "sha": "648efe9d6a0cc86c2c90768741ec1ee6f32ba8a6",
+              "subject": "feat(anvil): make a confirmation stop resolution-aware (ADR-129)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T09:20:53+03:00",
+              "sha": "5f910b0b9cd3336351908af151ee3b721520a82b",
+              "subject": "chore(anvil): record the anvil-generator-freshness task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T09:20:45+03:00",
+              "sha": "aad22345d9b491c3f0043731aaf9046c75322dd4",
+              "subject": "feat(anvil): vary every generated family with the seed (ADR-128)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T08:38:44+03:00",
+              "sha": "cbae7567e8cb24448ca35b13ec9c656b20f11c88",
+              "subject": "chore(anvil): record the anvil-wave17 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T08:38:37+03:00",
+              "sha": "48c5dd1d79f1784ac5ece2910119ab86f48b829b",
+              "subject": "docs(anvil): record wave 17 and the seed-independent generator (ADR-127)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T05:12:52+03:00",
+              "sha": "4cf3919b79eede7ce6322d16809f747928d2d536",
+              "subject": "chore(anvil): complete the anvil-confirm-resolution task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T05:12:35+03:00",
+              "sha": "5ff8123a1df25eac5fec54a632235fa2929d9e8b",
+              "subject": "chore(anvil): record the anvil-confirm-resolution task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T05:12:26+03:00",
+              "sha": "8cd11de33f128e4d07cea50ab77ad8aac6023b9e",
+              "subject": "feat(anvil): require headroom before a confirmation stops (ADR-126)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T04:46:07+03:00",
+              "sha": "38d76adaa0ec8979dfb4cca8698b99cd2ad30d1d",
+              "subject": "chore(anvil): record the anvil-wave16 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T04:45:54+03:00",
+              "sha": "a973e2a6d134ac30b6d92a9c0b88bee0b1cbab31",
+              "subject": "docs(anvil): record wave 16 and the localized row-scale effect (ADR-125)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T03:20:12+03:00",
+              "sha": "b0721964646d64fddeae6d21f8ccf823ff00219b",
+              "subject": "docs(anvil): record the AA null control and plan wave 16 (ADR-124)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T02:49:45+03:00",
+              "sha": "cbdba1c44249932d954579308898659d4213cc70",
+              "subject": "docs(anvil): record the positive confirmation control (ADR-123)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T02:07:09+03:00",
+              "sha": "b25dc1aac263fed0604b2dbd718c981d44d96564",
+              "subject": "chore(anvil): record the confirm-early-stop task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T02:05:30+03:00",
+              "sha": "a3ee00d2a166b814c762b59628aefc6485bd2049",
+              "subject": "feat(anvil): stop confirmations at the decision floor (ADR-122)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T18:40:43+03:00",
+              "sha": "c6feed4c2f4daaeec94d2d6c8353ff6c53b968fb",
+              "subject": "chore(anvil): record the anvil-exam-integrity task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T18:40:23+03:00",
+              "sha": "51290a3fd05ba12a1dd22c67e1e7fe628f609d8b",
+              "subject": "chore(anvil): record the anvil-exam-integrity task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T18:39:51+03:00",
+              "sha": "edd7038f0ec151d62bc7e67fa3a436d7545f4d10",
+              "subject": "fix(anvil): repair the degenerate v4 exams and calibrate the instrument"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T14:55:31+03:00",
+              "sha": "4b22faa24f3e542a81f6df336bacd343573c068b",
+              "subject": "chore(anvil): record the anvil-generated-surface task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T14:55:12+03:00",
+              "sha": "a04e31617391efa9a83ae2188c0a550edd302139",
+              "subject": "chore(anvil): record the anvil-generated-surface task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T14:54:57+03:00",
+              "sha": "c65a7adf6b661e9003b405d176c9bc3210c8fe91",
+              "subject": "fix(anvil): rebuild the generated exam families"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T13:29:41+03:00",
+              "sha": "01de40c3bfb424f26809e8dd0f7e1de4fbcfb75f",
+              "subject": "chore(anvil): record the anvil-pipeline-tracked task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T13:28:17+03:00",
+              "sha": "708da33ec21d59fb0fa6efb9871edecb0e9f3ef1",
+              "subject": "chore(anvil): record the anvil-pipeline-tracked task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T13:27:51+03:00",
+              "sha": "4a3aa596290d1bc882b3f4ecadd6d580dec01a14",
+              "subject": "feat(anvil): track the measurement pipeline in scripts"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T10:29:08+03:00",
+              "sha": "c826f60ec91b956179ecd4eeae50d86253fcc4db",
+              "subject": "chore(anvil): record the anvil-screen-resilience task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T10:28:02+03:00",
+              "sha": "e34d7fefca41b677e0f2de785d9c034e72609fdd",
+              "subject": "chore(anvil): record the anvil-screen-resilience task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T10:27:47+03:00",
+              "sha": "4a6b33e3f39031d02c0528cae675377a283ee4a7",
+              "subject": "docs(anvil): record screen resilience (ADR-117)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T09:47:52+03:00",
+              "sha": "93ab080e123f909ef52fa0c9bc162f15127186a9",
+              "subject": "chore(anvil): record the anvil-gate-guard task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T09:47:26+03:00",
+              "sha": "0aab409a0f86ab5d5aeb61c6b51ea271bc19b3f7",
+              "subject": "chore(anvil): record the anvil-gate-guard task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T09:47:19+03:00",
+              "sha": "98244405b1339da37f488f16e95fa5e5cfcda39d",
+              "subject": "fix(anvil): refuse degenerate exams in gate too"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T09:28:59+03:00",
+              "sha": "c3c40e3988fcf7ba1ad9e6c4203809a35a679893",
+              "subject": "chore(anvil): record the anvil-calibrated-headroom task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T09:28:23+03:00",
+              "sha": "0ee47e500685e4b70364b7e7aee76dbe532e30ce",
+              "subject": "chore(anvil): record the anvil-calibrated-headroom task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T09:28:10+03:00",
+              "sha": "9ed1af3107413c6171587050245095a915d05ceb",
+              "subject": "feat(anvil): calibrate exams for measured headroom"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T04:25:59+03:00",
+              "sha": "d37d5820d62b673a4a0365e073ca590194a165d4",
+              "subject": "chore(anvil): record the anvil-deterministic-evidence task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T04:25:33+03:00",
+              "sha": "15b6fe69c14aacaa0fc1ed47b389ff7795dc252a",
+              "subject": "test(anvil): give the grader-descendant test a cold-start budget"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T04:22:48+03:00",
+              "sha": "21a9cf95f2d04f3d205d57b51944cf41efc7dbc4",
+              "subject": "chore(anvil): record the anvil-deterministic-evidence task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T04:22:21+03:00",
+              "sha": "ca06b85638388538615add0178a59aa1bbb32ea2",
+              "subject": "feat(anvil): deterministic probing and non-degenerate exams"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T02:30:40+03:00",
+              "sha": "7e418ca11ce26b6b25da79dcf66539c1d81d60f8",
+              "subject": "chore(anvil): record the anvil-matrix-channel task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T02:30:14+03:00",
+              "sha": "e77534cf21b55a6b089e99adadea5dc264a0da17",
+              "subject": "chore(anvil): record the anvil-matrix-channel task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T02:30:03+03:00",
+              "sha": "df6641e0120ed63e54ada78b15275641e026f524",
+              "subject": "feat(anvil): edit any matrix channel, not only down_proj"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T00:06:30+03:00",
+              "sha": "086b2c1c68c7835305262e2af466a7420780dda2",
+              "subject": "chore(anvil): record the anvil-gate-stop-mixed task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T00:05:54+03:00",
+              "sha": "1cc9c610f3637a2be3f071d981cbcaf08d6516f9",
+              "subject": "chore(anvil): record the anvil-gate-stop-mixed task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T00:05:43+03:00",
+              "sha": "bd3012e1797887dda97d4f6ecae9131fe9d5b2ed",
+              "subject": "fix(anvil): evaluate the gate stop floor per family"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T22:48:15+03:00",
+              "sha": "57cd6337a9a6245930dbf239dde8e31303550002",
+              "subject": "chore(anvil): record the anvil-gate-early-exit task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T22:48:00+03:00",
+              "sha": "42b74093355a8f76d7303b1ff7657df358ef0b99",
+              "subject": "chore(anvil): checkpoint the anvil-gate-early-exit verification"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T22:47:24+03:00",
+              "sha": "3264f106fd674a98609d7eb09e347687e4803164",
+              "subject": "feat(anvil): add gate --stop-on-floor for faster staged screens"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T20:21:18+03:00",
+              "sha": "9ffdde45a206cc2bc506bec61da293e4aa664cab",
+              "subject": "chore(anvil): record the anvil-edit-wave12 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T20:21:04+03:00",
+              "sha": "2bcc737ccdf637575024428032ae547e7239dc02",
+              "subject": "chore(anvil): checkpoint the anvil-edit-wave12 verification"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T20:16:57+03:00",
+              "sha": "60fa9dcaf432710ef197d47b5cd697b5bdbe5bed",
+              "subject": "docs(anvil): record wave 12 model-edit search (ADR-106)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T18:03:24+03:00",
+              "sha": "caa15b931818b433597d20fb35a63f77a143ffb9",
+              "subject": "fix(anvil): treat --generate and --calibrated as presence switches"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T16:09:55+03:00",
+              "sha": "87c45ef6bd9a6d046e6215d7a849ff1c55a8a016",
+              "subject": "chore(anvil): record the anvil-edit-wave11 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T16:09:52+03:00",
+              "sha": "01a9eedc66ea0afcbe895813af123cf02529720a",
+              "subject": "docs(anvil): record wave 11 model-edit search (ADR-104)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T09:13:20+03:00",
+              "sha": "d28ad49044945fd62e7c5ce5810e0c8ac028dd9e",
+              "subject": "chore(anvil): record the anvil-patch-write task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T09:12:40+03:00",
+              "sha": "a71538b63123bd2f3ba7a1c208d033ced6c0f563",
+              "subject": "perf(anvil): write GGUF edits as a tensor patch over the source map"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T08:48:29+03:00",
+              "sha": "f2e42ddb4fd63a7ae2260ef25e6acd06957e0d48",
+              "subject": "chore(anvil): record the anvil-edit-io task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T08:44:03+03:00",
+              "sha": "43d94c9215d324c3f3d813d63d43507880c9df5d",
+              "subject": "perf(anvil): drop unread output digest and skip GGUF metadata in place"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T01:03:17+03:00",
+              "sha": "bcc9c0bdaf73bd605db40ec5f262aa0648ead5f7",
+              "subject": "chore(anvil): record the anvil-shell-latency task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T01:03:06+03:00",
+              "sha": "dc747794014a91ccacff58e22e77559e4b4e4a5a",
+              "subject": "perf(anvil): faster JSON text and overlapped fingerprint reads"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T00:42:35+03:00",
+              "sha": "64e5f043ef74309d33632ccd7348d255434b4202",
+              "subject": "chore(anvil): record the anvil-parallel-requant task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T00:42:33+03:00",
+              "sha": "b5cba314e89a1751a9e9f9a4b6245785e42188fc",
+              "subject": "perf(anvil): parallel blockwise weight edits and chunked output"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T00:25:26+03:00",
+              "sha": "71e1c65a580e3c3e4bc8d49d0bc278039a3b899c",
+              "subject": "chore(anvil): complete blockwise quantized task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T00:25:12+03:00",
+              "sha": "5984b5593305df0826f1b0828c199d94913ea2a6",
+              "subject": "chore(anvil): record the anvil-blockwise-quantized task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T00:25:02+03:00",
+              "sha": "3c1c88bda23bb56f3616068e2b1a01c159d0da02",
+              "subject": "perf(anvil): edit Q8_0 tensors blockwise"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-25T22:03:43+03:00",
+              "sha": "0209b479237eb2b3c70f35e7c0ef4a67e5ccd8ae",
+              "subject": "chore(anvil): record the anvil-overlap-grader-start task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-25T22:03:28+03:00",
+              "sha": "95985379a3d43a0b388694c00f8ccf2ffc46c18e",
+              "subject": "perf(anvil): overlap persistent grader startup"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-25T21:47:45+03:00",
+              "sha": "5179573ad93c0401cbfc2815e1379a8947becb17",
+              "subject": "chore(anvil): record the anvil-fast-grader-cleanup task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-25T21:47:32+03:00",
+              "sha": "3c850eaacbfd09fb1f8faed618921372ec0aa9d0",
+              "subject": "perf(anvil): speed persistent grader cleanup"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-25T20:34:47+03:00",
+              "sha": "5284d42a97e73fb8c45a2e09125c21a392751a74",
+              "subject": "chore(anvil): record the anvil-persistent-grader task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-25T20:34:31+03:00",
+              "sha": "4d3dd4a6e63c0ea214425adec8c767fb7d59e9d4",
+              "subject": "feat(anvil): [milestone 1/2] add persistent grading"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-25T19:21:29+03:00",
+              "sha": "e3a97c481e69840894c46f661d398dc306e4e824",
+              "subject": "chore(anvil): complete batch rejection task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-25T13:23:02+03:00",
+              "sha": "799997dfbc09c70559f33b396ab8f4829de004aa",
+              "subject": "docs(anvil): record giant batch rejection"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-25T09:14:19+03:00",
+              "sha": "e0d45fb9bc2e16db7c343765165d42244abb2579",
+              "subject": "chore(anvil): complete auto jobs work"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-25T09:11:54+03:00",
+              "sha": "46367b5d84016bccc6336c3b1b954ff5ca2577a7",
+              "subject": "perf(anvil): [milestone 1/2] discover http jobs automatically"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-25T08:08:26+03:00",
+              "sha": "8e8159a21202130e810cf69dacc7a2701bfcbf12",
+              "subject": "chore(anvil): complete combined benchmark task"
+            }
+          ],
+          "counts": {},
+          "delivery": {
+            "commit": "",
+            "empty": true,
+            "push_error": null,
+            "pushed": false,
+            "short": "",
+            "timestamp": null
+          },
+          "findings": [],
+          "gates": {},
+          "new_commits": [
+            "e0d45fb9bc2e16db7c343765165d42244abb2579",
+            "46367b5d84016bccc6336c3b1b954ff5ca2577a7",
+            "8e8159a21202130e810cf69dacc7a2701bfcbf12"
+          ],
+          "prior_commits": [
+            "43707d1c0f91e7691e073ab332d61cc263279e9c",
+            "a9e28070feb57df506130383146cc255057835d3",
+            "fbe251edeb4570b0fadaf2427a94c8cc4d028cfc",
+            "a747aefa4a0a6051d2a8d07f8059bf5a33e99348",
+            "6fd2bb169a41cc71903be69de680a1e55fe4ba0f",
+            "7020776f780ced86837c2efabb7cc8199a76a9a9",
+            "01321119cf8c6cd36c3d11c145bfb34a4ba91193",
+            "a6c68d4d98f6657e2b7ef15203811651ba5f560e",
+            "bea97754c9f68b913dd72b33ec383ae3478296a5",
+            "85e639ec6b7f2f0f83db43acf57705cd44db4479",
+            "2c2b1e1ae3fb596491797ba879437c9b44a4718c",
+            "c5416e0be818eaa543fe14c4d8323272727cd3d5",
+            "f27937bed94ac93773048505e3692af659bcbf98",
+            "285501ea5437ddf8e95a60d3ee8803fcc24b00ee",
+            "bd76194cecb36a457c661b0a0f49a529d30ca2a9",
+            "bac6a2c95a5118808611f3af9261aa7c4388911a",
+            "982c8fc84a1f6c1cbe4795d225718a151b24ef67",
+            "6900c78e63ea54e51519a3f4cfa9f1c2ea3bcd81",
+            "383d5ba05289966c7c0aa6364af34cc7127af3c5",
+            "5d9866c91b5f1a6c585da0ffe6a4add542a6e3e6",
+            "7ce109cfa19a0365d88f5fc8fd58da0c3ae69805",
+            "08b7c74dfaff4b74d3b8ca85449da27938d74d9e",
+            "52202395f17e27ca0ec2e8b25001a87b607031aa",
+            "5546b38b1ce7bdf00c1e5a943f12f18a5c28c564",
+            "80fbc2cfdc2a24494ede0ac4635ca356bbd0f027",
+            "915cd699b94131ba0541525fa39894815d5de803",
+            "be020a8b32f16779ccf71fc211bf233ca2c76669",
+            "9ce28578634b7f9fbd8e22b9e59777df96b5cb57",
+            "5c85e42073e06474d254a01f580e058898aa5388",
+            "b2705ba782ddb596913c0b4e637c9369d344883c",
+            "9bb35fcbf6a30a66cb796d9121fdfee1e45b0817",
+            "fe4f576a35ff5da340fc5d0338022e08f929d8d3",
+            "c2dc3bbaad7905b1a022d42a5961bf12b2d8ff07",
+            "eb1c0d6e982a37cdeb9b34f0a56c7136d010eea5",
+            "bd4adc1f9fe87abbf79bffe722bf3f02c031ab84",
+            "3e40e4bf83b57b1f9fe4abf7551244ffd74e1c62",
+            "764fedce1afd0866c7db9987ef43dc0382003c3d",
+            "b4d69515004d2b96ca09a7bee7686a514b2e277e",
+            "90c4829e69c6bd3705f98fb101df7337cb9b7388",
+            "35116f09c06a158482683760fa8744e17578d863",
+            "ca8d3f1f32591052dc5a208ecb722de8d5ab41fc",
+            "19849039f10452eca3afffa4ba4e2c4c688ccd27",
+            "1e274f0c1e51f03c6399a487db34e505f7f3025f",
+            "21896556c8a84085c74180ab3097370583d34788",
+            "ee33d6593a813be9835fd2d0e400286f0c7eb4e7",
+            "32fb77a3870adec291dcf99a24d6d515964e99f7",
+            "4b103c0bfad4f9f511eba170c7159b15e62605db",
+            "f09c96e626ad66497cdd45217951812fa8b8861f",
+            "a50e3687f96decb8e46cc44549bb942d14f3e95a",
+            "5372aa390a17bc88dc18ba95cf641e980da4ff19",
+            "ae27fcbbd0a33554fd4df7c9999d2e026fd5cee1",
+            "59ffdfb1337b43ab0b33c5da8578524b004cf8c9",
+            "12c1c95e31c2332783759513619ffef2d6477e1f",
+            "c9cf351c4a11f4b2c73573382ff38598a35d2619",
+            "117c97a879e737108516a4a1d3a1f7735c892d50",
+            "bd8b0206f4099a417a08864dd36ee067e6b27b85",
+            "23ec4d5d0b21f7eedb738837b0fbd9bc11415102",
+            "379286ec41247430846660a42c18701f04593ad2",
+            "2d691034932789bd0fe2c21ea5eb4e0ce6a215d2",
+            "30f5ea5311d9e9be50ffc58a412cee0f79e1c730",
+            "219cfe032611d0e3980c0ecc142e9c42bb416190",
+            "a94f8d7794efb1e79011fb3d274437d074372efb",
+            "3bbee818a1c5faeca553f931e51df4f566f49123",
+            "165c7c4a008d2c54005f149f0138f8f356677534",
+            "4cba384e0df73a5d4dd570e54d8713d1c4ea0d25",
+            "648efe9d6a0cc86c2c90768741ec1ee6f32ba8a6",
+            "5f910b0b9cd3336351908af151ee3b721520a82b",
+            "aad22345d9b491c3f0043731aaf9046c75322dd4",
+            "cbae7567e8cb24448ca35b13ec9c656b20f11c88",
+            "48c5dd1d79f1784ac5ece2910119ab86f48b829b",
+            "4cf3919b79eede7ce6322d16809f747928d2d536",
+            "5ff8123a1df25eac5fec54a632235fa2929d9e8b",
+            "8cd11de33f128e4d07cea50ab77ad8aac6023b9e",
+            "38d76adaa0ec8979dfb4cca8698b99cd2ad30d1d",
+            "a973e2a6d134ac30b6d92a9c0b88bee0b1cbab31",
+            "b0721964646d64fddeae6d21f8ccf823ff00219b",
+            "cbdba1c44249932d954579308898659d4213cc70",
+            "b25dc1aac263fed0604b2dbd718c981d44d96564",
+            "a3ee00d2a166b814c762b59628aefc6485bd2049",
+            "c6feed4c2f4daaeec94d2d6c8353ff6c53b968fb",
+            "51290a3fd05ba12a1dd22c67e1e7fe628f609d8b",
+            "edd7038f0ec151d62bc7e67fa3a436d7545f4d10",
+            "4b22faa24f3e542a81f6df336bacd343573c068b",
+            "a04e31617391efa9a83ae2188c0a550edd302139",
+            "c65a7adf6b661e9003b405d176c9bc3210c8fe91",
+            "01de40c3bfb424f26809e8dd0f7e1de4fbcfb75f",
+            "708da33ec21d59fb0fa6efb9871edecb0e9f3ef1",
+            "4a3aa596290d1bc882b3f4ecadd6d580dec01a14",
+            "c826f60ec91b956179ecd4eeae50d86253fcc4db",
+            "e34d7fefca41b677e0f2de785d9c034e72609fdd",
+            "4a6b33e3f39031d02c0528cae675377a283ee4a7",
+            "93ab080e123f909ef52fa0c9bc162f15127186a9",
+            "0aab409a0f86ab5d5aeb61c6b51ea271bc19b3f7",
+            "98244405b1339da37f488f16e95fa5e5cfcda39d",
+            "c3c40e3988fcf7ba1ad9e6c4203809a35a679893",
+            "0ee47e500685e4b70364b7e7aee76dbe532e30ce",
+            "9ed1af3107413c6171587050245095a915d05ceb",
+            "d37d5820d62b673a4a0365e073ca590194a165d4",
+            "15b6fe69c14aacaa0fc1ed47b389ff7795dc252a",
+            "21a9cf95f2d04f3d205d57b51944cf41efc7dbc4",
+            "ca06b85638388538615add0178a59aa1bbb32ea2",
+            "7e418ca11ce26b6b25da79dcf66539c1d81d60f8",
+            "e77534cf21b55a6b089e99adadea5dc264a0da17",
+            "df6641e0120ed63e54ada78b15275641e026f524",
+            "086b2c1c68c7835305262e2af466a7420780dda2",
+            "1cc9c610f3637a2be3f071d981cbcaf08d6516f9",
+            "bd3012e1797887dda97d4f6ecae9131fe9d5b2ed",
+            "57cd6337a9a6245930dbf239dde8e31303550002",
+            "42b74093355a8f76d7303b1ff7657df358ef0b99",
+            "3264f106fd674a98609d7eb09e347687e4803164",
+            "9ffdde45a206cc2bc506bec61da293e4aa664cab",
+            "2bcc737ccdf637575024428032ae547e7239dc02",
+            "60fa9dcaf432710ef197d47b5cd697b5bdbe5bed",
+            "caa15b931818b433597d20fb35a63f77a143ffb9",
+            "87c45ef6bd9a6d046e6215d7a849ff1c55a8a016",
+            "01a9eedc66ea0afcbe895813af123cf02529720a",
+            "d28ad49044945fd62e7c5ce5810e0c8ac028dd9e",
+            "a71538b63123bd2f3ba7a1c208d033ced6c0f563",
+            "f2e42ddb4fd63a7ae2260ef25e6acd06957e0d48",
+            "43d94c9215d324c3f3d813d63d43507880c9df5d",
+            "bcc9c0bdaf73bd605db40ec5f262aa0648ead5f7",
+            "dc747794014a91ccacff58e22e77559e4b4e4a5a",
+            "64e5f043ef74309d33632ccd7348d255434b4202",
+            "b5cba314e89a1751a9e9f9a4b6245785e42188fc",
+            "71e1c65a580e3c3e4bc8d49d0bc278039a3b899c",
+            "5984b5593305df0826f1b0828c199d94913ea2a6",
+            "3c1c88bda23bb56f3616068e2b1a01c159d0da02",
+            "0209b479237eb2b3c70f35e7c0ef4a67e5ccd8ae",
+            "95985379a3d43a0b388694c00f8ccf2ffc46c18e",
+            "5179573ad93c0401cbfc2815e1379a8947becb17",
+            "3c850eaacbfd09fb1f8faed618921372ec0aa9d0",
+            "5284d42a97e73fb8c45a2e09125c21a392751a74",
+            "4d3dd4a6e63c0ea214425adec8c767fb7d59e9d4",
+            "e3a97c481e69840894c46f661d398dc306e4e824",
+            "799997dfbc09c70559f33b396ab8f4829de004aa"
+          ],
+          "repairs": [],
+          "review": {
+            "attestations": [
+              {
+                "id": "46367b5d8401:.aikit/decisions.md#1",
+                "note": "Checked ADR-094 for mojibake and confirmed seed 1908871907820483098 with 2454.87/1129.97 ms and the 153-test claim in runs/measurements.jsonl.",
+                "quote": "- **Decision**: Add opt-in --jobs auto to probe-exam and gate. Query the loopback server's /props endpoint under the existing absolute deadline and a 256 KiB bound, require a positive integer total_slots, cap workers at 64 and the item count, and use the smaller slot count across differing gate arms. Identical gate endpoints are queried once. Command probes, empty selections and malformed metadata fail closed; explicit jobs and the serial default are unchanged. Auto baseline reuse uses the cached effective jobs for the offline incumbent and queries only the candidate endpoint."
+              },
+              {
+                "id": "46367b5d8401:README.md#1",
+                "note": "Verified the parallel-probing bullet documents --jobs auto with the 64-worker and item-count caps and smaller-arm rule.",
+                "quote": "- **Parallel HTTP probing**: `--jobs N` is supported for Rust HTTP probes only. Use `--jobs auto` to read llama.cpp’s configured slot count from `/props` (capped at 64 workers and the item count); differing gate arms use the smaller count. Reports add `jobs`, `wall_elapsed_ms` and `wall_items_per_sec` while preserving item order and the legacy latency metric."
+              },
+              {
+                "id": "46367b5d8401:README.md#2",
+                "note": "Checked the tests count bump to 153 matches docs/TESTS.md at the same commit.",
+                "quote": "Full inventory and architecture invariants: [docs/TESTS.md](docs/TESTS.md). Run `cargo +stable-x86_64-pc-windows-gnu test` (153 tests)."
+              },
+              {
+                "id": "46367b5d8401:docs/PERFORMANCE.md#1",
+                "note": "Confirmed the summary table row 2454.87 -> 1129.97 ms (2.17x) matches the auto_jobs_benchmark entry for the documented seed.",
+                "quote": "| Automatic HTTP jobs | 30 generated comprehension items | 2454.87 ms | 1129.97 ms | 2.17× |"
+              },
+              {
+                "id": "46367b5d8401:docs/PERFORMANCE.md#2",
+                "note": "Reviewed the new Automatic HTTP jobs section: bounded /props query, positive-integer total_slots, caps, fail-closed metadata, endpoint dedup and the honest contention note.",
+                "quote": "`--jobs auto` replaces a manually repeated `-np N` value with one bounded loopback `GET /props`."
+              },
+              {
+                "id": "46367b5d8401:docs/PERFORMANCE.md#3",
+                "note": "Checked the next-candidate pointer was updated away from the now-shipped auto jobs.",
+                "quote": "  GGUF patching or a persistent batch grader across exam files."
+              },
+              {
+                "id": "46367b5d8401:docs/TESTS.md#1",
+                "note": "Verified the 153-test/40-binary claim is consistent with the commit's test additions.",
+                "quote": "Current result: **153 tests, 0 failed** (40 integration binaries). Behavior changes are"
+              },
+              {
+                "id": "46367b5d8401:docs/TESTS.md#2",
+                "note": "Checked the auto-jobs coverage paragraph lists discovery, capping, dedup, smaller-arm and fail-closed tests that exist in tests/auto_jobs.rs.",
+                "quote": "invocations for supported checks, and one batched fallback for mixed exams. Auto-jobs tests"
+              },
+              {
+                "id": "46367b5d8401:docs/TESTS.md#3",
+                "note": "Confirmed the new tests/auto_jobs.rs inventory row with 10 tests matches the file's test count.",
+                "quote": "| `tests/auto_jobs.rs` | 10 | auto jobs read/cap llama.cpp slots, cap by items, deduplicate identical gate endpoints, use the smaller arm count, refuse invalid/empty/command inputs, bound metadata, and reuse baselines without contacting the incumbent |"
+              },
+              {
+                "id": "46367b5d8401:docs/TESTS.md#4",
+                "note": "Verified the architecture-invariant wording now says network I/O lives in shell/ so http_probe is covered by the rule.",
+                "quote": "- Imperative shell: all process spawning, mmap, file writes, clock reads and network I/O live in"
+              },
+              {
+                "id": "46367b5d8401:probes/README.md#1",
+                "note": "Checked the parallel-probing instructions document auto mode's caps and the differing-arm rule without losing the serial-command-probe constraint.",
+                "quote": "a positive integer, caps workers at 64 and the item count, and uses the smaller count when gate"
+              },
+              {
+                "id": "46367b5d8401:probes/README.md#2",
+                "note": "Verified the baseline-reuse section explains that the cached effective jobs is reused and only the candidate endpoint is queried.",
+                "quote": "Reuse keeps the incumbent offline: its cached jobs value is used and only the candidate endpoint"
+              },
+              {
+                "id": "46367b5d8401:src/shell.rs#1",
+                "note": "Reviewed jobs_from_args: auto sentinel, legacy invalid-falls-back-to-1 behaviour preserved, zero rejected with Why/Fix.",
+                "quote": "        return Err(\"Why: --jobs must be >= 1. Fix: use 1 for serial probing or auto for llama.cpp slots.\".into());"
+              },
+              {
+                "id": "46367b5d8401:src/shell.rs#2",
+                "note": "Checked gate now routes --jobs parsing through jobs_from_args so auto and zero handling are uniform.",
+                "quote": "            let usage = \"anvil gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--grader <cmd>] [--batch-grading] [--rust-grading] [--jobs N|auto] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--baseline-model <gguf>] [--save-baseline <f> | --reuse-before <f>] [--out <f>] [--timeout-ms N]\";"
+              },
+              {
+                "id": "46367b5d8401:src/shell.rs#3",
+                "note": "Verified the misplaced jobs>1 HTTP guard was removed here and re-established after auto resolution in the later hunk.",
+                "quote": "                return Err(\"Why: --jobs > 1 requires --before-http and --after-http. Fix: use Rust HTTP probes or --jobs 1.\".into());"
+              },
+              {
+                "id": "46367b5d8401:src/shell.rs#4",
+                "note": "Checked the reused baseline cache is loaded once up front so auto-jobs resolution can consult the cached effective jobs.",
+                "quote": "            let reused_cache = reuse_before.map(load_baseline).transpose()?;"
+              },
+              {
+                "id": "46367b5d8401:src/shell.rs#5",
+                "note": "Reviewed the gate auto-jobs block: HTTP-only enforcement, non-empty exams, cached incumbent jobs, candidate query, smaller-arm min with item cap and revalidation of the baseline context.",
+                "quote": "                    return Err(\"Why: --jobs auto requires --before-http and --after-http. Fix: use Rust HTTP probes or pass --jobs 1.\".into());"
+              },
+              {
+                "id": "46367b5d8401:src/shell.rs#6",
+                "note": "Confirmed baseline reuse now consumes the pre-loaded cache instead of reloading, keeping one validation path.",
+                "quote": "            let (before, baseline_source) = if let Some(cache) = reused_cache {"
+              },
+              {
+                "id": "46367b5d8401:src/shell.rs#7",
+                "note": "Checked the help synopsis advertises [--jobs N|auto] on both commands.",
+                "quote": "            println!(\"  gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--jobs N|auto] [--batch-grading] [--rust-grading] [--save-baseline <f> | --reuse-before <f>]\");"
+              },
+              {
+                "id": "46367b5d8401:src/shell.rs#8",
+                "note": "Verified the probe-exam usage string advertises auto consistently with gate.",
+                "quote": "            let usage = \"anvil probe-exam --exam <f> (--probe '<cmd>' | --probe-http <url>) --out <f> [--generate --category <c> (--seed <n> | --random-seed) [--calibrated]] [--grader 'node probes/grade_checks.mjs'] [--batch-grading] [--rust-grading] [--jobs N|auto] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--limit N] [--timeout-ms N]\";"
+              },
+              {
+                "id": "46367b5d8401:src/shell.rs#9",
+                "note": "Checked probe-exam routes --jobs through jobs_from_args with the same zero rejection.",
+                "quote": "            let (mut jobs, auto_jobs) = jobs_from_args(args)?;"
+              },
+              {
+                "id": "46367b5d8401:src/shell.rs#10",
+                "note": "Reviewed the probe-exam auto block: empty-selection refusal, HTTP-only transport guard, and jobs capped by the selected item count.",
+                "quote": "                    return Err(\"Why: --jobs auto requires at least one selected exam item. Fix: use a non-empty exam or a positive --limit.\".into());"
+              },
+              {
+                "id": "46367b5d8401:src/shell.rs#11",
+                "note": "Confirmed the unit test pins auto parsing, legacy invalid fallback and the zero error.",
+                "quote": "        assert_eq!(jobs_from_args(&[\"--jobs\".into(), \"invalid\".into()]).unwrap(), (1, false));"
+              },
+              {
+                "id": "46367b5d8401:src/shell/http_probe.rs#1",
+                "note": "Checked the new constants bound props size at 256 KiB and workers at 64.",
+                "quote": "use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr, TcpStream};"
+              },
+              {
+                "id": "46367b5d8401:src/shell/http_probe.rs#2",
+                "note": "Verified probe() now shares connect() and host_header() with auto_jobs, keeping loopback-only enforcement and timeouts.",
+                "quote": "            self.path, self.host_header(), body.len(), body"
+              },
+              {
+                "id": "46367b5d8401:src/shell/http_probe.rs#3",
+                "note": "Reviewed auto_jobs and helpers: bounded GET /props, strict integer total_slots parsing, connect_timeout over loopback-only addresses with deadline-aware retry, and no DNS resolution for hostnames other than localhost.",
+                "quote": "                        return Err(\"Why: local inference exceeded its HTTP timeout. Fix: raise --timeout-ms or check the server.\".into());"
+              },
+              {
+                "id": "46367b5d8401:src/shell/http_probe.rs#4",
+                "note": "Checked the unit tests pin the 64 cap, float/negative/zero rejection, and the localhost two-address loopback list with hostname refusal.",
+                "quote": "        assert_eq!(parse_slot_count(&Json::parse(r#\"{\"total_slots\":65}\"#).unwrap()).unwrap(), 64);"
+              },
+              {
+                "id": "46367b5d8401:tests/auto_jobs.rs#1",
+                "note": "Reviewed the new integration suite: mock /props servers assert slot discovery, capping, endpoint dedup, smaller-arm selection, baseline reuse keeping the incumbent offline, and fail-closed metadata; the file lives at tests/suite/auto_jobs.rs at HEAD.",
+                "quote": "        \"{{\\\"id\\\":\\\"i{index}\\\",\\\"family\\\":\\\"coding\\\",\\\"category\\\":\\\"coding\\\",\\\"prompt\\\":\\\"x\\\",\\\"checks\\\":[{{\\\"exact\\\":\\\"x\\\"}}]}}\""
+              }
+            ],
+            "coverage": {
+              "carried": [],
+              "invalid": [],
+              "missing": [],
+              "reported": 28,
+              "total": 28,
+              "unknown": []
+            },
+            "files": [
+              ".aikit/decisions.md",
+              "README.md",
+              "docs/PERFORMANCE.md",
+              "docs/TESTS.md",
+              "probes/README.md",
+              "src/shell.rs",
+              "src/shell/http_probe.rs",
+              "tests/auto_jobs.rs"
+            ],
+            "findings": [],
+            "packet": ".aikit/reforge.reviews/stage-run-1-46-e0d45fb9bc2e.md",
+            "redacted": 0,
+            "rejected": [],
+            "status": "reviewed"
+          },
+          "reviewed": 8,
+          "run": "run-1",
+          "skipped": [],
+          "stage": 46,
+          "tests": {},
+          "timestamp": "2026-12-04 00:56:40",
+          "window": 138
         }
       ],
       "id": "run-1",
@@ -37324,6 +38506,24 @@
             "date": "2026-11-25T13:23:02+03:00",
             "sha": "799997dfbc09c70559f33b396ab8f4829de004aa",
             "subject": "docs(anvil): record giant batch rejection"
+          },
+          {
+            "author": "AI Assistant",
+            "date": "2026-11-25T09:14:19+03:00",
+            "sha": "e0d45fb9bc2e16db7c343765165d42244abb2579",
+            "subject": "chore(anvil): complete auto jobs work"
+          },
+          {
+            "author": "AI Assistant",
+            "date": "2026-11-25T09:11:54+03:00",
+            "sha": "46367b5d84016bccc6336c3b1b954ff5ca2577a7",
+            "subject": "perf(anvil): [milestone 1/2] discover http jobs automatically"
+          },
+          {
+            "author": "AI Assistant",
+            "date": "2026-11-25T08:08:26+03:00",
+            "sha": "8e8159a21202130e810cf69dacc7a2701bfcbf12",
+            "subject": "chore(anvil): complete combined benchmark task"
           }
         ],
         "counts": {},
@@ -37338,9 +38538,9 @@
         "findings": [],
         "gates": {},
         "new_commits": [
-          "4d3dd4a6e63c0ea214425adec8c767fb7d59e9d4",
-          "e3a97c481e69840894c46f661d398dc306e4e824",
-          "799997dfbc09c70559f33b396ab8f4829de004aa"
+          "e0d45fb9bc2e16db7c343765165d42244abb2579",
+          "46367b5d84016bccc6336c3b1b954ff5ca2577a7",
+          "8e8159a21202130e810cf69dacc7a2701bfcbf12"
         ],
         "prior_commits": [
           "43707d1c0f91e7691e073ab332d61cc263279e9c",
@@ -37474,177 +38674,175 @@
           "95985379a3d43a0b388694c00f8ccf2ffc46c18e",
           "5179573ad93c0401cbfc2815e1379a8947becb17",
           "3c850eaacbfd09fb1f8faed618921372ec0aa9d0",
-          "5284d42a97e73fb8c45a2e09125c21a392751a74"
+          "5284d42a97e73fb8c45a2e09125c21a392751a74",
+          "4d3dd4a6e63c0ea214425adec8c767fb7d59e9d4",
+          "e3a97c481e69840894c46f661d398dc306e4e824",
+          "799997dfbc09c70559f33b396ab8f4829de004aa"
         ],
         "repairs": [],
         "review": {
           "attestations": [
             {
-              "id": "799997dfbc09:.aikit/decisions.md#1",
-              "note": "Checked ADR-095 text for mojibake and confirmed the 7633.51/8231.91 medians and the Reject correction exist in runs/measurements.jsonl.",
-              "quote": "- **Decision**: Revert gate-wide flattening. Seven alternating full-exam mock-server runs measured 7633.51 ms with per-file batches versus 8231.91 ms with one giant batch (0.93x), despite identical reports. Keep the version-1 per-file batch protocol and pursue a persistent small-batch process instead."
+              "id": "46367b5d8401:.aikit/decisions.md#1",
+              "note": "Checked ADR-094 for mojibake and confirmed seed 1908871907820483098 with 2454.87/1129.97 ms and the 153-test claim in runs/measurements.jsonl.",
+              "quote": "- **Decision**: Add opt-in --jobs auto to probe-exam and gate. Query the loopback server's /props endpoint under the existing absolute deadline and a 256 KiB bound, require a positive integer total_slots, cap workers at 64 and the item count, and use the smaller slot count across differing gate arms. Identical gate endpoints are queried once. Command probes, empty selections and malformed metadata fail closed; explicit jobs and the serial default are unchanged. Auto baseline reuse uses the cached effective jobs for the offline incumbent and queries only the candidate endpoint."
             },
             {
-              "id": "799997dfbc09:docs/PERFORMANCE.md#1",
-              "note": "Verified the rejected-experiment section matches the logged gate_batch_benchmark numbers and the revert decision.",
-              "quote": "the JavaScript-heavy payload erased the startup saving. Seven alternating full-exam runs against"
+              "id": "46367b5d8401:README.md#1",
+              "note": "Verified the parallel-probing bullet documents --jobs auto with the 64-worker and item-count caps and smaller-arm rule.",
+              "quote": "- **Parallel HTTP probing**: `--jobs N` is supported for Rust HTTP probes only. Use `--jobs auto` to read llama.cpp’s configured slot count from `/props` (capped at 64 workers and the item count); differing gate arms use the smaller count. Reports add `jobs`, `wall_elapsed_ms` and `wall_items_per_sec` while preserving item order and the legacy latency metric."
             },
             {
-              "id": "4d3dd4a6e63c:.aikit/decisions.md#1",
-              "note": "Checked ADR-096 wording: lazy grader per arm, fail-closed protocol errors, mode in cache identity; consistent with the implementation at HEAD.",
-              "quote": "- **Decision**: Use newline-delimited version-1 batch requests over one lazy grader process per arm when --persistent-grading is selected, fail closed on protocol errors and deadlines, and include the mode in cache identity."
+              "id": "46367b5d8401:README.md#2",
+              "note": "Checked the tests count bump to 153 matches docs/TESTS.md at the same commit.",
+              "quote": "Full inventory and architecture invariants: [docs/TESTS.md](docs/TESTS.md). Run `cargo +stable-x86_64-pc-windows-gnu test` (153 tests)."
             },
             {
-              "id": "4d3dd4a6e63c:README.md#1",
-              "note": "Verified the persistent-grading bullet describes the newline-delimited version-1 protocol and fail-closed behaviour accurately.",
-              "quote": "- **Persistent grading**: `--persistent-grading --grader \"node probes/grade_checks.mjs\"` sends one version-1 JSON batch per line to a reusable child for each gate arm. It implies batch grading; malformed or timed-out responses fail closed, and cache identity records the mode."
+              "id": "46367b5d8401:docs/PERFORMANCE.md#1",
+              "note": "Confirmed the summary table row 2454.87 -> 1129.97 ms (2.17x) matches the auto_jobs_benchmark entry for the documented seed.",
+              "quote": "| Automatic HTTP jobs | 30 generated comprehension items | 2454.87 ms | 1129.97 ms | 2.17× |"
             },
             {
-              "id": "4d3dd4a6e63c:probes/grade_checks.mjs#1",
-              "note": "Reviewed the persistent loop and shared batch() helper; score() cannot throw so dropping the per-item try/catch loses no behaviour, and malformed lines fail closed with exit code 2.",
-              "quote": "    if (!item || typeof item.id !== 'string' || !Array.isArray(item.checks)) throw new Error('batch item requires string id and checks[]');"
+              "id": "46367b5d8401:docs/PERFORMANCE.md#2",
+              "note": "Reviewed the new Automatic HTTP jobs section: bounded /props query, positive-integer total_slots, caps, fail-closed metadata, endpoint dedup and the honest contention note.",
+              "quote": "`--jobs auto` replaces a manually repeated `-np N` value with one bounded loopback `GET /props`."
             },
             {
-              "id": "4d3dd4a6e63c:src/baseline.rs#1",
-              "note": "Confirmed persistent_grading sits in BaselineContext and participates in cache identity at HEAD.",
-              "quote": "    pub persistent_grading: bool,"
+              "id": "46367b5d8401:docs/PERFORMANCE.md#3",
+              "note": "Checked the next-candidate pointer was updated away from the now-shipped auto jobs.",
+              "quote": "  GGUF patching or a persistent batch grader across exam files."
             },
             {
-              "id": "4d3dd4a6e63c:src/baseline.rs#2",
-              "note": "Checked the loader tolerates legacy caches without persistent_grading but rejects a non-boolean value with a regenerate hint.",
-              "quote": "                Some(value) => value.as_bool().ok_or_else(|| \"Why: baseline persistent_grading must be boolean. Fix: regenerate the cache.\".to_string())?,"
+              "id": "46367b5d8401:docs/TESTS.md#1",
+              "note": "Verified the 153-test/40-binary claim is consistent with the commit's test additions.",
+              "quote": "Current result: **153 tests, 0 failed** (40 integration binaries). Behavior changes are"
             },
             {
-              "id": "4d3dd4a6e63c:src/baseline.rs#3",
-              "note": "Verified the payload writer serializes persistent_grading so saved caches pin the mode.",
-              "quote": "            (\"persistent_grading\".into(), Json::Bool(context.persistent_grading)),"
+              "id": "46367b5d8401:docs/TESTS.md#2",
+              "note": "Checked the auto-jobs coverage paragraph lists discovery, capping, dedup, smaller-arm and fail-closed tests that exist in tests/auto_jobs.rs.",
+              "quote": "invocations for supported checks, and one batched fallback for mixed exams. Auto-jobs tests"
             },
             {
-              "id": "4d3dd4a6e63c:src/baseline.rs#4",
-              "note": "Checked the fixture initialises the new field so the struct literal compiles.",
-              "quote": "            grader: Some(\"node grader\".into()), batch_grading: true, persistent_grading: false, rust_grading: false,"
+              "id": "46367b5d8401:docs/TESTS.md#3",
+              "note": "Confirmed the new tests/auto_jobs.rs inventory row with 10 tests matches the file's test count.",
+              "quote": "| `tests/auto_jobs.rs` | 10 | auto jobs read/cap llama.cpp slots, cap by items, deduplicate identical gate endpoints, use the smaller arm count, refuse invalid/empty/command inputs, bound metadata, and reuse baselines without contacting the incumbent |"
             },
             {
-              "id": "4d3dd4a6e63c:src/baseline.rs#5",
-              "note": "Verified a mutated persistent_grading makes validate fail, proving identity coverage.",
-              "quote": "        assert!(cache.validate(&changed, &[exam()]).is_err());"
+              "id": "46367b5d8401:docs/TESTS.md#4",
+              "note": "Verified the architecture-invariant wording now says network I/O lives in shell/ so http_probe is covered by the rule.",
+              "quote": "- Imperative shell: all process spawning, mmap, file writes, clock reads and network I/O live in"
             },
             {
-              "id": "4d3dd4a6e63c:src/shell.rs#1",
-              "note": "Confirmed the persistent module is declared and its grader type imported for the shell.",
-              "quote": "use persistent::PersistentGrader;"
+              "id": "46367b5d8401:probes/README.md#1",
+              "note": "Checked the parallel-probing instructions document auto mode's caps and the differing-arm rule without losing the serial-command-probe constraint.",
+              "quote": "a positive integer, caps workers at 64 and the item count, and uses the smaller count when gate"
             },
             {
-              "id": "4d3dd4a6e63c:src/shell.rs#2",
-              "note": "Checked run_grader_batch gained the persistent worker parameter and threads the payload through the worker request path.",
-              "quote": "fn run_grader_batch(command: &str, pending: &[PendingGrade], timeout_ms: u64, persistent_mode: bool, worker: &mut Option<Result<PersistentGrader, String>>) -> Result<Vec<(usize, usize)>, String> {"
+              "id": "46367b5d8401:probes/README.md#2",
+              "note": "Verified the baseline-reuse section explains that the cached effective jobs is reused and only the candidate endpoint is queried.",
+              "quote": "Reuse keeps the incumbent offline: its cached jobs value is used and only the candidate endpoint"
             },
             {
-              "id": "4d3dd4a6e63c:src/shell.rs#3",
-              "note": "Reviewed validate_batch extraction and the poison-on-invalid-response guard so a protocol failure kills the reusable child.",
-              "quote": "fn validate_batch(text: &str, pending: &[PendingGrade]) -> Result<Vec<(usize, usize)>, String> {"
+              "id": "46367b5d8401:src/shell.rs#1",
+              "note": "Reviewed jobs_from_args: auto sentinel, legacy invalid-falls-back-to-1 behaviour preserved, zero rejected with Why/Fix.",
+              "quote": "        return Err(\"Why: --jobs must be >= 1. Fix: use 1 for serial probing or auto for llama.cpp slots.\".into());"
             },
             {
-              "id": "4d3dd4a6e63c:src/shell.rs#4",
-              "note": "Confirmed grade_pending forwards persistent mode and the worker handle to run_grader_batch.",
-              "quote": "    worker: &mut Option<Result<PersistentGrader, String>>,"
+              "id": "46367b5d8401:src/shell.rs#2",
+              "note": "Checked gate now routes --jobs parsing through jobs_from_args so auto and zero handling are uniform.",
+              "quote": "            let usage = \"anvil gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--grader <cmd>] [--batch-grading] [--rust-grading] [--jobs N|auto] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--baseline-model <gguf>] [--save-baseline <f> | --reuse-before <f>] [--out <f>] [--timeout-ms N]\";"
             },
             {
-              "id": "4d3dd4a6e63c:src/shell.rs#5",
-              "note": "Checked the rust-grading fallback branch passes the worker through unchanged.",
-              "quote": "            return match run_grader_batch(command, &external, timeout_ms, persistent_mode, worker) {"
+              "id": "46367b5d8401:src/shell.rs#3",
+              "note": "Verified the misplaced jobs>1 HTTP guard was removed here and re-established after auto resolution in the later hunk.",
+              "quote": "                return Err(\"Why: --jobs > 1 requires --before-http and --after-http. Fix: use Rust HTTP probes or --jobs 1.\".into());"
             },
             {
-              "id": "4d3dd4a6e63c:src/shell.rs#6",
-              "note": "Verified the full-batch branch also forwards persistent mode and the worker.",
-              "quote": "        return match run_grader_batch(command, pending, timeout_ms, persistent_mode, worker) {"
+              "id": "46367b5d8401:src/shell.rs#4",
+              "note": "Checked the reused baseline cache is loaded once up front so auto-jobs resolution can consult the cached effective jobs.",
+              "quote": "            let reused_cache = reuse_before.map(load_baseline).transpose()?;"
             },
             {
-              "id": "4d3dd4a6e63c:src/shell.rs#7",
-              "note": "Checked the gate usage string advertises --persistent-grading.",
-              "quote": "            let usage = \"anvil gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--grader <cmd>] [--batch-grading] [--persistent-grading] [--rust-grading] [--jobs N|auto] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--baseline-model <gguf>] [--save-baseline <f> | --reuse-before <f>] [--out <f>] [--timeout-ms N]\";"
+              "id": "46367b5d8401:src/shell.rs#5",
+              "note": "Reviewed the gate auto-jobs block: HTTP-only enforcement, non-empty exams, cached incumbent jobs, candidate query, smaller-arm min with item cap and revalidation of the baseline context.",
+              "quote": "                    return Err(\"Why: --jobs auto requires --before-http and --after-http. Fix: use Rust HTTP probes or pass --jobs 1.\".into());"
             },
             {
-              "id": "4d3dd4a6e63c:src/shell.rs#8",
-              "note": "Verified --persistent-grading implies batch grading and still requires a grader command.",
-              "quote": "            let batch_grading = persistent_grading || args.iter().any(|a| a == \"--batch-grading\");"
+              "id": "46367b5d8401:src/shell.rs#6",
+              "note": "Confirmed baseline reuse now consumes the pre-loaded cache instead of reloading, keeping one validation path.",
+              "quote": "            let (before, baseline_source) = if let Some(cache) = reused_cache {"
             },
             {
-              "id": "4d3dd4a6e63c:src/shell.rs#9",
-              "note": "Confirmed the gate baseline context records persistent_grading for identity.",
-              "quote": "                    persistent_grading,"
+              "id": "46367b5d8401:src/shell.rs#7",
+              "note": "Checked the help synopsis advertises [--jobs N|auto] on both commands.",
+              "quote": "            println!(\"  gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--jobs N|auto] [--batch-grading] [--rust-grading] [--save-baseline <f> | --reuse-before <f>]\");"
             },
             {
-              "id": "4d3dd4a6e63c:src/shell.rs#10",
-              "note": "Checked the per-arm worker is created once before the exam loop so one grader serves the whole arm.",
-              "quote": "                let mut worker = None;"
+              "id": "46367b5d8401:src/shell.rs#8",
+              "note": "Verified the probe-exam usage string advertises auto consistently with gate.",
+              "quote": "            let usage = \"anvil probe-exam --exam <f> (--probe '<cmd>' | --probe-http <url>) --out <f> [--generate --category <c> (--seed <n> | --random-seed) [--calibrated]] [--grader 'node probes/grade_checks.mjs'] [--batch-grading] [--rust-grading] [--jobs N|auto] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--limit N] [--timeout-ms N]\";"
             },
             {
-              "id": "4d3dd4a6e63c:src/shell.rs#11",
-              "note": "Verified grade_pending receives the shared worker so every exam file reuses one grader per arm.",
-              "quote": "                        grader.as_deref(), batch_grading, rust_grading, &pending, timeout_ms, persistent_grading, &mut worker,"
+              "id": "46367b5d8401:src/shell.rs#9",
+              "note": "Checked probe-exam routes --jobs through jobs_from_args with the same zero rejection.",
+              "quote": "            let (mut jobs, auto_jobs) = jobs_from_args(args)?;"
             },
             {
-              "id": "4d3dd4a6e63c:src/shell.rs#12",
-              "note": "Confirmed the gate verdict JSON gained persistent_grading with aligned template and argument positions.",
-              "quote": "                \"{{\\\"verdict\\\":\\\"{verdict}\\\",\\\"baseline_source\\\":\\\"{baseline_source}\\\",\\\"rust_grading\\\":{},\\\"persistent_grading\\\":{},\\\"complete\\\":{},\\\"pooled_p\\\":{:.6},\\\"skipped_categories\\\":{},\\\"jobs\\\":{},\\\"items\\\":{},\\\"categories\\\":[{}]}}\\n\","
+              "id": "46367b5d8401:src/shell.rs#10",
+              "note": "Reviewed the probe-exam auto block: empty-selection refusal, HTTP-only transport guard, and jobs capped by the selected item count.",
+              "quote": "                    return Err(\"Why: --jobs auto requires at least one selected exam item. Fix: use a non-empty exam or a positive --limit.\".into());"
             },
             {
-              "id": "4d3dd4a6e63c:src/shell.rs#13",
-              "note": "Checked the help synopsis lines list --persistent-grading on both probe-exam and gate.",
-              "quote": "            println!(\"  gate --exams <dir> (--before <cmd> | --before-http <url>) (--after <cmd> | --after-http <url>) [--jobs N|auto] [--batch-grading] [--persistent-grading] [--rust-grading] [--save-baseline <f> | --reuse-before <f>]\");"
+              "id": "46367b5d8401:src/shell.rs#11",
+              "note": "Confirmed the unit test pins auto parsing, legacy invalid fallback and the zero error.",
+              "quote": "        assert_eq!(jobs_from_args(&[\"--jobs\".into(), \"invalid\".into()]).unwrap(), (1, false));"
             },
             {
-              "id": "4d3dd4a6e63c:src/shell.rs#14",
-              "note": "Verified the probe-exam usage string advertises the flag consistently.",
-              "quote": "            let usage = \"anvil probe-exam --exam <f> (--probe '<cmd>' | --probe-http <url>) --out <f> [--generate --category <c> (--seed <n> | --random-seed) [--calibrated]] [--grader 'node probes/grade_checks.mjs'] [--batch-grading] [--persistent-grading] [--rust-grading] [--jobs N|auto] [--model <id>] [--max-tokens N] [--max-response-bytes N] [--limit N] [--timeout-ms N]\";"
+              "id": "46367b5d8401:src/shell/http_probe.rs#1",
+              "note": "Checked the new constants bound props size at 256 KiB and workers at 64.",
+              "quote": "use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr, TcpStream};"
             },
             {
-              "id": "4d3dd4a6e63c:src/shell.rs#15",
-              "note": "Checked probe-exam parses --persistent-grading and implies batch grading with the grader requirement.",
-              "quote": "            let batch_grading = persistent_grading || args.iter().any(|a| a == \"--batch-grading\");"
+              "id": "46367b5d8401:src/shell/http_probe.rs#2",
+              "note": "Verified probe() now shares connect() and host_header() with auto_jobs, keeping loopback-only enforcement and timeouts.",
+              "quote": "            self.path, self.host_header(), body.len(), body"
             },
             {
-              "id": "4d3dd4a6e63c:src/shell.rs#16",
-              "note": "Confirmed the probe-exam worker is created before grading so one child serves the exam.",
-              "quote": "                grader.as_deref(), batch_grading, rust_grading, &pending, timeout_ms, persistent_grading, &mut worker,"
+              "id": "46367b5d8401:src/shell/http_probe.rs#3",
+              "note": "Reviewed auto_jobs and helpers: bounded GET /props, strict integer total_slots parsing, connect_timeout over loopback-only addresses with deadline-aware retry, and no DNS resolution for hostnames other than localhost.",
+              "quote": "                        return Err(\"Why: local inference exceeded its HTTP timeout. Fix: raise --timeout-ms or check the server.\".into());"
             },
             {
-              "id": "4d3dd4a6e63c:src/shell.rs#17",
-              "note": "Verified the probe-exam report JSON records persistent_grading with matching placeholder and argument.",
-              "quote": "                \"{{\\\"exam\\\":\\\"{}\\\",\\\"exam_hash\\\":{},\\\"seed\\\":{},\\\"jobs\\\":{},\\\"rust_grading\\\":{},\\\"persistent_grading\\\":{},\\\"wall_elapsed_ms\\\":{:.3},\\\"wall_items_per_sec\\\":{:.3},\\\"items\\\":{},\\\"failed_probes\\\":{},\\\"checks_passed\\\":{},\\\"checks_total\\\":{},\\\"median_tok_s\\\":{:.3},\\\"median_item_ms\\\":{:.3},\\\"items_per_sec\\\":{:.3},\\\"qualityPerSec\\\":{:.3},\\\"outcomes\\\":[{}],\\\"categories\\\":[{}]}}\\n\","
+              "id": "46367b5d8401:src/shell/http_probe.rs#4",
+              "note": "Checked the unit tests pin the 64 cap, float/negative/zero rejection, and the localhost two-address loopback list with hostname refusal.",
+              "quote": "        assert_eq!(parse_slot_count(&Json::parse(r#\"{\"total_slots\":65}\"#).unwrap()).unwrap(), 64);"
             },
             {
-              "id": "4d3dd4a6e63c:src/shell/persistent.rs#1",
-              "note": "Reviewed the newline protocol: 16 MiB cap, UTF-8 check, deadline via recv_timeout, poisoning after any failure, and bounded taskkill teardown; the job-based Windows path arrived later and is covered by its own stage.",
-              "quote": "            if let Ok(mut killer) = std::process::Command::new(\"taskkill\").args([\"/PID\", &self.child.id().to_string(), \"/T\", \"/F\"]).stdout(Stdio::null()).stderr(Stdio::null()).spawn() {"
-            },
-            {
-              "id": "4d3dd4a6e63c:tests/batch_grading.rs#1",
-              "note": "Checked the reuse, multi-request, malformed and timeout tests exist under tests/suite/batch_grading.rs at HEAD and assert fail-closed counts.",
-              "quote": "    let second = fs::read_to_string(&exam).unwrap().replace(\"batch-tiny\", \"batch-second\").replace(\"\\\"a\\\"\", \"\\\"d\\\"\").replace(\"\\\"b\\\"\", \"\\\"e\\\"\").replace(\"\\\"c\\\"\", \"\\\"f\\\"\");"
+              "id": "46367b5d8401:tests/auto_jobs.rs#1",
+              "note": "Reviewed the new integration suite: mock /props servers assert slot discovery, capping, endpoint dedup, smaller-arm selection, baseline reuse keeping the incumbent offline, and fail-closed metadata; the file lives at tests/suite/auto_jobs.rs at HEAD.",
+              "quote": "        \"{{\\\"id\\\":\\\"i{index}\\\",\\\"family\\\":\\\"coding\\\",\\\"category\\\":\\\"coding\\\",\\\"prompt\\\":\\\"x\\\",\\\"checks\\\":[{{\\\"exact\\\":\\\"x\\\"}}]}}\""
             }
           ],
           "coverage": {
             "carried": [],
             "invalid": [],
             "missing": [],
-            "reported": 29,
-            "total": 29,
+            "reported": 28,
+            "total": 28,
             "unknown": []
           },
           "files": [
             ".aikit/decisions.md",
             "README.md",
-            "probes/grade_checks.mjs",
-            "src/baseline.rs",
+            "docs/PERFORMANCE.md",
+            "docs/TESTS.md",
+            "probes/README.md",
             "src/shell.rs",
-            "src/shell/persistent.rs",
-            "tests/batch_grading.rs",
-            "docs/PERFORMANCE.md"
+            "src/shell/http_probe.rs",
+            "tests/auto_jobs.rs"
           ],
           "findings": [],
-          "packet": ".aikit/reforge.reviews/stage-run-1-45-4d3dd4a6e63c.md",
+          "packet": ".aikit/reforge.reviews/stage-run-1-46-e0d45fb9bc2e.md",
           "redacted": 0,
           "rejected": [],
           "status": "reviewed"
@@ -37652,22 +38850,22 @@
         "reviewed": 8,
         "run": "run-1",
         "skipped": [],
-        "stage": 45,
+        "stage": 46,
         "tests": {},
-        "timestamp": "2026-12-04 00:55:52",
-        "window": 135
+        "timestamp": "2026-12-04 00:56:40",
+        "window": 138
       },
-      "stage": 45,
+      "stage": 46,
       "start": 3,
       "status": "active",
       "step": 3,
       "stop": 0,
-      "total_commits": 361,
-      "updated": "2026-12-04 00:56:28",
-      "window": 135
+      "total_commits": 362,
+      "updated": "2026-12-04 00:59:27",
+      "window": 138
     }
   ],
   "schema": 2,
-  "stage": 45,
-  "window": 135
+  "stage": 46,
+  "window": 138
 }
