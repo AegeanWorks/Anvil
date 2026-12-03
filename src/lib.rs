@@ -7,6 +7,7 @@ pub mod answerkey;
 pub mod baseline;
 pub mod bench;
 pub mod chain;
+pub mod distill;
 pub mod gate;
 pub mod gguf;
 pub mod grading;

@@ -14,6 +14,7 @@ pub mod bf16;
 pub mod core;
 pub mod curated_exam;
 pub mod degenerate_exam;
+pub mod distill;
 pub mod deterministic_mode;
 pub mod edit_cli;
 pub mod evidence;

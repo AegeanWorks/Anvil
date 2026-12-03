@@ -3,54 +3,20 @@
     "active_phase": 2,
     "continuations": [],
     "impact_assessment": {
-      "benefits": "first method in the chain that injects capability rather than steering existing weights; targets the exact failing items; reuses wave125 train/merge pipeline and the existing grader as data filter",
-      "mitigation": "model risk: LoRA could regress strong families - full-gate no-regression rule plus merge-scale 0.5 fallback (wave125 precedent); donor risk: IQ2_M quantized teacher - every training row filtered by the real grader; state: atomic writes via existing tooling",
-      "risks": "contract: no anvil core changes; LoRA merge in HF land, chain root unchanged (G-009 untouched); dependency: needs HF safetensors of Qwen2.5-0.5B-Instruct, fallback GGUF->HF conversion if offline; concurrency: donor server on 8302, student on 8300, no port conflict, GPU contention affects tok/s telemetry only; state: baseline caches read-only inputs, new artifacts under runs/wave46/",
-      "why": "wave44 ADR-200 closed all steering classes; the only goal is model improvement, so the chain pivots to capability injection: distill the 27B donor into the 0.5B student on its exact failing items"
+      "benefits": "turns a one-off wave into a repeatable anvil capability: anvil distill config -> donor synth -> batched LoRA -> merge -> gate -> adopt via chain; every stage resumable and ledger-checkpointed; student SmolLM2-135M has real headroom (bugfix-long 45/150)",
+      "mitigation": "state: each stage writes atomic, resumable state; contract: wrapper refuses to touch chain without Adopt-grade gate evidence (G-010 via edge_chain set); concurrency: stages strictly sequential; tests: failing-first config-validation test before implementation (PRINCIPLE-014)",
+      "risks": "contract: new subcommand must not alter edit/gate/chain semantics - dispatch-only wrapper over existing probes, no core changes; dependency: python torch/peft CPU stack + donor server on 8302 + HF cache for SmolLM2 (all present); concurrency: single training process, stages sequential, servers on dedicated ports; state: stage state files under runs/distill/ with atomic writes; blast-radius: local files only, no push",
+      "why": "wave44 proved correlational steering is dead (ADR-200) and the user's thesis is that improving a small model proves the method transfers; the workflow built in runs/ waves must become first-class anvil tooling so it is repeatable, chain-integrated and ledger-audited"
     },
     "last_phase": "planning",
-    "lease_until": 1796285274.39014,
+    "lease_until": 1796286598.97815,
     "owner": "vibe:anvil-close",
     "started_by": "vibe:anvil-close",
     "status": "in_progress",
-    "task_id": "anvil-wave46",
-    "updated_at": 1796278074.39014
+    "task_id": "anvil-wave47",
+    "updated_at": 1796279398.97815
   },
   "checkpoints": [
-    {
-      "agent": "vibe:anvil-continue",
-      "description": "checklists: passed (hygiene, guidelines, secrets, test=50.4s green: 103 unit + 208 integration + fixtures); evidence gate fails pre-existing per ADR-195 -> force with reason; wave134 140 runs recorded",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "auditable trail",
-        "mitigation": "ADR-195",
-        "risks": "evidence-gate debt until the ADR-195 fix task",
-        "why": "Phase 4 evidence before the wave134 delivery commit"
-      },
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave42",
-      "timestamp": 1796207989.27059,
-      "timestamp_str": "2026-12-02 13:39:49"
-    },
-    {
-      "agent": "vibe:anvil-continue",
-      "delivery": {
-        "forced": true,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'anvil-wave42' completed successfully.",
-      "head": "bd76194cecb36a457c661b0a0f49a529d30ca2a9",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anvil-wave42",
-      "timestamp": 1796207989.68568,
-      "timestamp_str": "2026-12-02 13:39:49"
-    },
     {
       "agent": "vibe:anvil-continue",
       "description": "[1/2] Plan: directional amplification scan. Amplify (scale 1.25/1.5/1.75/2.0) the exact per-layer bugfix-long-specific circuits from the validated forward profile (L1 329/408/100/1384; L3 322/117/564; L4 1500/23/1343; L5 18/217/603/1236) - 14 neurons x 4 doses = 56 tiny-gate runs. Promotion bar unchanged: >= +8pp on the 40-item gate -> per-family screen -> full gate",
@@ -322,6 +288,34 @@
       "task_id": "chore-1796279152",
       "timestamp": 1796279152.57113,
       "timestamp_str": "2026-12-03 09:25:52"
+    },
+    {
+      "agent": "vibe:anvil-close",
+      "description": "Task 'anvil-wave46' abandoned: re-scoped: student switched to SmolLM2-135M and the distillation workflow must be integrated into anvil itself as first-class tooling (user decision); fresh task with the integrated design",
+      "phase": "abandoned",
+      "phase_num": 2,
+      "status": "abandoned",
+      "task_id": "anvil-wave46",
+      "timestamp": 1796279384.88658,
+      "timestamp_str": "2026-12-03 09:29:44"
+    },
+    {
+      "agent": "vibe:anvil-close",
+      "description": "[1/5] wave47: distill 27B donor into SmolLM2-135M with the workflow integrated INTO anvil: new 'anvil distill' subcommand dispatching stage probes (synth/train/merge/gate/adopt), config-driven, resumable, chain-integrated (adopt = edge_chain set with gate evidence). M1 instrument+config; M2 synth; M3 train; M4 merge+gate; M5 adopt/ADR",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "turns a one-off wave into a repeatable anvil capability: anvil distill config -> donor synth -> batched LoRA -> merge -> gate -> adopt via chain; every stage resumable and ledger-checkpointed; student SmolLM2-135M has real headroom (bugfix-long 45/150)",
+        "mitigation": "state: each stage writes atomic, resumable state; contract: wrapper refuses to touch chain without Adopt-grade gate evidence (G-010 via edge_chain set); concurrency: stages strictly sequential; tests: failing-first config-validation test before implementation (PRINCIPLE-014)",
+        "risks": "contract: new subcommand must not alter edit/gate/chain semantics - dispatch-only wrapper over existing probes, no core changes; dependency: python torch/peft CPU stack + donor server on 8302 + HF cache for SmolLM2 (all present); concurrency: single training process, stages sequential, servers on dedicated ports; state: stage state files under runs/distill/ with atomic writes; blast-radius: local files only, no push",
+        "why": "wave44 proved correlational steering is dead (ADR-200) and the user's thesis is that improving a small model proves the method transfers; the workflow built in runs/ waves must become first-class anvil tooling so it is repeatable, chain-integrated and ledger-audited"
+      },
+      "phase": "planning",
+      "phase_num": 2,
+      "plan_digest": "f9a7f3278ff99821ce09134a5c6c21fffb9a64331542932f4413c682a65c475b",
+      "status": "in_progress",
+      "task_id": "anvil-wave47",
+      "timestamp": 1796279398.97815,
+      "timestamp_str": "2026-12-03 09:29:58"
     }
   ],
   "version": 1

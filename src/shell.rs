@@ -1342,6 +1342,29 @@ pub fn run(args: &[String]) -> Result<(), String> {
             println!("{text}");
             Ok(())
         }
+        Some("distill") => {
+            let usage = "anvil distill --config <f> --stage synth|train|merge|gate|adopt [--batch N]";
+            let config_path = require(args, "--config", usage)?;
+            let stage_name = require(args, "--stage", usage)?;
+            crate::distill::stage_of(stage_name)?;
+            let text = read_text(config_path)?;
+            let root = json::Json::parse(&text)?;
+            crate::distill::validate_config(&root)?;
+            let mut cmd = std::process::Command::new("python");
+            cmd.arg(format!("probes/distill/{}.py", stage_name))
+                .arg("--config").arg(config_path);
+            if let Some(b) = flag(args, "--batch") {
+                cmd.arg("--batch").arg(b);
+            }
+            let status = cmd.status()
+                .map_err(|e| format!("Why: cannot launch python probe: {e}. Fix: check python is on PATH."))?;
+            if !status.success() {
+                return Err(format!(
+                    "Why: distill stage {stage_name} failed. Fix: see the probe output above."
+                ));
+            }
+            Ok(())
+        }
         None | Some("help") | Some("--help") | Some("-h") => {
             println!("anvil - fast manual weight editing (functional core, imperative shell)");
             println!("commands:");
@@ -1357,6 +1380,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             println!("  stats compare|sweep --before <f> --after <f>    per-category gates or one pooled quality-first verdict");
             println!("  bench run|compare                                before/after quality-per-second deltas");
             println!("  feedback --signals <f> --bench <f>               reweight signals from a bench verdict");
+            println!("  distill --config <f> --stage synth|train|merge|gate|adopt [--batch N]   donor-distillation workflow stages");
             Ok(())
         }
         Some("plan") => {
