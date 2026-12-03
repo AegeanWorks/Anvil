@@ -27,6 +27,18 @@ def main():
     torch.set_num_threads(8)
     mdl = AutoModelForCausalLM.from_pretrained(cfg['student']['hf_name'], torch_dtype=torch.float32)
     pm = PeftModel.from_pretrained(mdl, adapter)
+    scale = cfg.get('merge_scale', 1.0)
+    if scale != 1.0:
+        # wave125 fallback: halving the delta halves the forgetting too
+        for mod in pm.base_model.named_modules():
+            pass
+        for name, mod in pm.base_model.named_modules():
+            if hasattr(mod, 'scaling'):
+                sc = mod.scaling
+                if isinstance(sc, dict):
+                    sc['default'] = sc.get('default', 1.0) * scale
+                else:
+                    mod.scaling = mod.scaling * scale
     merged = pm.merge_and_unload(safe_merge=True)
     merged.config.use_cache = True
     merged.eval()

@@ -1,75 +1,16 @@
 {
   "active_task": {
-    "active_phase": 2,
+    "active_phase": 4,
     "continuations": [],
-    "impact_assessment": {
-      "benefits": "turns a one-off wave into a repeatable anvil capability: anvil distill config -> donor synth -> batched LoRA -> merge -> gate -> adopt via chain; every stage resumable and ledger-checkpointed; student SmolLM2-135M has real headroom (bugfix-long 45/150)",
-      "mitigation": "state: each stage writes atomic, resumable state; contract: wrapper refuses to touch chain without Adopt-grade gate evidence (G-010 via edge_chain set); concurrency: stages strictly sequential; tests: failing-first config-validation test before implementation (PRINCIPLE-014)",
-      "risks": "contract: new subcommand must not alter edit/gate/chain semantics - dispatch-only wrapper over existing probes, no core changes; dependency: python torch/peft CPU stack + donor server on 8302 + HF cache for SmolLM2 (all present); concurrency: single training process, stages sequential, servers on dedicated ports; state: stage state files under runs/distill/ with atomic writes; blast-radius: local files only, no push",
-      "why": "wave44 proved correlational steering is dead (ADR-200) and the user's thesis is that improving a small model proves the method transfers; the workflow built in runs/ waves must become first-class anvil tooling so it is repeatable, chain-integrated and ledger-audited"
-    },
-    "last_phase": "planning",
-    "lease_until": 1796286598.97815,
+    "last_phase": "verification",
+    "lease_until": 1796314004.95557,
     "owner": "vibe:anvil-close",
     "started_by": "vibe:anvil-close",
     "status": "in_progress",
     "task_id": "anvil-wave47",
-    "updated_at": 1796279398.97815
+    "updated_at": 1796306804.95557
   },
   "checkpoints": [
-    {
-      "agent": "vibe:anvil-continue",
-      "description": "[1/2] Plan: directional amplification scan. Amplify (scale 1.25/1.5/1.75/2.0) the exact per-layer bugfix-long-specific circuits from the validated forward profile (L1 329/408/100/1384; L3 322/117/564; L4 1500/23/1343; L5 18/217/603/1236) - 14 neurons x 4 doses = 56 tiny-gate runs. Promotion bar unchanged: >= +8pp on the 40-item gate -> per-family screen -> full gate",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Tests the only untested direction on the circuits the exact profile identified",
-        "mitigation": "tiny-gate rejects fast; promotion requires per-family screen and full gate",
-        "risks": "contract: amplification may saturate silu (gate direction); concurrency: ports 8300/8301 exclusive, jobs=1; state: none; dependency: none",
-        "why": "Attenuation is closed at layers 0-5 (ADR-197/198); amplification of the same category-specific circuits is the untested mirror direction"
-      },
-      "phase": "in_progress",
-      "phase_num": 2,
-      "plan_digest": "53d5d86e4d282c913dac458e8b28019bb06ff991b669082c7a6fe0d86e4993f3",
-      "status": "in_progress",
-      "task_id": "anvil-wave43",
-      "timestamp": 1796208047.67163,
-      "timestamp_str": "2026-12-02 13:40:47"
-    },
-    {
-      "agent": "vibe:anvil-close",
-      "continued_from": "vibe:anvil-continue",
-      "description": "[2/2] CHAIN135 results recorded: 56 amplification runs in runs/wave135 (7 pos @+2.5pp, 16 zero, 33 neg, min -7.5pp, all Tradeoff) - no point near the +8pp bar; ADR-199 written closing single-neuron FFN amplification at layers 1-5",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "auditable trail; amplification direction closed with data; ADR-199 guides the next chain decision (larger base model)",
-        "mitigation": "append-only writes; ledger writes through aikit only",
-        "risks": "contract: decisions.md append only (ADR numbering monotonic); dependency: none; concurrency: ledger advisory lock; state: work_log.jsonl local-only (gitignored)",
-        "why": "Amplification results must be logged and the direction closed before the task can complete"
-      },
-      "phase": "in_progress",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "anvil-wave43",
-      "timestamp": 1796230444.75027,
-      "timestamp_str": "2026-12-02 19:54:04"
-    },
-    {
-      "agent": "vibe:anvil-close",
-      "description": "checklists: passed (hygiene, guidelines, secrets, test=40.2s green: 103 unit + 208 integration); evidence gate failed pre-existing per ADR-195 (confirmation wall vs raw mixed log), force with reason",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "auditable gate trail; task closeable",
-        "mitigation": "ADR-195; no wave135 verdict relies on the wall",
-        "risks": "evidence-gate debt persists until the ADR-195 fix task",
-        "why": "Gate outcome must be recorded before --complete"
-      },
-      "phase": "in_progress",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anvil-wave43",
-      "timestamp": 1796230514.02436,
-      "timestamp_str": "2026-12-02 19:55:14"
-    },
     {
       "agent": "vibe:anvil-close",
       "delivery": {
@@ -316,6 +257,47 @@
       "task_id": "anvil-wave47",
       "timestamp": 1796279398.97815,
       "timestamp_str": "2026-12-03 09:29:58"
+    },
+    {
+      "agent": "vibe:anvil-close",
+      "description": "M2 done: 64 synth items for bugfix-repo, donor answers graded; grader/export incompatibility found and fixed by answer normalization (clean_answer strips import/export lines); student fails ~92% - headroom confirmed",
+      "files_affected": [],
+      "phase": "training",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "anvil-wave47",
+      "timestamp": 1796291989.18545,
+      "timestamp_str": "2026-12-03 12:59:49"
+    },
+    {
+      "agent": "vibe:anvil-close",
+      "description": "[3/5] wave47: batch 1 LoRA trained clean (loss 0.696, 23 train + 67 replay); merging to GGUF (distill-wave47-b1.gguf exists); next gate on the mixed gate",
+      "files_affected": [],
+      "phase": "training",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "anvil-wave47",
+      "timestamp": 1796305031.53299,
+      "timestamp_str": "2026-12-03 16:37:11"
+    },
+    {
+      "agent": "vibe:anvil-close",
+      "checklists": "passed",
+      "description": "[4/5] wave47 batch-1 verdict",
+      "files_affected": [],
+      "handoff": {
+        "evidence": "runs/distill/wave47/gates.jsonl train-b1.json",
+        "failed": "batch-1 gate Tradeoff (bugfix -40pp forgetting)",
+        "next": "batch 2 with full-family replay (bugfix+coding+code-long+comprehension+public-code) and LR 2.5e-5 then merge_scale 0.5 gate",
+        "open": "whole-family replay for batch 2",
+        "state": "adapter-b1 + merged-b1 + distill-wave47-b1.gguf from clean rows"
+      },
+      "phase": "verification",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "anvil-wave47",
+      "timestamp": 1796306804.95557,
+      "timestamp_str": "2026-12-03 17:06:44"
     }
   ],
   "version": 1
