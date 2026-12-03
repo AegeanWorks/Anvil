@@ -1,0 +1,1730 @@
+{
+ "name": "tiny-gate-qwen-mix-reasoning-coding-comprehension-bugfix-bugfix-long-code-long-public-code-15x7-136",
+ "items": [
+  {
+   "id": "reasoning-20261204-147",
+   "family": "reasoning",
+   "category": "reasoning",
+   "prompt": "What is 7 * 5? Reply with only the number.",
+   "checks": [
+    {
+     "number": 35
+    }
+   ]
+  },
+  {
+   "id": "reasoning-20261204-109",
+   "family": "reasoning",
+   "category": "reasoning",
+   "prompt": "A box has 6 balls. 11 more are added, then 16 are removed. How many remain? Reply with only the number.",
+   "checks": [
+    {
+     "number": 1
+    }
+   ]
+  },
+  {
+   "id": "reasoning-20261204-135",
+   "family": "reasoning",
+   "category": "reasoning",
+   "prompt": "What is 16 * 11? Reply with only the number.",
+   "checks": [
+    {
+     "number": 176
+    }
+   ]
+  },
+  {
+   "id": "reasoning-20261204-15",
+   "family": "reasoning",
+   "category": "reasoning",
+   "prompt": "What is 12 * 10? Reply with only the number.",
+   "checks": [
+    {
+     "number": 120
+    }
+   ]
+  },
+  {
+   "id": "reasoning-20261204-110",
+   "family": "reasoning",
+   "category": "reasoning",
+   "prompt": "Dan is taller than Hamo. Hamo is taller than Bora. Who is shortest? Reply with only the name.",
+   "checks": [
+    {
+     "containsNormalized": "Bora"
+    }
+   ]
+  },
+  {
+   "id": "reasoning-20261204-126",
+   "family": "reasoning",
+   "category": "reasoning",
+   "prompt": "What is 14 * 6? Reply with only the number.",
+   "checks": [
+    {
+     "number": 84
+    }
+   ]
+  },
+  {
+   "id": "reasoning-20261204-51",
+   "family": "reasoning",
+   "category": "reasoning",
+   "prompt": "What is 3 * 4? Reply with only the number.",
+   "checks": [
+    {
+     "number": 12
+    }
+   ]
+  },
+  {
+   "id": "reasoning-20261204-108",
+   "family": "reasoning",
+   "category": "reasoning",
+   "prompt": "What is 8 * 15? Reply with only the number.",
+   "checks": [
+    {
+     "number": 120
+    }
+   ]
+  },
+  {
+   "id": "reasoning-20261204-35",
+   "family": "reasoning",
+   "category": "reasoning",
+   "prompt": "Cyli is taller than Gun. Gun is taller than Guli. Who is shortest? Reply with only the name.",
+   "checks": [
+    {
+     "containsNormalized": "Guli"
+    }
+   ]
+  },
+  {
+   "id": "reasoning-20261204-42",
+   "family": "reasoning",
+   "category": "reasoning",
+   "prompt": "What is 8 * 3? Reply with only the number.",
+   "checks": [
+    {
+     "number": 24
+    }
+   ]
+  },
+  {
+   "id": "reasoning-20261204-127",
+   "family": "reasoning",
+   "category": "reasoning",
+   "prompt": "A box has 14 balls. 12 more are added, then 6 are removed. How many remain? Reply with only the number.",
+   "checks": [
+    {
+     "number": 20
+    }
+   ]
+  },
+  {
+   "id": "reasoning-20261204-11",
+   "family": "reasoning",
+   "category": "reasoning",
+   "prompt": "Damo is taller than Hamo. Hamo is taller than Fin. Who is shortest? Reply with only the name.",
+   "checks": [
+    {
+     "containsNormalized": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "reasoning-20261204-41",
+   "family": "reasoning",
+   "category": "reasoning",
+   "prompt": "Boli is taller than Cyli. Cyli is taller than Fin. Who is shortest? Reply with only the name.",
+   "checks": [
+    {
+     "containsNormalized": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "reasoning-20261204-14",
+   "family": "reasoning",
+   "category": "reasoning",
+   "prompt": "Bon is taller than Dara. Dara is taller than Cymo. Who is shortest? Reply with only the name.",
+   "checks": [
+    {
+     "containsNormalized": "Cymo"
+    }
+   ]
+  },
+  {
+   "id": "reasoning-20261204-13",
+   "family": "reasoning",
+   "category": "reasoning",
+   "prompt": "A box has 9 balls. 13 more are added, then 18 are removed. How many remain? Reply with only the number.",
+   "checks": [
+    {
+     "number": 4
+    }
+   ]
+  },
+  {
+   "id": "coding-20261204-51",
+   "family": "coding",
+   "category": "coding",
+   "prompt": "Write a JavaScript function named maxOf51_204 that returns the larger of a and b. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "maxOf51_204",
+      "cases": [
+       {
+        "args": [
+         10,
+         7
+        ],
+        "expect": 10
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "coding-20261204-49",
+   "family": "coding",
+   "category": "coding",
+   "prompt": "Write a JavaScript function named maxOf49_204 that returns the larger of a and b. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "maxOf49_204",
+      "cases": [
+       {
+        "args": [
+         4,
+         6
+        ],
+        "expect": 6
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "coding-20261204-71",
+   "family": "coding",
+   "category": "coding",
+   "prompt": "Write a JavaScript function named maxOf71_204 that returns the larger of a and b. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "maxOf71_204",
+      "cases": [
+       {
+        "args": [
+         7,
+         8
+        ],
+        "expect": 8
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "coding-20261204-91",
+   "family": "coding",
+   "category": "coding",
+   "prompt": "Write a JavaScript function named maxOf91_204 that returns the larger of a and b. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "maxOf91_204",
+      "cases": [
+       {
+        "args": [
+         4,
+         9
+        ],
+        "expect": 9
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "coding-20261204-103",
+   "family": "coding",
+   "category": "coding",
+   "prompt": "Write a JavaScript function named maxOf103_204 that returns the larger of a and b. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "maxOf103_204",
+      "cases": [
+       {
+        "args": [
+         4,
+         6
+        ],
+        "expect": 6
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "coding-20261204-124",
+   "family": "coding",
+   "category": "coding",
+   "prompt": "Write a JavaScript function named maxOf124_204 that returns the larger of a and b. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "maxOf124_204",
+      "cases": [
+       {
+        "args": [
+         4,
+         3
+        ],
+        "expect": 4
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "coding-20261204-7",
+   "family": "coding",
+   "category": "coding",
+   "prompt": "Write a JavaScript function named maxOf7_204 that returns the larger of a and b. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "maxOf7_204",
+      "cases": [
+       {
+        "args": [
+         4,
+         3
+        ],
+        "expect": 4
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "coding-20261204-18",
+   "family": "coding",
+   "category": "coding",
+   "prompt": "Write a JavaScript function named maxOf18_204 that returns the larger of a and b. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "maxOf18_204",
+      "cases": [
+       {
+        "args": [
+         10,
+         4
+        ],
+        "expect": 10
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "coding-20261204-66",
+   "family": "coding",
+   "category": "coding",
+   "prompt": "Write a JavaScript function named maxOf66_204 that returns the larger of a and b. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "maxOf66_204",
+      "cases": [
+       {
+        "args": [
+         10,
+         11
+        ],
+        "expect": 11
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "coding-20261204-139",
+   "family": "coding",
+   "category": "coding",
+   "prompt": "Write a JavaScript function named maxOf139_204 that returns the larger of a and b. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "maxOf139_204",
+      "cases": [
+       {
+        "args": [
+         4,
+         6
+        ],
+        "expect": 6
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "coding-20261204-10",
+   "family": "coding",
+   "category": "coding",
+   "prompt": "Write a JavaScript function named maxOf10_204 that returns the larger of a and b. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "maxOf10_204",
+      "cases": [
+       {
+        "args": [
+         4,
+         9
+        ],
+        "expect": 9
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "coding-20261204-45",
+   "family": "coding",
+   "category": "coding",
+   "prompt": "Write a JavaScript function named maxOf45_204 that returns the larger of a and b. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "maxOf45_204",
+      "cases": [
+       {
+        "args": [
+         10,
+         4
+        ],
+        "expect": 10
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "coding-20261204-83",
+   "family": "coding",
+   "category": "coding",
+   "prompt": "Write a JavaScript function named maxOf83_204 that returns the larger of a and b. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "maxOf83_204",
+      "cases": [
+       {
+        "args": [
+         7,
+         5
+        ],
+        "expect": 7
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "coding-20261204-130",
+   "family": "coding",
+   "category": "coding",
+   "prompt": "Write a JavaScript function named maxOf130_204 that returns the larger of a and b. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "maxOf130_204",
+      "cases": [
+       {
+        "args": [
+         4,
+         6
+        ],
+        "expect": 6
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "coding-20261204-79",
+   "family": "coding",
+   "category": "coding",
+   "prompt": "Write a JavaScript function named maxOf79_204 that returns the larger of a and b. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "maxOf79_204",
+      "cases": [
+       {
+        "args": [
+         4,
+         3
+        ],
+        "expect": 4
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "comprehension-20261204-52",
+   "family": "comprehension",
+   "category": "comprehension",
+   "prompt": "Item TK-52. Passage: At 12 pm the census counted 79 ducks and 8 geese on the pond.\nQuestion: How many ducks were counted? Reply with the number.",
+   "checks": [
+    {
+     "number": 79
+    }
+   ]
+  },
+  {
+   "id": "comprehension-20261204-64",
+   "family": "comprehension",
+   "category": "comprehension",
+   "prompt": "Item TK-64. Passage: At 8 pm the census counted 58 ducks and 22 geese on the pond.\nQuestion: How many ducks were counted? Reply with the number.",
+   "checks": [
+    {
+     "number": 58
+    }
+   ]
+  },
+  {
+   "id": "comprehension-20261204-65",
+   "family": "comprehension",
+   "category": "comprehension",
+   "prompt": "Item TK-65. Passage: At 8 pm the census counted 29 ducks and 21 geese on the pond.\nQuestion: How many ducks were counted? Reply with the number.",
+   "checks": [
+    {
+     "number": 29
+    }
+   ]
+  },
+  {
+   "id": "comprehension-20261204-108",
+   "family": "comprehension",
+   "category": "comprehension",
+   "prompt": "Item TK-108. Passage: At 4 pm the census counted 58 ducks and 17 geese on the pond.\nQuestion: How many ducks were counted? Reply with the number.",
+   "checks": [
+    {
+     "number": 58
+    }
+   ]
+  },
+  {
+   "id": "comprehension-20261204-25",
+   "family": "comprehension",
+   "category": "comprehension",
+   "prompt": "Item TK-25. Passage: At 6 pm the census counted 46 ducks and 8 geese on the pond.\nQuestion: How many ducks were counted? Reply with the number.",
+   "checks": [
+    {
+     "number": 46
+    }
+   ]
+  },
+  {
+   "id": "comprehension-20261204-66",
+   "family": "comprehension",
+   "category": "comprehension",
+   "prompt": "Item TK-66. Passage: At 1 pm the census counted 45 ducks and 25 geese on the pond.\nQuestion: How many ducks were counted? Reply with the number.",
+   "checks": [
+    {
+     "number": 45
+    }
+   ]
+  },
+  {
+   "id": "comprehension-20261204-147",
+   "family": "comprehension",
+   "category": "comprehension",
+   "prompt": "Item TK-147. Passage: At 3 pm the census counted 61 ducks and 18 geese on the pond.\nQuestion: How many ducks were counted? Reply with the number.",
+   "checks": [
+    {
+     "number": 61
+    }
+   ]
+  },
+  {
+   "id": "comprehension-20261204-100",
+   "family": "comprehension",
+   "category": "comprehension",
+   "prompt": "Item TK-100. Passage: At 11 pm the census counted 84 ducks and 31 geese on the pond.\nQuestion: How many ducks were counted? Reply with the number.",
+   "checks": [
+    {
+     "number": 84
+    }
+   ]
+  },
+  {
+   "id": "comprehension-20261204-16",
+   "family": "comprehension",
+   "category": "comprehension",
+   "prompt": "Item TK-16. Passage: At 7 pm the census counted 16 ducks and 2 geese on the pond.\nQuestion: How many ducks were counted? Reply with the number.",
+   "checks": [
+    {
+     "number": 16
+    }
+   ]
+  },
+  {
+   "id": "comprehension-20261204-137",
+   "family": "comprehension",
+   "category": "comprehension",
+   "prompt": "Item TK-137. Passage: At 6 pm the census counted 78 ducks and 6 geese on the pond.\nQuestion: How many ducks were counted? Reply with the number.",
+   "checks": [
+    {
+     "number": 78
+    }
+   ]
+  },
+  {
+   "id": "comprehension-20261204-138",
+   "family": "comprehension",
+   "category": "comprehension",
+   "prompt": "Item TK-138. Passage: At 2 pm the census counted 70 ducks and 38 geese on the pond.\nQuestion: How many ducks were counted? Reply with the number.",
+   "checks": [
+    {
+     "number": 70
+    }
+   ]
+  },
+  {
+   "id": "comprehension-20261204-6",
+   "family": "comprehension",
+   "category": "comprehension",
+   "prompt": "Item TK-6. Passage: At 8 pm the census counted 39 ducks and 24 geese on the pond.\nQuestion: How many ducks were counted? Reply with the number.",
+   "checks": [
+    {
+     "number": 39
+    }
+   ]
+  },
+  {
+   "id": "comprehension-20261204-134",
+   "family": "comprehension",
+   "category": "comprehension",
+   "prompt": "Item TK-134. Passage: At 12 pm the census counted 26 ducks and 22 geese on the pond.\nQuestion: How many ducks were counted? Reply with the number.",
+   "checks": [
+    {
+     "number": 26
+    }
+   ]
+  },
+  {
+   "id": "comprehension-20261204-59",
+   "family": "comprehension",
+   "category": "comprehension",
+   "prompt": "Item TK-59. Passage: At 5 pm the census counted 17 ducks and 15 geese on the pond.\nQuestion: How many ducks were counted? Reply with the number.",
+   "checks": [
+    {
+     "number": 17
+    }
+   ]
+  },
+  {
+   "id": "comprehension-20261204-62",
+   "family": "comprehension",
+   "category": "comprehension",
+   "prompt": "Item TK-62. Passage: At 10 pm the census counted 20 ducks and 22 geese on the pond.\nQuestion: How many ducks were counted? Reply with the number.",
+   "checks": [
+    {
+     "number": 20
+    }
+   ]
+  },
+  {
+   "id": "bugfix-20261204-138",
+   "family": "coding",
+   "category": "bugfix",
+   "prompt": "function head(rows){ return rows[6]; }\nFix it so it returns the first item. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "rows[0]"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-20261204-86",
+   "family": "coding",
+   "category": "bugfix",
+   "prompt": "function first(tasks){ return tasks[2]; }\nFix it so it returns the first item. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "tasks[0]"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-20261204-149",
+   "family": "coding",
+   "category": "bugfix",
+   "prompt": "function lead(rows){ return rows[7]; }\nFix it so it returns the first item. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "rows[0]"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-20261204-145",
+   "family": "coding",
+   "category": "bugfix",
+   "prompt": "function head(tasks){ return tasks[8]; }\nFix it so it returns the first item. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "tasks[0]"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-20261204-38",
+   "family": "coding",
+   "category": "bugfix",
+   "prompt": "function first(pages){ return pages[3]; }\nFix it so it returns the first item. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "pages[0]"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-20261204-131",
+   "family": "coding",
+   "category": "bugfix",
+   "prompt": "function startOf(tasks){ return tasks[9]; }\nFix it so it returns the first item. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "tasks[0]"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-20261204-2",
+   "family": "coding",
+   "category": "bugfix",
+   "prompt": "function begin(items){ return items[9]; }\nFix it so it returns the first item. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "items[0]"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-20261204-120",
+   "family": "coding",
+   "category": "bugfix",
+   "prompt": "function head(items){ return items[5]; }\nFix it so it returns the first item. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "items[0]"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-20261204-119",
+   "family": "coding",
+   "category": "bugfix",
+   "prompt": "function lead(list){ return list[7]; }\nFix it so it returns the first item. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "list[0]"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-20261204-22",
+   "family": "coding",
+   "category": "bugfix",
+   "prompt": "function begin(rows){ return rows[5]; }\nFix it so it returns the first item. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "rows[0]"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-20261204-32",
+   "family": "coding",
+   "category": "bugfix",
+   "prompt": "function head(pages){ return pages[8]; }\nFix it so it returns the first item. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "pages[0]"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-20261204-90",
+   "family": "coding",
+   "category": "bugfix",
+   "prompt": "function lead(items){ return items[8]; }\nFix it so it returns the first item. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "items[0]"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-20261204-57",
+   "family": "coding",
+   "category": "bugfix",
+   "prompt": "function first(list){ return list[4]; }\nFix it so it returns the first item. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "list[0]"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-20261204-110",
+   "family": "coding",
+   "category": "bugfix",
+   "prompt": "function head(rows){ return rows[9]; }\nFix it so it returns the first item. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "rows[0]"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-20261204-49",
+   "family": "coding",
+   "category": "bugfix",
+   "prompt": "function head(pages){ return pages[9]; }\nFix it so it returns the first item. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "pages[0]"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-106",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let acc=0; for (let i=7; i<len; i++) acc+=i;\nFix it so it includes len. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=len"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-117",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let acc=0; for (let i=9; i<count; i++) acc+=i;\nFix it so it includes count. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=count"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-119",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let s=0; for (let i=7; i<count; i++) s+=i;\nFix it so it includes count. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=count"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-61",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let sum=0; for (let i=9; i<len; i++) sum+=i;\nFix it so it includes len. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=len"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-109",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let q=0; for (let i=5; i<top; i++) q+=i;\nFix it so it includes top. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=top"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-124",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let q=0; for (let i=2; i<top; i++) q+=i;\nFix it so it includes top. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=top"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-77",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let total=0; for (let i=3; i<count; i++) total+=i;\nFix it so it includes count. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=count"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-49",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let total=0; for (let i=9; i<top; i++) total+=i;\nFix it so it includes top. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=top"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-33",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let acc=0; for (let i=6; i<n; i++) acc+=i;\nFix it so it includes n. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=n"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-87",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let sum=0; for (let i=2; i<count; i++) sum+=i;\nFix it so it includes count. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=count"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-103",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let sum=0; for (let i=8; i<count; i++) sum+=i;\nFix it so it includes count. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=count"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-126",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let sum=0; for (let i=7; i<max; i++) sum+=i;\nFix it so it includes max. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=max"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-37",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let out=0; for (let i=6; i<n; i++) out+=i;\nFix it so it includes n. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=n"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-63",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let total=0; for (let i=1; i<n; i++) total+=i;\nFix it so it includes n. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=n"
+    }
+   ]
+  },
+  {
+   "id": "bugfix-long-20261204-120",
+   "family": "coding",
+   "category": "bugfix-long",
+   "prompt": "This loop is wrong: let total=0; for (let i=5; i<n; i++) total+=i;\nFix it so it includes n. Reply with code only.",
+   "checks": [
+    {
+     "containsNormalized": "i<=n"
+    }
+   ]
+  },
+  {
+   "id": "code-long-20261204-15",
+   "family": "coding",
+   "category": "code-long",
+   "prompt": "Write a JavaScript function named max3_15_204 that returns the largest of a, b and c. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "max3_15_204",
+      "cases": [
+       {
+        "args": [
+         2,
+         5,
+         6
+        ],
+        "expect": 6
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "code-long-20261204-115",
+   "family": "coding",
+   "category": "code-long",
+   "prompt": "Write a JavaScript function named max3_115_204 that returns the largest of a, b and c. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "max3_115_204",
+      "cases": [
+       {
+        "args": [
+         1,
+         1,
+         3
+        ],
+        "expect": 3
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "code-long-20261204-126",
+   "family": "coding",
+   "category": "code-long",
+   "prompt": "Write a JavaScript function named max3_126_204 that returns the largest of a, b and c. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "max3_126_204",
+      "cases": [
+       {
+        "args": [
+         6,
+         7,
+         4
+        ],
+        "expect": 7
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "code-long-20261204-91",
+   "family": "coding",
+   "category": "code-long",
+   "prompt": "Write a JavaScript function named max3_91_204 that returns the largest of a, b and c. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "max3_91_204",
+      "cases": [
+       {
+        "args": [
+         6,
+         7,
+         4
+        ],
+        "expect": 7
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "code-long-20261204-98",
+   "family": "coding",
+   "category": "code-long",
+   "prompt": "Write a JavaScript function named max3_98_204 that returns the largest of a, b and c. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "max3_98_204",
+      "cases": [
+       {
+        "args": [
+         6,
+         7,
+         4
+        ],
+        "expect": 7
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "code-long-20261204-140",
+   "family": "coding",
+   "category": "code-long",
+   "prompt": "Write a JavaScript function named max3_140_204 that returns the largest of a, b and c. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "max3_140_204",
+      "cases": [
+       {
+        "args": [
+         6,
+         7,
+         4
+        ],
+        "expect": 7
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "code-long-20261204-130",
+   "family": "coding",
+   "category": "code-long",
+   "prompt": "Write a JavaScript function named max3_130_204 that returns the largest of a, b and c. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "max3_130_204",
+      "cases": [
+       {
+        "args": [
+         4,
+         6,
+         5
+        ],
+        "expect": 6
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "code-long-20261204-17",
+   "family": "coding",
+   "category": "code-long",
+   "prompt": "Write a JavaScript function named max3_17_204 that returns the largest of a, b and c. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "max3_17_204",
+      "cases": [
+       {
+        "args": [
+         1,
+         1,
+         3
+        ],
+        "expect": 3
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "code-long-20261204-87",
+   "family": "coding",
+   "category": "code-long",
+   "prompt": "Write a JavaScript function named max3_87_204 that returns the largest of a, b and c. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "max3_87_204",
+      "cases": [
+       {
+        "args": [
+         1,
+         1,
+         3
+        ],
+        "expect": 3
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "code-long-20261204-95",
+   "family": "coding",
+   "category": "code-long",
+   "prompt": "Write a JavaScript function named max3_95_204 that returns the largest of a, b and c. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "max3_95_204",
+      "cases": [
+       {
+        "args": [
+         4,
+         6,
+         5
+        ],
+        "expect": 6
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "code-long-20261204-4",
+   "family": "coding",
+   "category": "code-long",
+   "prompt": "Write a JavaScript function named max3_4_204 that returns the largest of a, b and c. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "max3_4_204",
+      "cases": [
+       {
+        "args": [
+         4,
+         6,
+         5
+        ],
+        "expect": 6
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "code-long-20261204-81",
+   "family": "coding",
+   "category": "code-long",
+   "prompt": "Write a JavaScript function named max3_81_204 that returns the largest of a, b and c. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "max3_81_204",
+      "cases": [
+       {
+        "args": [
+         4,
+         6,
+         5
+        ],
+        "expect": 6
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "code-long-20261204-122",
+   "family": "coding",
+   "category": "code-long",
+   "prompt": "Write a JavaScript function named max3_122_204 that returns the largest of a, b and c. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "max3_122_204",
+      "cases": [
+       {
+        "args": [
+         1,
+         1,
+         3
+        ],
+        "expect": 3
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "code-long-20261204-51",
+   "family": "coding",
+   "category": "code-long",
+   "prompt": "Write a JavaScript function named max3_51_204 that returns the largest of a, b and c. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "max3_51_204",
+      "cases": [
+       {
+        "args": [
+         5,
+         3,
+         1
+        ],
+        "expect": 5
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "code-long-20261204-67",
+   "family": "coding",
+   "category": "code-long",
+   "prompt": "Write a JavaScript function named max3_67_204 that returns the largest of a, b and c. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "max3_67_204",
+      "cases": [
+       {
+        "args": [
+         4,
+         6,
+         5
+        ],
+        "expect": 6
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "public-code-20261204-149",
+   "family": "coding",
+   "category": "public-code",
+   "prompt": "Write a JavaScript function named sumEvens149_204 that returns the sum of the even numbers in an array. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "sumEvens149_204",
+      "cases": [
+       {
+        "args": [
+         [
+          6,
+          2,
+          8,
+          4
+         ]
+        ],
+        "expect": 20
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "public-code-20261204-20",
+   "family": "coding",
+   "category": "public-code",
+   "prompt": "Write a JavaScript function named sumEvens20_204 that returns the sum of the even numbers in an array. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "sumEvens20_204",
+      "cases": [
+       {
+        "args": [
+         [
+          6,
+          5,
+          8,
+          7
+         ]
+        ],
+        "expect": 14
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "public-code-20261204-21",
+   "family": "coding",
+   "category": "public-code",
+   "prompt": "Write a JavaScript function named sumEvens21_204 that returns the sum of the even numbers in an array. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "sumEvens21_204",
+      "cases": [
+       {
+        "args": [
+         [
+          9,
+          10,
+          11,
+          12
+         ]
+        ],
+        "expect": 22
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "public-code-20261204-126",
+   "family": "coding",
+   "category": "public-code",
+   "prompt": "Write a JavaScript function named sumEvens126_204 that returns the sum of the even numbers in an array. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "sumEvens126_204",
+      "cases": [
+       {
+        "args": [
+         [
+          9,
+          4,
+          11,
+          6
+         ]
+        ],
+        "expect": 10
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "public-code-20261204-12",
+   "family": "coding",
+   "category": "public-code",
+   "prompt": "Write a JavaScript function named sumEvens12_204 that returns the sum of the even numbers in an array. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "sumEvens12_204",
+      "cases": [
+       {
+        "args": [
+         [
+          9,
+          10,
+          11,
+          12
+         ]
+        ],
+        "expect": 22
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "public-code-20261204-148",
+   "family": "coding",
+   "category": "public-code",
+   "prompt": "Write a JavaScript function named sumEvens148_204 that returns the sum of the even numbers in an array. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "sumEvens148_204",
+      "cases": [
+       {
+        "args": [
+         [
+          3,
+          6,
+          5,
+          8
+         ]
+        ],
+        "expect": 14
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "public-code-20261204-114",
+   "family": "coding",
+   "category": "public-code",
+   "prompt": "Write a JavaScript function named sumEvens114_204 that returns the sum of the even numbers in an array. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "sumEvens114_204",
+      "cases": [
+       {
+        "args": [
+         [
+          9,
+          7,
+          11,
+          9
+         ]
+        ],
+        "expect": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "public-code-20261204-46",
+   "family": "coding",
+   "category": "public-code",
+   "prompt": "Write a JavaScript function named sumEvens46_204 that returns the sum of the even numbers in an array. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "sumEvens46_204",
+      "cases": [
+       {
+        "args": [
+         [
+          3,
+          9,
+          5,
+          11
+         ]
+        ],
+        "expect": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "public-code-20261204-105",
+   "family": "coding",
+   "category": "public-code",
+   "prompt": "Write a JavaScript function named sumEvens105_204 that returns the sum of the even numbers in an array. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "sumEvens105_204",
+      "cases": [
+       {
+        "args": [
+         [
+          9,
+          7,
+          11,
+          9
+         ]
+        ],
+        "expect": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "public-code-20261204-146",
+   "family": "coding",
+   "category": "public-code",
+   "prompt": "Write a JavaScript function named sumEvens146_204 that returns the sum of the even numbers in an array. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "sumEvens146_204",
+      "cases": [
+       {
+        "args": [
+         [
+          6,
+          5,
+          8,
+          7
+         ]
+        ],
+        "expect": 14
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "public-code-20261204-14",
+   "family": "coding",
+   "category": "public-code",
+   "prompt": "Write a JavaScript function named sumEvens14_204 that returns the sum of the even numbers in an array. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "sumEvens14_204",
+      "cases": [
+       {
+        "args": [
+         [
+          6,
+          2,
+          8,
+          4
+         ]
+        ],
+        "expect": 20
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "public-code-20261204-107",
+   "family": "coding",
+   "category": "public-code",
+   "prompt": "Write a JavaScript function named sumEvens107_204 that returns the sum of the even numbers in an array. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "sumEvens107_204",
+      "cases": [
+       {
+        "args": [
+         [
+          6,
+          8,
+          8,
+          10
+         ]
+        ],
+        "expect": 32
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "public-code-20261204-96",
+   "family": "coding",
+   "category": "public-code",
+   "prompt": "Write a JavaScript function named sumEvens96_204 that returns the sum of the even numbers in an array. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "sumEvens96_204",
+      "cases": [
+       {
+        "args": [
+         [
+          9,
+          7,
+          11,
+          9
+         ]
+        ],
+        "expect": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "public-code-20261204-139",
+   "family": "coding",
+   "category": "public-code",
+   "prompt": "Write a JavaScript function named sumEvens139_204 that returns the sum of the even numbers in an array. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "sumEvens139_204",
+      "cases": [
+       {
+        "args": [
+         [
+          3,
+          6,
+          5,
+          8
+         ]
+        ],
+        "expect": 14
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "public-code-20261204-71",
+   "family": "coding",
+   "category": "public-code",
+   "prompt": "Write a JavaScript function named sumEvens71_204 that returns the sum of the even numbers in an array. Reply with code only.",
+   "checks": [
+    {
+     "jsTests": {
+      "entry": "sumEvens71_204",
+      "cases": [
+       {
+        "args": [
+         [
+          6,
+          8,
+          8,
+          10
+         ]
+        ],
+        "expect": 32
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
