@@ -123,7 +123,10 @@
     "43d94c9215d324c3f3d813d63d43507880c9df5d",
     "bcc9c0bdaf73bd605db40ec5f262aa0648ead5f7",
     "dc747794014a91ccacff58e22e77559e4b4e4a5a",
-    "64e5f043ef74309d33632ccd7348d255434b4202"
+    "64e5f043ef74309d33632ccd7348d255434b4202",
+    "b5cba314e89a1751a9e9f9a4b6245785e42188fc",
+    "71e1c65a580e3c3e4bc8d49d0bc278039a3b899c",
+    "5984b5593305df0826f1b0828c199d94913ea2a6"
   ],
   "history": [],
   "last_audit": {
@@ -865,6 +868,24 @@
         "date": "2026-11-26T00:42:35+03:00",
         "sha": "64e5f043ef74309d33632ccd7348d255434b4202",
         "subject": "chore(anvil): record the anvil-parallel-requant task"
+      },
+      {
+        "author": "AI Assistant",
+        "date": "2026-11-26T00:42:33+03:00",
+        "sha": "b5cba314e89a1751a9e9f9a4b6245785e42188fc",
+        "subject": "perf(anvil): parallel blockwise weight edits and chunked output"
+      },
+      {
+        "author": "AI Assistant",
+        "date": "2026-11-26T00:25:26+03:00",
+        "sha": "71e1c65a580e3c3e4bc8d49d0bc278039a3b899c",
+        "subject": "chore(anvil): complete blockwise quantized task"
+      },
+      {
+        "author": "AI Assistant",
+        "date": "2026-11-26T00:25:12+03:00",
+        "sha": "5984b5593305df0826f1b0828c199d94913ea2a6",
+        "subject": "chore(anvil): record the anvil-blockwise-quantized task"
       }
     ],
     "counts": {},
@@ -879,9 +900,9 @@
     "findings": [],
     "gates": {},
     "new_commits": [
-      "bcc9c0bdaf73bd605db40ec5f262aa0648ead5f7",
-      "dc747794014a91ccacff58e22e77559e4b4e4a5a",
-      "64e5f043ef74309d33632ccd7348d255434b4202"
+      "b5cba314e89a1751a9e9f9a4b6245785e42188fc",
+      "71e1c65a580e3c3e4bc8d49d0bc278039a3b899c",
+      "5984b5593305df0826f1b0828c199d94913ea2a6"
     ],
     "prior_commits": [
       "43707d1c0f91e7691e073ab332d61cc263279e9c",
@@ -1003,64 +1024,82 @@
       "d28ad49044945fd62e7c5ce5810e0c8ac028dd9e",
       "a71538b63123bd2f3ba7a1c208d033ced6c0f563",
       "f2e42ddb4fd63a7ae2260ef25e6acd06957e0d48",
-      "43d94c9215d324c3f3d813d63d43507880c9df5d"
+      "43d94c9215d324c3f3d813d63d43507880c9df5d",
+      "bcc9c0bdaf73bd605db40ec5f262aa0648ead5f7",
+      "dc747794014a91ccacff58e22e77559e4b4e4a5a",
+      "64e5f043ef74309d33632ccd7348d255434b4202"
     ],
     "repairs": [],
     "review": {
       "attestations": [
         {
-          "id": "dc747794014a:.aikit/decisions.md#1",
-          "note": "Checked the new ADR-101 entry: consecutive after ADR-100, ASCII-clean, and its claims name tests/json_text.rs which this commit adds.",
-          "quote": "- **Decision**: Serialize into one buffer, bulk-copy plain string runs in the reader, and read model files on a second thread in 1 MiB pieces feeding the same in-order hash. Reject a finer child-poll interval because it measured no gain."
+          "id": "b5cba314e89a:.aikit/decisions.md#1",
+          "note": "Checked the new ADR-100 entry: consecutive after ADR-99, ASCII-clean, and its measured numbers match the PERFORMANCE.md section added by the same commit.",
+          "quote": "- **Decision**: Replay zero and scale edits per block or element in spec order. Use std scoped threads over disjoint chunks for requantization and the f16 normalization pass. Keep the materialized path for mean edits, with parallel decode and encode. Write GGUF output in 1 MiB pieces. This covers Q8_0 (14.2x on a 2048x2048 tensor: 47.1 ms to 3.3 ms), Q4_0, Q5_0, Q5_1 and floats."
         },
         {
-          "id": "dc747794014a:docs/PERFORMANCE.md#1",
-          "note": "Verified the new JSON text and fingerprint section matches the ADR numbers and points at the pinned test file.",
-          "quote": "The JSON writer now appends into one buffer and copies unescaped runs in bulk, and the reader copies plain string runs instead of pushing byte by byte. On the 698 KB curated-v4 exam, serialization fell from 25.0 ms to 1.2 ms and parsing from 5.0 ms to 3.1 ms (release, best of 5). Text output and error wording are pinned by \tests/json_text.rs. The first fingerprint of a model file now reads 1 MiB buffers on a second thread while the serial hash runs: 256 MB took 294-339 ms instead of 336-359 ms, with the same fingerprint. The 5 ms child-status polling interval was tried at 100 us start with backoff; 40-60 item probe runs showed no difference beyond spawn noise, so it was not kept."
+          "id": "b5cba314e89a:docs/PERFORMANCE.md#1",
+          "note": "Verified the Parallel blockwise edits section matches the ADR decision, lists every covered dtype, and cites tests/quant_stream_parity.rs which the commit extends.",
+          "quote": "A 2048x2048 Q8_0 tensor with two row-scale edits took 47.1 ms through the materialized reference and 3.3 ms blockwise (14.2x, 5 runs each). Measured on 8192x8192 tensors (release, two row-scale edits, 16 logical CPUs): Q4_0 edit 1132 ms to 74-102 ms, Q5_1 1482 ms to 128-171 ms, Q5_0 about 600 ms to 90-108 ms, Q8_0 121 ms to 20-30 ms. On 8192x4096 float tensors the reference took 313-655 ms and the sparse path 90-153 ms. Writing 68 MB took 343-484 ms with one write and 20-22 ms in 1 MiB pieces. Output bytes and precision reports match a materialized reference in \tests/quant_stream_parity.rs, including every f16 bit pattern."
         },
         {
-          "id": "dc747794014a:src/json.rs#1",
-          "note": "Reviewed write_text/write_string: single-buffer serialization, escape handling identical to the old per-char loop including the four-hex unicode form for control chars, arrays and objects keep compact separators.",
-          "quote": "            Json::Bool(value) => out.push_str(if *value { \"true\" } else { \"false\" }),"
+          "id": "b5cba314e89a:src/gguf.rs#1",
+          "note": "Checked the mean-edit decode path: the serial loop became parallel_chunks over disjoint f32 chunks with the same dequantize call per block, so the materialized path is preserved.",
+          "quote": "    for result in parallel_chunks(&mut weights, per * BLOCK, threads, &|i, chunk: &mut [f32]| -> Result<(), String> {"
         },
         {
-          "id": "dc747794014a:src/json.rs#2",
-          "note": "Checked the reader now scans a run of plain bytes at once, preserves UTF-8 verbatim, and still errors on quote, backslash and control bytes with unchanged wording.",
-          "quote": "            out.extend_from_slice(&rest[..run]); // UTF-8 bytes are preserved and decoded at close"
+          "id": "b5cba314e89a:src/gguf.rs#2",
+          "note": "Reviewed the parallel requantize loop: each chunk quantizes and decodes its own blocks, the per-chunk maximum folds into a global max, so chunk order cannot change the precision report.",
+          "quote": "    for result in parallel_chunks(&mut out[start..start + blocks * size], per * size, threads, &|i, chunk: &mut [u8]| -> Result<f32, String> {"
         },
         {
-          "id": "dc747794014a:src/json.rs#3",
-          "note": "Confirmed escape and control-byte arms keep the historical error strings and the unterminated error moved to the run scan without behaviour change.",
-          "quote": "                _ => return Err(\"Why: control byte in JSON string. Fix: escape it.\".into()),"
+          "id": "b5cba314e89a:src/gguf.rs#3",
+          "note": "Verified index bounds checking moved into plan_edits with identical error text, and touched-block marking now consumes the hit counts instead of raw indices.",
+          "quote": "        for (index, &times) in edit.hits.iter().enumerate() {"
         },
         {
-          "id": "dc747794014a:src/shell.rs#1",
-          "note": "Reviewed the overlapped fingerprint reader: bounded channel of four 1 MiB buffers, read error propagates as the same error text, join cannot deadlock because the reader breaks after sending Err.",
-          "quote": "            Ok(read) => { buffer.truncate(read); if sender.send(Ok(buffer)).is_err() { break; } }"
+          "id": "b5cba314e89a:src/gguf.rs#4",
+          "note": "Checked the blockwise worker: per-block decode, planned edit replay, requantize and max error, with the Q8 canonical bypass kept for untouched blocks and disjoint output ranges per thread.",
+          "quote": "        let threads = if rows * cols < (1 << 22) { 1 } else { std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1).min(32) };"
         },
         {
-          "id": "dc747794014a:tests/json_text.rs#1",
-          "note": "Reviewed the new test: round trip of an escaped document, exact escape output for quotes, backslash, control chars and astral plane, empty string, plus all four reader error wordings.",
-          "quote": "    assert_eq!(Json::Arr(vec![Json::Int(1), Json::Null, Json::Bool(true), Json::Num(0.5)]).to_text(), \"[1,null,true,0.5]\");"
+          "id": "b5cba314e89a:src/gguf.rs#5",
+          "note": "Confirmed float tensors route zero and scale specs to the new sparse path while mean edits keep the materialized path, matching the ADR's precision-semantics claim.",
+          "quote": "    if !spec.iter().any(|edit| edit.matrix() == Matrix::DownProj && edit.value() == Value::Mean) {"
+        },
+        {
+          "id": "b5cba314e89a:src/shell.rs#1",
+          "note": "Reviewed the new write_large helper: 1 MiB pieces with write_all so partial writes cannot silently truncate, replacing the single fs::write call.",
+          "quote": "/// WriteFile call measured 15-20x slower than the same bytes in 1 MiB writes."
+        },
+        {
+          "id": "b5cba314e89a:src/shell.rs#2",
+          "note": "Verified the WriteGguf effect now goes through write_large so output batching applies to real edits, keeping the same error and success messages.",
+          "quote": "            if let Err(e) = write_large(&path, &bytes) {"
+        },
+        {
+          "id": "b5cba314e89a:tests/quant_stream_parity.rs#1",
+          "note": "Reviewed the new parity tests: every quantized dtype against the materialized reference, all 65536 f16 bit patterns plus f32 extremal values, mean fallback, and error-equality for out-of-range and no-down_proj specs.",
+          "quote": "    let singles: Vec<u32> = (0..70_000u32).map(|i| i.wrapping_mul(2_654_435_761)).chain([0x7f80_0000, 0xff80_0000, 0x7fc0_0001, 0x8000_0000, 1]).collect();"
         }
       ],
       "coverage": {
         "carried": [],
         "invalid": [],
         "missing": [],
-        "reported": 7,
-        "total": 7,
+        "reported": 10,
+        "total": 10,
         "unknown": []
       },
       "files": [
         ".aikit/decisions.md",
         "docs/PERFORMANCE.md",
-        "src/json.rs",
+        "src/gguf.rs",
         "src/shell.rs",
-        "tests/json_text.rs"
+        "tests/quant_stream_parity.rs"
       ],
       "findings": [],
-      "packet": ".aikit/reforge.reviews/stage-run-1-41-bcc9c0bdaf73.md",
+      "packet": ".aikit/reforge.reviews/stage-run-1-42-b5cba314e89a.md",
       "redacted": 0,
       "rejected": [],
       "status": "reviewed"
@@ -1068,10 +1107,10 @@
     "reviewed": 5,
     "run": "run-1",
     "skipped": [],
-    "stage": 41,
+    "stage": 42,
     "tests": {},
-    "timestamp": "2026-12-04 00:51:05",
-    "window": 123
+    "timestamp": "2026-12-04 00:51:34",
+    "window": 126
   },
   "last_run": "run-1",
   "next_run_id": 2,
@@ -1200,7 +1239,10 @@
         "43d94c9215d324c3f3d813d63d43507880c9df5d",
         "bcc9c0bdaf73bd605db40ec5f262aa0648ead5f7",
         "dc747794014a91ccacff58e22e77559e4b4e4a5a",
-        "64e5f043ef74309d33632ccd7348d255434b4202"
+        "64e5f043ef74309d33632ccd7348d255434b4202",
+        "b5cba314e89a1751a9e9f9a4b6245785e42188fc",
+        "71e1c65a580e3c3e4bc8d49d0bc278039a3b899c",
+        "5984b5593305df0826f1b0828c199d94913ea2a6"
       ],
       "base_head": "43707d1c0f91e7691e073ab332d61cc263279e9c",
       "created": "2026-12-03 21:32:36",
@@ -32031,6 +32073,989 @@
           "tests": {},
           "timestamp": "2026-12-04 00:51:05",
           "window": 123
+        },
+        {
+          "commits": [
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T17:06:47+03:00",
+              "sha": "43707d1c0f91e7691e073ab332d61cc263279e9c",
+              "subject": "chore(ledger): wave47 batch-1 checkpoint"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T16:54:10+03:00",
+              "sha": "a9e28070feb57df506130383146cc255057835d3",
+              "subject": "fix(distill): fsync tolerant of read-only handles (Windows EBADF)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T16:37:53+03:00",
+              "sha": "fbe251edeb4570b0fadaf2427a94c8cc4d028cfc",
+              "subject": "fix(distill): missing sys import in gate stage"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T14:42:49+03:00",
+              "sha": "a747aefa4a0a6051d2a8d07f8059bf5a33e99348",
+              "subject": "fix(distill): salvage guards for non-array donor replies"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T14:36:23+03:00",
+              "sha": "6fd2bb169a41cc71903be69de680a1e55fe4ba0f",
+              "subject": "fix(distill): gate timeouts, student-answer normalization, row rebuild tool"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T10:19:24+03:00",
+              "sha": "7020776f780ced86837c2efabb7cc8199a76a9a9",
+              "subject": "feat(distill): pipelined per-family synth with batched item generation"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T09:37:32+03:00",
+              "sha": "01321119cf8c6cd36c3d11c145bfb34a4ba91193",
+              "subject": "chore(ledger): mark anvil-wave44 completed"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T09:26:04+03:00",
+              "sha": "a6c68d4d98f6657e2b7ef15203811651ba5f560e",
+              "subject": "chore(wave136): context-general exempt from no-regression rule (wave46 scope)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T09:20:15+03:00",
+              "sha": "bea97754c9f68b913dd72b33ec383ae3478296a5",
+              "subject": "chore(ledger): mark anvil-wave44 completed"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T06:38:27+03:00",
+              "sha": "85e639ec6b7f2f0f83db43acf57705cd44db4479",
+              "subject": "chore(ledger): mark anvil-wave44 completed"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T06:38:21+03:00",
+              "sha": "2c2b1e1ae3fb596491797ba879437c9b44a4718c",
+              "subject": "chore(wave136): close wave44 part 1 steering screen (null)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T19:55:30+03:00",
+              "sha": "c5416e0be818eaa543fe14c4d8323272727cd3d5",
+              "subject": "chore(ledger): refresh the task ledger after the wave43 amplification closure"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T19:55:19+03:00",
+              "sha": "f27937bed94ac93773048505e3692af659bcbf98",
+              "subject": "docs(anvil): wave135 amplification scan closed (ADR-199)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T13:40:03+03:00",
+              "sha": "285501ea5437ddf8e95a60d3ee8803fcc24b00ee",
+              "subject": "docs(anvil): wave134 deep scan - layer-0-5 attenuation closed (ADR-198)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T13:16:57+03:00",
+              "sha": "bd76194cecb36a457c661b0a0f49a529d30ca2a9",
+              "subject": "feat(anvil): validated numpy forward pass for exact per-layer profiles"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T12:41:47+03:00",
+              "sha": "bac6a2c95a5118808611f3af9261aa7c4388911a",
+              "subject": "feat(anvil): tiny bugfix-long gate (40 items) for the per-neuron dose scan"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T12:41:38+03:00",
+              "sha": "982c8fc84a1f6c1cbe4795d225718a151b24ef67",
+              "subject": "feat(anvil): category profiles and per-neuron dose scan (ADR-197)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T11:46:45+03:00",
+              "sha": "6900c78e63ea54e51519a3f4cfa9f1c2ea3bcd81",
+              "subject": "feat(anvil): attention screens, rank probe, o-path resonance (ADR-196)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T10:48:10+03:00",
+              "sha": "383d5ba05289966c7c0aa6364af34cc7127af3c5",
+              "subject": "chore(anvil): record the anvil-wave38 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T10:47:55+03:00",
+              "sha": "5d9866c91b5f1a6c585da0ffe6a4add542a6e3e6",
+              "subject": "docs(anvil): record ADR-195 evidence-gate debt from the wave38 delivery"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T10:42:30+03:00",
+              "sha": "7ce109cfa19a0365d88f5fc8fd58da0c3ae69805",
+              "subject": "feat(anvil): wave38 evidence - LoRA dose curve, loop probes, kill-screen"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T19:27:49+03:00",
+              "sha": "08b7c74dfaff4b74d3b8ca85449da27938d74d9e",
+              "subject": "chore(anvil): record the anvil-wave37 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T19:27:06+03:00",
+              "sha": "52202395f17e27ca0ec2e8b25001a87b607031aa",
+              "subject": "feat(anvil): refuse overlapping edits, keep evidence serial (ADR-159)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T18:53:47+03:00",
+              "sha": "5546b38b1ce7bdf00c1e5a943f12f18a5c28c564",
+              "subject": "chore(anvil): record the anvil-wave35 and anvil-wave36 tasks"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T18:52:50+03:00",
+              "sha": "80fbc2cfdc2a24494ede0ac4635ca356bbd0f027",
+              "subject": "feat(anvil): model card and byte-level provenance check (ADR-157, ADR-158)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T18:08:07+03:00",
+              "sha": "915cd699b94131ba0541525fa39894815d5de803",
+              "subject": "docs(anvil): record the adopted model and its base comparison in the README"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T18:00:34+03:00",
+              "sha": "be020a8b32f16779ccf71fc211bf233ca2c76669",
+              "subject": "chore(anvil): record the anvil-wave34 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T18:00:26+03:00",
+              "sha": "9ce28578634b7f9fbd8e22b9e59777df96b5cb57",
+              "subject": "docs(anvil): base-to-current comparison of the adopted model (ADR-156)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T17:50:23+03:00",
+              "sha": "5c85e42073e06474d254a01f580e058898aa5388",
+              "subject": "chore(anvil): record the anvil-wave33 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T17:49:40+03:00",
+              "sha": "b2705ba782ddb596913c0b4e637c9369d344883c",
+              "subject": "docs(anvil): close the mirror direction (ADR-155)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T16:53:06+03:00",
+              "sha": "9bb35fcbf6a30a66cb796d9121fdfee1e45b0817",
+              "subject": "chore(anvil): record the anvil-wave32 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T16:52:28+03:00",
+              "sha": "fe4f576a35ff5da340fc5d0338022e08f929d8d3",
+              "subject": "feat(anvil): authored-surface check for adoptions (ADR-154)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T16:14:00+03:00",
+              "sha": "c2dc3bbaad7905b1a022d42a5961bf12b2d8ff07",
+              "subject": "chore(anvil): record the anvil-wave31 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T16:10:03+03:00",
+              "sha": "eb1c0d6e982a37cdeb9b34f0a56c7136d010eea5",
+              "subject": "docs(anvil): state calibrated-exam provenance and current baselines"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T16:08:54+03:00",
+              "sha": "bd4adc1f9fe87abbf79bffe722bf3f02c031ab84",
+              "subject": "docs(anvil): close layer-2 replication and mean edits (ADR-153)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T15:35:28+03:00",
+              "sha": "3e40e4bf83b57b1f9fe4abf7551244ffd74e1c62",
+              "subject": "feat(anvil): adoption as one audited command (ADR-152)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T15:17:10+03:00",
+              "sha": "764fedce1afd0866c7db9987ef43dc0382003c3d",
+              "subject": "feat(anvil): adoption as one audited command (ADR-152)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T14:51:16+03:00",
+              "sha": "b4d69515004d2b96ca09a7bee7686a514b2e277e",
+              "subject": "chore(anvil): record the anvil-wave29 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T14:50:48+03:00",
+              "sha": "90c4829e69c6bd3705f98fb101df7337cb9b7388",
+              "subject": "docs(anvil): correct the wave-28 extension reading (ADR-151)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T14:40:23+03:00",
+              "sha": "35116f09c06a158482683760fa8744e17578d863",
+              "subject": "chore(anvil): record the anvil-wave28 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T14:39:20+03:00",
+              "sha": "ca8d3f1f32591052dc5a208ecb722de8d5ab41fc",
+              "subject": "docs(anvil): close the half-scale band edge (ADR-150)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T14:00:21+03:00",
+              "sha": "19849039f10452eca3afffa4ba4e2c4c688ccd27",
+              "subject": "chore(anvil): record the anvil-wave27 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T14:00:03+03:00",
+              "sha": "1e274f0c1e51f03c6399a487db34e505f7f3025f",
+              "subject": "feat(anvil): adopt the layer-1 down half-scale (ADR-149)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T12:31:09+03:00",
+              "sha": "21896556c8a84085c74180ab3097370583d34788",
+              "subject": "chore(anvil): record the anvil-wave26 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T12:30:45+03:00",
+              "sha": "ee33d6593a813be9835fd2d0e400286f0c7eb4e7",
+              "subject": "test(anvil): pin the adoption rules in the gate (ADR-148)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T12:07:32+03:00",
+              "sha": "32fb77a3870adec291dcf99a24d6d515964e99f7",
+              "subject": "feat(anvil): remove screen scratch after each candidate (ADR-147)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T11:56:47+03:00",
+              "sha": "4b103c0bfad4f9f511eba170c7159b15e62605db",
+              "subject": "chore(anvil): record the anvil-wave25 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T11:56:23+03:00",
+              "sha": "f09c96e626ad66497cdd45217951812fa8b8861f",
+              "subject": "feat(anvil): 30-item Q2 probe, layer-0 localisation (ADR-146)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T11:08:35+03:00",
+              "sha": "a50e3687f96decb8e46cc44549bb942d14f3e95a",
+              "subject": "chore(anvil): record the anvil-wave24 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T11:08:20+03:00",
+              "sha": "5372aa390a17bc88dc18ba95cf641e980da4ff19",
+              "subject": "docs(anvil): close the layer-1 down mechanism (ADR-145)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T10:51:56+03:00",
+              "sha": "ae27fcbbd0a33554fd4df7c9999d2e026fd5cee1",
+              "subject": "chore(anvil): record the anvil-wave23 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T10:51:43+03:00",
+              "sha": "59ffdfb1337b43ab0b33c5da8578524b004cf8c9",
+              "subject": "feat(anvil): significance-aware screen floor (ADR-144)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T10:15:39+03:00",
+              "sha": "12c1c95e31c2332783759513619ffef2d6477e1f",
+              "subject": "chore(anvil): record the anvil-wave22 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T10:15:04+03:00",
+              "sha": "c9cf351c4a11f4b2c73573382ff38598a35d2619",
+              "subject": "docs(anvil): close the n=120 lead with a resolved record (ADR-143)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T09:29:04+03:00",
+              "sha": "117c97a879e737108516a4a1d3a1f7735c892d50",
+              "subject": "feat(anvil): resumable confirmations and stale-evidence guards"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T08:58:26+03:00",
+              "sha": "bd8b0206f4099a417a08864dd36ee067e6b27b85",
+              "subject": "fix(anvil): bound each graded jsTests case (ADR-140)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T00:30:14+03:00",
+              "sha": "23ec4d5d0b21f7eedb738837b0fbd9bc11415102",
+              "subject": "feat(anvil): model store, one test binary, 120-item fix (ADR-137..139)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T18:23:05+03:00",
+              "sha": "379286ec41247430846660a42c18701f04593ad2",
+              "subject": "chore(anvil): record the anvil-wave21 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T18:22:29+03:00",
+              "sha": "2d691034932789bd0fe2c21ea5eb4e0ce6a215d2",
+              "subject": "feat(anvil): version the generated items and record the dose-response wave (ADR-135, ADR-136)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T16:34:28+03:00",
+              "sha": "30f5ea5311d9e9be50ffc58a412cee0f79e1c730",
+              "subject": "chore(anvil): record the anvil-wave20 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T16:34:04+03:00",
+              "sha": "219cfe032611d0e3980c0ecc142e9c42bb416190",
+              "subject": "docs(anvil): close the layer-1 ffn_down 72-95 band (ADR-134)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T15:18:09+03:00",
+              "sha": "a94f8d7794efb1e79011fb3d274437d074372efb",
+              "subject": "docs(anvil): list the generated assets directory in the tree"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T15:16:09+03:00",
+              "sha": "3bbee818a1c5faeca553f931e51df4f566f49123",
+              "subject": "chore(anvil): record the anvil-wave19 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T15:15:40+03:00",
+              "sha": "165c7c4a008d2c54005f149f0138f8f356677534",
+              "subject": "feat(anvil): probe code-generation collapse in the screen and localize the down-projection gain (ADR-130..133)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T09:44:02+03:00",
+              "sha": "4cba384e0df73a5d4dd570e54d8713d1c4ea0d25",
+              "subject": "chore(anvil): record the anvil-wave18 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T09:43:36+03:00",
+              "sha": "648efe9d6a0cc86c2c90768741ec1ee6f32ba8a6",
+              "subject": "feat(anvil): make a confirmation stop resolution-aware (ADR-129)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T09:20:53+03:00",
+              "sha": "5f910b0b9cd3336351908af151ee3b721520a82b",
+              "subject": "chore(anvil): record the anvil-generator-freshness task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T09:20:45+03:00",
+              "sha": "aad22345d9b491c3f0043731aaf9046c75322dd4",
+              "subject": "feat(anvil): vary every generated family with the seed (ADR-128)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T08:38:44+03:00",
+              "sha": "cbae7567e8cb24448ca35b13ec9c656b20f11c88",
+              "subject": "chore(anvil): record the anvil-wave17 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T08:38:37+03:00",
+              "sha": "48c5dd1d79f1784ac5ece2910119ab86f48b829b",
+              "subject": "docs(anvil): record wave 17 and the seed-independent generator (ADR-127)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T05:12:52+03:00",
+              "sha": "4cf3919b79eede7ce6322d16809f747928d2d536",
+              "subject": "chore(anvil): complete the anvil-confirm-resolution task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T05:12:35+03:00",
+              "sha": "5ff8123a1df25eac5fec54a632235fa2929d9e8b",
+              "subject": "chore(anvil): record the anvil-confirm-resolution task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T05:12:26+03:00",
+              "sha": "8cd11de33f128e4d07cea50ab77ad8aac6023b9e",
+              "subject": "feat(anvil): require headroom before a confirmation stops (ADR-126)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T04:46:07+03:00",
+              "sha": "38d76adaa0ec8979dfb4cca8698b99cd2ad30d1d",
+              "subject": "chore(anvil): record the anvil-wave16 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T04:45:54+03:00",
+              "sha": "a973e2a6d134ac30b6d92a9c0b88bee0b1cbab31",
+              "subject": "docs(anvil): record wave 16 and the localized row-scale effect (ADR-125)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T03:20:12+03:00",
+              "sha": "b0721964646d64fddeae6d21f8ccf823ff00219b",
+              "subject": "docs(anvil): record the AA null control and plan wave 16 (ADR-124)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T02:49:45+03:00",
+              "sha": "cbdba1c44249932d954579308898659d4213cc70",
+              "subject": "docs(anvil): record the positive confirmation control (ADR-123)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T02:07:09+03:00",
+              "sha": "b25dc1aac263fed0604b2dbd718c981d44d96564",
+              "subject": "chore(anvil): record the confirm-early-stop task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T02:05:30+03:00",
+              "sha": "a3ee00d2a166b814c762b59628aefc6485bd2049",
+              "subject": "feat(anvil): stop confirmations at the decision floor (ADR-122)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T18:40:43+03:00",
+              "sha": "c6feed4c2f4daaeec94d2d6c8353ff6c53b968fb",
+              "subject": "chore(anvil): record the anvil-exam-integrity task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T18:40:23+03:00",
+              "sha": "51290a3fd05ba12a1dd22c67e1e7fe628f609d8b",
+              "subject": "chore(anvil): record the anvil-exam-integrity task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T18:39:51+03:00",
+              "sha": "edd7038f0ec151d62bc7e67fa3a436d7545f4d10",
+              "subject": "fix(anvil): repair the degenerate v4 exams and calibrate the instrument"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T14:55:31+03:00",
+              "sha": "4b22faa24f3e542a81f6df336bacd343573c068b",
+              "subject": "chore(anvil): record the anvil-generated-surface task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T14:55:12+03:00",
+              "sha": "a04e31617391efa9a83ae2188c0a550edd302139",
+              "subject": "chore(anvil): record the anvil-generated-surface task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T14:54:57+03:00",
+              "sha": "c65a7adf6b661e9003b405d176c9bc3210c8fe91",
+              "subject": "fix(anvil): rebuild the generated exam families"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T13:29:41+03:00",
+              "sha": "01de40c3bfb424f26809e8dd0f7e1de4fbcfb75f",
+              "subject": "chore(anvil): record the anvil-pipeline-tracked task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T13:28:17+03:00",
+              "sha": "708da33ec21d59fb0fa6efb9871edecb0e9f3ef1",
+              "subject": "chore(anvil): record the anvil-pipeline-tracked task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T13:27:51+03:00",
+              "sha": "4a3aa596290d1bc882b3f4ecadd6d580dec01a14",
+              "subject": "feat(anvil): track the measurement pipeline in scripts"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T10:29:08+03:00",
+              "sha": "c826f60ec91b956179ecd4eeae50d86253fcc4db",
+              "subject": "chore(anvil): record the anvil-screen-resilience task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T10:28:02+03:00",
+              "sha": "e34d7fefca41b677e0f2de785d9c034e72609fdd",
+              "subject": "chore(anvil): record the anvil-screen-resilience task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T10:27:47+03:00",
+              "sha": "4a6b33e3f39031d02c0528cae675377a283ee4a7",
+              "subject": "docs(anvil): record screen resilience (ADR-117)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T09:47:52+03:00",
+              "sha": "93ab080e123f909ef52fa0c9bc162f15127186a9",
+              "subject": "chore(anvil): record the anvil-gate-guard task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T09:47:26+03:00",
+              "sha": "0aab409a0f86ab5d5aeb61c6b51ea271bc19b3f7",
+              "subject": "chore(anvil): record the anvil-gate-guard task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T09:47:19+03:00",
+              "sha": "98244405b1339da37f488f16e95fa5e5cfcda39d",
+              "subject": "fix(anvil): refuse degenerate exams in gate too"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T09:28:59+03:00",
+              "sha": "c3c40e3988fcf7ba1ad9e6c4203809a35a679893",
+              "subject": "chore(anvil): record the anvil-calibrated-headroom task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T09:28:23+03:00",
+              "sha": "0ee47e500685e4b70364b7e7aee76dbe532e30ce",
+              "subject": "chore(anvil): record the anvil-calibrated-headroom task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T09:28:10+03:00",
+              "sha": "9ed1af3107413c6171587050245095a915d05ceb",
+              "subject": "feat(anvil): calibrate exams for measured headroom"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T04:25:59+03:00",
+              "sha": "d37d5820d62b673a4a0365e073ca590194a165d4",
+              "subject": "chore(anvil): record the anvil-deterministic-evidence task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T04:25:33+03:00",
+              "sha": "15b6fe69c14aacaa0fc1ed47b389ff7795dc252a",
+              "subject": "test(anvil): give the grader-descendant test a cold-start budget"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T04:22:48+03:00",
+              "sha": "21a9cf95f2d04f3d205d57b51944cf41efc7dbc4",
+              "subject": "chore(anvil): record the anvil-deterministic-evidence task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T04:22:21+03:00",
+              "sha": "ca06b85638388538615add0178a59aa1bbb32ea2",
+              "subject": "feat(anvil): deterministic probing and non-degenerate exams"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T02:30:40+03:00",
+              "sha": "7e418ca11ce26b6b25da79dcf66539c1d81d60f8",
+              "subject": "chore(anvil): record the anvil-matrix-channel task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T02:30:14+03:00",
+              "sha": "e77534cf21b55a6b089e99adadea5dc264a0da17",
+              "subject": "chore(anvil): record the anvil-matrix-channel task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T02:30:03+03:00",
+              "sha": "df6641e0120ed63e54ada78b15275641e026f524",
+              "subject": "feat(anvil): edit any matrix channel, not only down_proj"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T00:06:30+03:00",
+              "sha": "086b2c1c68c7835305262e2af466a7420780dda2",
+              "subject": "chore(anvil): record the anvil-gate-stop-mixed task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T00:05:54+03:00",
+              "sha": "1cc9c610f3637a2be3f071d981cbcaf08d6516f9",
+              "subject": "chore(anvil): record the anvil-gate-stop-mixed task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T00:05:43+03:00",
+              "sha": "bd3012e1797887dda97d4f6ecae9131fe9d5b2ed",
+              "subject": "fix(anvil): evaluate the gate stop floor per family"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T22:48:15+03:00",
+              "sha": "57cd6337a9a6245930dbf239dde8e31303550002",
+              "subject": "chore(anvil): record the anvil-gate-early-exit task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T22:48:00+03:00",
+              "sha": "42b74093355a8f76d7303b1ff7657df358ef0b99",
+              "subject": "chore(anvil): checkpoint the anvil-gate-early-exit verification"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T22:47:24+03:00",
+              "sha": "3264f106fd674a98609d7eb09e347687e4803164",
+              "subject": "feat(anvil): add gate --stop-on-floor for faster staged screens"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T20:21:18+03:00",
+              "sha": "9ffdde45a206cc2bc506bec61da293e4aa664cab",
+              "subject": "chore(anvil): record the anvil-edit-wave12 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T20:21:04+03:00",
+              "sha": "2bcc737ccdf637575024428032ae547e7239dc02",
+              "subject": "chore(anvil): checkpoint the anvil-edit-wave12 verification"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T20:16:57+03:00",
+              "sha": "60fa9dcaf432710ef197d47b5cd697b5bdbe5bed",
+              "subject": "docs(anvil): record wave 12 model-edit search (ADR-106)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T18:03:24+03:00",
+              "sha": "caa15b931818b433597d20fb35a63f77a143ffb9",
+              "subject": "fix(anvil): treat --generate and --calibrated as presence switches"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T16:09:55+03:00",
+              "sha": "87c45ef6bd9a6d046e6215d7a849ff1c55a8a016",
+              "subject": "chore(anvil): record the anvil-edit-wave11 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T16:09:52+03:00",
+              "sha": "01a9eedc66ea0afcbe895813af123cf02529720a",
+              "subject": "docs(anvil): record wave 11 model-edit search (ADR-104)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T09:13:20+03:00",
+              "sha": "d28ad49044945fd62e7c5ce5810e0c8ac028dd9e",
+              "subject": "chore(anvil): record the anvil-patch-write task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T09:12:40+03:00",
+              "sha": "a71538b63123bd2f3ba7a1c208d033ced6c0f563",
+              "subject": "perf(anvil): write GGUF edits as a tensor patch over the source map"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T08:48:29+03:00",
+              "sha": "f2e42ddb4fd63a7ae2260ef25e6acd06957e0d48",
+              "subject": "chore(anvil): record the anvil-edit-io task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T08:44:03+03:00",
+              "sha": "43d94c9215d324c3f3d813d63d43507880c9df5d",
+              "subject": "perf(anvil): drop unread output digest and skip GGUF metadata in place"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T01:03:17+03:00",
+              "sha": "bcc9c0bdaf73bd605db40ec5f262aa0648ead5f7",
+              "subject": "chore(anvil): record the anvil-shell-latency task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T01:03:06+03:00",
+              "sha": "dc747794014a91ccacff58e22e77559e4b4e4a5a",
+              "subject": "perf(anvil): faster JSON text and overlapped fingerprint reads"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T00:42:35+03:00",
+              "sha": "64e5f043ef74309d33632ccd7348d255434b4202",
+              "subject": "chore(anvil): record the anvil-parallel-requant task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T00:42:33+03:00",
+              "sha": "b5cba314e89a1751a9e9f9a4b6245785e42188fc",
+              "subject": "perf(anvil): parallel blockwise weight edits and chunked output"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T00:25:26+03:00",
+              "sha": "71e1c65a580e3c3e4bc8d49d0bc278039a3b899c",
+              "subject": "chore(anvil): complete blockwise quantized task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-26T00:25:12+03:00",
+              "sha": "5984b5593305df0826f1b0828c199d94913ea2a6",
+              "subject": "chore(anvil): record the anvil-blockwise-quantized task"
+            }
+          ],
+          "counts": {},
+          "delivery": {
+            "commit": "",
+            "empty": true,
+            "push_error": null,
+            "pushed": false,
+            "short": "",
+            "timestamp": null
+          },
+          "findings": [],
+          "gates": {},
+          "new_commits": [
+            "b5cba314e89a1751a9e9f9a4b6245785e42188fc",
+            "71e1c65a580e3c3e4bc8d49d0bc278039a3b899c",
+            "5984b5593305df0826f1b0828c199d94913ea2a6"
+          ],
+          "prior_commits": [
+            "43707d1c0f91e7691e073ab332d61cc263279e9c",
+            "a9e28070feb57df506130383146cc255057835d3",
+            "fbe251edeb4570b0fadaf2427a94c8cc4d028cfc",
+            "a747aefa4a0a6051d2a8d07f8059bf5a33e99348",
+            "6fd2bb169a41cc71903be69de680a1e55fe4ba0f",
+            "7020776f780ced86837c2efabb7cc8199a76a9a9",
+            "01321119cf8c6cd36c3d11c145bfb34a4ba91193",
+            "a6c68d4d98f6657e2b7ef15203811651ba5f560e",
+            "bea97754c9f68b913dd72b33ec383ae3478296a5",
+            "85e639ec6b7f2f0f83db43acf57705cd44db4479",
+            "2c2b1e1ae3fb596491797ba879437c9b44a4718c",
+            "c5416e0be818eaa543fe14c4d8323272727cd3d5",
+            "f27937bed94ac93773048505e3692af659bcbf98",
+            "285501ea5437ddf8e95a60d3ee8803fcc24b00ee",
+            "bd76194cecb36a457c661b0a0f49a529d30ca2a9",
+            "bac6a2c95a5118808611f3af9261aa7c4388911a",
+            "982c8fc84a1f6c1cbe4795d225718a151b24ef67",
+            "6900c78e63ea54e51519a3f4cfa9f1c2ea3bcd81",
+            "383d5ba05289966c7c0aa6364af34cc7127af3c5",
+            "5d9866c91b5f1a6c585da0ffe6a4add542a6e3e6",
+            "7ce109cfa19a0365d88f5fc8fd58da0c3ae69805",
+            "08b7c74dfaff4b74d3b8ca85449da27938d74d9e",
+            "52202395f17e27ca0ec2e8b25001a87b607031aa",
+            "5546b38b1ce7bdf00c1e5a943f12f18a5c28c564",
+            "80fbc2cfdc2a24494ede0ac4635ca356bbd0f027",
+            "915cd699b94131ba0541525fa39894815d5de803",
+            "be020a8b32f16779ccf71fc211bf233ca2c76669",
+            "9ce28578634b7f9fbd8e22b9e59777df96b5cb57",
+            "5c85e42073e06474d254a01f580e058898aa5388",
+            "b2705ba782ddb596913c0b4e637c9369d344883c",
+            "9bb35fcbf6a30a66cb796d9121fdfee1e45b0817",
+            "fe4f576a35ff5da340fc5d0338022e08f929d8d3",
+            "c2dc3bbaad7905b1a022d42a5961bf12b2d8ff07",
+            "eb1c0d6e982a37cdeb9b34f0a56c7136d010eea5",
+            "bd4adc1f9fe87abbf79bffe722bf3f02c031ab84",
+            "3e40e4bf83b57b1f9fe4abf7551244ffd74e1c62",
+            "764fedce1afd0866c7db9987ef43dc0382003c3d",
+            "b4d69515004d2b96ca09a7bee7686a514b2e277e",
+            "90c4829e69c6bd3705f98fb101df7337cb9b7388",
+            "35116f09c06a158482683760fa8744e17578d863",
+            "ca8d3f1f32591052dc5a208ecb722de8d5ab41fc",
+            "19849039f10452eca3afffa4ba4e2c4c688ccd27",
+            "1e274f0c1e51f03c6399a487db34e505f7f3025f",
+            "21896556c8a84085c74180ab3097370583d34788",
+            "ee33d6593a813be9835fd2d0e400286f0c7eb4e7",
+            "32fb77a3870adec291dcf99a24d6d515964e99f7",
+            "4b103c0bfad4f9f511eba170c7159b15e62605db",
+            "f09c96e626ad66497cdd45217951812fa8b8861f",
+            "a50e3687f96decb8e46cc44549bb942d14f3e95a",
+            "5372aa390a17bc88dc18ba95cf641e980da4ff19",
+            "ae27fcbbd0a33554fd4df7c9999d2e026fd5cee1",
+            "59ffdfb1337b43ab0b33c5da8578524b004cf8c9",
+            "12c1c95e31c2332783759513619ffef2d6477e1f",
+            "c9cf351c4a11f4b2c73573382ff38598a35d2619",
+            "117c97a879e737108516a4a1d3a1f7735c892d50",
+            "bd8b0206f4099a417a08864dd36ee067e6b27b85",
+            "23ec4d5d0b21f7eedb738837b0fbd9bc11415102",
+            "379286ec41247430846660a42c18701f04593ad2",
+            "2d691034932789bd0fe2c21ea5eb4e0ce6a215d2",
+            "30f5ea5311d9e9be50ffc58a412cee0f79e1c730",
+            "219cfe032611d0e3980c0ecc142e9c42bb416190",
+            "a94f8d7794efb1e79011fb3d274437d074372efb",
+            "3bbee818a1c5faeca553f931e51df4f566f49123",
+            "165c7c4a008d2c54005f149f0138f8f356677534",
+            "4cba384e0df73a5d4dd570e54d8713d1c4ea0d25",
+            "648efe9d6a0cc86c2c90768741ec1ee6f32ba8a6",
+            "5f910b0b9cd3336351908af151ee3b721520a82b",
+            "aad22345d9b491c3f0043731aaf9046c75322dd4",
+            "cbae7567e8cb24448ca35b13ec9c656b20f11c88",
+            "48c5dd1d79f1784ac5ece2910119ab86f48b829b",
+            "4cf3919b79eede7ce6322d16809f747928d2d536",
+            "5ff8123a1df25eac5fec54a632235fa2929d9e8b",
+            "8cd11de33f128e4d07cea50ab77ad8aac6023b9e",
+            "38d76adaa0ec8979dfb4cca8698b99cd2ad30d1d",
+            "a973e2a6d134ac30b6d92a9c0b88bee0b1cbab31",
+            "b0721964646d64fddeae6d21f8ccf823ff00219b",
+            "cbdba1c44249932d954579308898659d4213cc70",
+            "b25dc1aac263fed0604b2dbd718c981d44d96564",
+            "a3ee00d2a166b814c762b59628aefc6485bd2049",
+            "c6feed4c2f4daaeec94d2d6c8353ff6c53b968fb",
+            "51290a3fd05ba12a1dd22c67e1e7fe628f609d8b",
+            "edd7038f0ec151d62bc7e67fa3a436d7545f4d10",
+            "4b22faa24f3e542a81f6df336bacd343573c068b",
+            "a04e31617391efa9a83ae2188c0a550edd302139",
+            "c65a7adf6b661e9003b405d176c9bc3210c8fe91",
+            "01de40c3bfb424f26809e8dd0f7e1de4fbcfb75f",
+            "708da33ec21d59fb0fa6efb9871edecb0e9f3ef1",
+            "4a3aa596290d1bc882b3f4ecadd6d580dec01a14",
+            "c826f60ec91b956179ecd4eeae50d86253fcc4db",
+            "e34d7fefca41b677e0f2de785d9c034e72609fdd",
+            "4a6b33e3f39031d02c0528cae675377a283ee4a7",
+            "93ab080e123f909ef52fa0c9bc162f15127186a9",
+            "0aab409a0f86ab5d5aeb61c6b51ea271bc19b3f7",
+            "98244405b1339da37f488f16e95fa5e5cfcda39d",
+            "c3c40e3988fcf7ba1ad9e6c4203809a35a679893",
+            "0ee47e500685e4b70364b7e7aee76dbe532e30ce",
+            "9ed1af3107413c6171587050245095a915d05ceb",
+            "d37d5820d62b673a4a0365e073ca590194a165d4",
+            "15b6fe69c14aacaa0fc1ed47b389ff7795dc252a",
+            "21a9cf95f2d04f3d205d57b51944cf41efc7dbc4",
+            "ca06b85638388538615add0178a59aa1bbb32ea2",
+            "7e418ca11ce26b6b25da79dcf66539c1d81d60f8",
+            "e77534cf21b55a6b089e99adadea5dc264a0da17",
+            "df6641e0120ed63e54ada78b15275641e026f524",
+            "086b2c1c68c7835305262e2af466a7420780dda2",
+            "1cc9c610f3637a2be3f071d981cbcaf08d6516f9",
+            "bd3012e1797887dda97d4f6ecae9131fe9d5b2ed",
+            "57cd6337a9a6245930dbf239dde8e31303550002",
+            "42b74093355a8f76d7303b1ff7657df358ef0b99",
+            "3264f106fd674a98609d7eb09e347687e4803164",
+            "9ffdde45a206cc2bc506bec61da293e4aa664cab",
+            "2bcc737ccdf637575024428032ae547e7239dc02",
+            "60fa9dcaf432710ef197d47b5cd697b5bdbe5bed",
+            "caa15b931818b433597d20fb35a63f77a143ffb9",
+            "87c45ef6bd9a6d046e6215d7a849ff1c55a8a016",
+            "01a9eedc66ea0afcbe895813af123cf02529720a",
+            "d28ad49044945fd62e7c5ce5810e0c8ac028dd9e",
+            "a71538b63123bd2f3ba7a1c208d033ced6c0f563",
+            "f2e42ddb4fd63a7ae2260ef25e6acd06957e0d48",
+            "43d94c9215d324c3f3d813d63d43507880c9df5d",
+            "bcc9c0bdaf73bd605db40ec5f262aa0648ead5f7",
+            "dc747794014a91ccacff58e22e77559e4b4e4a5a",
+            "64e5f043ef74309d33632ccd7348d255434b4202"
+          ],
+          "repairs": [],
+          "review": {
+            "attestations": [
+              {
+                "id": "b5cba314e89a:.aikit/decisions.md#1",
+                "note": "Checked the new ADR-100 entry: consecutive after ADR-99, ASCII-clean, and its measured numbers match the PERFORMANCE.md section added by the same commit.",
+                "quote": "- **Decision**: Replay zero and scale edits per block or element in spec order. Use std scoped threads over disjoint chunks for requantization and the f16 normalization pass. Keep the materialized path for mean edits, with parallel decode and encode. Write GGUF output in 1 MiB pieces. This covers Q8_0 (14.2x on a 2048x2048 tensor: 47.1 ms to 3.3 ms), Q4_0, Q5_0, Q5_1 and floats."
+              },
+              {
+                "id": "b5cba314e89a:docs/PERFORMANCE.md#1",
+                "note": "Verified the Parallel blockwise edits section matches the ADR decision, lists every covered dtype, and cites tests/quant_stream_parity.rs which the commit extends.",
+                "quote": "A 2048x2048 Q8_0 tensor with two row-scale edits took 47.1 ms through the materialized reference and 3.3 ms blockwise (14.2x, 5 runs each). Measured on 8192x8192 tensors (release, two row-scale edits, 16 logical CPUs): Q4_0 edit 1132 ms to 74-102 ms, Q5_1 1482 ms to 128-171 ms, Q5_0 about 600 ms to 90-108 ms, Q8_0 121 ms to 20-30 ms. On 8192x4096 float tensors the reference took 313-655 ms and the sparse path 90-153 ms. Writing 68 MB took 343-484 ms with one write and 20-22 ms in 1 MiB pieces. Output bytes and precision reports match a materialized reference in \tests/quant_stream_parity.rs, including every f16 bit pattern."
+              },
+              {
+                "id": "b5cba314e89a:src/gguf.rs#1",
+                "note": "Checked the mean-edit decode path: the serial loop became parallel_chunks over disjoint f32 chunks with the same dequantize call per block, so the materialized path is preserved.",
+                "quote": "    for result in parallel_chunks(&mut weights, per * BLOCK, threads, &|i, chunk: &mut [f32]| -> Result<(), String> {"
+              },
+              {
+                "id": "b5cba314e89a:src/gguf.rs#2",
+                "note": "Reviewed the parallel requantize loop: each chunk quantizes and decodes its own blocks, the per-chunk maximum folds into a global max, so chunk order cannot change the precision report.",
+                "quote": "    for result in parallel_chunks(&mut out[start..start + blocks * size], per * size, threads, &|i, chunk: &mut [u8]| -> Result<f32, String> {"
+              },
+              {
+                "id": "b5cba314e89a:src/gguf.rs#3",
+                "note": "Verified index bounds checking moved into plan_edits with identical error text, and touched-block marking now consumes the hit counts instead of raw indices.",
+                "quote": "        for (index, &times) in edit.hits.iter().enumerate() {"
+              },
+              {
+                "id": "b5cba314e89a:src/gguf.rs#4",
+                "note": "Checked the blockwise worker: per-block decode, planned edit replay, requantize and max error, with the Q8 canonical bypass kept for untouched blocks and disjoint output ranges per thread.",
+                "quote": "        let threads = if rows * cols < (1 << 22) { 1 } else { std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1).min(32) };"
+              },
+              {
+                "id": "b5cba314e89a:src/gguf.rs#5",
+                "note": "Confirmed float tensors route zero and scale specs to the new sparse path while mean edits keep the materialized path, matching the ADR's precision-semantics claim.",
+                "quote": "    if !spec.iter().any(|edit| edit.matrix() == Matrix::DownProj && edit.value() == Value::Mean) {"
+              },
+              {
+                "id": "b5cba314e89a:src/shell.rs#1",
+                "note": "Reviewed the new write_large helper: 1 MiB pieces with write_all so partial writes cannot silently truncate, replacing the single fs::write call.",
+                "quote": "/// WriteFile call measured 15-20x slower than the same bytes in 1 MiB writes."
+              },
+              {
+                "id": "b5cba314e89a:src/shell.rs#2",
+                "note": "Verified the WriteGguf effect now goes through write_large so output batching applies to real edits, keeping the same error and success messages.",
+                "quote": "            if let Err(e) = write_large(&path, &bytes) {"
+              },
+              {
+                "id": "b5cba314e89a:tests/quant_stream_parity.rs#1",
+                "note": "Reviewed the new parity tests: every quantized dtype against the materialized reference, all 65536 f16 bit patterns plus f32 extremal values, mean fallback, and error-equality for out-of-range and no-down_proj specs.",
+                "quote": "    let singles: Vec<u32> = (0..70_000u32).map(|i| i.wrapping_mul(2_654_435_761)).chain([0x7f80_0000, 0xff80_0000, 0x7fc0_0001, 0x8000_0000, 1]).collect();"
+              }
+            ],
+            "coverage": {
+              "carried": [],
+              "invalid": [],
+              "missing": [],
+              "reported": 10,
+              "total": 10,
+              "unknown": []
+            },
+            "files": [
+              ".aikit/decisions.md",
+              "docs/PERFORMANCE.md",
+              "src/gguf.rs",
+              "src/shell.rs",
+              "tests/quant_stream_parity.rs"
+            ],
+            "findings": [],
+            "packet": ".aikit/reforge.reviews/stage-run-1-42-b5cba314e89a.md",
+            "redacted": 0,
+            "rejected": [],
+            "status": "reviewed"
+          },
+          "reviewed": 5,
+          "run": "run-1",
+          "skipped": [],
+          "stage": 42,
+          "tests": {},
+          "timestamp": "2026-12-04 00:51:34",
+          "window": 126
         }
       ],
       "id": "run-1",
@@ -32773,6 +33798,24 @@
             "date": "2026-11-26T00:42:35+03:00",
             "sha": "64e5f043ef74309d33632ccd7348d255434b4202",
             "subject": "chore(anvil): record the anvil-parallel-requant task"
+          },
+          {
+            "author": "AI Assistant",
+            "date": "2026-11-26T00:42:33+03:00",
+            "sha": "b5cba314e89a1751a9e9f9a4b6245785e42188fc",
+            "subject": "perf(anvil): parallel blockwise weight edits and chunked output"
+          },
+          {
+            "author": "AI Assistant",
+            "date": "2026-11-26T00:25:26+03:00",
+            "sha": "71e1c65a580e3c3e4bc8d49d0bc278039a3b899c",
+            "subject": "chore(anvil): complete blockwise quantized task"
+          },
+          {
+            "author": "AI Assistant",
+            "date": "2026-11-26T00:25:12+03:00",
+            "sha": "5984b5593305df0826f1b0828c199d94913ea2a6",
+            "subject": "chore(anvil): record the anvil-blockwise-quantized task"
           }
         ],
         "counts": {},
@@ -32787,9 +33830,9 @@
         "findings": [],
         "gates": {},
         "new_commits": [
-          "bcc9c0bdaf73bd605db40ec5f262aa0648ead5f7",
-          "dc747794014a91ccacff58e22e77559e4b4e4a5a",
-          "64e5f043ef74309d33632ccd7348d255434b4202"
+          "b5cba314e89a1751a9e9f9a4b6245785e42188fc",
+          "71e1c65a580e3c3e4bc8d49d0bc278039a3b899c",
+          "5984b5593305df0826f1b0828c199d94913ea2a6"
         ],
         "prior_commits": [
           "43707d1c0f91e7691e073ab332d61cc263279e9c",
@@ -32911,64 +33954,82 @@
           "d28ad49044945fd62e7c5ce5810e0c8ac028dd9e",
           "a71538b63123bd2f3ba7a1c208d033ced6c0f563",
           "f2e42ddb4fd63a7ae2260ef25e6acd06957e0d48",
-          "43d94c9215d324c3f3d813d63d43507880c9df5d"
+          "43d94c9215d324c3f3d813d63d43507880c9df5d",
+          "bcc9c0bdaf73bd605db40ec5f262aa0648ead5f7",
+          "dc747794014a91ccacff58e22e77559e4b4e4a5a",
+          "64e5f043ef74309d33632ccd7348d255434b4202"
         ],
         "repairs": [],
         "review": {
           "attestations": [
             {
-              "id": "dc747794014a:.aikit/decisions.md#1",
-              "note": "Checked the new ADR-101 entry: consecutive after ADR-100, ASCII-clean, and its claims name tests/json_text.rs which this commit adds.",
-              "quote": "- **Decision**: Serialize into one buffer, bulk-copy plain string runs in the reader, and read model files on a second thread in 1 MiB pieces feeding the same in-order hash. Reject a finer child-poll interval because it measured no gain."
+              "id": "b5cba314e89a:.aikit/decisions.md#1",
+              "note": "Checked the new ADR-100 entry: consecutive after ADR-99, ASCII-clean, and its measured numbers match the PERFORMANCE.md section added by the same commit.",
+              "quote": "- **Decision**: Replay zero and scale edits per block or element in spec order. Use std scoped threads over disjoint chunks for requantization and the f16 normalization pass. Keep the materialized path for mean edits, with parallel decode and encode. Write GGUF output in 1 MiB pieces. This covers Q8_0 (14.2x on a 2048x2048 tensor: 47.1 ms to 3.3 ms), Q4_0, Q5_0, Q5_1 and floats."
             },
             {
-              "id": "dc747794014a:docs/PERFORMANCE.md#1",
-              "note": "Verified the new JSON text and fingerprint section matches the ADR numbers and points at the pinned test file.",
-              "quote": "The JSON writer now appends into one buffer and copies unescaped runs in bulk, and the reader copies plain string runs instead of pushing byte by byte. On the 698 KB curated-v4 exam, serialization fell from 25.0 ms to 1.2 ms and parsing from 5.0 ms to 3.1 ms (release, best of 5). Text output and error wording are pinned by \tests/json_text.rs. The first fingerprint of a model file now reads 1 MiB buffers on a second thread while the serial hash runs: 256 MB took 294-339 ms instead of 336-359 ms, with the same fingerprint. The 5 ms child-status polling interval was tried at 100 us start with backoff; 40-60 item probe runs showed no difference beyond spawn noise, so it was not kept."
+              "id": "b5cba314e89a:docs/PERFORMANCE.md#1",
+              "note": "Verified the Parallel blockwise edits section matches the ADR decision, lists every covered dtype, and cites tests/quant_stream_parity.rs which the commit extends.",
+              "quote": "A 2048x2048 Q8_0 tensor with two row-scale edits took 47.1 ms through the materialized reference and 3.3 ms blockwise (14.2x, 5 runs each). Measured on 8192x8192 tensors (release, two row-scale edits, 16 logical CPUs): Q4_0 edit 1132 ms to 74-102 ms, Q5_1 1482 ms to 128-171 ms, Q5_0 about 600 ms to 90-108 ms, Q8_0 121 ms to 20-30 ms. On 8192x4096 float tensors the reference took 313-655 ms and the sparse path 90-153 ms. Writing 68 MB took 343-484 ms with one write and 20-22 ms in 1 MiB pieces. Output bytes and precision reports match a materialized reference in \tests/quant_stream_parity.rs, including every f16 bit pattern."
             },
             {
-              "id": "dc747794014a:src/json.rs#1",
-              "note": "Reviewed write_text/write_string: single-buffer serialization, escape handling identical to the old per-char loop including the four-hex unicode form for control chars, arrays and objects keep compact separators.",
-              "quote": "            Json::Bool(value) => out.push_str(if *value { \"true\" } else { \"false\" }),"
+              "id": "b5cba314e89a:src/gguf.rs#1",
+              "note": "Checked the mean-edit decode path: the serial loop became parallel_chunks over disjoint f32 chunks with the same dequantize call per block, so the materialized path is preserved.",
+              "quote": "    for result in parallel_chunks(&mut weights, per * BLOCK, threads, &|i, chunk: &mut [f32]| -> Result<(), String> {"
             },
             {
-              "id": "dc747794014a:src/json.rs#2",
-              "note": "Checked the reader now scans a run of plain bytes at once, preserves UTF-8 verbatim, and still errors on quote, backslash and control bytes with unchanged wording.",
-              "quote": "            out.extend_from_slice(&rest[..run]); // UTF-8 bytes are preserved and decoded at close"
+              "id": "b5cba314e89a:src/gguf.rs#2",
+              "note": "Reviewed the parallel requantize loop: each chunk quantizes and decodes its own blocks, the per-chunk maximum folds into a global max, so chunk order cannot change the precision report.",
+              "quote": "    for result in parallel_chunks(&mut out[start..start + blocks * size], per * size, threads, &|i, chunk: &mut [u8]| -> Result<f32, String> {"
             },
             {
-              "id": "dc747794014a:src/json.rs#3",
-              "note": "Confirmed escape and control-byte arms keep the historical error strings and the unterminated error moved to the run scan without behaviour change.",
-              "quote": "                _ => return Err(\"Why: control byte in JSON string. Fix: escape it.\".into()),"
+              "id": "b5cba314e89a:src/gguf.rs#3",
+              "note": "Verified index bounds checking moved into plan_edits with identical error text, and touched-block marking now consumes the hit counts instead of raw indices.",
+              "quote": "        for (index, &times) in edit.hits.iter().enumerate() {"
             },
             {
-              "id": "dc747794014a:src/shell.rs#1",
-              "note": "Reviewed the overlapped fingerprint reader: bounded channel of four 1 MiB buffers, read error propagates as the same error text, join cannot deadlock because the reader breaks after sending Err.",
-              "quote": "            Ok(read) => { buffer.truncate(read); if sender.send(Ok(buffer)).is_err() { break; } }"
+              "id": "b5cba314e89a:src/gguf.rs#4",
+              "note": "Checked the blockwise worker: per-block decode, planned edit replay, requantize and max error, with the Q8 canonical bypass kept for untouched blocks and disjoint output ranges per thread.",
+              "quote": "        let threads = if rows * cols < (1 << 22) { 1 } else { std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1).min(32) };"
             },
             {
-              "id": "dc747794014a:tests/json_text.rs#1",
-              "note": "Reviewed the new test: round trip of an escaped document, exact escape output for quotes, backslash, control chars and astral plane, empty string, plus all four reader error wordings.",
-              "quote": "    assert_eq!(Json::Arr(vec![Json::Int(1), Json::Null, Json::Bool(true), Json::Num(0.5)]).to_text(), \"[1,null,true,0.5]\");"
+              "id": "b5cba314e89a:src/gguf.rs#5",
+              "note": "Confirmed float tensors route zero and scale specs to the new sparse path while mean edits keep the materialized path, matching the ADR's precision-semantics claim.",
+              "quote": "    if !spec.iter().any(|edit| edit.matrix() == Matrix::DownProj && edit.value() == Value::Mean) {"
+            },
+            {
+              "id": "b5cba314e89a:src/shell.rs#1",
+              "note": "Reviewed the new write_large helper: 1 MiB pieces with write_all so partial writes cannot silently truncate, replacing the single fs::write call.",
+              "quote": "/// WriteFile call measured 15-20x slower than the same bytes in 1 MiB writes."
+            },
+            {
+              "id": "b5cba314e89a:src/shell.rs#2",
+              "note": "Verified the WriteGguf effect now goes through write_large so output batching applies to real edits, keeping the same error and success messages.",
+              "quote": "            if let Err(e) = write_large(&path, &bytes) {"
+            },
+            {
+              "id": "b5cba314e89a:tests/quant_stream_parity.rs#1",
+              "note": "Reviewed the new parity tests: every quantized dtype against the materialized reference, all 65536 f16 bit patterns plus f32 extremal values, mean fallback, and error-equality for out-of-range and no-down_proj specs.",
+              "quote": "    let singles: Vec<u32> = (0..70_000u32).map(|i| i.wrapping_mul(2_654_435_761)).chain([0x7f80_0000, 0xff80_0000, 0x7fc0_0001, 0x8000_0000, 1]).collect();"
             }
           ],
           "coverage": {
             "carried": [],
             "invalid": [],
             "missing": [],
-            "reported": 7,
-            "total": 7,
+            "reported": 10,
+            "total": 10,
             "unknown": []
           },
           "files": [
             ".aikit/decisions.md",
             "docs/PERFORMANCE.md",
-            "src/json.rs",
+            "src/gguf.rs",
             "src/shell.rs",
-            "tests/json_text.rs"
+            "tests/quant_stream_parity.rs"
           ],
           "findings": [],
-          "packet": ".aikit/reforge.reviews/stage-run-1-41-bcc9c0bdaf73.md",
+          "packet": ".aikit/reforge.reviews/stage-run-1-42-b5cba314e89a.md",
           "redacted": 0,
           "rejected": [],
           "status": "reviewed"
@@ -32976,22 +34037,22 @@
         "reviewed": 5,
         "run": "run-1",
         "skipped": [],
-        "stage": 41,
+        "stage": 42,
         "tests": {},
-        "timestamp": "2026-12-04 00:51:05",
-        "window": 123
+        "timestamp": "2026-12-04 00:51:34",
+        "window": 126
       },
-      "stage": 41,
+      "stage": 42,
       "start": 3,
       "status": "active",
       "step": 3,
       "stop": 0,
-      "total_commits": 357,
-      "updated": "2026-12-04 00:51:28",
-      "window": 123
+      "total_commits": 358,
+      "updated": "2026-12-04 00:52:07",
+      "window": 126
     }
   ],
   "schema": 2,
-  "stage": 41,
-  "window": 123
+  "stage": 42,
+  "window": 126
 }
