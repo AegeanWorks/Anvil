@@ -55,7 +55,7 @@ foreach ($s in 'gen', 'cal') {
             $note = "$s $($c.category) $($c.delta_pp)pp"
             $resolution = $resolutions["$s/$($c.category)"]
             if ($resolution) {
-                $significance = if ($resolution.significant) { 'significant' } else { 'not significant' }
+                $significance = if ($null -eq $resolution.significant) { 'unknown' } elseif ($resolution.significant) { 'significant' } else { 'not significant' }
                 $note += " (resolved at n=$($resolution.items): $($resolution.delta_pp)pp, mcnemar p=$($resolution.mcnemar_p), $significance)"
             }
             $reasons += $note
