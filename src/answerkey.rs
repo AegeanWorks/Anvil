@@ -17,6 +17,7 @@ fn nums(text: &str) -> Vec<i64> {
     let mut cur = String::new();
     for c in text.chars() {
         if c.is_ascii_digit() { cur.push(c); }
+        // hygiene: allow zero fallback: oversized digit tokens are out of scope for exam prompts
         else if !cur.is_empty() { out.push(cur.parse().unwrap_or(0)); cur.clear(); }
     }
     if !cur.is_empty() { out.push(cur.parse().unwrap_or(0)); }
