@@ -26,9 +26,18 @@
     "machine-learning",
     "model-optimization"
   ],
-  "ui_checked_at": "2026-12-01",
-  "ui_evidence": [],
-  "ui_kind": "library",
+  "ui_checked_at": "2026-12-04",
+  "ui_evidence": [
+    "probes/attention_rank.py",
+    "probes/category_rank.py",
+    "probes/distill/adopt.py",
+    "probes/distill/gate.py",
+    "probes/distill/merge.py",
+    "probes/distill/synth.py",
+    "probes/distill/train.py",
+    "probes/forward_rank.py"
+  ],
+  "ui_kind": "cli",
   "ui_required": false,
   "ui_source": "detected"
 }

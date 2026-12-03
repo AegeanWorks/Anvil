@@ -6,15 +6,15 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `5`
+- **Total Python Modules**: `13`
 - **Total Classes**: `1`
-- **Total Top-Level Functions**: `22`
+- **Total Top-Level Functions**: `46`
 - **Total Class Methods**: `3`
-- **Total Source Lines**: `980`
+- **Total Source Lines**: `1755`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`5` module(s))
-- **Not indexed by this map**: rust (`81` file(s))
+- **Indexed**: python (`13` module(s))
+- **Not indexed by this map**: rust (`83` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
 
@@ -39,6 +39,86 @@
 **Size**: `158` lines
 
 **Functions:**
+- `def main()`
+
+---
+
+### [`probes/distill/adopt.py`](probes/distill/adopt.py)
+**Size**: `66` lines
+
+**Functions:**
+- `def main()`
+
+---
+
+### [`probes/distill/common.py`](probes/distill/common.py)
+**Size**: `81` lines
+
+**Functions:**
+- `def load_config(path)`
+- `def _fsync(fd)` - *fsync that tolerates read-only handles on Windows (EBADF) - PRINCIPLE-013*
+- `def atomic_write_json(path, obj)` - *temp + fsync + os.replace (PRINCIPLE-013).*
+- `def append_state(state_dir, name, obj)` - *Append one jsonl row, fsync'd (state log, never rewritten).*
+- `def read_done(state_dir, name, key)`
+- `def chat(port, prompt, temp, max_tokens, system)`
+- `def batch_grade(items, grader)` - *items: [{id, answer, checks}] -> {id: passed}; the same batch grader the gate uses.*
+
+---
+
+### [`probes/distill/gate.py`](probes/distill/gate.py)
+**Size**: `81` lines
+
+**Functions:**
+- `def health(port, tries)`
+- `def main()`
+
+---
+
+### [`probes/distill/merge.py`](probes/distill/merge.py)
+**Size**: `61` lines
+
+**Functions:**
+- `def main()`
+
+---
+
+### [`probes/distill/rebuild_rows.py`](probes/distill/rebuild_rows.py)
+**Size**: `77` lines
+
+**Functions:**
+- `def load(name)`
+- `def clean_answer(text)`
+- `def main()`
+
+---
+
+### [`probes/distill/synth.py`](probes/distill/synth.py)
+**Size**: `237` lines
+
+**Functions:**
+- `def salvage_items(raw)` - *Recover items from a malformed donor JSON array: escape raw control*
+- `def valid_checks(checks)`
+- `def load_items(state_dir)`
+- `def answers_map(state_dir, name)`
+- `def clean_answer(text)` - *Strip JS module artifacts that confuse the grader (export lines, import*
+- `def main()`
+
+---
+
+### [`probes/distill/train.py`](probes/distill/train.py)
+**Size**: `119` lines
+
+**Functions:**
+- `def main()`
+
+---
+
+### [`probes/distill/verify_pass.py`](probes/distill/verify_pass.py)
+**Size**: `53` lines
+
+**Functions:**
+- `def load(name)`
+- `def clean_answer(text)`
 - `def main()`
 
 ---

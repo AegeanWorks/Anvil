@@ -28,7 +28,8 @@ fn validator_accepts_all_declared_check_types() {
     let text = r#"{"name":"t","items":[
       {"id":"a","family":"reasoning","category":"reasoning","prompt":"p",
        "checks":[{"exact":"a"},{"contains":"b"},{"choice":"c"},{"oneOf":["d"]},
-                 {"regex":"e"},{"jsSyntax":"f"}]}
+                 {"regex":"e"},{"jsSyntax":"f"},{"number":4},{"type":"exact"},
+                 {"jsTests":{"entry":"p","cases":[{"args":[],"expect":0}]}}]}
     ]}"#;
     let e = FrozenExam::from_json(text).unwrap();
     assert!(validate_exam(&e).is_ok(), "{:?}", validate_exam(&e));

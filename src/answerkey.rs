@@ -92,7 +92,7 @@ fn check_item(item: &ExamItem, report: &mut ValidationReport) -> Result<(), Stri
         let declared = DECLARED_KEYS.iter().any(|k| check.get(k).is_some());
         if !declared {
             return Err(format!(
-                "Why: unrecognized check shape in {} ({:?}). Fix: use exact|contains|number|choice|oneOf|regex|jsSyntax|jsTests.",
+                "Why: unrecognized check shape in {} ({:?}). Fix: use exact|contains|containsNormalized|number|choice|oneOf|regex|jsSyntax|jsTests|type.",
                 item.id, check
             ));
         }

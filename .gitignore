@@ -11,3 +11,6 @@ __pycache__/
 node_modules/
 /target/
 /runs/
+.aikit/cache/
+.aikit/reforge.json
+.aikit/reforge/
