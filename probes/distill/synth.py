@@ -21,6 +21,8 @@ VALID_CHECK_KEYS = ("jsTests", "containsNormalized", "number", "exact", "contain
 def salvage_items(raw):
     """Recover items from a malformed donor JSON array: escape raw control
     characters inside JSON strings, then per-object brace-match salvage."""
+    if '[' not in raw or ']' not in raw:
+        return []  # no array at all (prose refusal, truncation)
     s = raw[raw.index('['):raw.rindex(']') + 1]
 
     def esc(m):
@@ -130,17 +132,24 @@ def main():
         if len(done_items) < per_family:
             ex = json.load(open(os.path.join(ROOT, 'exam', 'v6-big', fam + '.json'), encoding='utf-8'))
             pool = ex['items'] if isinstance(ex, dict) else ex
-            examples = rnd.sample(pool, 3)
-            ex_text = "\n\n".join(json.dumps({"prompt": e['prompt'], "checks": e['checks']},
-                                             ensure_ascii=False) for e in examples)
             made = len(done_items)
             seen = {it['prompt'][:80] for it in load_items(state_dir).values()}
             t0 = time.time()
             BATCH = 8  # items per donor call; bad ones are retried by the loop
             while made < per_family:
                 want = min(BATCH, per_family - made)
+                # rotate examples each call + demand bug diversity: near-clones
+                # of the examples are filtered by the student anyway (they pass)
+                examples = rnd.sample(pool, 3)
+                ex_text = "\n\n".join(json.dumps({"prompt": e['prompt'], "checks": e['checks']},
+                                                 ensure_ascii=False) for e in examples)
                 ask = (f"Here are exam items of the '{fam}' family, in strict JSON:\n\n{ex_text}\n\n"
-                       f"Invent {want} NEW, different items of the same family and difficulty. "
+                       f"Invent {want} NEW, DIFFERENT items of the same family and difficulty. "
+                       f"Each item must break the code in a DIFFERENT way: vary the bug type "
+                       f"(off-by-one, wrong comparison, wrong property/field, null/undefined "
+                       f"handling, wrong return type, missing edge case, inverted logic, "
+                       f"wrong default...), the function's purpose, and its signature. "
+                       f"Do NOT reuse the bug from the examples. "
                        f"Reply with ONLY a strict JSON array of {want} objects, each: "
                        f"{{\"prompt\": \"...\", \"checks\": [...]}}. "
                        f"Checks must be machine-checkable with these types only: "
