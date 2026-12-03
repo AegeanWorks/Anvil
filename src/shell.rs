@@ -465,7 +465,7 @@ fn refuse_degenerate(label: &str, items: &[ExamItem]) -> Result<(), String> {
         return Ok(());
     }
     Err(format!(
-        "Why: {label} has {} items but only {} distinct prompt(s), so it measures a few samples, not {}. Fix: generate items that differ, or select fewer with --limit.",
+        "Why: {label} has {} items but only {} distinct prompt(s), so it measures a few samples, not {}. Fix: generate items that differ, or select fewer with --limit (probe-exam) or repair the exam file (gate).",
         items.len(), unique.len(), items.len()
     ))
 }
