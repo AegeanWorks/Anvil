@@ -72,30 +72,6 @@
     },
     {
       "agent": "reforge",
-      "description": "Reforge stage 32: stage 32 host review partial; run active; coverage 0/10",
-      "files_affected": [],
-      "operator_task": "anvil-wave47",
-      "phase": "reforge stage 32",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "reforge:run-1",
-      "timestamp": 1796333729.54271,
-      "timestamp_str": "2026-12-04 00:35:29"
-    },
-    {
-      "agent": "reforge",
-      "description": "Reforge stage 32: stage 32 host review reviewed; run active; coverage 10/10",
-      "files_affected": [],
-      "operator_task": "anvil-wave47",
-      "phase": "reforge stage 32",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "reforge:run-1",
-      "timestamp": 1796333777.39636,
-      "timestamp_str": "2026-12-04 00:36:17"
-    },
-    {
-      "agent": "reforge",
       "description": "Reforge stage 33: run-1 stage 33: window 99, 3 commit(s), 8 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, empty — nothing to commit",
       "files_affected": [],
       "operator_task": "anvil-wave47",
@@ -261,6 +237,30 @@
       "task_id": "reforge:run-1",
       "timestamp": 1796334497.32402,
       "timestamp_str": "2026-12-04 00:48:17"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 38: run-1 stage 38: window 114, 3 commit(s), 3 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, empty — nothing to commit",
+      "files_affected": [],
+      "operator_task": "anvil-wave47",
+      "phase": "reforge stage 38",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-1",
+      "timestamp": 1796334538.3083,
+      "timestamp_str": "2026-12-04 00:48:58"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 38: stage 38 host review reviewed; run active; coverage 7/7",
+      "files_affected": [],
+      "operator_task": "anvil-wave47",
+      "phase": "reforge stage 38",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-1",
+      "timestamp": 1796334565.56226,
+      "timestamp_str": "2026-12-04 00:49:25"
     }
   ],
   "version": 1
