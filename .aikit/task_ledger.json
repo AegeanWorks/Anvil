@@ -19,23 +19,6 @@
   "checkpoints": [
     {
       "agent": "vibe:anvil-continue",
-      "description": "[2/3] exact forward pass validated: PARITY 5/5 against the vulkan server (root causes fixed: rope.freq_base=100000 not 10000; SmolLM2 LM head is tied to token_embd; server chat template prepends the SmolLM system prompt); exact per-layer profiles layers 0-5 computed - bugfix-long-specific circuits found at every layer; dose-scan of the per-layer gatekeeper circuits running in background (160 runs)",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "exact instrument covers all 30 layers; two real instrument bugs fixed (theta key, tied head)",
-        "mitigation": "profiles are only valid under the parity gate; promotion still requires the per-family screen",
-        "risks": "state: none (probe + scan are local); contract: tie allowance <0.05 logits documented in the probe; concurrency: scan uses ports 8300/8301 exclusively",
-        "why": "M1 gate passed, M2 profile computed, M3 scan launched"
-      },
-      "phase": "in_progress",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "anvil-wave42",
-      "timestamp": 1796206301.28475,
-      "timestamp_str": "2026-12-02 13:11:41"
-    },
-    {
-      "agent": "vibe:anvil-continue",
       "description": "checklists: passed (hygiene, guidelines, secrets, test=50.4s green: 103 unit + 208 integration + fixtures); evidence gate fails pre-existing per ADR-195 -> force with reason; wave134 140 runs recorded",
       "files_affected": [],
       "impact_assessment": {
@@ -328,6 +311,17 @@
       "task_id": "anvil-wave46",
       "timestamp": 1796278074.39014,
       "timestamp_str": "2026-12-03 09:07:54"
+    },
+    {
+      "agent": "unidentified",
+      "chore": true,
+      "description": "wave46 scope note recorded in ADR-200-era plan: context-general performance is sacrificeable (user decision); adoption no-regression rule now exempts the context family (SACRIFICEABLE in neuron_scan_mix.py)",
+      "phase": "chore",
+      "phase_num": 1,
+      "status": "completed",
+      "task_id": "chore-1796279152",
+      "timestamp": 1796279152.57113,
+      "timestamp_str": "2026-12-03 09:25:52"
     }
   ],
   "version": 1
