@@ -196,5 +196,5 @@ fn every_gate_exam_file_has_distinct_prompts() {
         );
         checked += 1;
     }
-    assert!(checked >= 10, "expected the eleven v4 exam files, checked {checked}");
+    assert!(checked >= 11, "expected the eleven v4 exam files, checked {checked}");
 }
