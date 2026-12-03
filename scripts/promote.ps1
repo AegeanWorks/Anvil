@@ -58,12 +58,14 @@ function Get-GgufMagic([string]$Path) {
 }
 
 function Get-PortState([int]$Port) {
-    # A refused connection means nothing is listening; a timeout or an error
-    # status means something owns the port and it is not safely free.
-    try { Invoke-RestMethod -Uri "http://127.0.0.1:$Port/health" -TimeoutSec 2 | Out-Null; "busy" }
-    catch {
-        if ($_.Exception.Response -or "$($_.Exception.Status)" -eq 'Timeout') { "busy" } else { "free" }
-    }
+    # A TCP connect is the ground truth: an open socket means the port is in
+    # use even when /health answers with an error or nothing at all, which the
+    # old health-request probe misread as a free port.
+    $client = New-Object Net.Sockets.TcpClient
+    try {
+        $client.Connect('127.0.0.1', $Port)
+        "busy"
+    } catch { "free" } finally { $client.Dispose() }
 }
 
 $source = Resolve-InputModel $Model

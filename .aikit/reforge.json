@@ -280,7 +280,7 @@
       }
     ],
     "counts": {
-      "improvement": 6
+      "improvement": 12
     },
     "delivery": {
       "commit": "",
@@ -291,6 +291,132 @@
       "timestamp": null
     },
     "findings": [
+      {
+        "category": "improvement",
+        "code": "review-port-state-conflation",
+        "commit": "764fedce1afd0866c7db9987ef43dc0382003c3d",
+        "evidence": "try { Invoke-RestMethod -Uri \"http://127.0.0.1:$Port/health\" -TimeoutSec 2 | Out-Null; \"busy\" } catch { \"free\" }",
+        "fixable": false,
+        "hunk": "764fedce1afd:scripts/promote.ps1#1",
+        "interaction": "",
+        "introduced": true,
+        "line": 61,
+        "manually_fixed": true,
+        "message": "Get-PortState maps every failed health request to 'free': a server still loading (HTTP 503) or any foreign HTTP service on the port passes the busy guard, so promotion performs the ~145 MB copies and only fails later inside Start-Llama's own check.",
+        "patch_new": "",
+        "patch_old": "",
+        "path": "scripts/promote.ps1",
+        "repaired": false,
+        "reproducible": false,
+        "severity": "low",
+        "source": "review",
+        "symbol": ""
+      },
+      {
+        "category": "improvement",
+        "code": "review-port-state-conflation",
+        "commit": "764fedce1afd0866c7db9987ef43dc0382003c3d",
+        "evidence": "try { Invoke-RestMethod -Uri \"http://127.0.0.1:$Port/health\" -TimeoutSec 2 | Out-Null; \"busy\" } catch { \"free\" }",
+        "fixable": false,
+        "hunk": "764fedce1afd:scripts/promote.ps1#1",
+        "interaction": "",
+        "introduced": true,
+        "line": 61,
+        "manually_fixed": true,
+        "message": "Get-PortState maps every failed health request to 'free': a server still loading (HTTP 503) or any foreign HTTP service on the port passes the busy guard, so promotion performs the ~145 MB copies and only fails later inside Start-Llama's own check.",
+        "patch_new": "",
+        "patch_old": "",
+        "path": "scripts/promote.ps1",
+        "repaired": false,
+        "reproducible": false,
+        "severity": "low",
+        "source": "review",
+        "symbol": ""
+      },
+      {
+        "category": "improvement",
+        "code": "review-port-state-conflation",
+        "commit": "764fedce1afd0866c7db9987ef43dc0382003c3d",
+        "evidence": "try { Invoke-RestMethod -Uri \"http://127.0.0.1:$Port/health\" -TimeoutSec 2 | Out-Null; \"busy\" } catch { \"free\" }",
+        "fixable": false,
+        "hunk": "764fedce1afd:scripts/promote.ps1#1",
+        "interaction": "",
+        "introduced": true,
+        "line": 61,
+        "manually_fixed": true,
+        "message": "Get-PortState maps every failed health request to 'free': a server still loading (HTTP 503) or any foreign HTTP service on the port passes the busy guard, so promotion performs the ~145 MB copies and only fails later inside Start-Llama's own check.",
+        "patch_new": "",
+        "patch_old": "",
+        "path": "scripts/promote.ps1",
+        "repaired": false,
+        "reproducible": false,
+        "severity": "low",
+        "source": "review",
+        "symbol": ""
+      },
+      {
+        "category": "improvement",
+        "code": "review-port-state-conflation",
+        "commit": "764fedce1afd0866c7db9987ef43dc0382003c3d",
+        "evidence": "try { Invoke-RestMethod -Uri \"http://127.0.0.1:$Port/health\" -TimeoutSec 2 | Out-Null; \"busy\" } catch { \"free\" }",
+        "fixable": false,
+        "hunk": "764fedce1afd:scripts/promote.ps1#1",
+        "interaction": "",
+        "introduced": true,
+        "line": 61,
+        "manually_fixed": true,
+        "message": "Get-PortState maps every failed health request to 'free': a server still loading (HTTP 503) or any foreign HTTP service on the port passes the busy guard, so promotion performs the ~145 MB copies and only fails later inside Start-Llama's own check.",
+        "patch_new": "",
+        "patch_old": "",
+        "path": "scripts/promote.ps1",
+        "repaired": false,
+        "reproducible": false,
+        "severity": "low",
+        "source": "review",
+        "symbol": ""
+      },
+      {
+        "category": "improvement",
+        "code": "review-port-state-conflation",
+        "commit": "764fedce1afd0866c7db9987ef43dc0382003c3d",
+        "evidence": "try { Invoke-RestMethod -Uri \"http://127.0.0.1:$Port/health\" -TimeoutSec 2 | Out-Null; \"busy\" } catch { \"free\" }",
+        "fixable": false,
+        "hunk": "764fedce1afd:scripts/promote.ps1#1",
+        "interaction": "",
+        "introduced": true,
+        "line": 61,
+        "manually_fixed": true,
+        "message": "Get-PortState maps every failed health request to 'free': a server still loading (HTTP 503) or any foreign HTTP service on the port passes the busy guard, so promotion performs the ~145 MB copies and only fails later inside Start-Llama's own check.",
+        "patch_new": "",
+        "patch_old": "",
+        "path": "scripts/promote.ps1",
+        "repaired": false,
+        "reproducible": false,
+        "severity": "low",
+        "source": "review",
+        "symbol": ""
+      },
+      {
+        "category": "improvement",
+        "code": "review-port-state-conflation",
+        "commit": "764fedce1afd0866c7db9987ef43dc0382003c3d",
+        "evidence": "try { Invoke-RestMethod -Uri \"http://127.0.0.1:$Port/health\" -TimeoutSec 2 | Out-Null; \"busy\" } catch { \"free\" }",
+        "fixable": false,
+        "hunk": "764fedce1afd:scripts/promote.ps1#1",
+        "interaction": "",
+        "introduced": true,
+        "line": 61,
+        "manually_fixed": true,
+        "message": "Get-PortState maps every failed health request to 'free': a server still loading (HTTP 503) or any foreign HTTP service on the port passes the busy guard, so promotion performs the ~145 MB copies and only fails later inside Start-Llama's own check.",
+        "patch_new": "",
+        "patch_old": "",
+        "path": "scripts/promote.ps1",
+        "repaired": false,
+        "reproducible": false,
+        "severity": "low",
+        "source": "review",
+        "symbol": ""
+      },
       {
         "category": "improvement",
         "code": "review-port-state-conflation",
@@ -464,20 +590,60 @@
     ],
     "repairs": [],
     "review": {
-      "attestations": [],
+      "attestations": [
+        {
+          "id": "90c4829e69c6:.aikit/decisions.md#1",
+          "note": "Checked the scale-compounding correction against the in-place multiply in src/gguf.rs and the append-only ADR formatting used by the register.",
+          "quote": "### ADR-151: Correction — wave 28's \"extension\" double-scaled the adopted band"
+        },
+        {
+          "id": "90c4829e69c6:.aikit/guidelines.md#1",
+          "note": "Confirmed the new G-006 rule sits after G-005 in order and its wording matches the ADR-151 consequence text.",
+          "quote": "- **G-006** (user): A candidate chain is a delta from the current incumbent: never re-apply an edit the incumbent already carries, because scale multiplies in place and would compound (ADR-151)."
+        },
+        {
+          "id": "764fedce1afd:.aikit/decisions.md#1",
+          "note": "Cross-checked the recorded refusal list, sidecar fields and -SkipBaselines behaviour against the actual promote.ps1 body.",
+          "quote": "### ADR-152: Adoption is one audited command, not a hand sequence"
+        },
+        {
+          "id": "764fedce1afd:README.md#1",
+          "note": "Read the replaced pipeline paragraph end to end; its promote.ps1 and -Preflight description matches the script implementation.",
+          "quote": "- **Measurement pipeline (`scripts/`)**: `screen.ps1` stages candidate screens (Q0 all-fail, Q1 quick fragility, Q2 a 30-item generated code-long collapse probe at a -20pp threshold that rejects only at six net losses (p=0.02; a smaller dip is recorded as floor_limited and the full gate decides; ADR-146), S1, then the cached-baseline v4 gate; Q2 exists because the authored code-long family is blind to a three-argument code-generation collapse, and it caught the full-zero positive control at -60pp in under 30 seconds; ADR-130). S1 rejects only on a paired McNemar p<0.05 with headroom: at n=30 a four-item dip is p=0.125, so it is recorded as `floor_limited` with `items_lost`/`items_gained` and the full gate (105-139 items per family) decides instead (ADR-144). `confirm.ps1` records fresh-seed confirmation with deterministic arms and stops a candidate as soon as one family reaches the -5pp floor that `decide.ps1` rejects on, but only when that family can resolve the floor (at least a third of its items passing and at least three net item losses; a smaller dip is recorded as `floor_limited` and the run continues, because one or two items cannot resolve the floor; a more aggressive `-StopOnFloor` is refused; `-NoEarlyStop` measures everything; ADR-122/-126/-129). A run deletes derived sweeps first and refuses to start over leftover arms without `-Resume` or `-Fresh`; `-Resume` reuses a pair only when it matches this run's seed, item count, generator and determinism mode, and reports `resumed_categories` (ADR-142). `decide.ps1` applies the adoption rules and refuses non-deterministic evidence (`-ScreenWave` points a re-confirmation at the wave that screened the candidate), annotating any floor reason with the candidate's latest high-n resolution; `rebuild.ps1` recreates a candidate model bit-for-bit from its spec chain, and `promote.ps1` performs an adoption as one audited sequence: a versioned copy, the live `adopt-current.gguf` alias, an `adopt-current.json` identity sidecar with the SHA-256, and re-recording of both baseline sets, with `-Preflight` to check every precondition without writing (ADR-152). `lib.ps1` resolves paths and honours `ANVIL_MODELS_DIR`, `ANVIL_LLAMA_SERVER`, `ANVIL_INCUMBENT` and `ANVIL_PORT_*`. GGUFs live in the model store; reports and `runs/measurements.jsonl` stay under the git-ignored `runs/` (ADR-119/-138)."
+        },
+        {
+          "id": "764fedce1afd:README.md#2",
+          "note": "Verified the tree listing gains both new script entries with the directory connectors adjusted so tests/ stays the last child.",
+          "quote": "│   ├── baseline-v4.ps1      <- re-record the v4 baseline cache"
+        },
+        {
+          "id": "764fedce1afd:scripts/baseline-v4.ps1#1",
+          "note": "Traced the recorder: both arms probe the incumbent, the report must say baseline_source=probed and complete, and finally stops both servers.",
+          "quote": "# Record the v4 baseline cache against the live incumbent (ADR-149/-152)."
+        },
+        {
+          "id": "764fedce1afd:scripts/promote.ps1#1",
+          "note": "Followed the full adoption sequence: label regex, four-byte magic read, double hash verification, archive naming, identity sidecar write.",
+          "quote": "# Promote a measured candidate to the live incumbent (ADR-149/-152)."
+        },
+        {
+          "id": "764fedce1afd:scripts/tests/promote-preflight.ps1#1",
+          "note": "Checked each fixture refusal asserts the exit code plus its Why-message substring, and every temporary store is removed in finally.",
+          "quote": "# Fixture-driven test for scripts/promote.ps1's refusals (ADR-152)."
+        },
+        {
+          "id": "764fedce1afd:scripts/tests/run.ps1#1",
+          "note": "Read the updated header comment which now lists the promotion fixture alongside the decide-rules suite it runs after.",
+          "quote": "# rules every model decision goes through (ADR-148), and"
+        },
+        {
+          "id": "764fedce1afd:scripts/tests/run.ps1#2",
+          "note": "Verified the new suite loop aborts on the first non-zero exit and only returns zero after both fixtures pass.",
+          "quote": "foreach ($suite in 'decide-rules.ps1', 'promote-preflight.ps1') {"
+        }
+      ],
       "coverage": {
-        "carried": [
-          "764fedce1afd:.aikit/decisions.md#1",
-          "764fedce1afd:README.md#1",
-          "764fedce1afd:README.md#2",
-          "764fedce1afd:scripts/baseline-v4.ps1#1",
-          "764fedce1afd:scripts/promote.ps1#1",
-          "764fedce1afd:scripts/tests/promote-preflight.ps1#1",
-          "764fedce1afd:scripts/tests/run.ps1#1",
-          "764fedce1afd:scripts/tests/run.ps1#2",
-          "90c4829e69c6:.aikit/decisions.md#1",
-          "90c4829e69c6:.aikit/guidelines.md#1"
-        ],
+        "carried": [],
         "invalid": [],
         "missing": [],
         "reported": 10,
@@ -10638,7 +10804,7 @@
             }
           ],
           "counts": {
-            "improvement": 6
+            "improvement": 12
           },
           "delivery": {
             "commit": "",
@@ -10649,6 +10815,132 @@
             "timestamp": null
           },
           "findings": [
+            {
+              "category": "improvement",
+              "code": "review-port-state-conflation",
+              "commit": "764fedce1afd0866c7db9987ef43dc0382003c3d",
+              "evidence": "try { Invoke-RestMethod -Uri \"http://127.0.0.1:$Port/health\" -TimeoutSec 2 | Out-Null; \"busy\" } catch { \"free\" }",
+              "fixable": false,
+              "hunk": "764fedce1afd:scripts/promote.ps1#1",
+              "interaction": "",
+              "introduced": true,
+              "line": 61,
+              "manually_fixed": true,
+              "message": "Get-PortState maps every failed health request to 'free': a server still loading (HTTP 503) or any foreign HTTP service on the port passes the busy guard, so promotion performs the ~145 MB copies and only fails later inside Start-Llama's own check.",
+              "patch_new": "",
+              "patch_old": "",
+              "path": "scripts/promote.ps1",
+              "repaired": false,
+              "reproducible": false,
+              "severity": "low",
+              "source": "review",
+              "symbol": ""
+            },
+            {
+              "category": "improvement",
+              "code": "review-port-state-conflation",
+              "commit": "764fedce1afd0866c7db9987ef43dc0382003c3d",
+              "evidence": "try { Invoke-RestMethod -Uri \"http://127.0.0.1:$Port/health\" -TimeoutSec 2 | Out-Null; \"busy\" } catch { \"free\" }",
+              "fixable": false,
+              "hunk": "764fedce1afd:scripts/promote.ps1#1",
+              "interaction": "",
+              "introduced": true,
+              "line": 61,
+              "manually_fixed": true,
+              "message": "Get-PortState maps every failed health request to 'free': a server still loading (HTTP 503) or any foreign HTTP service on the port passes the busy guard, so promotion performs the ~145 MB copies and only fails later inside Start-Llama's own check.",
+              "patch_new": "",
+              "patch_old": "",
+              "path": "scripts/promote.ps1",
+              "repaired": false,
+              "reproducible": false,
+              "severity": "low",
+              "source": "review",
+              "symbol": ""
+            },
+            {
+              "category": "improvement",
+              "code": "review-port-state-conflation",
+              "commit": "764fedce1afd0866c7db9987ef43dc0382003c3d",
+              "evidence": "try { Invoke-RestMethod -Uri \"http://127.0.0.1:$Port/health\" -TimeoutSec 2 | Out-Null; \"busy\" } catch { \"free\" }",
+              "fixable": false,
+              "hunk": "764fedce1afd:scripts/promote.ps1#1",
+              "interaction": "",
+              "introduced": true,
+              "line": 61,
+              "manually_fixed": true,
+              "message": "Get-PortState maps every failed health request to 'free': a server still loading (HTTP 503) or any foreign HTTP service on the port passes the busy guard, so promotion performs the ~145 MB copies and only fails later inside Start-Llama's own check.",
+              "patch_new": "",
+              "patch_old": "",
+              "path": "scripts/promote.ps1",
+              "repaired": false,
+              "reproducible": false,
+              "severity": "low",
+              "source": "review",
+              "symbol": ""
+            },
+            {
+              "category": "improvement",
+              "code": "review-port-state-conflation",
+              "commit": "764fedce1afd0866c7db9987ef43dc0382003c3d",
+              "evidence": "try { Invoke-RestMethod -Uri \"http://127.0.0.1:$Port/health\" -TimeoutSec 2 | Out-Null; \"busy\" } catch { \"free\" }",
+              "fixable": false,
+              "hunk": "764fedce1afd:scripts/promote.ps1#1",
+              "interaction": "",
+              "introduced": true,
+              "line": 61,
+              "manually_fixed": true,
+              "message": "Get-PortState maps every failed health request to 'free': a server still loading (HTTP 503) or any foreign HTTP service on the port passes the busy guard, so promotion performs the ~145 MB copies and only fails later inside Start-Llama's own check.",
+              "patch_new": "",
+              "patch_old": "",
+              "path": "scripts/promote.ps1",
+              "repaired": false,
+              "reproducible": false,
+              "severity": "low",
+              "source": "review",
+              "symbol": ""
+            },
+            {
+              "category": "improvement",
+              "code": "review-port-state-conflation",
+              "commit": "764fedce1afd0866c7db9987ef43dc0382003c3d",
+              "evidence": "try { Invoke-RestMethod -Uri \"http://127.0.0.1:$Port/health\" -TimeoutSec 2 | Out-Null; \"busy\" } catch { \"free\" }",
+              "fixable": false,
+              "hunk": "764fedce1afd:scripts/promote.ps1#1",
+              "interaction": "",
+              "introduced": true,
+              "line": 61,
+              "manually_fixed": true,
+              "message": "Get-PortState maps every failed health request to 'free': a server still loading (HTTP 503) or any foreign HTTP service on the port passes the busy guard, so promotion performs the ~145 MB copies and only fails later inside Start-Llama's own check.",
+              "patch_new": "",
+              "patch_old": "",
+              "path": "scripts/promote.ps1",
+              "repaired": false,
+              "reproducible": false,
+              "severity": "low",
+              "source": "review",
+              "symbol": ""
+            },
+            {
+              "category": "improvement",
+              "code": "review-port-state-conflation",
+              "commit": "764fedce1afd0866c7db9987ef43dc0382003c3d",
+              "evidence": "try { Invoke-RestMethod -Uri \"http://127.0.0.1:$Port/health\" -TimeoutSec 2 | Out-Null; \"busy\" } catch { \"free\" }",
+              "fixable": false,
+              "hunk": "764fedce1afd:scripts/promote.ps1#1",
+              "interaction": "",
+              "introduced": true,
+              "line": 61,
+              "manually_fixed": true,
+              "message": "Get-PortState maps every failed health request to 'free': a server still loading (HTTP 503) or any foreign HTTP service on the port passes the busy guard, so promotion performs the ~145 MB copies and only fails later inside Start-Llama's own check.",
+              "patch_new": "",
+              "patch_old": "",
+              "path": "scripts/promote.ps1",
+              "repaired": false,
+              "reproducible": false,
+              "severity": "low",
+              "source": "review",
+              "symbol": ""
+            },
             {
               "category": "improvement",
               "code": "review-port-state-conflation",
@@ -10822,20 +11114,60 @@
           ],
           "repairs": [],
           "review": {
-            "attestations": [],
+            "attestations": [
+              {
+                "id": "90c4829e69c6:.aikit/decisions.md#1",
+                "note": "Checked the scale-compounding correction against the in-place multiply in src/gguf.rs and the append-only ADR formatting used by the register.",
+                "quote": "### ADR-151: Correction — wave 28's \"extension\" double-scaled the adopted band"
+              },
+              {
+                "id": "90c4829e69c6:.aikit/guidelines.md#1",
+                "note": "Confirmed the new G-006 rule sits after G-005 in order and its wording matches the ADR-151 consequence text.",
+                "quote": "- **G-006** (user): A candidate chain is a delta from the current incumbent: never re-apply an edit the incumbent already carries, because scale multiplies in place and would compound (ADR-151)."
+              },
+              {
+                "id": "764fedce1afd:.aikit/decisions.md#1",
+                "note": "Cross-checked the recorded refusal list, sidecar fields and -SkipBaselines behaviour against the actual promote.ps1 body.",
+                "quote": "### ADR-152: Adoption is one audited command, not a hand sequence"
+              },
+              {
+                "id": "764fedce1afd:README.md#1",
+                "note": "Read the replaced pipeline paragraph end to end; its promote.ps1 and -Preflight description matches the script implementation.",
+                "quote": "- **Measurement pipeline (`scripts/`)**: `screen.ps1` stages candidate screens (Q0 all-fail, Q1 quick fragility, Q2 a 30-item generated code-long collapse probe at a -20pp threshold that rejects only at six net losses (p=0.02; a smaller dip is recorded as floor_limited and the full gate decides; ADR-146), S1, then the cached-baseline v4 gate; Q2 exists because the authored code-long family is blind to a three-argument code-generation collapse, and it caught the full-zero positive control at -60pp in under 30 seconds; ADR-130). S1 rejects only on a paired McNemar p<0.05 with headroom: at n=30 a four-item dip is p=0.125, so it is recorded as `floor_limited` with `items_lost`/`items_gained` and the full gate (105-139 items per family) decides instead (ADR-144). `confirm.ps1` records fresh-seed confirmation with deterministic arms and stops a candidate as soon as one family reaches the -5pp floor that `decide.ps1` rejects on, but only when that family can resolve the floor (at least a third of its items passing and at least three net item losses; a smaller dip is recorded as `floor_limited` and the run continues, because one or two items cannot resolve the floor; a more aggressive `-StopOnFloor` is refused; `-NoEarlyStop` measures everything; ADR-122/-126/-129). A run deletes derived sweeps first and refuses to start over leftover arms without `-Resume` or `-Fresh`; `-Resume` reuses a pair only when it matches this run's seed, item count, generator and determinism mode, and reports `resumed_categories` (ADR-142). `decide.ps1` applies the adoption rules and refuses non-deterministic evidence (`-ScreenWave` points a re-confirmation at the wave that screened the candidate), annotating any floor reason with the candidate's latest high-n resolution; `rebuild.ps1` recreates a candidate model bit-for-bit from its spec chain, and `promote.ps1` performs an adoption as one audited sequence: a versioned copy, the live `adopt-current.gguf` alias, an `adopt-current.json` identity sidecar with the SHA-256, and re-recording of both baseline sets, with `-Preflight` to check every precondition without writing (ADR-152). `lib.ps1` resolves paths and honours `ANVIL_MODELS_DIR`, `ANVIL_LLAMA_SERVER`, `ANVIL_INCUMBENT` and `ANVIL_PORT_*`. GGUFs live in the model store; reports and `runs/measurements.jsonl` stay under the git-ignored `runs/` (ADR-119/-138)."
+              },
+              {
+                "id": "764fedce1afd:README.md#2",
+                "note": "Verified the tree listing gains both new script entries with the directory connectors adjusted so tests/ stays the last child.",
+                "quote": "│   ├── baseline-v4.ps1      <- re-record the v4 baseline cache"
+              },
+              {
+                "id": "764fedce1afd:scripts/baseline-v4.ps1#1",
+                "note": "Traced the recorder: both arms probe the incumbent, the report must say baseline_source=probed and complete, and finally stops both servers.",
+                "quote": "# Record the v4 baseline cache against the live incumbent (ADR-149/-152)."
+              },
+              {
+                "id": "764fedce1afd:scripts/promote.ps1#1",
+                "note": "Followed the full adoption sequence: label regex, four-byte magic read, double hash verification, archive naming, identity sidecar write.",
+                "quote": "# Promote a measured candidate to the live incumbent (ADR-149/-152)."
+              },
+              {
+                "id": "764fedce1afd:scripts/tests/promote-preflight.ps1#1",
+                "note": "Checked each fixture refusal asserts the exit code plus its Why-message substring, and every temporary store is removed in finally.",
+                "quote": "# Fixture-driven test for scripts/promote.ps1's refusals (ADR-152)."
+              },
+              {
+                "id": "764fedce1afd:scripts/tests/run.ps1#1",
+                "note": "Read the updated header comment which now lists the promotion fixture alongside the decide-rules suite it runs after.",
+                "quote": "# rules every model decision goes through (ADR-148), and"
+              },
+              {
+                "id": "764fedce1afd:scripts/tests/run.ps1#2",
+                "note": "Verified the new suite loop aborts on the first non-zero exit and only returns zero after both fixtures pass.",
+                "quote": "foreach ($suite in 'decide-rules.ps1', 'promote-preflight.ps1') {"
+              }
+            ],
             "coverage": {
-              "carried": [
-                "764fedce1afd:.aikit/decisions.md#1",
-                "764fedce1afd:README.md#1",
-                "764fedce1afd:README.md#2",
-                "764fedce1afd:scripts/baseline-v4.ps1#1",
-                "764fedce1afd:scripts/promote.ps1#1",
-                "764fedce1afd:scripts/tests/promote-preflight.ps1#1",
-                "764fedce1afd:scripts/tests/run.ps1#1",
-                "764fedce1afd:scripts/tests/run.ps1#2",
-                "90c4829e69c6:.aikit/decisions.md#1",
-                "90c4829e69c6:.aikit/guidelines.md#1"
-              ],
+              "carried": [],
               "invalid": [],
               "missing": [],
               "reported": 10,
@@ -11105,7 +11437,7 @@
           }
         ],
         "counts": {
-          "improvement": 6
+          "improvement": 12
         },
         "delivery": {
           "commit": "",
@@ -11116,6 +11448,132 @@
           "timestamp": null
         },
         "findings": [
+          {
+            "category": "improvement",
+            "code": "review-port-state-conflation",
+            "commit": "764fedce1afd0866c7db9987ef43dc0382003c3d",
+            "evidence": "try { Invoke-RestMethod -Uri \"http://127.0.0.1:$Port/health\" -TimeoutSec 2 | Out-Null; \"busy\" } catch { \"free\" }",
+            "fixable": false,
+            "hunk": "764fedce1afd:scripts/promote.ps1#1",
+            "interaction": "",
+            "introduced": true,
+            "line": 61,
+            "manually_fixed": true,
+            "message": "Get-PortState maps every failed health request to 'free': a server still loading (HTTP 503) or any foreign HTTP service on the port passes the busy guard, so promotion performs the ~145 MB copies and only fails later inside Start-Llama's own check.",
+            "patch_new": "",
+            "patch_old": "",
+            "path": "scripts/promote.ps1",
+            "repaired": false,
+            "reproducible": false,
+            "severity": "low",
+            "source": "review",
+            "symbol": ""
+          },
+          {
+            "category": "improvement",
+            "code": "review-port-state-conflation",
+            "commit": "764fedce1afd0866c7db9987ef43dc0382003c3d",
+            "evidence": "try { Invoke-RestMethod -Uri \"http://127.0.0.1:$Port/health\" -TimeoutSec 2 | Out-Null; \"busy\" } catch { \"free\" }",
+            "fixable": false,
+            "hunk": "764fedce1afd:scripts/promote.ps1#1",
+            "interaction": "",
+            "introduced": true,
+            "line": 61,
+            "manually_fixed": true,
+            "message": "Get-PortState maps every failed health request to 'free': a server still loading (HTTP 503) or any foreign HTTP service on the port passes the busy guard, so promotion performs the ~145 MB copies and only fails later inside Start-Llama's own check.",
+            "patch_new": "",
+            "patch_old": "",
+            "path": "scripts/promote.ps1",
+            "repaired": false,
+            "reproducible": false,
+            "severity": "low",
+            "source": "review",
+            "symbol": ""
+          },
+          {
+            "category": "improvement",
+            "code": "review-port-state-conflation",
+            "commit": "764fedce1afd0866c7db9987ef43dc0382003c3d",
+            "evidence": "try { Invoke-RestMethod -Uri \"http://127.0.0.1:$Port/health\" -TimeoutSec 2 | Out-Null; \"busy\" } catch { \"free\" }",
+            "fixable": false,
+            "hunk": "764fedce1afd:scripts/promote.ps1#1",
+            "interaction": "",
+            "introduced": true,
+            "line": 61,
+            "manually_fixed": true,
+            "message": "Get-PortState maps every failed health request to 'free': a server still loading (HTTP 503) or any foreign HTTP service on the port passes the busy guard, so promotion performs the ~145 MB copies and only fails later inside Start-Llama's own check.",
+            "patch_new": "",
+            "patch_old": "",
+            "path": "scripts/promote.ps1",
+            "repaired": false,
+            "reproducible": false,
+            "severity": "low",
+            "source": "review",
+            "symbol": ""
+          },
+          {
+            "category": "improvement",
+            "code": "review-port-state-conflation",
+            "commit": "764fedce1afd0866c7db9987ef43dc0382003c3d",
+            "evidence": "try { Invoke-RestMethod -Uri \"http://127.0.0.1:$Port/health\" -TimeoutSec 2 | Out-Null; \"busy\" } catch { \"free\" }",
+            "fixable": false,
+            "hunk": "764fedce1afd:scripts/promote.ps1#1",
+            "interaction": "",
+            "introduced": true,
+            "line": 61,
+            "manually_fixed": true,
+            "message": "Get-PortState maps every failed health request to 'free': a server still loading (HTTP 503) or any foreign HTTP service on the port passes the busy guard, so promotion performs the ~145 MB copies and only fails later inside Start-Llama's own check.",
+            "patch_new": "",
+            "patch_old": "",
+            "path": "scripts/promote.ps1",
+            "repaired": false,
+            "reproducible": false,
+            "severity": "low",
+            "source": "review",
+            "symbol": ""
+          },
+          {
+            "category": "improvement",
+            "code": "review-port-state-conflation",
+            "commit": "764fedce1afd0866c7db9987ef43dc0382003c3d",
+            "evidence": "try { Invoke-RestMethod -Uri \"http://127.0.0.1:$Port/health\" -TimeoutSec 2 | Out-Null; \"busy\" } catch { \"free\" }",
+            "fixable": false,
+            "hunk": "764fedce1afd:scripts/promote.ps1#1",
+            "interaction": "",
+            "introduced": true,
+            "line": 61,
+            "manually_fixed": true,
+            "message": "Get-PortState maps every failed health request to 'free': a server still loading (HTTP 503) or any foreign HTTP service on the port passes the busy guard, so promotion performs the ~145 MB copies and only fails later inside Start-Llama's own check.",
+            "patch_new": "",
+            "patch_old": "",
+            "path": "scripts/promote.ps1",
+            "repaired": false,
+            "reproducible": false,
+            "severity": "low",
+            "source": "review",
+            "symbol": ""
+          },
+          {
+            "category": "improvement",
+            "code": "review-port-state-conflation",
+            "commit": "764fedce1afd0866c7db9987ef43dc0382003c3d",
+            "evidence": "try { Invoke-RestMethod -Uri \"http://127.0.0.1:$Port/health\" -TimeoutSec 2 | Out-Null; \"busy\" } catch { \"free\" }",
+            "fixable": false,
+            "hunk": "764fedce1afd:scripts/promote.ps1#1",
+            "interaction": "",
+            "introduced": true,
+            "line": 61,
+            "manually_fixed": true,
+            "message": "Get-PortState maps every failed health request to 'free': a server still loading (HTTP 503) or any foreign HTTP service on the port passes the busy guard, so promotion performs the ~145 MB copies and only fails later inside Start-Llama's own check.",
+            "patch_new": "",
+            "patch_old": "",
+            "path": "scripts/promote.ps1",
+            "repaired": false,
+            "reproducible": false,
+            "severity": "low",
+            "source": "review",
+            "symbol": ""
+          },
           {
             "category": "improvement",
             "code": "review-port-state-conflation",
@@ -11289,20 +11747,60 @@
         ],
         "repairs": [],
         "review": {
-          "attestations": [],
+          "attestations": [
+            {
+              "id": "90c4829e69c6:.aikit/decisions.md#1",
+              "note": "Checked the scale-compounding correction against the in-place multiply in src/gguf.rs and the append-only ADR formatting used by the register.",
+              "quote": "### ADR-151: Correction — wave 28's \"extension\" double-scaled the adopted band"
+            },
+            {
+              "id": "90c4829e69c6:.aikit/guidelines.md#1",
+              "note": "Confirmed the new G-006 rule sits after G-005 in order and its wording matches the ADR-151 consequence text.",
+              "quote": "- **G-006** (user): A candidate chain is a delta from the current incumbent: never re-apply an edit the incumbent already carries, because scale multiplies in place and would compound (ADR-151)."
+            },
+            {
+              "id": "764fedce1afd:.aikit/decisions.md#1",
+              "note": "Cross-checked the recorded refusal list, sidecar fields and -SkipBaselines behaviour against the actual promote.ps1 body.",
+              "quote": "### ADR-152: Adoption is one audited command, not a hand sequence"
+            },
+            {
+              "id": "764fedce1afd:README.md#1",
+              "note": "Read the replaced pipeline paragraph end to end; its promote.ps1 and -Preflight description matches the script implementation.",
+              "quote": "- **Measurement pipeline (`scripts/`)**: `screen.ps1` stages candidate screens (Q0 all-fail, Q1 quick fragility, Q2 a 30-item generated code-long collapse probe at a -20pp threshold that rejects only at six net losses (p=0.02; a smaller dip is recorded as floor_limited and the full gate decides; ADR-146), S1, then the cached-baseline v4 gate; Q2 exists because the authored code-long family is blind to a three-argument code-generation collapse, and it caught the full-zero positive control at -60pp in under 30 seconds; ADR-130). S1 rejects only on a paired McNemar p<0.05 with headroom: at n=30 a four-item dip is p=0.125, so it is recorded as `floor_limited` with `items_lost`/`items_gained` and the full gate (105-139 items per family) decides instead (ADR-144). `confirm.ps1` records fresh-seed confirmation with deterministic arms and stops a candidate as soon as one family reaches the -5pp floor that `decide.ps1` rejects on, but only when that family can resolve the floor (at least a third of its items passing and at least three net item losses; a smaller dip is recorded as `floor_limited` and the run continues, because one or two items cannot resolve the floor; a more aggressive `-StopOnFloor` is refused; `-NoEarlyStop` measures everything; ADR-122/-126/-129). A run deletes derived sweeps first and refuses to start over leftover arms without `-Resume` or `-Fresh`; `-Resume` reuses a pair only when it matches this run's seed, item count, generator and determinism mode, and reports `resumed_categories` (ADR-142). `decide.ps1` applies the adoption rules and refuses non-deterministic evidence (`-ScreenWave` points a re-confirmation at the wave that screened the candidate), annotating any floor reason with the candidate's latest high-n resolution; `rebuild.ps1` recreates a candidate model bit-for-bit from its spec chain, and `promote.ps1` performs an adoption as one audited sequence: a versioned copy, the live `adopt-current.gguf` alias, an `adopt-current.json` identity sidecar with the SHA-256, and re-recording of both baseline sets, with `-Preflight` to check every precondition without writing (ADR-152). `lib.ps1` resolves paths and honours `ANVIL_MODELS_DIR`, `ANVIL_LLAMA_SERVER`, `ANVIL_INCUMBENT` and `ANVIL_PORT_*`. GGUFs live in the model store; reports and `runs/measurements.jsonl` stay under the git-ignored `runs/` (ADR-119/-138)."
+            },
+            {
+              "id": "764fedce1afd:README.md#2",
+              "note": "Verified the tree listing gains both new script entries with the directory connectors adjusted so tests/ stays the last child.",
+              "quote": "│   ├── baseline-v4.ps1      <- re-record the v4 baseline cache"
+            },
+            {
+              "id": "764fedce1afd:scripts/baseline-v4.ps1#1",
+              "note": "Traced the recorder: both arms probe the incumbent, the report must say baseline_source=probed and complete, and finally stops both servers.",
+              "quote": "# Record the v4 baseline cache against the live incumbent (ADR-149/-152)."
+            },
+            {
+              "id": "764fedce1afd:scripts/promote.ps1#1",
+              "note": "Followed the full adoption sequence: label regex, four-byte magic read, double hash verification, archive naming, identity sidecar write.",
+              "quote": "# Promote a measured candidate to the live incumbent (ADR-149/-152)."
+            },
+            {
+              "id": "764fedce1afd:scripts/tests/promote-preflight.ps1#1",
+              "note": "Checked each fixture refusal asserts the exit code plus its Why-message substring, and every temporary store is removed in finally.",
+              "quote": "# Fixture-driven test for scripts/promote.ps1's refusals (ADR-152)."
+            },
+            {
+              "id": "764fedce1afd:scripts/tests/run.ps1#1",
+              "note": "Read the updated header comment which now lists the promotion fixture alongside the decide-rules suite it runs after.",
+              "quote": "# rules every model decision goes through (ADR-148), and"
+            },
+            {
+              "id": "764fedce1afd:scripts/tests/run.ps1#2",
+              "note": "Verified the new suite loop aborts on the first non-zero exit and only returns zero after both fixtures pass.",
+              "quote": "foreach ($suite in 'decide-rules.ps1', 'promote-preflight.ps1') {"
+            }
+          ],
           "coverage": {
-            "carried": [
-              "764fedce1afd:.aikit/decisions.md#1",
-              "764fedce1afd:README.md#1",
-              "764fedce1afd:README.md#2",
-              "764fedce1afd:scripts/baseline-v4.ps1#1",
-              "764fedce1afd:scripts/promote.ps1#1",
-              "764fedce1afd:scripts/tests/promote-preflight.ps1#1",
-              "764fedce1afd:scripts/tests/run.ps1#1",
-              "764fedce1afd:scripts/tests/run.ps1#2",
-              "90c4829e69c6:.aikit/decisions.md#1",
-              "90c4829e69c6:.aikit/guidelines.md#1"
-            ],
+            "carried": [],
             "invalid": [],
             "missing": [],
             "reported": 10,
@@ -11337,8 +11835,8 @@
       "status": "active",
       "step": 3,
       "stop": 0,
-      "total_commits": 328,
-      "updated": "2026-12-03 22:21:21",
+      "total_commits": 329,
+      "updated": "2026-12-03 22:24:14",
       "window": 39
     }
   ],
