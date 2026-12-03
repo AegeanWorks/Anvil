@@ -76,6 +76,7 @@ function Start-Llama([string]$Model, [int]$Port, [int]$Threads = 8, [int]$SlotCo
     # $Model, so refuse to start rather than trust the health check.
     if (-not (Test-Path $Server)) { throw "missing llama-server at '$Server'; set ANVIL_LLAMA_SERVER" }
     $busy = $false
+    # hygiene: allow any failure here means the port is free to start on
     try { Invoke-RestMethod -Uri "http://127.0.0.1:$Port/health" -TimeoutSec 2 | Out-Null; $busy = $true } catch { }
     if ($busy) { throw "port $Port already serves a model; stop that server before starting another" }
     $logDir = Join-Path $Root 'runs\logs'
@@ -104,6 +105,8 @@ function Start-Llama([string]$Model, [int]$Port, [int]$Threads = 8, [int]$SlotCo
                 }
                 return $process
             }
+        # hygiene: allow a failed poll is retried until the deadline; only the
+        # stale-server refusals above (messages starting "port ") rethrow
         } catch {
             if ($_.Exception.Message -like "port *") { throw }
         }
