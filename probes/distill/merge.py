@@ -30,8 +30,6 @@ def main():
     scale = cfg.get('merge_scale', 1.0)
     if scale != 1.0:
         # wave125 fallback: halving the delta halves the forgetting too
-        for mod in pm.base_model.named_modules():
-            pass
         for name, mod in pm.base_model.named_modules():
             if hasattr(mod, 'scaling'):
                 sc = mod.scaling
@@ -52,7 +50,7 @@ def main():
     r = subprocess_run = None
     import subprocess
     r = subprocess.run([sys.executable, conv, merged_dir, '--outfile', out_gguf, '--outtype', 'q8_0'],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, timeout=1800)
     if r.returncode != 0:
         raise SystemExit("Why: GGUF conversion failed. Fix: " + (r.stderr or r.stdout)[-300:])
     atomic_write_json(os.path.join(state_dir, f"merge-b{args.batch}.json"),

@@ -23,9 +23,10 @@ def main():
     state_dir = cfg['paths']['state_dir']
     rows_path = os.path.join(state_dir, 'distill-rows.jsonl')
 
-    rows = [json.loads(l) for l in open(rows_path, encoding='utf-8') if l.strip()]
-    train = [r for r in rows if r.get('donor_pass') and not r['student_pass']]
-    replay = [r for r in rows if r.get('donor_pass') and r['student_pass']]
+    with open(rows_path, encoding='utf-8') as fh:
+        rows = [json.loads(l) for l in fh if l.strip()]
+    train = [r for r in rows if r.get('donor_pass') and not r.get('student_pass')]
+    replay = [r for r in rows if r.get('donor_pass') and r.get('student_pass')]
     if not train:
         raise SystemExit("Why: no training rows (student-fail). Fix: run the synth stage first.")
     random.Random(cfg.get('seed', 47)).shuffle(train)

@@ -36,11 +36,11 @@ def main():
     if not os.path.exists(gguf):
         raise SystemExit(f"Why: no merged GGUF at {gguf}. Fix: run the merge stage first.")
 
-    log = open(os.path.join(ROOT, r"runs\logs\server-distill.log"), "a")
-    p = subprocess.Popen([SERVER, "-m", gguf, "--host", "127.0.0.1",
-                          "--port", str(cfg['student']['port'] + 1),
-                          "-t", "8", "-np", "1", "-c", "4096", "--no-webui", "-ngl", "99"],
-                         stdout=log, stderr=subprocess.STDOUT)
+    with open(os.path.join(ROOT, r"runs\logs\server-distill.log"), "a") as log:
+        p = subprocess.Popen([SERVER, "-m", gguf, "--host", "127.0.0.1",
+                              "--port", str(cfg['student']['port'] + 1),
+                              "-t", "8", "-np", "1", "-c", "4096", "--no-webui", "-ngl", "99"],
+                             stdout=log, stderr=subprocess.STDOUT)
     port_c = cfg['student']['port'] + 1
     if not health(port_c):
         p.kill()
@@ -56,11 +56,12 @@ def main():
                             "--baseline-model", cfg['student']['gguf'],
                             "--out", rf"runs\distill\gate-b{args.batch}.json",
                             "--timeout-ms", "300000"],
-                           cwd=ROOT, capture_output=True, text=True)
+                           cwd=ROOT, capture_output=True, text=True, timeout=3600)
         wall = time.time() - t0
         if r.returncode != 0:
             raise SystemExit("Why: gate failed. Fix: " + (r.stderr or r.stdout)[-300:])
-        res = json.load(open(os.path.join(ROOT, rf"runs\distill\gate-b{args.batch}.json"), encoding='utf-8'))
+        with open(os.path.join(ROOT, rf"runs\distill\gate-b{args.batch}.json"), encoding='utf-8') as fh:
+            res = json.load(fh)
         deltas = {c['category']: c['delta_pp'] for c in res.get('categories', [])}
         append_state(state_dir, 'gates.jsonl', {"batch": args.batch, "verdict": res.get('verdict'),
                                                 "pooled_p": res.get('pooled_p'), "deltas": deltas,

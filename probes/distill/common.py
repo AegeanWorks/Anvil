@@ -21,8 +21,9 @@ def _fsync(fd):
     wants durability where the OS allows it, never a crash on a cosmetic fsync."""
     try:
         os.fsync(fd)
-    except OSError:
-        pass
+    except OSError as exc:
+        if exc.errno != 9:  # EBADF: read-only handle on Windows
+            raise
 
 
 def atomic_write_json(path, obj):
@@ -35,10 +36,7 @@ def atomic_write_json(path, obj):
         _fsync(fh.fileno())
     os.replace(tmp, path)
     with open(path, 'rb') as fh:
-        try:
-            os.fsync(fh.fileno())
-        except OSError:
-            pass
+        _fsync(fh.fileno())
 
 
 def append_state(state_dir, name, obj):
@@ -48,19 +46,17 @@ def append_state(state_dir, name, obj):
     with open(p, 'a', encoding='utf-8', newline='\n') as fh:
         fh.write(json.dumps(obj, ensure_ascii=False) + "\n")
         fh.flush()
-        try:
-            os.fsync(fh.fileno())
-        except OSError:
-            pass
+        _fsync(fh.fileno())
 
 
 def read_done(state_dir, name, key):
     done = set()
     p = os.path.join(state_dir, name)
     if os.path.exists(p):
-        for line in open(p, encoding='utf-8'):
-            if line.strip():
-                done.add(key(json.loads(line)))
+        with open(p, encoding='utf-8') as fh:
+            for line in fh:
+                if line.strip():
+                    done.add(key(json.loads(line)))
     return done
 
 
