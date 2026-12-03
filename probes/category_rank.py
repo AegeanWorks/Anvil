@@ -142,9 +142,9 @@ def main():
                 break
         specific[fam] = hits
     out['category_specific'] = specific
+    if len(layers) > 1:
+        args.out = args.out.replace('.json', f'-l{layers[0]}-{layers[-1]}.json')
     with open(args.out, 'w', encoding='utf-8') as handle:
-        if len(layers) > 1:
-            args.out = args.out.replace('.json', f'-l{layers[0]}-{layers[-1]}.json')
         json.dump(out, handle, indent=1)
 
     for fam in families:

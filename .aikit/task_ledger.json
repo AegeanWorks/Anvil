@@ -13,45 +13,6 @@
   "checkpoints": [
     {
       "agent": "vibe:anvil-close",
-      "description": "[1/5] wave46 donor distillation: 27B donor (Qwen3.8-27B-TURBO IQ2_M, on disk) -> verified dataset -> CPU LoRA on Qwen2.5-0.5B -> merge to GGUF -> gate with mixed+full v6-big -> adopt via chain. M1 error analysis; M2 distill dataset; M3 train; M4 merge+gate; M5 ADR-201+chain",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "first method in the chain that injects capability rather than steering existing weights; targets the exact failing items; reuses wave125 train/merge pipeline and the existing grader as data filter",
-        "mitigation": "model risk: LoRA could regress strong families - full-gate no-regression rule plus merge-scale 0.5 fallback (wave125 precedent); donor risk: IQ2_M quantized teacher - every training row filtered by the real grader; state: atomic writes via existing tooling",
-        "risks": "contract: no anvil core changes; LoRA merge in HF land, chain root unchanged (G-009 untouched); dependency: needs HF safetensors of Qwen2.5-0.5B-Instruct, fallback GGUF->HF conversion if offline; concurrency: donor server on 8302, student on 8300, no port conflict, GPU contention affects tok/s telemetry only; state: baseline caches read-only inputs, new artifacts under runs/wave46/",
-        "why": "wave44 ADR-200 closed all steering classes; the only goal is model improvement, so the chain pivots to capability injection: distill the 27B donor into the 0.5B student on its exact failing items"
-      },
-      "phase": "planning",
-      "phase_num": 2,
-      "plan_digest": "4682e8fac559cac3cc40d1a8f8c5eb6505900cd05e6ba80e749b595051e9948b",
-      "status": "in_progress",
-      "task_id": "anvil-wave46",
-      "timestamp": 1796278074.39014,
-      "timestamp_str": "2026-12-03 09:07:54"
-    },
-    {
-      "agent": "unidentified",
-      "chore": true,
-      "description": "wave46 scope note recorded in ADR-200-era plan: context-general performance is sacrificeable (user decision); adoption no-regression rule now exempts the context family (SACRIFICEABLE in neuron_scan_mix.py)",
-      "phase": "chore",
-      "phase_num": 1,
-      "status": "completed",
-      "task_id": "chore-1796279152",
-      "timestamp": 1796279152.57113,
-      "timestamp_str": "2026-12-03 09:25:52"
-    },
-    {
-      "agent": "vibe:anvil-close",
-      "description": "Task 'anvil-wave46' abandoned: re-scoped: student switched to SmolLM2-135M and the distillation workflow must be integrated into anvil itself as first-class tooling (user decision); fresh task with the integrated design",
-      "phase": "abandoned",
-      "phase_num": 2,
-      "status": "abandoned",
-      "task_id": "anvil-wave46",
-      "timestamp": 1796279384.88658,
-      "timestamp_str": "2026-12-03 09:29:44"
-    },
-    {
-      "agent": "vibe:anvil-close",
       "description": "[1/5] wave47: distill 27B donor into SmolLM2-135M with the workflow integrated INTO anvil: new 'anvil distill' subcommand dispatching stage probes (synth/train/merge/gate/adopt), config-driven, resumable, chain-integrated (adopt = edge_chain set with gate evidence). M1 instrument+config; M2 synth; M3 train; M4 merge+gate; M5 adopt/ADR",
       "files_affected": [],
       "impact_assessment": {
@@ -108,47 +69,6 @@
       "task_id": "anvil-wave47",
       "timestamp": 1796306804.95557,
       "timestamp_str": "2026-12-03 17:06:44"
-    },
-    {
-      "agent": "reforge",
-      "description": "run started (start=3, step=3, stop=0)",
-      "files_affected": [],
-      "operator_task": "anvil-wave47",
-      "phase": "reforge run",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "reforge:run-1",
-      "timestamp": 1796322756.56362,
-      "timestamp_str": "2026-12-03 21:32:36"
-    },
-    {
-      "agent": "reforge",
-      "description": "Reforge stage 1: run-1 stage 1: window 3, 3 commit(s), 4 file(s) reviewed (unreviewed), 9 finding(s), 0 repaired, empty — nothing to commit (reliability=9)",
-      "files_affected": [
-        "probes/distill/merge.py",
-        "probes/distill/train.py",
-        "probes/distill/common.py",
-        "probes/distill/gate.py"
-      ],
-      "operator_task": "anvil-wave47",
-      "phase": "reforge stage 1",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "reforge:run-1",
-      "timestamp": 1796322757.89606,
-      "timestamp_str": "2026-12-03 21:32:37"
-    },
-    {
-      "agent": "reforge",
-      "description": "Reforge stage 1: stage 1 host review reviewed; run active; coverage 6/6",
-      "files_affected": [],
-      "operator_task": "anvil-wave47",
-      "phase": "reforge stage 1",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "reforge:run-1",
-      "timestamp": 1796322835.23311,
-      "timestamp_str": "2026-12-03 21:33:55"
     },
     {
       "agent": "reforge",
@@ -282,6 +202,80 @@
       "task_id": "reforge:run-1",
       "timestamp": 1796323570.75549,
       "timestamp_str": "2026-12-03 21:46:10"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 4: run-1 stage 4: window 12, 3 commit(s), 2 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, empty — nothing to commit",
+      "files_affected": [],
+      "operator_task": "anvil-wave47",
+      "phase": "reforge stage 4",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-1",
+      "timestamp": 1796323578.34609,
+      "timestamp_str": "2026-12-03 21:46:18"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 4: stage 4 host review reviewed; run active; coverage 2/2",
+      "files_affected": [],
+      "operator_task": "anvil-wave47",
+      "phase": "reforge stage 4",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-1",
+      "timestamp": 1796323595.29254,
+      "timestamp_str": "2026-12-03 21:46:35"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 5: run-1 stage 5: window 15, 3 commit(s), 4 file(s) reviewed (unreviewed), 2 finding(s), 0 repaired, empty — nothing to commit (reliability=2)",
+      "files_affected": [
+        "probes/forward_rank.py"
+      ],
+      "operator_task": "anvil-wave47",
+      "phase": "reforge stage 5",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-1",
+      "timestamp": 1796323600.83952,
+      "timestamp_str": "2026-12-03 21:46:40"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 5: stage 5 host review reviewed; run active; coverage 11/11",
+      "files_affected": [],
+      "operator_task": "anvil-wave47",
+      "phase": "reforge stage 5",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-1",
+      "timestamp": 1796323653.28603,
+      "timestamp_str": "2026-12-03 21:47:33"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 5: stage 5 host review partial; run active; coverage 0/11",
+      "files_affected": [],
+      "operator_task": "anvil-wave47",
+      "phase": "reforge stage 5",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-1",
+      "timestamp": 1796323684.93615,
+      "timestamp_str": "2026-12-03 21:48:04"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 5: stage 5 host review reviewed; run active; coverage 11/11",
+      "files_affected": [],
+      "operator_task": "anvil-wave47",
+      "phase": "reforge stage 5",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-1",
+      "timestamp": 1796323700.7263,
+      "timestamp_str": "2026-12-03 21:48:20"
     }
   ],
   "version": 1
