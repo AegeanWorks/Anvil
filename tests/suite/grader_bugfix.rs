@@ -1,6 +1,6 @@
 // The Rust grader must score a real code answer the way the calibrated
-// generation intends: spacing-insensitive containment, so `return a + b;` and
-// `return a+b;` both count as the fix while `return a * b;` does not.
+// generation intends: spacing-insensitive containment, so `return items[0];` and
+// `items[0]` both count as the fix while `items[1]` does not.
 use anvil::grading::{grade, kind, requires_external, GradeKind};
 use anvil::itemgen::generate_calibrated;
 use anvil::json::Json;

@@ -96,7 +96,10 @@
     "0aab409a0f86ab5d5aeb61c6b51ea271bc19b3f7",
     "98244405b1339da37f488f16e95fa5e5cfcda39d",
     "c3c40e3988fcf7ba1ad9e6c4203809a35a679893",
-    "0ee47e500685e4b70364b7e7aee76dbe532e30ce"
+    "0ee47e500685e4b70364b7e7aee76dbe532e30ce",
+    "9ed1af3107413c6171587050245095a915d05ceb",
+    "d37d5820d62b673a4a0365e073ca590194a165d4",
+    "15b6fe69c14aacaa0fc1ed47b389ff7795dc252a"
   ],
   "history": [],
   "last_audit": {
@@ -676,6 +679,24 @@
         "date": "2026-11-27T09:28:23+03:00",
         "sha": "0ee47e500685e4b70364b7e7aee76dbe532e30ce",
         "subject": "chore(anvil): record the anvil-calibrated-headroom task"
+      },
+      {
+        "author": "AI Assistant",
+        "date": "2026-11-27T09:28:10+03:00",
+        "sha": "9ed1af3107413c6171587050245095a915d05ceb",
+        "subject": "feat(anvil): calibrate exams for measured headroom"
+      },
+      {
+        "author": "AI Assistant",
+        "date": "2026-11-27T04:25:59+03:00",
+        "sha": "d37d5820d62b673a4a0365e073ca590194a165d4",
+        "subject": "chore(anvil): record the anvil-deterministic-evidence task"
+      },
+      {
+        "author": "AI Assistant",
+        "date": "2026-11-27T04:25:33+03:00",
+        "sha": "15b6fe69c14aacaa0fc1ed47b389ff7795dc252a",
+        "subject": "test(anvil): give the grader-descendant test a cold-start budget"
       }
     ],
     "counts": {
@@ -692,18 +713,18 @@
     "findings": [
       {
         "category": "review",
-        "code": "review-gate-limit-remedy-mismatch",
-        "commit": "98244405b1339da37f488f16e95fa5e5cfcda39d",
-        "evidence": "\"Why: {label} has {} items but only {} distinct prompt(s), so it measures a few samples, not {}. Fix: generate items that differ, or select fewer with --limit.\",",
+        "code": "review-doc-number-misquote",
+        "commit": "9ed1af3107413c6171587050245095a915d05ceb",
+        "evidence": "| `cal/reasoning` | multiply two numbers | 14/30 | 14/30 |",
         "fixable": true,
-        "hunk": "98244405b133:src/shell.rs#1",
+        "hunk": "9ed1af310741:docs/PERFORMANCE.md#1",
         "interaction": "",
         "introduced": true,
-        "line": 468,
-        "message": "refuse_degenerate is shared by probe-exam and gate, but its Fix hint says 'select fewer with --limit', a flag only probe-exam accepts; a gate user refusing a degenerate exam file is told to use a flag gate does not parse, so the documented remedy is wrong on that path. Name the remedy per path or qualify the flag.",
-        "patch_new": "        \"Why: {label} has {} items but only {} distinct prompt(s), so it measures a few samples, not {}. Fix: generate items that differ, or select fewer with --limit (probe-exam) or repair the exam file (gate).\",",
-        "patch_old": "        \"Why: {label} has {} items but only {} distinct prompt(s), so it measures a few samples, not {}. Fix: generate items that differ, or select fewer with --limit.\",",
-        "path": "src/shell.rs",
+        "line": 289,
+        "message": "The headroom table lists the before-v3 reasoning score as 14/30, but the pre-v3 measurement this column summarizes is 13/30: ADR-113's rebuilt baseline (decisions.md line 805 and runs/wave14/baseline-cal-reasoning.json, checks_passed 13) both record 13/30, and 14/30 is the post-v3 recalibration figure. The duplicated 14/30 | 14/30 makes the table claim reasoning was unchanged by the v3 rebuild wit",
+        "patch_new": "| `cal/reasoning` | multiply two numbers | 13/30 | 14/30 |",
+        "patch_old": "| `cal/reasoning` | multiply two numbers | 14/30 | 14/30 |",
+        "path": "docs/PERFORMANCE.md",
         "repaired": true,
         "reproducible": false,
         "severity": "low",
@@ -712,18 +733,18 @@
       },
       {
         "category": "review",
-        "code": "review-gate-limit-remedy-mismatch",
-        "commit": "98244405b1339da37f488f16e95fa5e5cfcda39d",
-        "evidence": "\"Why: {label} has {} items but only {} distinct prompt(s), so it measures a few samples, not {}. Fix: generate items that differ, or select fewer with --limit.\",",
+        "code": "review-doc-number-misquote",
+        "commit": "9ed1af3107413c6171587050245095a915d05ceb",
+        "evidence": "| `cal/reasoning` | multiply two numbers | 14/30 | 14/30 |",
         "fixable": true,
-        "hunk": "98244405b133:src/shell.rs#1",
+        "hunk": "9ed1af310741:docs/PERFORMANCE.md#1",
         "interaction": "",
         "introduced": true,
-        "line": 468,
-        "message": "refuse_degenerate is shared by probe-exam and gate, but its Fix hint says 'select fewer with --limit', a flag only probe-exam accepts; a gate user refusing a degenerate exam file is told to use a flag gate does not parse, so the documented remedy is wrong on that path. Name the remedy per path or qualify the flag.",
-        "patch_new": "        \"Why: {label} has {} items but only {} distinct prompt(s), so it measures a few samples, not {}. Fix: generate items that differ, or select fewer with --limit (probe-exam) or repair the exam file (gate).\",",
-        "patch_old": "        \"Why: {label} has {} items but only {} distinct prompt(s), so it measures a few samples, not {}. Fix: generate items that differ, or select fewer with --limit.\",",
-        "path": "src/shell.rs",
+        "line": 289,
+        "message": "The headroom table lists the before-v3 reasoning score as 14/30, but the pre-v3 measurement this column summarizes is 13/30: ADR-113's rebuilt baseline (decisions.md line 805 and runs/wave14/baseline-cal-reasoning.json, checks_passed 13) both record 13/30, and 14/30 is the post-v3 recalibration figure. The duplicated 14/30 | 14/30 makes the table claim reasoning was unchanged by the v3 rebuild wit",
+        "patch_new": "| `cal/reasoning` | multiply two numbers | 13/30 | 14/30 |",
+        "patch_old": "| `cal/reasoning` | multiply two numbers | 14/30 | 14/30 |",
+        "path": "docs/PERFORMANCE.md",
         "repaired": true,
         "reproducible": false,
         "severity": "low",
@@ -732,18 +753,18 @@
       },
       {
         "category": "review",
-        "code": "review-gate-limit-remedy-mismatch",
-        "commit": "98244405b1339da37f488f16e95fa5e5cfcda39d",
-        "evidence": "\"Why: {label} has {} items but only {} distinct prompt(s), so it measures a few samples, not {}. Fix: generate items that differ, or select fewer with --limit.\",",
+        "code": "review-doc-number-misquote",
+        "commit": "9ed1af3107413c6171587050245095a915d05ceb",
+        "evidence": "| `cal/reasoning` | multiply two numbers | 14/30 | 14/30 |",
         "fixable": true,
-        "hunk": "98244405b133:src/shell.rs#1",
+        "hunk": "9ed1af310741:docs/PERFORMANCE.md#1",
         "interaction": "",
         "introduced": true,
-        "line": 468,
-        "message": "refuse_degenerate is shared by probe-exam and gate, but its Fix hint says 'select fewer with --limit', a flag only probe-exam accepts; a gate user refusing a degenerate exam file is told to use a flag gate does not parse, so the documented remedy is wrong on that path. Name the remedy per path or qualify the flag.",
-        "patch_new": "        \"Why: {label} has {} items but only {} distinct prompt(s), so it measures a few samples, not {}. Fix: generate items that differ, or select fewer with --limit (probe-exam) or repair the exam file (gate).\",",
-        "patch_old": "        \"Why: {label} has {} items but only {} distinct prompt(s), so it measures a few samples, not {}. Fix: generate items that differ, or select fewer with --limit.\",",
-        "path": "src/shell.rs",
+        "line": 289,
+        "message": "The headroom table lists the before-v3 reasoning score as 14/30, but the pre-v3 measurement this column summarizes is 13/30: ADR-113's rebuilt baseline (decisions.md line 805 and runs/wave14/baseline-cal-reasoning.json, checks_passed 13) both record 13/30, and 14/30 is the post-v3 recalibration figure. The duplicated 14/30 | 14/30 makes the table claim reasoning was unchanged by the v3 rebuild wit",
+        "patch_new": "| `cal/reasoning` | multiply two numbers | 13/30 | 14/30 |",
+        "patch_old": "| `cal/reasoning` | multiply two numbers | 14/30 | 14/30 |",
+        "path": "docs/PERFORMANCE.md",
         "repaired": true,
         "reproducible": false,
         "severity": "low",
@@ -752,18 +773,18 @@
       },
       {
         "category": "review",
-        "code": "review-gate-limit-remedy-mismatch",
-        "commit": "98244405b1339da37f488f16e95fa5e5cfcda39d",
-        "evidence": "\"Why: {label} has {} items but only {} distinct prompt(s), so it measures a few samples, not {}. Fix: generate items that differ, or select fewer with --limit.\",",
+        "code": "review-doc-number-misquote",
+        "commit": "9ed1af3107413c6171587050245095a915d05ceb",
+        "evidence": "| `cal/reasoning` | multiply two numbers | 14/30 | 14/30 |",
         "fixable": true,
-        "hunk": "98244405b133:src/shell.rs#1",
+        "hunk": "9ed1af310741:docs/PERFORMANCE.md#1",
         "interaction": "",
         "introduced": true,
-        "line": 468,
-        "message": "refuse_degenerate is shared by probe-exam and gate, but its Fix hint says 'select fewer with --limit', a flag only probe-exam accepts; a gate user refusing a degenerate exam file is told to use a flag gate does not parse, so the documented remedy is wrong on that path. Name the remedy per path or qualify the flag.",
-        "patch_new": "        \"Why: {label} has {} items but only {} distinct prompt(s), so it measures a few samples, not {}. Fix: generate items that differ, or select fewer with --limit (probe-exam) or repair the exam file (gate).\",",
-        "patch_old": "        \"Why: {label} has {} items but only {} distinct prompt(s), so it measures a few samples, not {}. Fix: generate items that differ, or select fewer with --limit.\",",
-        "path": "src/shell.rs",
+        "line": 289,
+        "message": "The headroom table lists the before-v3 reasoning score as 14/30, but the pre-v3 measurement this column summarizes is 13/30: ADR-113's rebuilt baseline (decisions.md line 805 and runs/wave14/baseline-cal-reasoning.json, checks_passed 13) both record 13/30, and 14/30 is the post-v3 recalibration figure. The duplicated 14/30 | 14/30 makes the table claim reasoning was unchanged by the v3 rebuild wit",
+        "patch_new": "| `cal/reasoning` | multiply two numbers | 13/30 | 14/30 |",
+        "patch_old": "| `cal/reasoning` | multiply two numbers | 14/30 | 14/30 |",
+        "path": "docs/PERFORMANCE.md",
         "repaired": true,
         "reproducible": false,
         "severity": "low",
@@ -773,9 +794,9 @@
     ],
     "gates": {},
     "new_commits": [
-      "98244405b1339da37f488f16e95fa5e5cfcda39d",
-      "c3c40e3988fcf7ba1ad9e6c4203809a35a679893",
-      "0ee47e500685e4b70364b7e7aee76dbe532e30ce"
+      "9ed1af3107413c6171587050245095a915d05ceb",
+      "d37d5820d62b673a4a0365e073ca590194a165d4",
+      "15b6fe69c14aacaa0fc1ed47b389ff7795dc252a"
     ],
     "prior_commits": [
       "43707d1c0f91e7691e073ab332d61cc263279e9c",
@@ -870,15 +891,18 @@
       "e34d7fefca41b677e0f2de785d9c034e72609fdd",
       "4a6b33e3f39031d02c0528cae675377a283ee4a7",
       "93ab080e123f909ef52fa0c9bc162f15127186a9",
-      "0aab409a0f86ab5d5aeb61c6b51ea271bc19b3f7"
+      "0aab409a0f86ab5d5aeb61c6b51ea271bc19b3f7",
+      "98244405b1339da37f488f16e95fa5e5cfcda39d",
+      "c3c40e3988fcf7ba1ad9e6c4203809a35a679893",
+      "0ee47e500685e4b70364b7e7aee76dbe532e30ce"
     ],
     "repairs": [
       {
         "applied": true,
-        "code": "review-gate-limit-remedy-mismatch",
-        "line": 468,
-        "path": "src/shell.rs",
-        "summary": "applied review suggestion: refuse_degenerate is shared by probe-exam and gate, but its Fix hint says 'selec",
+        "code": "review-doc-number-misquote",
+        "line": 289,
+        "path": "docs/PERFORMANCE.md",
+        "summary": "applied review suggestion: The headroom table lists the before-v3 reasoning score as 14/30, but the pre-v3 ",
         "test_name": ""
       }
     ],
@@ -886,21 +910,23 @@
       "attestations": [],
       "coverage": {
         "carried": [
-          "98244405b133:.aikit/decisions.md#1",
-          "98244405b133:README.md#1",
-          "98244405b133:README.md#2",
-          "98244405b133:docs/PERFORMANCE.md#1",
-          "98244405b133:docs/TESTS.md#1",
-          "98244405b133:docs/TESTS.md#2",
-          "98244405b133:src/shell.rs#1",
-          "98244405b133:src/shell.rs#2",
-          "98244405b133:src/shell.rs#3",
-          "98244405b133:tests/degenerate_exam.rs#1"
+          "15b6fe69c14a:tests/batch_grading.rs#1",
+          "9ed1af310741:.aikit/decisions.md#1",
+          "9ed1af310741:README.md#1",
+          "9ed1af310741:README.md#2",
+          "9ed1af310741:docs/PERFORMANCE.md#1",
+          "9ed1af310741:docs/TESTS.md#1",
+          "9ed1af310741:docs/TESTS.md#2",
+          "9ed1af310741:src/itemgen.rs#1",
+          "9ed1af310741:src/itemgen.rs#2",
+          "9ed1af310741:src/itemgen.rs#3",
+          "9ed1af310741:tests/grader_bugfix.rs#1",
+          "9ed1af310741:tests/instrument.rs#1"
         ],
         "invalid": [],
         "missing": [],
-        "reported": 10,
-        "total": 10,
+        "reported": 12,
+        "total": 12,
         "unknown": []
       },
       "files": [
@@ -908,22 +934,24 @@
         "README.md",
         "docs/PERFORMANCE.md",
         "docs/TESTS.md",
-        "src/shell.rs",
-        "tests/degenerate_exam.rs"
+        "src/itemgen.rs",
+        "tests/grader_bugfix.rs",
+        "tests/instrument.rs",
+        "tests/batch_grading.rs"
       ],
       "findings": [],
-      "packet": ".aikit/reforge.reviews/stage-run-1-32-98244405b133.md",
+      "packet": ".aikit/reforge.reviews/stage-run-1-33-9ed1af310741.md",
       "redacted": 0,
       "rejected": [],
       "status": "reviewed"
     },
-    "reviewed": 6,
+    "reviewed": 8,
     "run": "run-1",
     "skipped": [],
-    "stage": 32,
+    "stage": 33,
     "tests": {},
-    "timestamp": "2026-12-04 00:33:00",
-    "window": 96
+    "timestamp": "2026-12-04 00:37:23",
+    "window": 99
   },
   "last_run": "run-1",
   "next_run_id": 2,
@@ -1025,7 +1053,10 @@
         "0aab409a0f86ab5d5aeb61c6b51ea271bc19b3f7",
         "98244405b1339da37f488f16e95fa5e5cfcda39d",
         "c3c40e3988fcf7ba1ad9e6c4203809a35a679893",
-        "0ee47e500685e4b70364b7e7aee76dbe532e30ce"
+        "0ee47e500685e4b70364b7e7aee76dbe532e30ce",
+        "9ed1af3107413c6171587050245095a915d05ceb",
+        "d37d5820d62b673a4a0365e073ca590194a165d4",
+        "15b6fe69c14aacaa0fc1ed47b389ff7795dc252a"
       ],
       "base_head": "43707d1c0f91e7691e073ab332d61cc263279e9c",
       "created": "2026-12-03 21:32:36",
@@ -23728,6 +23759,857 @@
           "tests": {},
           "timestamp": "2026-12-04 00:33:00",
           "window": 96
+        },
+        {
+          "commits": [
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T17:06:47+03:00",
+              "sha": "43707d1c0f91e7691e073ab332d61cc263279e9c",
+              "subject": "chore(ledger): wave47 batch-1 checkpoint"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T16:54:10+03:00",
+              "sha": "a9e28070feb57df506130383146cc255057835d3",
+              "subject": "fix(distill): fsync tolerant of read-only handles (Windows EBADF)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T16:37:53+03:00",
+              "sha": "fbe251edeb4570b0fadaf2427a94c8cc4d028cfc",
+              "subject": "fix(distill): missing sys import in gate stage"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T14:42:49+03:00",
+              "sha": "a747aefa4a0a6051d2a8d07f8059bf5a33e99348",
+              "subject": "fix(distill): salvage guards for non-array donor replies"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T14:36:23+03:00",
+              "sha": "6fd2bb169a41cc71903be69de680a1e55fe4ba0f",
+              "subject": "fix(distill): gate timeouts, student-answer normalization, row rebuild tool"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T10:19:24+03:00",
+              "sha": "7020776f780ced86837c2efabb7cc8199a76a9a9",
+              "subject": "feat(distill): pipelined per-family synth with batched item generation"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T09:37:32+03:00",
+              "sha": "01321119cf8c6cd36c3d11c145bfb34a4ba91193",
+              "subject": "chore(ledger): mark anvil-wave44 completed"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T09:26:04+03:00",
+              "sha": "a6c68d4d98f6657e2b7ef15203811651ba5f560e",
+              "subject": "chore(wave136): context-general exempt from no-regression rule (wave46 scope)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T09:20:15+03:00",
+              "sha": "bea97754c9f68b913dd72b33ec383ae3478296a5",
+              "subject": "chore(ledger): mark anvil-wave44 completed"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T06:38:27+03:00",
+              "sha": "85e639ec6b7f2f0f83db43acf57705cd44db4479",
+              "subject": "chore(ledger): mark anvil-wave44 completed"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T06:38:21+03:00",
+              "sha": "2c2b1e1ae3fb596491797ba879437c9b44a4718c",
+              "subject": "chore(wave136): close wave44 part 1 steering screen (null)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T19:55:30+03:00",
+              "sha": "c5416e0be818eaa543fe14c4d8323272727cd3d5",
+              "subject": "chore(ledger): refresh the task ledger after the wave43 amplification closure"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T19:55:19+03:00",
+              "sha": "f27937bed94ac93773048505e3692af659bcbf98",
+              "subject": "docs(anvil): wave135 amplification scan closed (ADR-199)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T13:40:03+03:00",
+              "sha": "285501ea5437ddf8e95a60d3ee8803fcc24b00ee",
+              "subject": "docs(anvil): wave134 deep scan - layer-0-5 attenuation closed (ADR-198)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T13:16:57+03:00",
+              "sha": "bd76194cecb36a457c661b0a0f49a529d30ca2a9",
+              "subject": "feat(anvil): validated numpy forward pass for exact per-layer profiles"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T12:41:47+03:00",
+              "sha": "bac6a2c95a5118808611f3af9261aa7c4388911a",
+              "subject": "feat(anvil): tiny bugfix-long gate (40 items) for the per-neuron dose scan"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T12:41:38+03:00",
+              "sha": "982c8fc84a1f6c1cbe4795d225718a151b24ef67",
+              "subject": "feat(anvil): category profiles and per-neuron dose scan (ADR-197)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T11:46:45+03:00",
+              "sha": "6900c78e63ea54e51519a3f4cfa9f1c2ea3bcd81",
+              "subject": "feat(anvil): attention screens, rank probe, o-path resonance (ADR-196)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T10:48:10+03:00",
+              "sha": "383d5ba05289966c7c0aa6364af34cc7127af3c5",
+              "subject": "chore(anvil): record the anvil-wave38 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T10:47:55+03:00",
+              "sha": "5d9866c91b5f1a6c585da0ffe6a4add542a6e3e6",
+              "subject": "docs(anvil): record ADR-195 evidence-gate debt from the wave38 delivery"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T10:42:30+03:00",
+              "sha": "7ce109cfa19a0365d88f5fc8fd58da0c3ae69805",
+              "subject": "feat(anvil): wave38 evidence - LoRA dose curve, loop probes, kill-screen"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T19:27:49+03:00",
+              "sha": "08b7c74dfaff4b74d3b8ca85449da27938d74d9e",
+              "subject": "chore(anvil): record the anvil-wave37 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T19:27:06+03:00",
+              "sha": "52202395f17e27ca0ec2e8b25001a87b607031aa",
+              "subject": "feat(anvil): refuse overlapping edits, keep evidence serial (ADR-159)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T18:53:47+03:00",
+              "sha": "5546b38b1ce7bdf00c1e5a943f12f18a5c28c564",
+              "subject": "chore(anvil): record the anvil-wave35 and anvil-wave36 tasks"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T18:52:50+03:00",
+              "sha": "80fbc2cfdc2a24494ede0ac4635ca356bbd0f027",
+              "subject": "feat(anvil): model card and byte-level provenance check (ADR-157, ADR-158)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T18:08:07+03:00",
+              "sha": "915cd699b94131ba0541525fa39894815d5de803",
+              "subject": "docs(anvil): record the adopted model and its base comparison in the README"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T18:00:34+03:00",
+              "sha": "be020a8b32f16779ccf71fc211bf233ca2c76669",
+              "subject": "chore(anvil): record the anvil-wave34 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T18:00:26+03:00",
+              "sha": "9ce28578634b7f9fbd8e22b9e59777df96b5cb57",
+              "subject": "docs(anvil): base-to-current comparison of the adopted model (ADR-156)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T17:50:23+03:00",
+              "sha": "5c85e42073e06474d254a01f580e058898aa5388",
+              "subject": "chore(anvil): record the anvil-wave33 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T17:49:40+03:00",
+              "sha": "b2705ba782ddb596913c0b4e637c9369d344883c",
+              "subject": "docs(anvil): close the mirror direction (ADR-155)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T16:53:06+03:00",
+              "sha": "9bb35fcbf6a30a66cb796d9121fdfee1e45b0817",
+              "subject": "chore(anvil): record the anvil-wave32 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T16:52:28+03:00",
+              "sha": "fe4f576a35ff5da340fc5d0338022e08f929d8d3",
+              "subject": "feat(anvil): authored-surface check for adoptions (ADR-154)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T16:14:00+03:00",
+              "sha": "c2dc3bbaad7905b1a022d42a5961bf12b2d8ff07",
+              "subject": "chore(anvil): record the anvil-wave31 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T16:10:03+03:00",
+              "sha": "eb1c0d6e982a37cdeb9b34f0a56c7136d010eea5",
+              "subject": "docs(anvil): state calibrated-exam provenance and current baselines"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T16:08:54+03:00",
+              "sha": "bd4adc1f9fe87abbf79bffe722bf3f02c031ab84",
+              "subject": "docs(anvil): close layer-2 replication and mean edits (ADR-153)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T15:35:28+03:00",
+              "sha": "3e40e4bf83b57b1f9fe4abf7551244ffd74e1c62",
+              "subject": "feat(anvil): adoption as one audited command (ADR-152)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T15:17:10+03:00",
+              "sha": "764fedce1afd0866c7db9987ef43dc0382003c3d",
+              "subject": "feat(anvil): adoption as one audited command (ADR-152)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T14:51:16+03:00",
+              "sha": "b4d69515004d2b96ca09a7bee7686a514b2e277e",
+              "subject": "chore(anvil): record the anvil-wave29 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T14:50:48+03:00",
+              "sha": "90c4829e69c6bd3705f98fb101df7337cb9b7388",
+              "subject": "docs(anvil): correct the wave-28 extension reading (ADR-151)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T14:40:23+03:00",
+              "sha": "35116f09c06a158482683760fa8744e17578d863",
+              "subject": "chore(anvil): record the anvil-wave28 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T14:39:20+03:00",
+              "sha": "ca8d3f1f32591052dc5a208ecb722de8d5ab41fc",
+              "subject": "docs(anvil): close the half-scale band edge (ADR-150)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T14:00:21+03:00",
+              "sha": "19849039f10452eca3afffa4ba4e2c4c688ccd27",
+              "subject": "chore(anvil): record the anvil-wave27 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T14:00:03+03:00",
+              "sha": "1e274f0c1e51f03c6399a487db34e505f7f3025f",
+              "subject": "feat(anvil): adopt the layer-1 down half-scale (ADR-149)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T12:31:09+03:00",
+              "sha": "21896556c8a84085c74180ab3097370583d34788",
+              "subject": "chore(anvil): record the anvil-wave26 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T12:30:45+03:00",
+              "sha": "ee33d6593a813be9835fd2d0e400286f0c7eb4e7",
+              "subject": "test(anvil): pin the adoption rules in the gate (ADR-148)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T12:07:32+03:00",
+              "sha": "32fb77a3870adec291dcf99a24d6d515964e99f7",
+              "subject": "feat(anvil): remove screen scratch after each candidate (ADR-147)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T11:56:47+03:00",
+              "sha": "4b103c0bfad4f9f511eba170c7159b15e62605db",
+              "subject": "chore(anvil): record the anvil-wave25 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T11:56:23+03:00",
+              "sha": "f09c96e626ad66497cdd45217951812fa8b8861f",
+              "subject": "feat(anvil): 30-item Q2 probe, layer-0 localisation (ADR-146)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T11:08:35+03:00",
+              "sha": "a50e3687f96decb8e46cc44549bb942d14f3e95a",
+              "subject": "chore(anvil): record the anvil-wave24 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T11:08:20+03:00",
+              "sha": "5372aa390a17bc88dc18ba95cf641e980da4ff19",
+              "subject": "docs(anvil): close the layer-1 down mechanism (ADR-145)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T10:51:56+03:00",
+              "sha": "ae27fcbbd0a33554fd4df7c9999d2e026fd5cee1",
+              "subject": "chore(anvil): record the anvil-wave23 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T10:51:43+03:00",
+              "sha": "59ffdfb1337b43ab0b33c5da8578524b004cf8c9",
+              "subject": "feat(anvil): significance-aware screen floor (ADR-144)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T10:15:39+03:00",
+              "sha": "12c1c95e31c2332783759513619ffef2d6477e1f",
+              "subject": "chore(anvil): record the anvil-wave22 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T10:15:04+03:00",
+              "sha": "c9cf351c4a11f4b2c73573382ff38598a35d2619",
+              "subject": "docs(anvil): close the n=120 lead with a resolved record (ADR-143)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T09:29:04+03:00",
+              "sha": "117c97a879e737108516a4a1d3a1f7735c892d50",
+              "subject": "feat(anvil): resumable confirmations and stale-evidence guards"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T08:58:26+03:00",
+              "sha": "bd8b0206f4099a417a08864dd36ee067e6b27b85",
+              "subject": "fix(anvil): bound each graded jsTests case (ADR-140)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T00:30:14+03:00",
+              "sha": "23ec4d5d0b21f7eedb738837b0fbd9bc11415102",
+              "subject": "feat(anvil): model store, one test binary, 120-item fix (ADR-137..139)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T18:23:05+03:00",
+              "sha": "379286ec41247430846660a42c18701f04593ad2",
+              "subject": "chore(anvil): record the anvil-wave21 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T18:22:29+03:00",
+              "sha": "2d691034932789bd0fe2c21ea5eb4e0ce6a215d2",
+              "subject": "feat(anvil): version the generated items and record the dose-response wave (ADR-135, ADR-136)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T16:34:28+03:00",
+              "sha": "30f5ea5311d9e9be50ffc58a412cee0f79e1c730",
+              "subject": "chore(anvil): record the anvil-wave20 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T16:34:04+03:00",
+              "sha": "219cfe032611d0e3980c0ecc142e9c42bb416190",
+              "subject": "docs(anvil): close the layer-1 ffn_down 72-95 band (ADR-134)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T15:18:09+03:00",
+              "sha": "a94f8d7794efb1e79011fb3d274437d074372efb",
+              "subject": "docs(anvil): list the generated assets directory in the tree"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T15:16:09+03:00",
+              "sha": "3bbee818a1c5faeca553f931e51df4f566f49123",
+              "subject": "chore(anvil): record the anvil-wave19 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T15:15:40+03:00",
+              "sha": "165c7c4a008d2c54005f149f0138f8f356677534",
+              "subject": "feat(anvil): probe code-generation collapse in the screen and localize the down-projection gain (ADR-130..133)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T09:44:02+03:00",
+              "sha": "4cba384e0df73a5d4dd570e54d8713d1c4ea0d25",
+              "subject": "chore(anvil): record the anvil-wave18 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T09:43:36+03:00",
+              "sha": "648efe9d6a0cc86c2c90768741ec1ee6f32ba8a6",
+              "subject": "feat(anvil): make a confirmation stop resolution-aware (ADR-129)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T09:20:53+03:00",
+              "sha": "5f910b0b9cd3336351908af151ee3b721520a82b",
+              "subject": "chore(anvil): record the anvil-generator-freshness task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T09:20:45+03:00",
+              "sha": "aad22345d9b491c3f0043731aaf9046c75322dd4",
+              "subject": "feat(anvil): vary every generated family with the seed (ADR-128)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T08:38:44+03:00",
+              "sha": "cbae7567e8cb24448ca35b13ec9c656b20f11c88",
+              "subject": "chore(anvil): record the anvil-wave17 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T08:38:37+03:00",
+              "sha": "48c5dd1d79f1784ac5ece2910119ab86f48b829b",
+              "subject": "docs(anvil): record wave 17 and the seed-independent generator (ADR-127)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T05:12:52+03:00",
+              "sha": "4cf3919b79eede7ce6322d16809f747928d2d536",
+              "subject": "chore(anvil): complete the anvil-confirm-resolution task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T05:12:35+03:00",
+              "sha": "5ff8123a1df25eac5fec54a632235fa2929d9e8b",
+              "subject": "chore(anvil): record the anvil-confirm-resolution task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T05:12:26+03:00",
+              "sha": "8cd11de33f128e4d07cea50ab77ad8aac6023b9e",
+              "subject": "feat(anvil): require headroom before a confirmation stops (ADR-126)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T04:46:07+03:00",
+              "sha": "38d76adaa0ec8979dfb4cca8698b99cd2ad30d1d",
+              "subject": "chore(anvil): record the anvil-wave16 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T04:45:54+03:00",
+              "sha": "a973e2a6d134ac30b6d92a9c0b88bee0b1cbab31",
+              "subject": "docs(anvil): record wave 16 and the localized row-scale effect (ADR-125)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T03:20:12+03:00",
+              "sha": "b0721964646d64fddeae6d21f8ccf823ff00219b",
+              "subject": "docs(anvil): record the AA null control and plan wave 16 (ADR-124)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T02:49:45+03:00",
+              "sha": "cbdba1c44249932d954579308898659d4213cc70",
+              "subject": "docs(anvil): record the positive confirmation control (ADR-123)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T02:07:09+03:00",
+              "sha": "b25dc1aac263fed0604b2dbd718c981d44d96564",
+              "subject": "chore(anvil): record the confirm-early-stop task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-28T02:05:30+03:00",
+              "sha": "a3ee00d2a166b814c762b59628aefc6485bd2049",
+              "subject": "feat(anvil): stop confirmations at the decision floor (ADR-122)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T18:40:43+03:00",
+              "sha": "c6feed4c2f4daaeec94d2d6c8353ff6c53b968fb",
+              "subject": "chore(anvil): record the anvil-exam-integrity task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T18:40:23+03:00",
+              "sha": "51290a3fd05ba12a1dd22c67e1e7fe628f609d8b",
+              "subject": "chore(anvil): record the anvil-exam-integrity task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T18:39:51+03:00",
+              "sha": "edd7038f0ec151d62bc7e67fa3a436d7545f4d10",
+              "subject": "fix(anvil): repair the degenerate v4 exams and calibrate the instrument"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T14:55:31+03:00",
+              "sha": "4b22faa24f3e542a81f6df336bacd343573c068b",
+              "subject": "chore(anvil): record the anvil-generated-surface task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T14:55:12+03:00",
+              "sha": "a04e31617391efa9a83ae2188c0a550edd302139",
+              "subject": "chore(anvil): record the anvil-generated-surface task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T14:54:57+03:00",
+              "sha": "c65a7adf6b661e9003b405d176c9bc3210c8fe91",
+              "subject": "fix(anvil): rebuild the generated exam families"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T13:29:41+03:00",
+              "sha": "01de40c3bfb424f26809e8dd0f7e1de4fbcfb75f",
+              "subject": "chore(anvil): record the anvil-pipeline-tracked task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T13:28:17+03:00",
+              "sha": "708da33ec21d59fb0fa6efb9871edecb0e9f3ef1",
+              "subject": "chore(anvil): record the anvil-pipeline-tracked task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T13:27:51+03:00",
+              "sha": "4a3aa596290d1bc882b3f4ecadd6d580dec01a14",
+              "subject": "feat(anvil): track the measurement pipeline in scripts"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T10:29:08+03:00",
+              "sha": "c826f60ec91b956179ecd4eeae50d86253fcc4db",
+              "subject": "chore(anvil): record the anvil-screen-resilience task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T10:28:02+03:00",
+              "sha": "e34d7fefca41b677e0f2de785d9c034e72609fdd",
+              "subject": "chore(anvil): record the anvil-screen-resilience task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T10:27:47+03:00",
+              "sha": "4a6b33e3f39031d02c0528cae675377a283ee4a7",
+              "subject": "docs(anvil): record screen resilience (ADR-117)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T09:47:52+03:00",
+              "sha": "93ab080e123f909ef52fa0c9bc162f15127186a9",
+              "subject": "chore(anvil): record the anvil-gate-guard task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T09:47:26+03:00",
+              "sha": "0aab409a0f86ab5d5aeb61c6b51ea271bc19b3f7",
+              "subject": "chore(anvil): record the anvil-gate-guard task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T09:47:19+03:00",
+              "sha": "98244405b1339da37f488f16e95fa5e5cfcda39d",
+              "subject": "fix(anvil): refuse degenerate exams in gate too"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T09:28:59+03:00",
+              "sha": "c3c40e3988fcf7ba1ad9e6c4203809a35a679893",
+              "subject": "chore(anvil): record the anvil-calibrated-headroom task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T09:28:23+03:00",
+              "sha": "0ee47e500685e4b70364b7e7aee76dbe532e30ce",
+              "subject": "chore(anvil): record the anvil-calibrated-headroom task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T09:28:10+03:00",
+              "sha": "9ed1af3107413c6171587050245095a915d05ceb",
+              "subject": "feat(anvil): calibrate exams for measured headroom"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T04:25:59+03:00",
+              "sha": "d37d5820d62b673a4a0365e073ca590194a165d4",
+              "subject": "chore(anvil): record the anvil-deterministic-evidence task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-27T04:25:33+03:00",
+              "sha": "15b6fe69c14aacaa0fc1ed47b389ff7795dc252a",
+              "subject": "test(anvil): give the grader-descendant test a cold-start budget"
+            }
+          ],
+          "counts": {
+            "review": 4
+          },
+          "delivery": {
+            "commit": "",
+            "empty": false,
+            "push_error": null,
+            "pushed": false,
+            "short": "",
+            "timestamp": null
+          },
+          "findings": [
+            {
+              "category": "review",
+              "code": "review-doc-number-misquote",
+              "commit": "9ed1af3107413c6171587050245095a915d05ceb",
+              "evidence": "| `cal/reasoning` | multiply two numbers | 14/30 | 14/30 |",
+              "fixable": true,
+              "hunk": "9ed1af310741:docs/PERFORMANCE.md#1",
+              "interaction": "",
+              "introduced": true,
+              "line": 289,
+              "message": "The headroom table lists the before-v3 reasoning score as 14/30, but the pre-v3 measurement this column summarizes is 13/30: ADR-113's rebuilt baseline (decisions.md line 805 and runs/wave14/baseline-cal-reasoning.json, checks_passed 13) both record 13/30, and 14/30 is the post-v3 recalibration figure. The duplicated 14/30 | 14/30 makes the table claim reasoning was unchanged by the v3 rebuild wit",
+              "patch_new": "| `cal/reasoning` | multiply two numbers | 13/30 | 14/30 |",
+              "patch_old": "| `cal/reasoning` | multiply two numbers | 14/30 | 14/30 |",
+              "path": "docs/PERFORMANCE.md",
+              "repaired": true,
+              "reproducible": false,
+              "severity": "low",
+              "source": "review",
+              "symbol": ""
+            },
+            {
+              "category": "review",
+              "code": "review-doc-number-misquote",
+              "commit": "9ed1af3107413c6171587050245095a915d05ceb",
+              "evidence": "| `cal/reasoning` | multiply two numbers | 14/30 | 14/30 |",
+              "fixable": true,
+              "hunk": "9ed1af310741:docs/PERFORMANCE.md#1",
+              "interaction": "",
+              "introduced": true,
+              "line": 289,
+              "message": "The headroom table lists the before-v3 reasoning score as 14/30, but the pre-v3 measurement this column summarizes is 13/30: ADR-113's rebuilt baseline (decisions.md line 805 and runs/wave14/baseline-cal-reasoning.json, checks_passed 13) both record 13/30, and 14/30 is the post-v3 recalibration figure. The duplicated 14/30 | 14/30 makes the table claim reasoning was unchanged by the v3 rebuild wit",
+              "patch_new": "| `cal/reasoning` | multiply two numbers | 13/30 | 14/30 |",
+              "patch_old": "| `cal/reasoning` | multiply two numbers | 14/30 | 14/30 |",
+              "path": "docs/PERFORMANCE.md",
+              "repaired": true,
+              "reproducible": false,
+              "severity": "low",
+              "source": "review",
+              "symbol": ""
+            },
+            {
+              "category": "review",
+              "code": "review-doc-number-misquote",
+              "commit": "9ed1af3107413c6171587050245095a915d05ceb",
+              "evidence": "| `cal/reasoning` | multiply two numbers | 14/30 | 14/30 |",
+              "fixable": true,
+              "hunk": "9ed1af310741:docs/PERFORMANCE.md#1",
+              "interaction": "",
+              "introduced": true,
+              "line": 289,
+              "message": "The headroom table lists the before-v3 reasoning score as 14/30, but the pre-v3 measurement this column summarizes is 13/30: ADR-113's rebuilt baseline (decisions.md line 805 and runs/wave14/baseline-cal-reasoning.json, checks_passed 13) both record 13/30, and 14/30 is the post-v3 recalibration figure. The duplicated 14/30 | 14/30 makes the table claim reasoning was unchanged by the v3 rebuild wit",
+              "patch_new": "| `cal/reasoning` | multiply two numbers | 13/30 | 14/30 |",
+              "patch_old": "| `cal/reasoning` | multiply two numbers | 14/30 | 14/30 |",
+              "path": "docs/PERFORMANCE.md",
+              "repaired": true,
+              "reproducible": false,
+              "severity": "low",
+              "source": "review",
+              "symbol": ""
+            },
+            {
+              "category": "review",
+              "code": "review-doc-number-misquote",
+              "commit": "9ed1af3107413c6171587050245095a915d05ceb",
+              "evidence": "| `cal/reasoning` | multiply two numbers | 14/30 | 14/30 |",
+              "fixable": true,
+              "hunk": "9ed1af310741:docs/PERFORMANCE.md#1",
+              "interaction": "",
+              "introduced": true,
+              "line": 289,
+              "message": "The headroom table lists the before-v3 reasoning score as 14/30, but the pre-v3 measurement this column summarizes is 13/30: ADR-113's rebuilt baseline (decisions.md line 805 and runs/wave14/baseline-cal-reasoning.json, checks_passed 13) both record 13/30, and 14/30 is the post-v3 recalibration figure. The duplicated 14/30 | 14/30 makes the table claim reasoning was unchanged by the v3 rebuild wit",
+              "patch_new": "| `cal/reasoning` | multiply two numbers | 13/30 | 14/30 |",
+              "patch_old": "| `cal/reasoning` | multiply two numbers | 14/30 | 14/30 |",
+              "path": "docs/PERFORMANCE.md",
+              "repaired": true,
+              "reproducible": false,
+              "severity": "low",
+              "source": "review",
+              "symbol": ""
+            }
+          ],
+          "gates": {},
+          "new_commits": [
+            "9ed1af3107413c6171587050245095a915d05ceb",
+            "d37d5820d62b673a4a0365e073ca590194a165d4",
+            "15b6fe69c14aacaa0fc1ed47b389ff7795dc252a"
+          ],
+          "prior_commits": [
+            "43707d1c0f91e7691e073ab332d61cc263279e9c",
+            "a9e28070feb57df506130383146cc255057835d3",
+            "fbe251edeb4570b0fadaf2427a94c8cc4d028cfc",
+            "a747aefa4a0a6051d2a8d07f8059bf5a33e99348",
+            "6fd2bb169a41cc71903be69de680a1e55fe4ba0f",
+            "7020776f780ced86837c2efabb7cc8199a76a9a9",
+            "01321119cf8c6cd36c3d11c145bfb34a4ba91193",
+            "a6c68d4d98f6657e2b7ef15203811651ba5f560e",
+            "bea97754c9f68b913dd72b33ec383ae3478296a5",
+            "85e639ec6b7f2f0f83db43acf57705cd44db4479",
+            "2c2b1e1ae3fb596491797ba879437c9b44a4718c",
+            "c5416e0be818eaa543fe14c4d8323272727cd3d5",
+            "f27937bed94ac93773048505e3692af659bcbf98",
+            "285501ea5437ddf8e95a60d3ee8803fcc24b00ee",
+            "bd76194cecb36a457c661b0a0f49a529d30ca2a9",
+            "bac6a2c95a5118808611f3af9261aa7c4388911a",
+            "982c8fc84a1f6c1cbe4795d225718a151b24ef67",
+            "6900c78e63ea54e51519a3f4cfa9f1c2ea3bcd81",
+            "383d5ba05289966c7c0aa6364af34cc7127af3c5",
+            "5d9866c91b5f1a6c585da0ffe6a4add542a6e3e6",
+            "7ce109cfa19a0365d88f5fc8fd58da0c3ae69805",
+            "08b7c74dfaff4b74d3b8ca85449da27938d74d9e",
+            "52202395f17e27ca0ec2e8b25001a87b607031aa",
+            "5546b38b1ce7bdf00c1e5a943f12f18a5c28c564",
+            "80fbc2cfdc2a24494ede0ac4635ca356bbd0f027",
+            "915cd699b94131ba0541525fa39894815d5de803",
+            "be020a8b32f16779ccf71fc211bf233ca2c76669",
+            "9ce28578634b7f9fbd8e22b9e59777df96b5cb57",
+            "5c85e42073e06474d254a01f580e058898aa5388",
+            "b2705ba782ddb596913c0b4e637c9369d344883c",
+            "9bb35fcbf6a30a66cb796d9121fdfee1e45b0817",
+            "fe4f576a35ff5da340fc5d0338022e08f929d8d3",
+            "c2dc3bbaad7905b1a022d42a5961bf12b2d8ff07",
+            "eb1c0d6e982a37cdeb9b34f0a56c7136d010eea5",
+            "bd4adc1f9fe87abbf79bffe722bf3f02c031ab84",
+            "3e40e4bf83b57b1f9fe4abf7551244ffd74e1c62",
+            "764fedce1afd0866c7db9987ef43dc0382003c3d",
+            "b4d69515004d2b96ca09a7bee7686a514b2e277e",
+            "90c4829e69c6bd3705f98fb101df7337cb9b7388",
+            "35116f09c06a158482683760fa8744e17578d863",
+            "ca8d3f1f32591052dc5a208ecb722de8d5ab41fc",
+            "19849039f10452eca3afffa4ba4e2c4c688ccd27",
+            "1e274f0c1e51f03c6399a487db34e505f7f3025f",
+            "21896556c8a84085c74180ab3097370583d34788",
+            "ee33d6593a813be9835fd2d0e400286f0c7eb4e7",
+            "32fb77a3870adec291dcf99a24d6d515964e99f7",
+            "4b103c0bfad4f9f511eba170c7159b15e62605db",
+            "f09c96e626ad66497cdd45217951812fa8b8861f",
+            "a50e3687f96decb8e46cc44549bb942d14f3e95a",
+            "5372aa390a17bc88dc18ba95cf641e980da4ff19",
+            "ae27fcbbd0a33554fd4df7c9999d2e026fd5cee1",
+            "59ffdfb1337b43ab0b33c5da8578524b004cf8c9",
+            "12c1c95e31c2332783759513619ffef2d6477e1f",
+            "c9cf351c4a11f4b2c73573382ff38598a35d2619",
+            "117c97a879e737108516a4a1d3a1f7735c892d50",
+            "bd8b0206f4099a417a08864dd36ee067e6b27b85",
+            "23ec4d5d0b21f7eedb738837b0fbd9bc11415102",
+            "379286ec41247430846660a42c18701f04593ad2",
+            "2d691034932789bd0fe2c21ea5eb4e0ce6a215d2",
+            "30f5ea5311d9e9be50ffc58a412cee0f79e1c730",
+            "219cfe032611d0e3980c0ecc142e9c42bb416190",
+            "a94f8d7794efb1e79011fb3d274437d074372efb",
+            "3bbee818a1c5faeca553f931e51df4f566f49123",
+            "165c7c4a008d2c54005f149f0138f8f356677534",
+            "4cba384e0df73a5d4dd570e54d8713d1c4ea0d25",
+            "648efe9d6a0cc86c2c90768741ec1ee6f32ba8a6",
+            "5f910b0b9cd3336351908af151ee3b721520a82b",
+            "aad22345d9b491c3f0043731aaf9046c75322dd4",
+            "cbae7567e8cb24448ca35b13ec9c656b20f11c88",
+            "48c5dd1d79f1784ac5ece2910119ab86f48b829b",
+            "4cf3919b79eede7ce6322d16809f747928d2d536",
+            "5ff8123a1df25eac5fec54a632235fa2929d9e8b",
+            "8cd11de33f128e4d07cea50ab77ad8aac6023b9e",
+            "38d76adaa0ec8979dfb4cca8698b99cd2ad30d1d",
+            "a973e2a6d134ac30b6d92a9c0b88bee0b1cbab31",
+            "b0721964646d64fddeae6d21f8ccf823ff00219b",
+            "cbdba1c44249932d954579308898659d4213cc70",
+            "b25dc1aac263fed0604b2dbd718c981d44d96564",
+            "a3ee00d2a166b814c762b59628aefc6485bd2049",
+            "c6feed4c2f4daaeec94d2d6c8353ff6c53b968fb",
+            "51290a3fd05ba12a1dd22c67e1e7fe628f609d8b",
+            "edd7038f0ec151d62bc7e67fa3a436d7545f4d10",
+            "4b22faa24f3e542a81f6df336bacd343573c068b",
+            "a04e31617391efa9a83ae2188c0a550edd302139",
+            "c65a7adf6b661e9003b405d176c9bc3210c8fe91",
+            "01de40c3bfb424f26809e8dd0f7e1de4fbcfb75f",
+            "708da33ec21d59fb0fa6efb9871edecb0e9f3ef1",
+            "4a3aa596290d1bc882b3f4ecadd6d580dec01a14",
+            "c826f60ec91b956179ecd4eeae50d86253fcc4db",
+            "e34d7fefca41b677e0f2de785d9c034e72609fdd",
+            "4a6b33e3f39031d02c0528cae675377a283ee4a7",
+            "93ab080e123f909ef52fa0c9bc162f15127186a9",
+            "0aab409a0f86ab5d5aeb61c6b51ea271bc19b3f7",
+            "98244405b1339da37f488f16e95fa5e5cfcda39d",
+            "c3c40e3988fcf7ba1ad9e6c4203809a35a679893",
+            "0ee47e500685e4b70364b7e7aee76dbe532e30ce"
+          ],
+          "repairs": [
+            {
+              "applied": true,
+              "code": "review-doc-number-misquote",
+              "line": 289,
+              "path": "docs/PERFORMANCE.md",
+              "summary": "applied review suggestion: The headroom table lists the before-v3 reasoning score as 14/30, but the pre-v3 ",
+              "test_name": ""
+            }
+          ],
+          "review": {
+            "attestations": [],
+            "coverage": {
+              "carried": [
+                "15b6fe69c14a:tests/batch_grading.rs#1",
+                "9ed1af310741:.aikit/decisions.md#1",
+                "9ed1af310741:README.md#1",
+                "9ed1af310741:README.md#2",
+                "9ed1af310741:docs/PERFORMANCE.md#1",
+                "9ed1af310741:docs/TESTS.md#1",
+                "9ed1af310741:docs/TESTS.md#2",
+                "9ed1af310741:src/itemgen.rs#1",
+                "9ed1af310741:src/itemgen.rs#2",
+                "9ed1af310741:src/itemgen.rs#3",
+                "9ed1af310741:tests/grader_bugfix.rs#1",
+                "9ed1af310741:tests/instrument.rs#1"
+              ],
+              "invalid": [],
+              "missing": [],
+              "reported": 12,
+              "total": 12,
+              "unknown": []
+            },
+            "files": [
+              ".aikit/decisions.md",
+              "README.md",
+              "docs/PERFORMANCE.md",
+              "docs/TESTS.md",
+              "src/itemgen.rs",
+              "tests/grader_bugfix.rs",
+              "tests/instrument.rs",
+              "tests/batch_grading.rs"
+            ],
+            "findings": [],
+            "packet": ".aikit/reforge.reviews/stage-run-1-33-9ed1af310741.md",
+            "redacted": 0,
+            "rejected": [],
+            "status": "reviewed"
+          },
+          "reviewed": 8,
+          "run": "run-1",
+          "skipped": [],
+          "stage": 33,
+          "tests": {},
+          "timestamp": "2026-12-04 00:37:23",
+          "window": 99
         }
       ],
       "id": "run-1",
@@ -24308,6 +25190,24 @@
             "date": "2026-11-27T09:28:23+03:00",
             "sha": "0ee47e500685e4b70364b7e7aee76dbe532e30ce",
             "subject": "chore(anvil): record the anvil-calibrated-headroom task"
+          },
+          {
+            "author": "AI Assistant",
+            "date": "2026-11-27T09:28:10+03:00",
+            "sha": "9ed1af3107413c6171587050245095a915d05ceb",
+            "subject": "feat(anvil): calibrate exams for measured headroom"
+          },
+          {
+            "author": "AI Assistant",
+            "date": "2026-11-27T04:25:59+03:00",
+            "sha": "d37d5820d62b673a4a0365e073ca590194a165d4",
+            "subject": "chore(anvil): record the anvil-deterministic-evidence task"
+          },
+          {
+            "author": "AI Assistant",
+            "date": "2026-11-27T04:25:33+03:00",
+            "sha": "15b6fe69c14aacaa0fc1ed47b389ff7795dc252a",
+            "subject": "test(anvil): give the grader-descendant test a cold-start budget"
           }
         ],
         "counts": {
@@ -24324,18 +25224,18 @@
         "findings": [
           {
             "category": "review",
-            "code": "review-gate-limit-remedy-mismatch",
-            "commit": "98244405b1339da37f488f16e95fa5e5cfcda39d",
-            "evidence": "\"Why: {label} has {} items but only {} distinct prompt(s), so it measures a few samples, not {}. Fix: generate items that differ, or select fewer with --limit.\",",
+            "code": "review-doc-number-misquote",
+            "commit": "9ed1af3107413c6171587050245095a915d05ceb",
+            "evidence": "| `cal/reasoning` | multiply two numbers | 14/30 | 14/30 |",
             "fixable": true,
-            "hunk": "98244405b133:src/shell.rs#1",
+            "hunk": "9ed1af310741:docs/PERFORMANCE.md#1",
             "interaction": "",
             "introduced": true,
-            "line": 468,
-            "message": "refuse_degenerate is shared by probe-exam and gate, but its Fix hint says 'select fewer with --limit', a flag only probe-exam accepts; a gate user refusing a degenerate exam file is told to use a flag gate does not parse, so the documented remedy is wrong on that path. Name the remedy per path or qualify the flag.",
-            "patch_new": "        \"Why: {label} has {} items but only {} distinct prompt(s), so it measures a few samples, not {}. Fix: generate items that differ, or select fewer with --limit (probe-exam) or repair the exam file (gate).\",",
-            "patch_old": "        \"Why: {label} has {} items but only {} distinct prompt(s), so it measures a few samples, not {}. Fix: generate items that differ, or select fewer with --limit.\",",
-            "path": "src/shell.rs",
+            "line": 289,
+            "message": "The headroom table lists the before-v3 reasoning score as 14/30, but the pre-v3 measurement this column summarizes is 13/30: ADR-113's rebuilt baseline (decisions.md line 805 and runs/wave14/baseline-cal-reasoning.json, checks_passed 13) both record 13/30, and 14/30 is the post-v3 recalibration figure. The duplicated 14/30 | 14/30 makes the table claim reasoning was unchanged by the v3 rebuild wit",
+            "patch_new": "| `cal/reasoning` | multiply two numbers | 13/30 | 14/30 |",
+            "patch_old": "| `cal/reasoning` | multiply two numbers | 14/30 | 14/30 |",
+            "path": "docs/PERFORMANCE.md",
             "repaired": true,
             "reproducible": false,
             "severity": "low",
@@ -24344,18 +25244,18 @@
           },
           {
             "category": "review",
-            "code": "review-gate-limit-remedy-mismatch",
-            "commit": "98244405b1339da37f488f16e95fa5e5cfcda39d",
-            "evidence": "\"Why: {label} has {} items but only {} distinct prompt(s), so it measures a few samples, not {}. Fix: generate items that differ, or select fewer with --limit.\",",
+            "code": "review-doc-number-misquote",
+            "commit": "9ed1af3107413c6171587050245095a915d05ceb",
+            "evidence": "| `cal/reasoning` | multiply two numbers | 14/30 | 14/30 |",
             "fixable": true,
-            "hunk": "98244405b133:src/shell.rs#1",
+            "hunk": "9ed1af310741:docs/PERFORMANCE.md#1",
             "interaction": "",
             "introduced": true,
-            "line": 468,
-            "message": "refuse_degenerate is shared by probe-exam and gate, but its Fix hint says 'select fewer with --limit', a flag only probe-exam accepts; a gate user refusing a degenerate exam file is told to use a flag gate does not parse, so the documented remedy is wrong on that path. Name the remedy per path or qualify the flag.",
-            "patch_new": "        \"Why: {label} has {} items but only {} distinct prompt(s), so it measures a few samples, not {}. Fix: generate items that differ, or select fewer with --limit (probe-exam) or repair the exam file (gate).\",",
-            "patch_old": "        \"Why: {label} has {} items but only {} distinct prompt(s), so it measures a few samples, not {}. Fix: generate items that differ, or select fewer with --limit.\",",
-            "path": "src/shell.rs",
+            "line": 289,
+            "message": "The headroom table lists the before-v3 reasoning score as 14/30, but the pre-v3 measurement this column summarizes is 13/30: ADR-113's rebuilt baseline (decisions.md line 805 and runs/wave14/baseline-cal-reasoning.json, checks_passed 13) both record 13/30, and 14/30 is the post-v3 recalibration figure. The duplicated 14/30 | 14/30 makes the table claim reasoning was unchanged by the v3 rebuild wit",
+            "patch_new": "| `cal/reasoning` | multiply two numbers | 13/30 | 14/30 |",
+            "patch_old": "| `cal/reasoning` | multiply two numbers | 14/30 | 14/30 |",
+            "path": "docs/PERFORMANCE.md",
             "repaired": true,
             "reproducible": false,
             "severity": "low",
@@ -24364,18 +25264,18 @@
           },
           {
             "category": "review",
-            "code": "review-gate-limit-remedy-mismatch",
-            "commit": "98244405b1339da37f488f16e95fa5e5cfcda39d",
-            "evidence": "\"Why: {label} has {} items but only {} distinct prompt(s), so it measures a few samples, not {}. Fix: generate items that differ, or select fewer with --limit.\",",
+            "code": "review-doc-number-misquote",
+            "commit": "9ed1af3107413c6171587050245095a915d05ceb",
+            "evidence": "| `cal/reasoning` | multiply two numbers | 14/30 | 14/30 |",
             "fixable": true,
-            "hunk": "98244405b133:src/shell.rs#1",
+            "hunk": "9ed1af310741:docs/PERFORMANCE.md#1",
             "interaction": "",
             "introduced": true,
-            "line": 468,
-            "message": "refuse_degenerate is shared by probe-exam and gate, but its Fix hint says 'select fewer with --limit', a flag only probe-exam accepts; a gate user refusing a degenerate exam file is told to use a flag gate does not parse, so the documented remedy is wrong on that path. Name the remedy per path or qualify the flag.",
-            "patch_new": "        \"Why: {label} has {} items but only {} distinct prompt(s), so it measures a few samples, not {}. Fix: generate items that differ, or select fewer with --limit (probe-exam) or repair the exam file (gate).\",",
-            "patch_old": "        \"Why: {label} has {} items but only {} distinct prompt(s), so it measures a few samples, not {}. Fix: generate items that differ, or select fewer with --limit.\",",
-            "path": "src/shell.rs",
+            "line": 289,
+            "message": "The headroom table lists the before-v3 reasoning score as 14/30, but the pre-v3 measurement this column summarizes is 13/30: ADR-113's rebuilt baseline (decisions.md line 805 and runs/wave14/baseline-cal-reasoning.json, checks_passed 13) both record 13/30, and 14/30 is the post-v3 recalibration figure. The duplicated 14/30 | 14/30 makes the table claim reasoning was unchanged by the v3 rebuild wit",
+            "patch_new": "| `cal/reasoning` | multiply two numbers | 13/30 | 14/30 |",
+            "patch_old": "| `cal/reasoning` | multiply two numbers | 14/30 | 14/30 |",
+            "path": "docs/PERFORMANCE.md",
             "repaired": true,
             "reproducible": false,
             "severity": "low",
@@ -24384,18 +25284,18 @@
           },
           {
             "category": "review",
-            "code": "review-gate-limit-remedy-mismatch",
-            "commit": "98244405b1339da37f488f16e95fa5e5cfcda39d",
-            "evidence": "\"Why: {label} has {} items but only {} distinct prompt(s), so it measures a few samples, not {}. Fix: generate items that differ, or select fewer with --limit.\",",
+            "code": "review-doc-number-misquote",
+            "commit": "9ed1af3107413c6171587050245095a915d05ceb",
+            "evidence": "| `cal/reasoning` | multiply two numbers | 14/30 | 14/30 |",
             "fixable": true,
-            "hunk": "98244405b133:src/shell.rs#1",
+            "hunk": "9ed1af310741:docs/PERFORMANCE.md#1",
             "interaction": "",
             "introduced": true,
-            "line": 468,
-            "message": "refuse_degenerate is shared by probe-exam and gate, but its Fix hint says 'select fewer with --limit', a flag only probe-exam accepts; a gate user refusing a degenerate exam file is told to use a flag gate does not parse, so the documented remedy is wrong on that path. Name the remedy per path or qualify the flag.",
-            "patch_new": "        \"Why: {label} has {} items but only {} distinct prompt(s), so it measures a few samples, not {}. Fix: generate items that differ, or select fewer with --limit (probe-exam) or repair the exam file (gate).\",",
-            "patch_old": "        \"Why: {label} has {} items but only {} distinct prompt(s), so it measures a few samples, not {}. Fix: generate items that differ, or select fewer with --limit.\",",
-            "path": "src/shell.rs",
+            "line": 289,
+            "message": "The headroom table lists the before-v3 reasoning score as 14/30, but the pre-v3 measurement this column summarizes is 13/30: ADR-113's rebuilt baseline (decisions.md line 805 and runs/wave14/baseline-cal-reasoning.json, checks_passed 13) both record 13/30, and 14/30 is the post-v3 recalibration figure. The duplicated 14/30 | 14/30 makes the table claim reasoning was unchanged by the v3 rebuild wit",
+            "patch_new": "| `cal/reasoning` | multiply two numbers | 13/30 | 14/30 |",
+            "patch_old": "| `cal/reasoning` | multiply two numbers | 14/30 | 14/30 |",
+            "path": "docs/PERFORMANCE.md",
             "repaired": true,
             "reproducible": false,
             "severity": "low",
@@ -24405,9 +25305,9 @@
         ],
         "gates": {},
         "new_commits": [
-          "98244405b1339da37f488f16e95fa5e5cfcda39d",
-          "c3c40e3988fcf7ba1ad9e6c4203809a35a679893",
-          "0ee47e500685e4b70364b7e7aee76dbe532e30ce"
+          "9ed1af3107413c6171587050245095a915d05ceb",
+          "d37d5820d62b673a4a0365e073ca590194a165d4",
+          "15b6fe69c14aacaa0fc1ed47b389ff7795dc252a"
         ],
         "prior_commits": [
           "43707d1c0f91e7691e073ab332d61cc263279e9c",
@@ -24502,15 +25402,18 @@
           "e34d7fefca41b677e0f2de785d9c034e72609fdd",
           "4a6b33e3f39031d02c0528cae675377a283ee4a7",
           "93ab080e123f909ef52fa0c9bc162f15127186a9",
-          "0aab409a0f86ab5d5aeb61c6b51ea271bc19b3f7"
+          "0aab409a0f86ab5d5aeb61c6b51ea271bc19b3f7",
+          "98244405b1339da37f488f16e95fa5e5cfcda39d",
+          "c3c40e3988fcf7ba1ad9e6c4203809a35a679893",
+          "0ee47e500685e4b70364b7e7aee76dbe532e30ce"
         ],
         "repairs": [
           {
             "applied": true,
-            "code": "review-gate-limit-remedy-mismatch",
-            "line": 468,
-            "path": "src/shell.rs",
-            "summary": "applied review suggestion: refuse_degenerate is shared by probe-exam and gate, but its Fix hint says 'selec",
+            "code": "review-doc-number-misquote",
+            "line": 289,
+            "path": "docs/PERFORMANCE.md",
+            "summary": "applied review suggestion: The headroom table lists the before-v3 reasoning score as 14/30, but the pre-v3 ",
             "test_name": ""
           }
         ],
@@ -24518,21 +25421,23 @@
           "attestations": [],
           "coverage": {
             "carried": [
-              "98244405b133:.aikit/decisions.md#1",
-              "98244405b133:README.md#1",
-              "98244405b133:README.md#2",
-              "98244405b133:docs/PERFORMANCE.md#1",
-              "98244405b133:docs/TESTS.md#1",
-              "98244405b133:docs/TESTS.md#2",
-              "98244405b133:src/shell.rs#1",
-              "98244405b133:src/shell.rs#2",
-              "98244405b133:src/shell.rs#3",
-              "98244405b133:tests/degenerate_exam.rs#1"
+              "15b6fe69c14a:tests/batch_grading.rs#1",
+              "9ed1af310741:.aikit/decisions.md#1",
+              "9ed1af310741:README.md#1",
+              "9ed1af310741:README.md#2",
+              "9ed1af310741:docs/PERFORMANCE.md#1",
+              "9ed1af310741:docs/TESTS.md#1",
+              "9ed1af310741:docs/TESTS.md#2",
+              "9ed1af310741:src/itemgen.rs#1",
+              "9ed1af310741:src/itemgen.rs#2",
+              "9ed1af310741:src/itemgen.rs#3",
+              "9ed1af310741:tests/grader_bugfix.rs#1",
+              "9ed1af310741:tests/instrument.rs#1"
             ],
             "invalid": [],
             "missing": [],
-            "reported": 10,
-            "total": 10,
+            "reported": 12,
+            "total": 12,
             "unknown": []
           },
           "files": [
@@ -24540,34 +25445,36 @@
             "README.md",
             "docs/PERFORMANCE.md",
             "docs/TESTS.md",
-            "src/shell.rs",
-            "tests/degenerate_exam.rs"
+            "src/itemgen.rs",
+            "tests/grader_bugfix.rs",
+            "tests/instrument.rs",
+            "tests/batch_grading.rs"
           ],
           "findings": [],
-          "packet": ".aikit/reforge.reviews/stage-run-1-32-98244405b133.md",
+          "packet": ".aikit/reforge.reviews/stage-run-1-33-9ed1af310741.md",
           "redacted": 0,
           "rejected": [],
           "status": "reviewed"
         },
-        "reviewed": 6,
+        "reviewed": 8,
         "run": "run-1",
         "skipped": [],
-        "stage": 32,
+        "stage": 33,
         "tests": {},
-        "timestamp": "2026-12-04 00:33:00",
-        "window": 96
+        "timestamp": "2026-12-04 00:37:23",
+        "window": 99
       },
-      "stage": 32,
+      "stage": 33,
       "start": 3,
       "status": "active",
       "step": 3,
       "stop": 0,
-      "total_commits": 348,
-      "updated": "2026-12-04 00:36:17",
-      "window": 96
+      "total_commits": 349,
+      "updated": "2026-12-04 00:40:14",
+      "window": 99
     }
   ],
   "schema": 2,
-  "stage": 32,
-  "window": 96
+  "stage": 33,
+  "window": 99
 }

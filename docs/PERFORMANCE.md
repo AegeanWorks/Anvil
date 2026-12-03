@@ -286,7 +286,7 @@ deltas. Task shapes were therefore chosen by measured pass rates, with the real 
 
 | family | task | before v3 | v3 (30 items) |
 |---|---|---:|---:|
-| `cal/reasoning` | multiply two numbers | 14/30 | 14/30 |
+| `cal/reasoning` | multiply two numbers | 13/30 | 14/30 |
 | `cal/recall` | two words, ask for the second | 0/30 | 15/30 |
 | `cal/context` | two-step small arithmetic | 30/30 | 5/30 |
 | `cal/comprehension` | ducks and geese in one passage | 30/30 | 9/30 |
