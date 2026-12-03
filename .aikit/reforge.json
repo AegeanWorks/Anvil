@@ -45,7 +45,10 @@
     "19849039f10452eca3afffa4ba4e2c4c688ccd27",
     "1e274f0c1e51f03c6399a487db34e505f7f3025f",
     "21896556c8a84085c74180ab3097370583d34788",
-    "ee33d6593a813be9835fd2d0e400286f0c7eb4e7"
+    "ee33d6593a813be9835fd2d0e400286f0c7eb4e7",
+    "32fb77a3870adec291dcf99a24d6d515964e99f7",
+    "4b103c0bfad4f9f511eba170c7159b15e62605db",
+    "f09c96e626ad66497cdd45217951812fa8b8861f"
   ],
   "history": [],
   "last_audit": {
@@ -319,6 +322,24 @@
         "date": "2026-11-29T12:30:45+03:00",
         "sha": "ee33d6593a813be9835fd2d0e400286f0c7eb4e7",
         "subject": "test(anvil): pin the adoption rules in the gate (ADR-148)"
+      },
+      {
+        "author": "AI Assistant",
+        "date": "2026-11-29T12:07:32+03:00",
+        "sha": "32fb77a3870adec291dcf99a24d6d515964e99f7",
+        "subject": "feat(anvil): remove screen scratch after each candidate (ADR-147)"
+      },
+      {
+        "author": "AI Assistant",
+        "date": "2026-11-29T11:56:47+03:00",
+        "sha": "4b103c0bfad4f9f511eba170c7159b15e62605db",
+        "subject": "chore(anvil): record the anvil-wave25 task"
+      },
+      {
+        "author": "AI Assistant",
+        "date": "2026-11-29T11:56:23+03:00",
+        "sha": "f09c96e626ad66497cdd45217951812fa8b8861f",
+        "subject": "feat(anvil): 30-item Q2 probe, layer-0 localisation (ADR-146)"
       }
     ],
     "counts": {},
@@ -333,9 +354,9 @@
     "findings": [],
     "gates": {},
     "new_commits": [
-      "1e274f0c1e51f03c6399a487db34e505f7f3025f",
-      "21896556c8a84085c74180ab3097370583d34788",
-      "ee33d6593a813be9835fd2d0e400286f0c7eb4e7"
+      "32fb77a3870adec291dcf99a24d6d515964e99f7",
+      "4b103c0bfad4f9f511eba170c7159b15e62605db",
+      "f09c96e626ad66497cdd45217951812fa8b8861f"
     ],
     "prior_commits": [
       "43707d1c0f91e7691e073ab332d61cc263279e9c",
@@ -379,60 +400,48 @@
       "90c4829e69c6bd3705f98fb101df7337cb9b7388",
       "35116f09c06a158482683760fa8744e17578d863",
       "ca8d3f1f32591052dc5a208ecb722de8d5ab41fc",
-      "19849039f10452eca3afffa4ba4e2c4c688ccd27"
+      "19849039f10452eca3afffa4ba4e2c4c688ccd27",
+      "1e274f0c1e51f03c6399a487db34e505f7f3025f",
+      "21896556c8a84085c74180ab3097370583d34788",
+      "ee33d6593a813be9835fd2d0e400286f0c7eb4e7"
     ],
     "repairs": [],
     "review": {
       "attestations": [],
       "coverage": {
         "carried": [
-          "1e274f0c1e51:.aikit/decisions.md#1",
-          "1e274f0c1e51:README.md#1",
-          "1e274f0c1e51:README.md#2",
-          "1e274f0c1e51:docs/PERFORMANCE.md#1",
-          "1e274f0c1e51:docs/PERFORMANCE.md#2",
-          "1e274f0c1e51:docs/PERFORMANCE.md#3",
-          "1e274f0c1e51:scripts/lib.ps1#1",
-          "1e274f0c1e51:scripts/lib.ps1#2",
-          "ee33d6593a81:.aikit/decisions.md#1",
-          "ee33d6593a81:.aikit/project.json#1",
-          "ee33d6593a81:README.md#1",
-          "ee33d6593a81:README.md#2",
-          "ee33d6593a81:docs/TESTS.md#1",
-          "ee33d6593a81:scripts/decide.ps1#1",
-          "ee33d6593a81:scripts/tests/decide-rules.ps1#1",
-          "ee33d6593a81:scripts/tests/run.ps1#1"
+          "32fb77a3870a:.aikit/decisions.md#1",
+          "32fb77a3870a:scripts/screen.ps1#1",
+          "32fb77a3870a:scripts/screen.ps1#2",
+          "32fb77a3870a:scripts/screen.ps1#3",
+          "f09c96e626ad:.aikit/decisions.md#1",
+          "f09c96e626ad:README.md#1",
+          "f09c96e626ad:scripts/screen.ps1#1"
         ],
         "invalid": [],
         "missing": [],
-        "reported": 16,
-        "total": 16,
+        "reported": 7,
+        "total": 7,
         "unknown": []
       },
       "files": [
         ".aikit/decisions.md",
-        "README.md",
-        "docs/PERFORMANCE.md",
-        "scripts/lib.ps1",
-        ".aikit/project.json",
-        "docs/TESTS.md",
-        "scripts/decide.ps1",
-        "scripts/tests/decide-rules.ps1",
-        "scripts/tests/run.ps1"
+        "scripts/screen.ps1",
+        "README.md"
       ],
       "findings": [],
-      "packet": ".aikit/reforge.reviews/stage-run-1-15-1e274f0c1e51.md",
+      "packet": ".aikit/reforge.reviews/stage-run-1-16-32fb77a3870a.md",
       "redacted": 0,
       "rejected": [],
       "status": "reviewed"
     },
-    "reviewed": 9,
+    "reviewed": 3,
     "run": "run-1",
     "skipped": [],
-    "stage": 15,
+    "stage": 16,
     "tests": {},
-    "timestamp": "2026-12-03 22:25:06",
-    "window": 45
+    "timestamp": "2026-12-03 22:26:43",
+    "window": 48
   },
   "last_run": "run-1",
   "next_run_id": 2,
@@ -483,7 +492,10 @@
         "19849039f10452eca3afffa4ba4e2c4c688ccd27",
         "1e274f0c1e51f03c6399a487db34e505f7f3025f",
         "21896556c8a84085c74180ab3097370583d34788",
-        "ee33d6593a813be9835fd2d0e400286f0c7eb4e7"
+        "ee33d6593a813be9835fd2d0e400286f0c7eb4e7",
+        "32fb77a3870adec291dcf99a24d6d515964e99f7",
+        "4b103c0bfad4f9f511eba170c7159b15e62605db",
+        "f09c96e626ad66497cdd45217951812fa8b8861f"
       ],
       "base_head": "43707d1c0f91e7691e073ab332d61cc263279e9c",
       "created": "2026-12-03 21:32:36",
@@ -11691,6 +11703,398 @@
           "tests": {},
           "timestamp": "2026-12-03 22:25:06",
           "window": 45
+        },
+        {
+          "commits": [
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T17:06:47+03:00",
+              "sha": "43707d1c0f91e7691e073ab332d61cc263279e9c",
+              "subject": "chore(ledger): wave47 batch-1 checkpoint"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T16:54:10+03:00",
+              "sha": "a9e28070feb57df506130383146cc255057835d3",
+              "subject": "fix(distill): fsync tolerant of read-only handles (Windows EBADF)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T16:37:53+03:00",
+              "sha": "fbe251edeb4570b0fadaf2427a94c8cc4d028cfc",
+              "subject": "fix(distill): missing sys import in gate stage"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T14:42:49+03:00",
+              "sha": "a747aefa4a0a6051d2a8d07f8059bf5a33e99348",
+              "subject": "fix(distill): salvage guards for non-array donor replies"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T14:36:23+03:00",
+              "sha": "6fd2bb169a41cc71903be69de680a1e55fe4ba0f",
+              "subject": "fix(distill): gate timeouts, student-answer normalization, row rebuild tool"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T10:19:24+03:00",
+              "sha": "7020776f780ced86837c2efabb7cc8199a76a9a9",
+              "subject": "feat(distill): pipelined per-family synth with batched item generation"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T09:37:32+03:00",
+              "sha": "01321119cf8c6cd36c3d11c145bfb34a4ba91193",
+              "subject": "chore(ledger): mark anvil-wave44 completed"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T09:26:04+03:00",
+              "sha": "a6c68d4d98f6657e2b7ef15203811651ba5f560e",
+              "subject": "chore(wave136): context-general exempt from no-regression rule (wave46 scope)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T09:20:15+03:00",
+              "sha": "bea97754c9f68b913dd72b33ec383ae3478296a5",
+              "subject": "chore(ledger): mark anvil-wave44 completed"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T06:38:27+03:00",
+              "sha": "85e639ec6b7f2f0f83db43acf57705cd44db4479",
+              "subject": "chore(ledger): mark anvil-wave44 completed"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-03T06:38:21+03:00",
+              "sha": "2c2b1e1ae3fb596491797ba879437c9b44a4718c",
+              "subject": "chore(wave136): close wave44 part 1 steering screen (null)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T19:55:30+03:00",
+              "sha": "c5416e0be818eaa543fe14c4d8323272727cd3d5",
+              "subject": "chore(ledger): refresh the task ledger after the wave43 amplification closure"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T19:55:19+03:00",
+              "sha": "f27937bed94ac93773048505e3692af659bcbf98",
+              "subject": "docs(anvil): wave135 amplification scan closed (ADR-199)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T13:40:03+03:00",
+              "sha": "285501ea5437ddf8e95a60d3ee8803fcc24b00ee",
+              "subject": "docs(anvil): wave134 deep scan - layer-0-5 attenuation closed (ADR-198)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T13:16:57+03:00",
+              "sha": "bd76194cecb36a457c661b0a0f49a529d30ca2a9",
+              "subject": "feat(anvil): validated numpy forward pass for exact per-layer profiles"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T12:41:47+03:00",
+              "sha": "bac6a2c95a5118808611f3af9261aa7c4388911a",
+              "subject": "feat(anvil): tiny bugfix-long gate (40 items) for the per-neuron dose scan"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T12:41:38+03:00",
+              "sha": "982c8fc84a1f6c1cbe4795d225718a151b24ef67",
+              "subject": "feat(anvil): category profiles and per-neuron dose scan (ADR-197)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T11:46:45+03:00",
+              "sha": "6900c78e63ea54e51519a3f4cfa9f1c2ea3bcd81",
+              "subject": "feat(anvil): attention screens, rank probe, o-path resonance (ADR-196)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T10:48:10+03:00",
+              "sha": "383d5ba05289966c7c0aa6364af34cc7127af3c5",
+              "subject": "chore(anvil): record the anvil-wave38 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T10:47:55+03:00",
+              "sha": "5d9866c91b5f1a6c585da0ffe6a4add542a6e3e6",
+              "subject": "docs(anvil): record ADR-195 evidence-gate debt from the wave38 delivery"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-12-02T10:42:30+03:00",
+              "sha": "7ce109cfa19a0365d88f5fc8fd58da0c3ae69805",
+              "subject": "feat(anvil): wave38 evidence - LoRA dose curve, loop probes, kill-screen"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T19:27:49+03:00",
+              "sha": "08b7c74dfaff4b74d3b8ca85449da27938d74d9e",
+              "subject": "chore(anvil): record the anvil-wave37 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T19:27:06+03:00",
+              "sha": "52202395f17e27ca0ec2e8b25001a87b607031aa",
+              "subject": "feat(anvil): refuse overlapping edits, keep evidence serial (ADR-159)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T18:53:47+03:00",
+              "sha": "5546b38b1ce7bdf00c1e5a943f12f18a5c28c564",
+              "subject": "chore(anvil): record the anvil-wave35 and anvil-wave36 tasks"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T18:52:50+03:00",
+              "sha": "80fbc2cfdc2a24494ede0ac4635ca356bbd0f027",
+              "subject": "feat(anvil): model card and byte-level provenance check (ADR-157, ADR-158)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T18:08:07+03:00",
+              "sha": "915cd699b94131ba0541525fa39894815d5de803",
+              "subject": "docs(anvil): record the adopted model and its base comparison in the README"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T18:00:34+03:00",
+              "sha": "be020a8b32f16779ccf71fc211bf233ca2c76669",
+              "subject": "chore(anvil): record the anvil-wave34 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T18:00:26+03:00",
+              "sha": "9ce28578634b7f9fbd8e22b9e59777df96b5cb57",
+              "subject": "docs(anvil): base-to-current comparison of the adopted model (ADR-156)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T17:50:23+03:00",
+              "sha": "5c85e42073e06474d254a01f580e058898aa5388",
+              "subject": "chore(anvil): record the anvil-wave33 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T17:49:40+03:00",
+              "sha": "b2705ba782ddb596913c0b4e637c9369d344883c",
+              "subject": "docs(anvil): close the mirror direction (ADR-155)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T16:53:06+03:00",
+              "sha": "9bb35fcbf6a30a66cb796d9121fdfee1e45b0817",
+              "subject": "chore(anvil): record the anvil-wave32 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T16:52:28+03:00",
+              "sha": "fe4f576a35ff5da340fc5d0338022e08f929d8d3",
+              "subject": "feat(anvil): authored-surface check for adoptions (ADR-154)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T16:14:00+03:00",
+              "sha": "c2dc3bbaad7905b1a022d42a5961bf12b2d8ff07",
+              "subject": "chore(anvil): record the anvil-wave31 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T16:10:03+03:00",
+              "sha": "eb1c0d6e982a37cdeb9b34f0a56c7136d010eea5",
+              "subject": "docs(anvil): state calibrated-exam provenance and current baselines"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T16:08:54+03:00",
+              "sha": "bd4adc1f9fe87abbf79bffe722bf3f02c031ab84",
+              "subject": "docs(anvil): close layer-2 replication and mean edits (ADR-153)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T15:35:28+03:00",
+              "sha": "3e40e4bf83b57b1f9fe4abf7551244ffd74e1c62",
+              "subject": "feat(anvil): adoption as one audited command (ADR-152)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T15:17:10+03:00",
+              "sha": "764fedce1afd0866c7db9987ef43dc0382003c3d",
+              "subject": "feat(anvil): adoption as one audited command (ADR-152)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T14:51:16+03:00",
+              "sha": "b4d69515004d2b96ca09a7bee7686a514b2e277e",
+              "subject": "chore(anvil): record the anvil-wave29 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T14:50:48+03:00",
+              "sha": "90c4829e69c6bd3705f98fb101df7337cb9b7388",
+              "subject": "docs(anvil): correct the wave-28 extension reading (ADR-151)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T14:40:23+03:00",
+              "sha": "35116f09c06a158482683760fa8744e17578d863",
+              "subject": "chore(anvil): record the anvil-wave28 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T14:39:20+03:00",
+              "sha": "ca8d3f1f32591052dc5a208ecb722de8d5ab41fc",
+              "subject": "docs(anvil): close the half-scale band edge (ADR-150)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T14:00:21+03:00",
+              "sha": "19849039f10452eca3afffa4ba4e2c4c688ccd27",
+              "subject": "chore(anvil): record the anvil-wave27 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T14:00:03+03:00",
+              "sha": "1e274f0c1e51f03c6399a487db34e505f7f3025f",
+              "subject": "feat(anvil): adopt the layer-1 down half-scale (ADR-149)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T12:31:09+03:00",
+              "sha": "21896556c8a84085c74180ab3097370583d34788",
+              "subject": "chore(anvil): record the anvil-wave26 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T12:30:45+03:00",
+              "sha": "ee33d6593a813be9835fd2d0e400286f0c7eb4e7",
+              "subject": "test(anvil): pin the adoption rules in the gate (ADR-148)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T12:07:32+03:00",
+              "sha": "32fb77a3870adec291dcf99a24d6d515964e99f7",
+              "subject": "feat(anvil): remove screen scratch after each candidate (ADR-147)"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T11:56:47+03:00",
+              "sha": "4b103c0bfad4f9f511eba170c7159b15e62605db",
+              "subject": "chore(anvil): record the anvil-wave25 task"
+            },
+            {
+              "author": "AI Assistant",
+              "date": "2026-11-29T11:56:23+03:00",
+              "sha": "f09c96e626ad66497cdd45217951812fa8b8861f",
+              "subject": "feat(anvil): 30-item Q2 probe, layer-0 localisation (ADR-146)"
+            }
+          ],
+          "counts": {},
+          "delivery": {
+            "commit": "",
+            "empty": true,
+            "push_error": null,
+            "pushed": false,
+            "short": "",
+            "timestamp": null
+          },
+          "findings": [],
+          "gates": {},
+          "new_commits": [
+            "32fb77a3870adec291dcf99a24d6d515964e99f7",
+            "4b103c0bfad4f9f511eba170c7159b15e62605db",
+            "f09c96e626ad66497cdd45217951812fa8b8861f"
+          ],
+          "prior_commits": [
+            "43707d1c0f91e7691e073ab332d61cc263279e9c",
+            "a9e28070feb57df506130383146cc255057835d3",
+            "fbe251edeb4570b0fadaf2427a94c8cc4d028cfc",
+            "a747aefa4a0a6051d2a8d07f8059bf5a33e99348",
+            "6fd2bb169a41cc71903be69de680a1e55fe4ba0f",
+            "7020776f780ced86837c2efabb7cc8199a76a9a9",
+            "01321119cf8c6cd36c3d11c145bfb34a4ba91193",
+            "a6c68d4d98f6657e2b7ef15203811651ba5f560e",
+            "bea97754c9f68b913dd72b33ec383ae3478296a5",
+            "85e639ec6b7f2f0f83db43acf57705cd44db4479",
+            "2c2b1e1ae3fb596491797ba879437c9b44a4718c",
+            "c5416e0be818eaa543fe14c4d8323272727cd3d5",
+            "f27937bed94ac93773048505e3692af659bcbf98",
+            "285501ea5437ddf8e95a60d3ee8803fcc24b00ee",
+            "bd76194cecb36a457c661b0a0f49a529d30ca2a9",
+            "bac6a2c95a5118808611f3af9261aa7c4388911a",
+            "982c8fc84a1f6c1cbe4795d225718a151b24ef67",
+            "6900c78e63ea54e51519a3f4cfa9f1c2ea3bcd81",
+            "383d5ba05289966c7c0aa6364af34cc7127af3c5",
+            "5d9866c91b5f1a6c585da0ffe6a4add542a6e3e6",
+            "7ce109cfa19a0365d88f5fc8fd58da0c3ae69805",
+            "08b7c74dfaff4b74d3b8ca85449da27938d74d9e",
+            "52202395f17e27ca0ec2e8b25001a87b607031aa",
+            "5546b38b1ce7bdf00c1e5a943f12f18a5c28c564",
+            "80fbc2cfdc2a24494ede0ac4635ca356bbd0f027",
+            "915cd699b94131ba0541525fa39894815d5de803",
+            "be020a8b32f16779ccf71fc211bf233ca2c76669",
+            "9ce28578634b7f9fbd8e22b9e59777df96b5cb57",
+            "5c85e42073e06474d254a01f580e058898aa5388",
+            "b2705ba782ddb596913c0b4e637c9369d344883c",
+            "9bb35fcbf6a30a66cb796d9121fdfee1e45b0817",
+            "fe4f576a35ff5da340fc5d0338022e08f929d8d3",
+            "c2dc3bbaad7905b1a022d42a5961bf12b2d8ff07",
+            "eb1c0d6e982a37cdeb9b34f0a56c7136d010eea5",
+            "bd4adc1f9fe87abbf79bffe722bf3f02c031ab84",
+            "3e40e4bf83b57b1f9fe4abf7551244ffd74e1c62",
+            "764fedce1afd0866c7db9987ef43dc0382003c3d",
+            "b4d69515004d2b96ca09a7bee7686a514b2e277e",
+            "90c4829e69c6bd3705f98fb101df7337cb9b7388",
+            "35116f09c06a158482683760fa8744e17578d863",
+            "ca8d3f1f32591052dc5a208ecb722de8d5ab41fc",
+            "19849039f10452eca3afffa4ba4e2c4c688ccd27",
+            "1e274f0c1e51f03c6399a487db34e505f7f3025f",
+            "21896556c8a84085c74180ab3097370583d34788",
+            "ee33d6593a813be9835fd2d0e400286f0c7eb4e7"
+          ],
+          "repairs": [],
+          "review": {
+            "attestations": [],
+            "coverage": {
+              "carried": [
+                "32fb77a3870a:.aikit/decisions.md#1",
+                "32fb77a3870a:scripts/screen.ps1#1",
+                "32fb77a3870a:scripts/screen.ps1#2",
+                "32fb77a3870a:scripts/screen.ps1#3",
+                "f09c96e626ad:.aikit/decisions.md#1",
+                "f09c96e626ad:README.md#1",
+                "f09c96e626ad:scripts/screen.ps1#1"
+              ],
+              "invalid": [],
+              "missing": [],
+              "reported": 7,
+              "total": 7,
+              "unknown": []
+            },
+            "files": [
+              ".aikit/decisions.md",
+              "scripts/screen.ps1",
+              "README.md"
+            ],
+            "findings": [],
+            "packet": ".aikit/reforge.reviews/stage-run-1-16-32fb77a3870a.md",
+            "redacted": 0,
+            "rejected": [],
+            "status": "reviewed"
+          },
+          "reviewed": 3,
+          "run": "run-1",
+          "skipped": [],
+          "stage": 16,
+          "tests": {},
+          "timestamp": "2026-12-03 22:26:43",
+          "window": 48
         }
       ],
       "id": "run-1",
@@ -11965,6 +12369,24 @@
             "date": "2026-11-29T12:30:45+03:00",
             "sha": "ee33d6593a813be9835fd2d0e400286f0c7eb4e7",
             "subject": "test(anvil): pin the adoption rules in the gate (ADR-148)"
+          },
+          {
+            "author": "AI Assistant",
+            "date": "2026-11-29T12:07:32+03:00",
+            "sha": "32fb77a3870adec291dcf99a24d6d515964e99f7",
+            "subject": "feat(anvil): remove screen scratch after each candidate (ADR-147)"
+          },
+          {
+            "author": "AI Assistant",
+            "date": "2026-11-29T11:56:47+03:00",
+            "sha": "4b103c0bfad4f9f511eba170c7159b15e62605db",
+            "subject": "chore(anvil): record the anvil-wave25 task"
+          },
+          {
+            "author": "AI Assistant",
+            "date": "2026-11-29T11:56:23+03:00",
+            "sha": "f09c96e626ad66497cdd45217951812fa8b8861f",
+            "subject": "feat(anvil): 30-item Q2 probe, layer-0 localisation (ADR-146)"
           }
         ],
         "counts": {},
@@ -11979,9 +12401,9 @@
         "findings": [],
         "gates": {},
         "new_commits": [
-          "1e274f0c1e51f03c6399a487db34e505f7f3025f",
-          "21896556c8a84085c74180ab3097370583d34788",
-          "ee33d6593a813be9835fd2d0e400286f0c7eb4e7"
+          "32fb77a3870adec291dcf99a24d6d515964e99f7",
+          "4b103c0bfad4f9f511eba170c7159b15e62605db",
+          "f09c96e626ad66497cdd45217951812fa8b8861f"
         ],
         "prior_commits": [
           "43707d1c0f91e7691e073ab332d61cc263279e9c",
@@ -12025,72 +12447,60 @@
           "90c4829e69c6bd3705f98fb101df7337cb9b7388",
           "35116f09c06a158482683760fa8744e17578d863",
           "ca8d3f1f32591052dc5a208ecb722de8d5ab41fc",
-          "19849039f10452eca3afffa4ba4e2c4c688ccd27"
+          "19849039f10452eca3afffa4ba4e2c4c688ccd27",
+          "1e274f0c1e51f03c6399a487db34e505f7f3025f",
+          "21896556c8a84085c74180ab3097370583d34788",
+          "ee33d6593a813be9835fd2d0e400286f0c7eb4e7"
         ],
         "repairs": [],
         "review": {
           "attestations": [],
           "coverage": {
             "carried": [
-              "1e274f0c1e51:.aikit/decisions.md#1",
-              "1e274f0c1e51:README.md#1",
-              "1e274f0c1e51:README.md#2",
-              "1e274f0c1e51:docs/PERFORMANCE.md#1",
-              "1e274f0c1e51:docs/PERFORMANCE.md#2",
-              "1e274f0c1e51:docs/PERFORMANCE.md#3",
-              "1e274f0c1e51:scripts/lib.ps1#1",
-              "1e274f0c1e51:scripts/lib.ps1#2",
-              "ee33d6593a81:.aikit/decisions.md#1",
-              "ee33d6593a81:.aikit/project.json#1",
-              "ee33d6593a81:README.md#1",
-              "ee33d6593a81:README.md#2",
-              "ee33d6593a81:docs/TESTS.md#1",
-              "ee33d6593a81:scripts/decide.ps1#1",
-              "ee33d6593a81:scripts/tests/decide-rules.ps1#1",
-              "ee33d6593a81:scripts/tests/run.ps1#1"
+              "32fb77a3870a:.aikit/decisions.md#1",
+              "32fb77a3870a:scripts/screen.ps1#1",
+              "32fb77a3870a:scripts/screen.ps1#2",
+              "32fb77a3870a:scripts/screen.ps1#3",
+              "f09c96e626ad:.aikit/decisions.md#1",
+              "f09c96e626ad:README.md#1",
+              "f09c96e626ad:scripts/screen.ps1#1"
             ],
             "invalid": [],
             "missing": [],
-            "reported": 16,
-            "total": 16,
+            "reported": 7,
+            "total": 7,
             "unknown": []
           },
           "files": [
             ".aikit/decisions.md",
-            "README.md",
-            "docs/PERFORMANCE.md",
-            "scripts/lib.ps1",
-            ".aikit/project.json",
-            "docs/TESTS.md",
-            "scripts/decide.ps1",
-            "scripts/tests/decide-rules.ps1",
-            "scripts/tests/run.ps1"
+            "scripts/screen.ps1",
+            "README.md"
           ],
           "findings": [],
-          "packet": ".aikit/reforge.reviews/stage-run-1-15-1e274f0c1e51.md",
+          "packet": ".aikit/reforge.reviews/stage-run-1-16-32fb77a3870a.md",
           "redacted": 0,
           "rejected": [],
           "status": "reviewed"
         },
-        "reviewed": 9,
+        "reviewed": 3,
         "run": "run-1",
         "skipped": [],
-        "stage": 15,
+        "stage": 16,
         "tests": {},
-        "timestamp": "2026-12-03 22:25:06",
-        "window": 45
+        "timestamp": "2026-12-03 22:26:43",
+        "window": 48
       },
-      "stage": 15,
+      "stage": 16,
       "start": 3,
       "status": "active",
       "step": 3,
       "stop": 0,
-      "total_commits": 331,
-      "updated": "2026-12-03 22:26:35",
-      "window": 45
+      "total_commits": 332,
+      "updated": "2026-12-03 22:27:28",
+      "window": 48
     }
   ],
   "schema": 2,
-  "stage": 15,
-  "window": 45
+  "stage": 16,
+  "window": 48
 }
