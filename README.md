@@ -6,7 +6,7 @@
 
 Fast AI-guided manual weight editing in Rust: propose exact tensor edits, apply them directly, and test the result as fast as possible.
 
-> **Archived**: No further development; the project is abandoned as-is (archived 2026-12-04). This project is read-only; its GitHub repository is archived.
+> **Archived**: No further development (archived 2026-12-04). This project is read-only; its GitHub repository is archived.
 
 ## ⚡ 30-Second Cold-Start Quick Reference
 
