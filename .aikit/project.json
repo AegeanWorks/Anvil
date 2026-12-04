@@ -1,7 +1,7 @@
 {
-  "archive_description": "[ARCHIVED] Abandoned: fast AI-guided manual GGUF weight editing in Rust (functional core, imperative shell, significance-gated evidence loop)",
+  "archive_description": "[ARCHIVED] No further development. Fast AI-guided manual GGUF weight editing in Rust: functional core, imperative shell, significance-gated evidence loop",
   "archive_origin": "projects/anvil",
-  "archive_reason": "Abandoned: the single-neuron steering edit space is exhausted (ADR-197..201); the remaining paths (causal attribution, learned multi-weight methods) are a different project",
+  "archive_reason": "No further development; the project is abandoned as-is",
   "archive_repo": "AegeanWorks/Anvil",
   "archived": true,
   "archived_at": "2026-12-04",
