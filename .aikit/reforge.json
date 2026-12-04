@@ -1991,7 +1991,26 @@
     ],
     "repairs": [],
     "review": {
-      "attestations": [],
+      "attestations": [
+        {
+          "id": "ca180fc8da57:.aikit/decisions.md#1",
+          "note": "Read ADR-037 in full: the 29/100 and 25/100 calibrated-context collapses with the -71 to -73pp delta and p=0.000000 are internally consistent, and the F16/F32-source consequence restates the ADR-026 and ADR-035 rule without contradicting either.",
+          "quote": "### ADR-037: Requantizing the adopted Q8_0 edit to Q4_K_M is rejected"
+        },
+        {
+          "id": "ca180fc8da57:probes/README.md#1",
+          "note": "Checked the probes README note between ADR-035 and ADR-036: its ~27/100 summary is a fair average of the recorded 29/100 and 25/100 collapses, and the F16-source rule matches the ADR text.",
+          "quote": "ADR-037 records another rejection: requantizing the adopted **Q8_0** edit to Q4_K_M keeps"
+        }
+      ],
+      "coverage": {
+        "carried": [],
+        "invalid": [],
+        "missing": [],
+        "reported": 2,
+        "total": 2,
+        "unknown": []
+      },
       "files": [
         ".aikit/decisions.md",
         "probes/README.md"
@@ -2000,7 +2019,7 @@
       "packet": ".aikit/reforge.reviews/stage-run-1-82-85ab45408d31.md",
       "redacted": 0,
       "rejected": [],
-      "status": "unreviewed"
+      "status": "reviewed"
     },
     "reviewed": 2,
     "run": "run-1",
@@ -92553,7 +92572,26 @@
           ],
           "repairs": [],
           "review": {
-            "attestations": [],
+            "attestations": [
+              {
+                "id": "ca180fc8da57:.aikit/decisions.md#1",
+                "note": "Read ADR-037 in full: the 29/100 and 25/100 calibrated-context collapses with the -71 to -73pp delta and p=0.000000 are internally consistent, and the F16/F32-source consequence restates the ADR-026 and ADR-035 rule without contradicting either.",
+                "quote": "### ADR-037: Requantizing the adopted Q8_0 edit to Q4_K_M is rejected"
+              },
+              {
+                "id": "ca180fc8da57:probes/README.md#1",
+                "note": "Checked the probes README note between ADR-035 and ADR-036: its ~27/100 summary is a fair average of the recorded 29/100 and 25/100 collapses, and the F16-source rule matches the ADR text.",
+                "quote": "ADR-037 records another rejection: requantizing the adopted **Q8_0** edit to Q4_K_M keeps"
+              }
+            ],
+            "coverage": {
+              "carried": [],
+              "invalid": [],
+              "missing": [],
+              "reported": 2,
+              "total": 2,
+              "unknown": []
+            },
             "files": [
               ".aikit/decisions.md",
               "probes/README.md"
@@ -92562,7 +92600,7 @@
             "packet": ".aikit/reforge.reviews/stage-run-1-82-85ab45408d31.md",
             "redacted": 0,
             "rejected": [],
-            "status": "unreviewed"
+            "status": "reviewed"
           },
           "reviewed": 2,
           "run": "run-1",
@@ -94316,7 +94354,26 @@
         ],
         "repairs": [],
         "review": {
-          "attestations": [],
+          "attestations": [
+            {
+              "id": "ca180fc8da57:.aikit/decisions.md#1",
+              "note": "Read ADR-037 in full: the 29/100 and 25/100 calibrated-context collapses with the -71 to -73pp delta and p=0.000000 are internally consistent, and the F16/F32-source consequence restates the ADR-026 and ADR-035 rule without contradicting either.",
+              "quote": "### ADR-037: Requantizing the adopted Q8_0 edit to Q4_K_M is rejected"
+            },
+            {
+              "id": "ca180fc8da57:probes/README.md#1",
+              "note": "Checked the probes README note between ADR-035 and ADR-036: its ~27/100 summary is a fair average of the recorded 29/100 and 25/100 collapses, and the F16-source rule matches the ADR text.",
+              "quote": "ADR-037 records another rejection: requantizing the adopted **Q8_0** edit to Q4_K_M keeps"
+            }
+          ],
+          "coverage": {
+            "carried": [],
+            "invalid": [],
+            "missing": [],
+            "reported": 2,
+            "total": 2,
+            "unknown": []
+          },
           "files": [
             ".aikit/decisions.md",
             "probes/README.md"
@@ -94325,7 +94382,7 @@
           "packet": ".aikit/reforge.reviews/stage-run-1-82-85ab45408d31.md",
           "redacted": 0,
           "rejected": [],
-          "status": "unreviewed"
+          "status": "reviewed"
         },
         "reviewed": 2,
         "run": "run-1",
@@ -94340,8 +94397,8 @@
       "status": "active",
       "step": 3,
       "stop": 0,
-      "total_commits": 399,
-      "updated": "2026-12-04 06:15:13",
+      "total_commits": 400,
+      "updated": "2026-12-04 06:16:35",
       "window": 246
     }
   ],
