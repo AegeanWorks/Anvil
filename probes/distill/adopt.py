@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import ROOT, load_config, append_state  # noqa: E402
+from pipeline import ROOT, load_config, append_state  # noqa: E402
 
 SACRIFICEABLE = {"context"}  # user decision wave46: context-general may decline
 REGRESS_PP = -3.0

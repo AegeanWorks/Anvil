@@ -7,7 +7,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import ROOT, batch_grade  # noqa: E402
+from pipeline import ROOT, batch_grade  # noqa: E402
 
 STATE = os.path.join(ROOT, 'runs', 'distill', 'wave47')
 

@@ -11,7 +11,7 @@ import torch
 from torch.utils.data import DataLoader
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import ROOT, load_config, atomic_write_json  # noqa: E402
+from pipeline import ROOT, load_config, atomic_write_json  # noqa: E402
 
 
 def main():

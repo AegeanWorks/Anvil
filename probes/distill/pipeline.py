@@ -1,4 +1,4 @@
-# Shared config + helpers for anvil distill stages (wave47).
+# Shared pipeline plumbing for anvil distill stages (wave47): config loading,
 # The config is validated by src/distill.rs before any stage runs; these
 # helpers re-read it and provide the atomic state + HTTP + grader plumbing.
 import json

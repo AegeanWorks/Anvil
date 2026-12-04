@@ -10,7 +10,7 @@
 - **Total Classes**: `1`
 - **Total Top-Level Functions**: `46`
 - **Total Class Methods**: `3`
-- **Total Source Lines**: `1755`
+- **Total Source Lines**: `1754`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`13` module(s))
@@ -51,22 +51,8 @@
 
 ---
 
-### [`probes/distill/common.py`](probes/distill/common.py)
-**Size**: `81` lines
-
-**Functions:**
-- `def load_config(path)`
-- `def _fsync(fd)` - *fsync that tolerates read-only handles on Windows (EBADF) - PRINCIPLE-013*
-- `def atomic_write_json(path, obj)` - *temp + fsync + os.replace (PRINCIPLE-013).*
-- `def append_state(state_dir, name, obj)` - *Append one jsonl row, fsync'd (state log, never rewritten).*
-- `def read_done(state_dir, name, key)`
-- `def chat(port, prompt, temp, max_tokens, system)`
-- `def batch_grade(items, grader)` - *items: [{id, answer, checks}] -> {id: passed}; the same batch grader the gate uses.*
-
----
-
 ### [`probes/distill/gate.py`](probes/distill/gate.py)
-**Size**: `81` lines
+**Size**: `80` lines
 
 **Functions:**
 - `def health(port, tries)`
@@ -79,6 +65,20 @@
 
 **Functions:**
 - `def main()`
+
+---
+
+### [`probes/distill/pipeline.py`](probes/distill/pipeline.py)
+**Size**: `81` lines
+
+**Functions:**
+- `def load_config(path)`
+- `def _fsync(fd)` - *fsync that tolerates read-only handles on Windows (EBADF) - PRINCIPLE-013*
+- `def atomic_write_json(path, obj)` - *temp + fsync + os.replace (PRINCIPLE-013).*
+- `def append_state(state_dir, name, obj)` - *Append one jsonl row, fsync'd (state log, never rewritten).*
+- `def read_done(state_dir, name, key)`
+- `def chat(port, prompt, temp, max_tokens, system)`
+- `def batch_grade(items, grader)` - *items: [{id, answer, checks}] -> {id: passed}; the same batch grader the gate uses.*
 
 ---
 

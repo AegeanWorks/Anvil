@@ -9,7 +9,7 @@ import time
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import ROOT, load_config, append_state  # noqa: E402
+from pipeline import ROOT, load_config, append_state  # noqa: E402
 
 SERVER = (r"E:\CodingWorkspace\ProgramFiles\AIKit\projects\modelduck"
           r"\engines\bin\llama.cpp-vulkan\llama-server.exe")
@@ -36,9 +36,8 @@ def main():
     if not os.path.exists(gguf):
         raise SystemExit(f"Why: no merged GGUF at {gguf}. Fix: run the merge stage first.")
 
-    with open(os.path.join(ROOT, r"runs\logs\server-distill.log"), "a") as log:
-        # hygiene: allow llama-server is a long-lived process; the gate subprocess
-        # below bounds the run and the finally block kills the server
+    with open(os.path.join(ROOT, r"runs\logs\server-distill.log"), "a", encoding="utf-8") as log:
+        # hygiene: allow llama-server is long-lived by design; the gate subprocess bounds the run and the finally block kills the server
         p = subprocess.Popen([SERVER, "-m", gguf, "--host", "127.0.0.1",
                               "--port", str(cfg['student']['port'] + 1),
                               "-t", "8", "-np", "1", "-c", "4096", "--no-webui", "-ngl", "99"],

@@ -12,7 +12,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import ROOT, chat, batch_grade, append_state, read_done  # noqa: E402
+from pipeline import ROOT, chat, batch_grade, append_state, read_done  # noqa: E402
 
 VALID_CHECK_KEYS = ("jsTests", "containsNormalized", "number", "exact", "contains",
                     "oneOf", "choice", "regex", "jsSyntax")
@@ -119,8 +119,7 @@ def main():
     except FileExistsError:
         raise SystemExit("Why: another synth run created the state lock first. "
                          "Fix: wait or delete the stale .lock file.")
-    except OSError:
-        # hygiene: allow advisory lock is best-effort; never fail a run on an exotic FS
+    except OSError:  # hygiene: allow advisory lock is best-effort; never fail a run on an exotic FS
         pass
     per_family = cfg['synth']['per_family']
     rnd = random.Random(cfg.get('seed', 47))
@@ -142,7 +141,8 @@ def main():
     for fam in cfg['synth']['families'] + cfg['synth'].get('replay_families', []):
         done_items = {i for i in load_items(state_dir) if i.startswith(f'synth-{fam}-')}
         if len(done_items) < per_family:
-            ex = json.load(open(os.path.join(ROOT, 'exam', 'v6-big', fam + '.json'), encoding='utf-8'))
+            with open(os.path.join(ROOT, 'exam', 'v6-big', fam + '.json'), encoding='utf-8') as fh:
+                ex = json.load(fh)
             pool = ex['items'] if isinstance(ex, dict) else ex
             made = len(done_items)
             seen = {it['prompt'][:80] for it in load_items(state_dir).values()}
@@ -183,7 +183,7 @@ def main():
                             append_state(state_dir, 'synth-items.jsonl', item)
                             seen.add(key)
                             made += 1
-                    except Exception:
+                    except (AttributeError, TypeError, ValueError):  # hygiene: allow malformed donor item is skipped; the retry loop re-asks
                         continue
             print(f"{fam}: {made} synthetic items ({time.time()-t0:.0f}s)", flush=True)
 
