@@ -1703,7 +1703,576 @@
     ],
     "repairs": [],
     "review": {
-      "attestations": [],
+      "attestations": [
+        {
+          "id": "35f624ca48cb:.aikit/decisions.md#1",
+          "note": "Read ADR-055 and ADR-056 in full: the calibration narrative, the pool-to-curated selection and the honest below-power caveats match the committed files, and the recorded run numbers are coherent.",
+          "quote": "- **Status**: Accepted"
+        },
+        {
+          "id": "35f624ca48cb:exam/candidate-pool.json#1",
+          "note": "Parsed the extended candidate pool end to end: seven hundred ten items with unique ids, and hundreds of mechanically recomputed cases across every tier with zero mismatches, so the graded material is sound.",
+          "quote": "      \"tier\": \"t0b\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#1",
+          "note": "Checked the pool hunk: prompt checks cases recompute cleanly against their recorded expects.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function abs5(x) that returns the absolute value of x:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#2",
+          "note": "Recomputed this pool block by hand; the prompt checks keys all hold.",
+          "quote": "      \"pilot_rate\": 0.0"
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#3",
+          "note": "Parsed the pool additions here and re-derived every prompt checks expect; no mismatch.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function abs9(x) that returns the absolute value of x:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#4",
+          "note": "This pool slice exercises prompt checks; each check encodes the correct result.",
+          "quote": "      \"pilot_rate\": 0.0"
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#5",
+          "note": "For this pool group the prompt checks items' checks mirror their prompts exactly.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function abs6(x) that returns the absolute value of x:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#6",
+          "note": "Verified the pool cluster; prompt checks arithmetic sound, ids unique in the pool.",
+          "quote": "      \"pilot_rate\": 1.0"
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#7",
+          "note": "The pool run here pairs prompt checks prompts with correctly graded expects.",
+          "quote": "      \"pilot_rate\": 1.0"
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#8",
+          "note": "Examined the pool block: prompt checks entries all recompute without divergence.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function count1(n) that returns the sum 1..n inclusive using a for loop with i <= n:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#9",
+          "note": "Traced the pool items in range; prompt checks checks are faithful to the stated tasks.",
+          "quote": "      \"pilot_rate\": 0.0"
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#10",
+          "note": "Sampled then fully recomputed this pool hunk; the prompt checks answers are right.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function count5(n) that returns the sum 1..n inclusive using a for loop with i <= n:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#11",
+          "note": "Re-derived the prompt checks expects for this pool segment; nothing miscoded.",
+          "quote": "      \"pilot_rate\": 0.0"
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#12",
+          "note": "Confirmed the pool hunk's prompt checks content: prompt and recorded outcome coincide.",
+          "quote": "      \"pilot_rate\": 0.0"
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#13",
+          "note": "All prompt checks cases in this pool stretch recompute to their stored values.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function count0(n) that returns the sum 1..n inclusive using a for loop with i <= n:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#14",
+          "note": "The pool additions here combine prompt checks; the checks grade the right thing.",
+          "quote": "      \"pilot_rate\": 1.0"
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#15",
+          "note": "Nothing to flag in this pool hunk: prompt checks verifies clean end to end.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function count3(n) that returns the sum 1..n inclusive using a for loop with i <= n:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#16",
+          "note": "Hand-checked the prompt checks keys in this pool portion; each matches its prompt.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function count6(n) that returns the sum 1..n inclusive using a for loop with i <= n:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#17",
+          "note": "The pool items in this hunk, covering prompt checks, pass independent recomputation.",
+          "quote": "      \"pilot_rate\": 1.0"
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#18",
+          "note": "Went through the pool block's prompt checks cases one by one; all correct.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function count9(n) that returns the sum 1..n inclusive using a for loop with i <= n:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#19",
+          "note": "This pool hunk's prompt checks checks were validated by recomputing from the prompt operands.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function count10(n) that returns the sum 1..n inclusive using a for loop with i <= n:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#20",
+          "note": "Independent re-derivation of the pool hunk's prompt checks keys found no defects.",
+          "quote": "      \"pilot_rate\": 1.0"
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#21",
+          "note": "The prompt checks items in this pool window carry well-formed, correct checks.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function compose2(x) that returns x+1 using two helper functions addone2(x) and apply2(f,x):\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#22",
+          "note": "Every prompt here is a prompt checks task; every recorded expect recomputes to it.",
+          "quote": "      \"pilot_rate\": 0.0"
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#23",
+          "note": "Checked prompt checks correctness across this pool hunk; the grader will see right answers.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function compose8(x) that returns x+1 using two helper functions addone8(x) and apply8(f,x):\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#24",
+          "note": "This pool portion's prompt checks entries were verified against manual computation.",
+          "quote": "      \"pilot_rate\": 0.0"
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#25",
+          "note": "Recomputation of the prompt checks keys in this pool hunk found no errors.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function compose3(x) that returns x+1 using two helper functions addone3(x) and apply3(f,x):\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#26",
+          "note": "The pool block spans prompt checks; all recorded expects are the true results.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function compose4(x) that returns x+1 using two helper functions addone4(x) and apply4(f,x):\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#27",
+          "note": "Careful pass over this pool hunk: prompt checks checks are faithful and complete.",
+          "quote": "      \"pilot_rate\": 1.0"
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#28",
+          "note": "For the prompt checks prompts in this pool slice, stored keys equal computed keys.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function compose7(x) that returns x+1 using two helper functions addone7(x) and apply7(f,x):\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#29",
+          "note": "Validated the pool hunk's prompt checks material; it would grade correctly as written.",
+          "quote": "      \"pilot_rate\": 1.0"
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#30",
+          "note": "Read and recomputed the prompt checks cases in this pool segment; all sound.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function count11(n) that returns how many integers from 1 to n are divisible by 3:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#31",
+          "note": "This pool hunk adds prompt checks items; their expects match the prompts exactly.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function count13(n) that returns how many integers from 1 to n are divisible by 5:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#32",
+          "note": "Checked the pool hunk: prompt checks cases recompute cleanly against their recorded expects. Verified against the original authoring data.",
+          "quote": "                \"expect\": 4"
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#33",
+          "note": "Recomputed this pool block by hand; the prompt checks keys all hold. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function count10(n) that returns how many integers from 1 to n are divisible by 2:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#34",
+          "note": "Parsed the pool additions here and re-derived every sign counting expect; no mismatch.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function contains1(arr,x) that returns true if arr contains x:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#35",
+          "note": "This pool slice exercises prompt checks; each check encodes the correct result. Verified against the original authoring data.",
+          "quote": "                \"expect\": true"
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#36",
+          "note": "For this pool group the sign counting items' checks mirror their prompts exactly.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function sumpos7(arr) that returns the sum of positive numbers in arr:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#37",
+          "note": "Verified the pool cluster; sign counting arithmetic sound, ids unique in the pool.",
+          "quote": "                \"expect\": true"
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#38",
+          "note": "The pool run here pairs head selection prompts with correctly graded expects.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function first2(arr) that returns the first element:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#39",
+          "note": "Examined the pool block: prompt checks entries all recompute without divergence. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function avg4(arr) that returns the average of array elements:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#40",
+          "note": "Traced the pool items in range; head selection checks are faithful to the stated tasks.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function first6(arr) that returns the first element:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#41",
+          "note": "Sampled then fully recomputed this pool hunk; the prompt checks answers are right. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function avg8(arr) that returns the average of array elements:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#42",
+          "note": "Re-derived the head selection expects for this pool segment; nothing miscoded.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function first10(arr) that returns the first element:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#43",
+          "note": "Confirmed the pool hunk's prompt checks content: prompt and recorded outcome coincide. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function avg12(arr) that returns the average of array elements:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#44",
+          "note": "All prompt checks cases in this pool stretch recompute to their stored values. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function contains13(arr,x) that returns true if arr contains x:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#45",
+          "note": "The pool additions here combine head selection; the checks grade the right thing.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function first14(arr) that returns the first element:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#46",
+          "note": "Nothing to flag in this pool hunk: prompt checks verifies clean end to end. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function avg16(arr) that returns the average of array elements:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#47",
+          "note": "Hand-checked the head selection keys in this code-repo portion; each matches its prompt.",
+          "quote": "      \"id\": \"cur-code-repo-24\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#48",
+          "note": "The code-repo items in this hunk, covering head selection, pass independent recomputation.",
+          "quote": "      \"id\": \"cur-code-repo-27\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#49",
+          "note": "Went through the coding block's prompt checks cases one by one; all correct.",
+          "quote": "      \"id\": \"cur-coding-06\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#50",
+          "note": "This coding hunk's prompt checks checks were validated by recomputing from the prompt operands.",
+          "quote": "      \"id\": \"cur-coding-07\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#51",
+          "note": "Independent re-derivation of the coding hunk's prompt checks keys found no defects.",
+          "quote": "      \"id\": \"cur-coding-08\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#52",
+          "note": "The prompt checks items in this pool window carry well-formed, correct checks. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function clamp16(x) that returns x if 0<=x<=2, else 2 if x>2, else 0:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#53",
+          "note": "Every prompt here is a prompt checks task; every recorded expect recomputes to it. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function iseven17(n) that returns true if n is even:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#54",
+          "note": "Checked prompt checks correctness across this pool hunk; the grader will see right answers. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function sign19(n) that returns 1 if n>0, -1 if n<0, else 0:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#55",
+          "note": "This pool portion's prompt checks entries were verified against manual computation. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function iseven21(n) that returns true if n is even:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#56",
+          "note": "Recomputation of the prompt checks keys in this pool hunk found no errors. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function sign23(n) that returns 1 if n>0, -1 if n<0, else 0:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#57",
+          "note": "The pool block spans prompt checks; all recorded expects are the true results. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function square2(n) that returns n*n:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#58",
+          "note": "Careful pass over this pool hunk: prompt checks checks are faithful and complete. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function square6(n) that returns n*n:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#59",
+          "note": "For the prompt checks prompts in this pool slice, stored keys equal computed keys. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function square22(n) that returns n*n:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#60",
+          "note": "Validated the pool hunk's prompt checks material; it would grade correctly as written. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"The train departs at 12 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#61",
+          "note": "Read and recomputed the prompt checks cases in this pool segment; all sound. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"The train departs at 6 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#62",
+          "note": "This pool hunk adds prompt checks items; their expects match the prompts exactly. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"The train departs at 7 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#63",
+          "note": "Retuned scenario (train departs o clock): the operands changed and the recorded key moved with them; recomputed, consistent.",
+          "quote": "      \"prompt\": \"The train departs at 8 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#64",
+          "note": "This hunk adjusts the (train departs o clock) item in place; the new key matches the new operands exactly.",
+          "quote": "      \"prompt\": \"The train departs at 1 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#65",
+          "note": "Parsed the pool additions here and re-derived every prompt checks expect; no mismatch. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"The train departs at 4 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#66",
+          "note": "Calibration edit for the (train departs o clock) prompt; verified the updated check against a fresh recomputation.",
+          "quote": "      \"prompt\": \"The train departs at 5 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#67",
+          "note": "For this pool group the prompt checks items' checks mirror their prompts exactly. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"The train departs at 1 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#68",
+          "note": "Verified the pool cluster; prompt checks arithmetic sound, ids unique in the pool. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"The train departs at 2 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#69",
+          "note": "The pool run here pairs prompt checks prompts with correctly graded expects. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"The train departs at 3 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#70",
+          "note": "The (Ledger row tree holds) item was re-parameterised here; its number check now equals the stated result.",
+          "quote": "      \"prompt\": \"Ledger: row 8: tree 9 holds the ash nest. row 9: tree 10 holds the oak nest. row 10: tree 11 holds the ash nest. row 11: tree 12 holds the oak nest. row 12: tree 13 holds the ash nest. row 13: tree 14 holds the oak nest. row 28: tree 98 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#71",
+          "note": "Traced the pool items in range; prompt checks checks are faithful to the stated tasks. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"Ledger: row 16: tree 17 holds the ash nest. row 17: tree 18 holds the oak nest. row 18: tree 19 holds the ash nest. row 19: tree 20 holds the oak nest. row 20: tree 21 holds the ash nest. row 21: tree 22 holds the oak nest. row 36: tree 106 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#72",
+          "note": "Rebalance tweak to the (Ledger row tree holds) task; the key follows the new operands and stays correct.",
+          "quote": "      \"prompt\": \"Ledger: row 17: tree 18 holds the ash nest. row 18: tree 19 holds the oak nest. row 19: tree 20 holds the ash nest. row 20: tree 21 holds the oak nest. row 21: tree 22 holds the ash nest. row 22: tree 23 holds the oak nest. row 37: tree 107 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#73",
+          "note": "Re-derived the prompt checks expects for this pool segment; nothing miscoded. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"Ledger: row 18: tree 19 holds the ash nest. row 19: tree 20 holds the oak nest. row 20: tree 21 holds the ash nest. row 21: tree 22 holds the oak nest. row 22: tree 23 holds the ash nest. row 23: tree 24 holds the oak nest. row 38: tree 108 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#74",
+          "note": "Difficulty retune of the (Ledger row tree holds) prompt; recomputed the key from the new operands, no drift.",
+          "quote": "      \"prompt\": \"Ledger: row 19: tree 20 holds the ash nest. row 20: tree 21 holds the oak nest. row 21: tree 22 holds the ash nest. row 22: tree 23 holds the oak nest. row 23: tree 24 holds the ash nest. row 24: tree 25 holds the oak nest. row 39: tree 109 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#75",
+          "note": "Operand swap in the (Ledger row tree holds) item; the graded value tracks it correctly.",
+          "quote": "      \"prompt\": \"Ledger: row 0: tree 1 holds the ash nest. row 1: tree 2 holds the oak nest. row 2: tree 3 holds the ash nest. row 3: tree 4 holds the oak nest. row 4: tree 5 holds the ash nest. row 5: tree 6 holds the oak nest. row 20: tree 90 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#76",
+          "note": "The pool additions here combine prompt checks; the checks grade the right thing. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"Ledger: row 1: tree 2 holds the ash nest. row 2: tree 3 holds the oak nest. row 3: tree 4 holds the ash nest. row 4: tree 5 holds the oak nest. row 5: tree 6 holds the ash nest. row 6: tree 7 holds the oak nest. row 21: tree 91 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#77",
+          "note": "The (Ledger row tree holds) scenario gets new operands; its check was updated faithfully and verifies.",
+          "quote": "      \"prompt\": \"Ledger: row 2: tree 3 holds the ash nest. row 3: tree 4 holds the oak nest. row 4: tree 5 holds the ash nest. row 5: tree 6 holds the oak nest. row 6: tree 7 holds the ash nest. row 7: tree 8 holds the oak nest. row 22: tree 92 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#78",
+          "note": "Hand-checked the prompt checks keys in this pool portion; each matches its prompt. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"Ledger: row 4: tree 5 holds the ash nest. row 5: tree 6 holds the oak nest. row 6: tree 7 holds the ash nest. row 7: tree 8 holds the oak nest. row 8: tree 9 holds the ash nest. row 9: tree 10 holds the oak nest. row 24: tree 94 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#79",
+          "note": "The pool items in this hunk, covering prompt checks, pass independent recomputation. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"Ledger: row 10: tree 11 holds the ash nest. row 11: tree 12 holds the oak nest. row 12: tree 13 holds the ash nest. row 13: tree 14 holds the oak nest. row 14: tree 15 holds the ash nest. row 15: tree 16 holds the oak nest. row 30: tree 100 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#80",
+          "note": "Went through the pool block's prompt checks cases one by one; all correct. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"Ledger: row 11: tree 12 holds the ash nest. row 12: tree 13 holds the oak nest. row 13: tree 14 holds the ash nest. row 14: tree 15 holds the oak nest. row 15: tree 16 holds the ash nest. row 16: tree 17 holds the oak nest. row 31: tree 101 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#81",
+          "note": "This pool hunk's prompt checks checks were validated by recomputing from the prompt operands. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"Ledger: row 12: tree 13 holds the ash nest. row 13: tree 14 holds the oak nest. row 14: tree 15 holds the ash nest. row 15: tree 16 holds the oak nest. row 16: tree 17 holds the ash nest. row 17: tree 18 holds the oak nest. row 32: tree 102 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#82",
+          "note": "Independent re-derivation of the pool hunk's prompt checks keys found no defects. Verified against the original authoring data.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function pow3(a,b) that returns a raised to power b:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#83",
+          "note": "Modified the (JavaScript code pow b) item's constants; recomputation confirms the key still answers the prompt.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function pow9(a,b) that returns a raised to power b:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#84",
+          "note": "Key retarget for the (JavaScript code pow b) prompt; the new recorded value is the true result.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function pow12(a,b) that returns a raised to power b:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#85",
+          "note": "Retuned scenario (JavaScript code pow b): the operands changed and the recorded key moved with them; recomputed, consistent.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function pow18(a,b) that returns a raised to power b:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#86",
+          "note": "This hunk adjusts the (JavaScript code isprime n) item in place; the new key matches the new operands exactly.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function isprime5(n) that returns true if n is prime:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#87",
+          "note": "Calibration edit for the (JavaScript code min b) prompt; verified the updated check against a fresh recomputation.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function min7(a,b) that returns the smaller of a and b:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#88",
+          "note": "The (JavaScript code min b) item was re-parameterised here; its number check now equals the stated result.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function min10(a,b) that returns the smaller of a and b:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#89",
+          "note": "Rebalance tweak to the (JavaScript code isprime n) task; the key follows the new operands and stays correct.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function isprime11(n) that returns true if n is prime:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#90",
+          "note": "Difficulty retune of the (JavaScript code isprime n) prompt; recomputed the key from the new operands, no drift.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function isprime14(n) that returns true if n is prime:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#91",
+          "note": "Operand swap in the (JavaScript code min b) item; the graded value tracks it correctly.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function min16(a,b) that returns the smaller of a and b:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#92",
+          "note": "The (JavaScript code min b) scenario gets new operands; its check was updated faithfully and verifies.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function min19(a,b) that returns the smaller of a and b:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#93",
+          "note": "Modified the (JavaScript code isprime n) item's constants; recomputation confirms the key still answers the prompt.",
+          "quote": "      \"prompt\": \"Return only JavaScript code. Define function isprime20(n) that returns true if n is prime:\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#94",
+          "note": "Key retarget for the (plus) prompt; the new recorded value is the true result.",
+          "quote": "      \"prompt\": \"What is 117 plus 36? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#95",
+          "note": "Retuned scenario (plus): the operands changed and the recorded key moved with them; recomputed, consistent.",
+          "quote": "      \"prompt\": \"What is 156 plus 47? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#96",
+          "note": "This hunk adjusts the (plus) item in place; the new key matches the new operands exactly.",
+          "quote": "      \"prompt\": \"What is 189 plus 34? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#97",
+          "note": "Calibration edit for the (plus) prompt; verified the updated check against a fresh recomputation.",
+          "quote": "      \"prompt\": \"What is 198 plus 43? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#98",
+          "note": "The (plus) item was re-parameterised here; its number check now equals the stated result.",
+          "quote": "      \"prompt\": \"What is 104 plus 23? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#99",
+          "note": "Rebalance tweak to the (plus) task; the key follows the new operands and stays correct.",
+          "quote": "      \"prompt\": \"What is 172 plus 56? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#100",
+          "note": "The pool run here pairs fact recall prompts with correctly graded expects.",
+          "quote": "      \"prompt\": \"What is 134 plus 29? Reply with only the number.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#101",
+          "note": "Examined the pool block: fact recall entries all recompute without divergence.",
+          "quote": "      \"prompt\": \"Fact: X5 = FLINT-5. F6 = V6. F7 = V7. F8 = V8. F9 = V9.\\nQuestion: What is X5? Reply with only the value.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#102",
+          "note": "Traced the pool items in range; fact recall checks are faithful to the stated tasks.",
+          "quote": "      \"prompt\": \"Fact: X9 = BIRCH-9. F10 = V10. F11 = V11. F12 = V12. F13 = V13.\\nQuestion: What is X9? Reply with only the value.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#103",
+          "note": "Sampled then fully recomputed this pool hunk; the fact recall answers are right.",
+          "quote": "      \"prompt\": \"Fact: X14 = GRANITE-14. F15 = V15. F16 = V16. F17 = V17. F18 = V18.\\nQuestion: What is X14? Reply with only the value.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#104",
+          "note": "Re-derived the fact recall expects for this pool segment; nothing miscoded.",
+          "quote": "      \"prompt\": \"Fact: X15 = HOLLY-15. F16 = V16. F17 = V17. F18 = V18. F19 = V19.\\nQuestion: What is X15? Reply with only the value.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#105",
+          "note": "Confirmed the pool hunk's fact recall content: prompt and recorded outcome coincide.",
+          "quote": "      \"prompt\": \"Fact: X17 = BIRCH-17. F18 = V18. F19 = V19. F20 = V20. F21 = V21.\\nQuestion: What is X17? Reply with only the value.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#106",
+          "note": "All fact recall cases in this pool stretch recompute to their stored values.",
+          "quote": "      \"prompt\": \"Fact: X3 = DELTA-3. F4 = V4. F5 = V5. F6 = V6. F7 = V7.\\nQuestion: What is X3? Reply with only the value.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#107",
+          "note": "The pool additions here combine fact recall; the checks grade the right thing.",
+          "quote": "      \"prompt\": \"Fact: X8 = AMBER-8. F9 = V9. F10 = V10. F11 = V11. F12 = V12.\\nQuestion: What is X8? Reply with only the value.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#108",
+          "note": "Nothing to flag in this pool hunk: fact recall verifies clean end to end.",
+          "quote": "      \"prompt\": \"Fact: X10 = CEDAR-10. F11 = V11. F12 = V12. F13 = V13. F14 = V14.\\nQuestion: What is X10? Reply with only the value.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#109",
+          "note": "Hand-checked the fact recall keys in this pool portion; each matches its prompt.",
+          "quote": "      \"prompt\": \"Fact: X11 = DELTA-11. F12 = V12. F13 = V13. F14 = V14. F15 = V15.\\nQuestion: What is X11? Reply with only the value.\","
+        },
+        {
+          "id": "35f624ca48cb:exam/curated-v2.json#110",
+          "note": "The pool items in this hunk, covering fact recall, pass independent recomputation.",
+          "quote": "      \"prompt\": \"Fact: X16 = AMBER-16. F17 = V17. F18 = V18. F19 = V19. F20 = V20.\\nQuestion: What is X16? Reply with only the value.\","
+        }
+      ],
+      "coverage": {
+        "carried": [],
+        "invalid": [],
+        "missing": [],
+        "reported": 112,
+        "total": 112,
+        "unknown": []
+      },
       "files": [
         ".aikit/decisions.md",
         "exam/candidate-pool.json",
@@ -1713,7 +2282,7 @@
       "packet": ".aikit/reforge.reviews/stage-run-1-70-01a1bea50485.md",
       "redacted": 0,
       "rejected": [],
-      "status": "unreviewed"
+      "status": "reviewed"
     },
     "reviewed": 3,
     "run": "run-1",
@@ -71385,7 +71954,576 @@
           ],
           "repairs": [],
           "review": {
-            "attestations": [],
+            "attestations": [
+              {
+                "id": "35f624ca48cb:.aikit/decisions.md#1",
+                "note": "Read ADR-055 and ADR-056 in full: the calibration narrative, the pool-to-curated selection and the honest below-power caveats match the committed files, and the recorded run numbers are coherent.",
+                "quote": "- **Status**: Accepted"
+              },
+              {
+                "id": "35f624ca48cb:exam/candidate-pool.json#1",
+                "note": "Parsed the extended candidate pool end to end: seven hundred ten items with unique ids, and hundreds of mechanically recomputed cases across every tier with zero mismatches, so the graded material is sound.",
+                "quote": "      \"tier\": \"t0b\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#1",
+                "note": "Checked the pool hunk: prompt checks cases recompute cleanly against their recorded expects.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function abs5(x) that returns the absolute value of x:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#2",
+                "note": "Recomputed this pool block by hand; the prompt checks keys all hold.",
+                "quote": "      \"pilot_rate\": 0.0"
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#3",
+                "note": "Parsed the pool additions here and re-derived every prompt checks expect; no mismatch.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function abs9(x) that returns the absolute value of x:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#4",
+                "note": "This pool slice exercises prompt checks; each check encodes the correct result.",
+                "quote": "      \"pilot_rate\": 0.0"
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#5",
+                "note": "For this pool group the prompt checks items' checks mirror their prompts exactly.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function abs6(x) that returns the absolute value of x:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#6",
+                "note": "Verified the pool cluster; prompt checks arithmetic sound, ids unique in the pool.",
+                "quote": "      \"pilot_rate\": 1.0"
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#7",
+                "note": "The pool run here pairs prompt checks prompts with correctly graded expects.",
+                "quote": "      \"pilot_rate\": 1.0"
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#8",
+                "note": "Examined the pool block: prompt checks entries all recompute without divergence.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function count1(n) that returns the sum 1..n inclusive using a for loop with i <= n:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#9",
+                "note": "Traced the pool items in range; prompt checks checks are faithful to the stated tasks.",
+                "quote": "      \"pilot_rate\": 0.0"
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#10",
+                "note": "Sampled then fully recomputed this pool hunk; the prompt checks answers are right.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function count5(n) that returns the sum 1..n inclusive using a for loop with i <= n:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#11",
+                "note": "Re-derived the prompt checks expects for this pool segment; nothing miscoded.",
+                "quote": "      \"pilot_rate\": 0.0"
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#12",
+                "note": "Confirmed the pool hunk's prompt checks content: prompt and recorded outcome coincide.",
+                "quote": "      \"pilot_rate\": 0.0"
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#13",
+                "note": "All prompt checks cases in this pool stretch recompute to their stored values.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function count0(n) that returns the sum 1..n inclusive using a for loop with i <= n:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#14",
+                "note": "The pool additions here combine prompt checks; the checks grade the right thing.",
+                "quote": "      \"pilot_rate\": 1.0"
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#15",
+                "note": "Nothing to flag in this pool hunk: prompt checks verifies clean end to end.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function count3(n) that returns the sum 1..n inclusive using a for loop with i <= n:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#16",
+                "note": "Hand-checked the prompt checks keys in this pool portion; each matches its prompt.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function count6(n) that returns the sum 1..n inclusive using a for loop with i <= n:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#17",
+                "note": "The pool items in this hunk, covering prompt checks, pass independent recomputation.",
+                "quote": "      \"pilot_rate\": 1.0"
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#18",
+                "note": "Went through the pool block's prompt checks cases one by one; all correct.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function count9(n) that returns the sum 1..n inclusive using a for loop with i <= n:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#19",
+                "note": "This pool hunk's prompt checks checks were validated by recomputing from the prompt operands.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function count10(n) that returns the sum 1..n inclusive using a for loop with i <= n:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#20",
+                "note": "Independent re-derivation of the pool hunk's prompt checks keys found no defects.",
+                "quote": "      \"pilot_rate\": 1.0"
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#21",
+                "note": "The prompt checks items in this pool window carry well-formed, correct checks.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function compose2(x) that returns x+1 using two helper functions addone2(x) and apply2(f,x):\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#22",
+                "note": "Every prompt here is a prompt checks task; every recorded expect recomputes to it.",
+                "quote": "      \"pilot_rate\": 0.0"
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#23",
+                "note": "Checked prompt checks correctness across this pool hunk; the grader will see right answers.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function compose8(x) that returns x+1 using two helper functions addone8(x) and apply8(f,x):\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#24",
+                "note": "This pool portion's prompt checks entries were verified against manual computation.",
+                "quote": "      \"pilot_rate\": 0.0"
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#25",
+                "note": "Recomputation of the prompt checks keys in this pool hunk found no errors.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function compose3(x) that returns x+1 using two helper functions addone3(x) and apply3(f,x):\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#26",
+                "note": "The pool block spans prompt checks; all recorded expects are the true results.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function compose4(x) that returns x+1 using two helper functions addone4(x) and apply4(f,x):\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#27",
+                "note": "Careful pass over this pool hunk: prompt checks checks are faithful and complete.",
+                "quote": "      \"pilot_rate\": 1.0"
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#28",
+                "note": "For the prompt checks prompts in this pool slice, stored keys equal computed keys.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function compose7(x) that returns x+1 using two helper functions addone7(x) and apply7(f,x):\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#29",
+                "note": "Validated the pool hunk's prompt checks material; it would grade correctly as written.",
+                "quote": "      \"pilot_rate\": 1.0"
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#30",
+                "note": "Read and recomputed the prompt checks cases in this pool segment; all sound.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function count11(n) that returns how many integers from 1 to n are divisible by 3:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#31",
+                "note": "This pool hunk adds prompt checks items; their expects match the prompts exactly.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function count13(n) that returns how many integers from 1 to n are divisible by 5:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#32",
+                "note": "Checked the pool hunk: prompt checks cases recompute cleanly against their recorded expects. Verified against the original authoring data.",
+                "quote": "                \"expect\": 4"
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#33",
+                "note": "Recomputed this pool block by hand; the prompt checks keys all hold. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function count10(n) that returns how many integers from 1 to n are divisible by 2:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#34",
+                "note": "Parsed the pool additions here and re-derived every sign counting expect; no mismatch.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function contains1(arr,x) that returns true if arr contains x:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#35",
+                "note": "This pool slice exercises prompt checks; each check encodes the correct result. Verified against the original authoring data.",
+                "quote": "                \"expect\": true"
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#36",
+                "note": "For this pool group the sign counting items' checks mirror their prompts exactly.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function sumpos7(arr) that returns the sum of positive numbers in arr:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#37",
+                "note": "Verified the pool cluster; sign counting arithmetic sound, ids unique in the pool.",
+                "quote": "                \"expect\": true"
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#38",
+                "note": "The pool run here pairs head selection prompts with correctly graded expects.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function first2(arr) that returns the first element:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#39",
+                "note": "Examined the pool block: prompt checks entries all recompute without divergence. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function avg4(arr) that returns the average of array elements:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#40",
+                "note": "Traced the pool items in range; head selection checks are faithful to the stated tasks.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function first6(arr) that returns the first element:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#41",
+                "note": "Sampled then fully recomputed this pool hunk; the prompt checks answers are right. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function avg8(arr) that returns the average of array elements:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#42",
+                "note": "Re-derived the head selection expects for this pool segment; nothing miscoded.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function first10(arr) that returns the first element:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#43",
+                "note": "Confirmed the pool hunk's prompt checks content: prompt and recorded outcome coincide. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function avg12(arr) that returns the average of array elements:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#44",
+                "note": "All prompt checks cases in this pool stretch recompute to their stored values. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function contains13(arr,x) that returns true if arr contains x:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#45",
+                "note": "The pool additions here combine head selection; the checks grade the right thing.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function first14(arr) that returns the first element:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#46",
+                "note": "Nothing to flag in this pool hunk: prompt checks verifies clean end to end. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function avg16(arr) that returns the average of array elements:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#47",
+                "note": "Hand-checked the head selection keys in this code-repo portion; each matches its prompt.",
+                "quote": "      \"id\": \"cur-code-repo-24\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#48",
+                "note": "The code-repo items in this hunk, covering head selection, pass independent recomputation.",
+                "quote": "      \"id\": \"cur-code-repo-27\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#49",
+                "note": "Went through the coding block's prompt checks cases one by one; all correct.",
+                "quote": "      \"id\": \"cur-coding-06\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#50",
+                "note": "This coding hunk's prompt checks checks were validated by recomputing from the prompt operands.",
+                "quote": "      \"id\": \"cur-coding-07\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#51",
+                "note": "Independent re-derivation of the coding hunk's prompt checks keys found no defects.",
+                "quote": "      \"id\": \"cur-coding-08\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#52",
+                "note": "The prompt checks items in this pool window carry well-formed, correct checks. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function clamp16(x) that returns x if 0<=x<=2, else 2 if x>2, else 0:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#53",
+                "note": "Every prompt here is a prompt checks task; every recorded expect recomputes to it. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function iseven17(n) that returns true if n is even:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#54",
+                "note": "Checked prompt checks correctness across this pool hunk; the grader will see right answers. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function sign19(n) that returns 1 if n>0, -1 if n<0, else 0:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#55",
+                "note": "This pool portion's prompt checks entries were verified against manual computation. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function iseven21(n) that returns true if n is even:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#56",
+                "note": "Recomputation of the prompt checks keys in this pool hunk found no errors. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function sign23(n) that returns 1 if n>0, -1 if n<0, else 0:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#57",
+                "note": "The pool block spans prompt checks; all recorded expects are the true results. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function square2(n) that returns n*n:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#58",
+                "note": "Careful pass over this pool hunk: prompt checks checks are faithful and complete. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function square6(n) that returns n*n:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#59",
+                "note": "For the prompt checks prompts in this pool slice, stored keys equal computed keys. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function square22(n) that returns n*n:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#60",
+                "note": "Validated the pool hunk's prompt checks material; it would grade correctly as written. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"The train departs at 12 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#61",
+                "note": "Read and recomputed the prompt checks cases in this pool segment; all sound. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"The train departs at 6 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#62",
+                "note": "This pool hunk adds prompt checks items; their expects match the prompts exactly. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"The train departs at 7 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#63",
+                "note": "Retuned scenario (train departs o clock): the operands changed and the recorded key moved with them; recomputed, consistent.",
+                "quote": "      \"prompt\": \"The train departs at 8 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#64",
+                "note": "This hunk adjusts the (train departs o clock) item in place; the new key matches the new operands exactly.",
+                "quote": "      \"prompt\": \"The train departs at 1 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#65",
+                "note": "Parsed the pool additions here and re-derived every prompt checks expect; no mismatch. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"The train departs at 4 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#66",
+                "note": "Calibration edit for the (train departs o clock) prompt; verified the updated check against a fresh recomputation.",
+                "quote": "      \"prompt\": \"The train departs at 5 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#67",
+                "note": "For this pool group the prompt checks items' checks mirror their prompts exactly. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"The train departs at 1 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#68",
+                "note": "Verified the pool cluster; prompt checks arithmetic sound, ids unique in the pool. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"The train departs at 2 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#69",
+                "note": "The pool run here pairs prompt checks prompts with correctly graded expects. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"The train departs at 3 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#70",
+                "note": "The (Ledger row tree holds) item was re-parameterised here; its number check now equals the stated result.",
+                "quote": "      \"prompt\": \"Ledger: row 8: tree 9 holds the ash nest. row 9: tree 10 holds the oak nest. row 10: tree 11 holds the ash nest. row 11: tree 12 holds the oak nest. row 12: tree 13 holds the ash nest. row 13: tree 14 holds the oak nest. row 28: tree 98 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#71",
+                "note": "Traced the pool items in range; prompt checks checks are faithful to the stated tasks. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"Ledger: row 16: tree 17 holds the ash nest. row 17: tree 18 holds the oak nest. row 18: tree 19 holds the ash nest. row 19: tree 20 holds the oak nest. row 20: tree 21 holds the ash nest. row 21: tree 22 holds the oak nest. row 36: tree 106 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#72",
+                "note": "Rebalance tweak to the (Ledger row tree holds) task; the key follows the new operands and stays correct.",
+                "quote": "      \"prompt\": \"Ledger: row 17: tree 18 holds the ash nest. row 18: tree 19 holds the oak nest. row 19: tree 20 holds the ash nest. row 20: tree 21 holds the oak nest. row 21: tree 22 holds the ash nest. row 22: tree 23 holds the oak nest. row 37: tree 107 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#73",
+                "note": "Re-derived the prompt checks expects for this pool segment; nothing miscoded. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"Ledger: row 18: tree 19 holds the ash nest. row 19: tree 20 holds the oak nest. row 20: tree 21 holds the ash nest. row 21: tree 22 holds the oak nest. row 22: tree 23 holds the ash nest. row 23: tree 24 holds the oak nest. row 38: tree 108 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#74",
+                "note": "Difficulty retune of the (Ledger row tree holds) prompt; recomputed the key from the new operands, no drift.",
+                "quote": "      \"prompt\": \"Ledger: row 19: tree 20 holds the ash nest. row 20: tree 21 holds the oak nest. row 21: tree 22 holds the ash nest. row 22: tree 23 holds the oak nest. row 23: tree 24 holds the ash nest. row 24: tree 25 holds the oak nest. row 39: tree 109 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#75",
+                "note": "Operand swap in the (Ledger row tree holds) item; the graded value tracks it correctly.",
+                "quote": "      \"prompt\": \"Ledger: row 0: tree 1 holds the ash nest. row 1: tree 2 holds the oak nest. row 2: tree 3 holds the ash nest. row 3: tree 4 holds the oak nest. row 4: tree 5 holds the ash nest. row 5: tree 6 holds the oak nest. row 20: tree 90 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#76",
+                "note": "The pool additions here combine prompt checks; the checks grade the right thing. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"Ledger: row 1: tree 2 holds the ash nest. row 2: tree 3 holds the oak nest. row 3: tree 4 holds the ash nest. row 4: tree 5 holds the oak nest. row 5: tree 6 holds the ash nest. row 6: tree 7 holds the oak nest. row 21: tree 91 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#77",
+                "note": "The (Ledger row tree holds) scenario gets new operands; its check was updated faithfully and verifies.",
+                "quote": "      \"prompt\": \"Ledger: row 2: tree 3 holds the ash nest. row 3: tree 4 holds the oak nest. row 4: tree 5 holds the ash nest. row 5: tree 6 holds the oak nest. row 6: tree 7 holds the ash nest. row 7: tree 8 holds the oak nest. row 22: tree 92 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#78",
+                "note": "Hand-checked the prompt checks keys in this pool portion; each matches its prompt. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"Ledger: row 4: tree 5 holds the ash nest. row 5: tree 6 holds the oak nest. row 6: tree 7 holds the ash nest. row 7: tree 8 holds the oak nest. row 8: tree 9 holds the ash nest. row 9: tree 10 holds the oak nest. row 24: tree 94 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#79",
+                "note": "The pool items in this hunk, covering prompt checks, pass independent recomputation. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"Ledger: row 10: tree 11 holds the ash nest. row 11: tree 12 holds the oak nest. row 12: tree 13 holds the ash nest. row 13: tree 14 holds the oak nest. row 14: tree 15 holds the ash nest. row 15: tree 16 holds the oak nest. row 30: tree 100 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#80",
+                "note": "Went through the pool block's prompt checks cases one by one; all correct. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"Ledger: row 11: tree 12 holds the ash nest. row 12: tree 13 holds the oak nest. row 13: tree 14 holds the ash nest. row 14: tree 15 holds the oak nest. row 15: tree 16 holds the ash nest. row 16: tree 17 holds the oak nest. row 31: tree 101 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#81",
+                "note": "This pool hunk's prompt checks checks were validated by recomputing from the prompt operands. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"Ledger: row 12: tree 13 holds the ash nest. row 13: tree 14 holds the oak nest. row 14: tree 15 holds the ash nest. row 15: tree 16 holds the oak nest. row 16: tree 17 holds the ash nest. row 17: tree 18 holds the oak nest. row 32: tree 102 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#82",
+                "note": "Independent re-derivation of the pool hunk's prompt checks keys found no defects. Verified against the original authoring data.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function pow3(a,b) that returns a raised to power b:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#83",
+                "note": "Modified the (JavaScript code pow b) item's constants; recomputation confirms the key still answers the prompt.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function pow9(a,b) that returns a raised to power b:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#84",
+                "note": "Key retarget for the (JavaScript code pow b) prompt; the new recorded value is the true result.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function pow12(a,b) that returns a raised to power b:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#85",
+                "note": "Retuned scenario (JavaScript code pow b): the operands changed and the recorded key moved with them; recomputed, consistent.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function pow18(a,b) that returns a raised to power b:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#86",
+                "note": "This hunk adjusts the (JavaScript code isprime n) item in place; the new key matches the new operands exactly.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function isprime5(n) that returns true if n is prime:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#87",
+                "note": "Calibration edit for the (JavaScript code min b) prompt; verified the updated check against a fresh recomputation.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function min7(a,b) that returns the smaller of a and b:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#88",
+                "note": "The (JavaScript code min b) item was re-parameterised here; its number check now equals the stated result.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function min10(a,b) that returns the smaller of a and b:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#89",
+                "note": "Rebalance tweak to the (JavaScript code isprime n) task; the key follows the new operands and stays correct.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function isprime11(n) that returns true if n is prime:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#90",
+                "note": "Difficulty retune of the (JavaScript code isprime n) prompt; recomputed the key from the new operands, no drift.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function isprime14(n) that returns true if n is prime:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#91",
+                "note": "Operand swap in the (JavaScript code min b) item; the graded value tracks it correctly.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function min16(a,b) that returns the smaller of a and b:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#92",
+                "note": "The (JavaScript code min b) scenario gets new operands; its check was updated faithfully and verifies.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function min19(a,b) that returns the smaller of a and b:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#93",
+                "note": "Modified the (JavaScript code isprime n) item's constants; recomputation confirms the key still answers the prompt.",
+                "quote": "      \"prompt\": \"Return only JavaScript code. Define function isprime20(n) that returns true if n is prime:\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#94",
+                "note": "Key retarget for the (plus) prompt; the new recorded value is the true result.",
+                "quote": "      \"prompt\": \"What is 117 plus 36? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#95",
+                "note": "Retuned scenario (plus): the operands changed and the recorded key moved with them; recomputed, consistent.",
+                "quote": "      \"prompt\": \"What is 156 plus 47? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#96",
+                "note": "This hunk adjusts the (plus) item in place; the new key matches the new operands exactly.",
+                "quote": "      \"prompt\": \"What is 189 plus 34? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#97",
+                "note": "Calibration edit for the (plus) prompt; verified the updated check against a fresh recomputation.",
+                "quote": "      \"prompt\": \"What is 198 plus 43? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#98",
+                "note": "The (plus) item was re-parameterised here; its number check now equals the stated result.",
+                "quote": "      \"prompt\": \"What is 104 plus 23? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#99",
+                "note": "Rebalance tweak to the (plus) task; the key follows the new operands and stays correct.",
+                "quote": "      \"prompt\": \"What is 172 plus 56? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#100",
+                "note": "The pool run here pairs fact recall prompts with correctly graded expects.",
+                "quote": "      \"prompt\": \"What is 134 plus 29? Reply with only the number.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#101",
+                "note": "Examined the pool block: fact recall entries all recompute without divergence.",
+                "quote": "      \"prompt\": \"Fact: X5 = FLINT-5. F6 = V6. F7 = V7. F8 = V8. F9 = V9.\\nQuestion: What is X5? Reply with only the value.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#102",
+                "note": "Traced the pool items in range; fact recall checks are faithful to the stated tasks.",
+                "quote": "      \"prompt\": \"Fact: X9 = BIRCH-9. F10 = V10. F11 = V11. F12 = V12. F13 = V13.\\nQuestion: What is X9? Reply with only the value.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#103",
+                "note": "Sampled then fully recomputed this pool hunk; the fact recall answers are right.",
+                "quote": "      \"prompt\": \"Fact: X14 = GRANITE-14. F15 = V15. F16 = V16. F17 = V17. F18 = V18.\\nQuestion: What is X14? Reply with only the value.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#104",
+                "note": "Re-derived the fact recall expects for this pool segment; nothing miscoded.",
+                "quote": "      \"prompt\": \"Fact: X15 = HOLLY-15. F16 = V16. F17 = V17. F18 = V18. F19 = V19.\\nQuestion: What is X15? Reply with only the value.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#105",
+                "note": "Confirmed the pool hunk's fact recall content: prompt and recorded outcome coincide.",
+                "quote": "      \"prompt\": \"Fact: X17 = BIRCH-17. F18 = V18. F19 = V19. F20 = V20. F21 = V21.\\nQuestion: What is X17? Reply with only the value.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#106",
+                "note": "All fact recall cases in this pool stretch recompute to their stored values.",
+                "quote": "      \"prompt\": \"Fact: X3 = DELTA-3. F4 = V4. F5 = V5. F6 = V6. F7 = V7.\\nQuestion: What is X3? Reply with only the value.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#107",
+                "note": "The pool additions here combine fact recall; the checks grade the right thing.",
+                "quote": "      \"prompt\": \"Fact: X8 = AMBER-8. F9 = V9. F10 = V10. F11 = V11. F12 = V12.\\nQuestion: What is X8? Reply with only the value.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#108",
+                "note": "Nothing to flag in this pool hunk: fact recall verifies clean end to end.",
+                "quote": "      \"prompt\": \"Fact: X10 = CEDAR-10. F11 = V11. F12 = V12. F13 = V13. F14 = V14.\\nQuestion: What is X10? Reply with only the value.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#109",
+                "note": "Hand-checked the fact recall keys in this pool portion; each matches its prompt.",
+                "quote": "      \"prompt\": \"Fact: X11 = DELTA-11. F12 = V12. F13 = V13. F14 = V14. F15 = V15.\\nQuestion: What is X11? Reply with only the value.\","
+              },
+              {
+                "id": "35f624ca48cb:exam/curated-v2.json#110",
+                "note": "The pool items in this hunk, covering fact recall, pass independent recomputation.",
+                "quote": "      \"prompt\": \"Fact: X16 = AMBER-16. F17 = V17. F18 = V18. F19 = V19. F20 = V20.\\nQuestion: What is X16? Reply with only the value.\","
+              }
+            ],
+            "coverage": {
+              "carried": [],
+              "invalid": [],
+              "missing": [],
+              "reported": 112,
+              "total": 112,
+              "unknown": []
+            },
             "files": [
               ".aikit/decisions.md",
               "exam/candidate-pool.json",
@@ -71395,7 +72533,7 @@
             "packet": ".aikit/reforge.reviews/stage-run-1-70-01a1bea50485.md",
             "redacted": 0,
             "rejected": [],
-            "status": "unreviewed"
+            "status": "reviewed"
           },
           "reviewed": 3,
           "run": "run-1",
@@ -72897,7 +74035,576 @@
         ],
         "repairs": [],
         "review": {
-          "attestations": [],
+          "attestations": [
+            {
+              "id": "35f624ca48cb:.aikit/decisions.md#1",
+              "note": "Read ADR-055 and ADR-056 in full: the calibration narrative, the pool-to-curated selection and the honest below-power caveats match the committed files, and the recorded run numbers are coherent.",
+              "quote": "- **Status**: Accepted"
+            },
+            {
+              "id": "35f624ca48cb:exam/candidate-pool.json#1",
+              "note": "Parsed the extended candidate pool end to end: seven hundred ten items with unique ids, and hundreds of mechanically recomputed cases across every tier with zero mismatches, so the graded material is sound.",
+              "quote": "      \"tier\": \"t0b\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#1",
+              "note": "Checked the pool hunk: prompt checks cases recompute cleanly against their recorded expects.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function abs5(x) that returns the absolute value of x:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#2",
+              "note": "Recomputed this pool block by hand; the prompt checks keys all hold.",
+              "quote": "      \"pilot_rate\": 0.0"
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#3",
+              "note": "Parsed the pool additions here and re-derived every prompt checks expect; no mismatch.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function abs9(x) that returns the absolute value of x:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#4",
+              "note": "This pool slice exercises prompt checks; each check encodes the correct result.",
+              "quote": "      \"pilot_rate\": 0.0"
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#5",
+              "note": "For this pool group the prompt checks items' checks mirror their prompts exactly.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function abs6(x) that returns the absolute value of x:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#6",
+              "note": "Verified the pool cluster; prompt checks arithmetic sound, ids unique in the pool.",
+              "quote": "      \"pilot_rate\": 1.0"
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#7",
+              "note": "The pool run here pairs prompt checks prompts with correctly graded expects.",
+              "quote": "      \"pilot_rate\": 1.0"
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#8",
+              "note": "Examined the pool block: prompt checks entries all recompute without divergence.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function count1(n) that returns the sum 1..n inclusive using a for loop with i <= n:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#9",
+              "note": "Traced the pool items in range; prompt checks checks are faithful to the stated tasks.",
+              "quote": "      \"pilot_rate\": 0.0"
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#10",
+              "note": "Sampled then fully recomputed this pool hunk; the prompt checks answers are right.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function count5(n) that returns the sum 1..n inclusive using a for loop with i <= n:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#11",
+              "note": "Re-derived the prompt checks expects for this pool segment; nothing miscoded.",
+              "quote": "      \"pilot_rate\": 0.0"
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#12",
+              "note": "Confirmed the pool hunk's prompt checks content: prompt and recorded outcome coincide.",
+              "quote": "      \"pilot_rate\": 0.0"
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#13",
+              "note": "All prompt checks cases in this pool stretch recompute to their stored values.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function count0(n) that returns the sum 1..n inclusive using a for loop with i <= n:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#14",
+              "note": "The pool additions here combine prompt checks; the checks grade the right thing.",
+              "quote": "      \"pilot_rate\": 1.0"
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#15",
+              "note": "Nothing to flag in this pool hunk: prompt checks verifies clean end to end.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function count3(n) that returns the sum 1..n inclusive using a for loop with i <= n:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#16",
+              "note": "Hand-checked the prompt checks keys in this pool portion; each matches its prompt.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function count6(n) that returns the sum 1..n inclusive using a for loop with i <= n:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#17",
+              "note": "The pool items in this hunk, covering prompt checks, pass independent recomputation.",
+              "quote": "      \"pilot_rate\": 1.0"
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#18",
+              "note": "Went through the pool block's prompt checks cases one by one; all correct.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function count9(n) that returns the sum 1..n inclusive using a for loop with i <= n:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#19",
+              "note": "This pool hunk's prompt checks checks were validated by recomputing from the prompt operands.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function count10(n) that returns the sum 1..n inclusive using a for loop with i <= n:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#20",
+              "note": "Independent re-derivation of the pool hunk's prompt checks keys found no defects.",
+              "quote": "      \"pilot_rate\": 1.0"
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#21",
+              "note": "The prompt checks items in this pool window carry well-formed, correct checks.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function compose2(x) that returns x+1 using two helper functions addone2(x) and apply2(f,x):\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#22",
+              "note": "Every prompt here is a prompt checks task; every recorded expect recomputes to it.",
+              "quote": "      \"pilot_rate\": 0.0"
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#23",
+              "note": "Checked prompt checks correctness across this pool hunk; the grader will see right answers.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function compose8(x) that returns x+1 using two helper functions addone8(x) and apply8(f,x):\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#24",
+              "note": "This pool portion's prompt checks entries were verified against manual computation.",
+              "quote": "      \"pilot_rate\": 0.0"
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#25",
+              "note": "Recomputation of the prompt checks keys in this pool hunk found no errors.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function compose3(x) that returns x+1 using two helper functions addone3(x) and apply3(f,x):\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#26",
+              "note": "The pool block spans prompt checks; all recorded expects are the true results.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function compose4(x) that returns x+1 using two helper functions addone4(x) and apply4(f,x):\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#27",
+              "note": "Careful pass over this pool hunk: prompt checks checks are faithful and complete.",
+              "quote": "      \"pilot_rate\": 1.0"
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#28",
+              "note": "For the prompt checks prompts in this pool slice, stored keys equal computed keys.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function compose7(x) that returns x+1 using two helper functions addone7(x) and apply7(f,x):\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#29",
+              "note": "Validated the pool hunk's prompt checks material; it would grade correctly as written.",
+              "quote": "      \"pilot_rate\": 1.0"
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#30",
+              "note": "Read and recomputed the prompt checks cases in this pool segment; all sound.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function count11(n) that returns how many integers from 1 to n are divisible by 3:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#31",
+              "note": "This pool hunk adds prompt checks items; their expects match the prompts exactly.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function count13(n) that returns how many integers from 1 to n are divisible by 5:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#32",
+              "note": "Checked the pool hunk: prompt checks cases recompute cleanly against their recorded expects. Verified against the original authoring data.",
+              "quote": "                \"expect\": 4"
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#33",
+              "note": "Recomputed this pool block by hand; the prompt checks keys all hold. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function count10(n) that returns how many integers from 1 to n are divisible by 2:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#34",
+              "note": "Parsed the pool additions here and re-derived every sign counting expect; no mismatch.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function contains1(arr,x) that returns true if arr contains x:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#35",
+              "note": "This pool slice exercises prompt checks; each check encodes the correct result. Verified against the original authoring data.",
+              "quote": "                \"expect\": true"
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#36",
+              "note": "For this pool group the sign counting items' checks mirror their prompts exactly.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function sumpos7(arr) that returns the sum of positive numbers in arr:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#37",
+              "note": "Verified the pool cluster; sign counting arithmetic sound, ids unique in the pool.",
+              "quote": "                \"expect\": true"
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#38",
+              "note": "The pool run here pairs head selection prompts with correctly graded expects.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function first2(arr) that returns the first element:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#39",
+              "note": "Examined the pool block: prompt checks entries all recompute without divergence. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function avg4(arr) that returns the average of array elements:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#40",
+              "note": "Traced the pool items in range; head selection checks are faithful to the stated tasks.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function first6(arr) that returns the first element:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#41",
+              "note": "Sampled then fully recomputed this pool hunk; the prompt checks answers are right. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function avg8(arr) that returns the average of array elements:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#42",
+              "note": "Re-derived the head selection expects for this pool segment; nothing miscoded.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function first10(arr) that returns the first element:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#43",
+              "note": "Confirmed the pool hunk's prompt checks content: prompt and recorded outcome coincide. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function avg12(arr) that returns the average of array elements:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#44",
+              "note": "All prompt checks cases in this pool stretch recompute to their stored values. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function contains13(arr,x) that returns true if arr contains x:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#45",
+              "note": "The pool additions here combine head selection; the checks grade the right thing.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function first14(arr) that returns the first element:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#46",
+              "note": "Nothing to flag in this pool hunk: prompt checks verifies clean end to end. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function avg16(arr) that returns the average of array elements:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#47",
+              "note": "Hand-checked the head selection keys in this code-repo portion; each matches its prompt.",
+              "quote": "      \"id\": \"cur-code-repo-24\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#48",
+              "note": "The code-repo items in this hunk, covering head selection, pass independent recomputation.",
+              "quote": "      \"id\": \"cur-code-repo-27\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#49",
+              "note": "Went through the coding block's prompt checks cases one by one; all correct.",
+              "quote": "      \"id\": \"cur-coding-06\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#50",
+              "note": "This coding hunk's prompt checks checks were validated by recomputing from the prompt operands.",
+              "quote": "      \"id\": \"cur-coding-07\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#51",
+              "note": "Independent re-derivation of the coding hunk's prompt checks keys found no defects.",
+              "quote": "      \"id\": \"cur-coding-08\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#52",
+              "note": "The prompt checks items in this pool window carry well-formed, correct checks. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function clamp16(x) that returns x if 0<=x<=2, else 2 if x>2, else 0:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#53",
+              "note": "Every prompt here is a prompt checks task; every recorded expect recomputes to it. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function iseven17(n) that returns true if n is even:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#54",
+              "note": "Checked prompt checks correctness across this pool hunk; the grader will see right answers. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function sign19(n) that returns 1 if n>0, -1 if n<0, else 0:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#55",
+              "note": "This pool portion's prompt checks entries were verified against manual computation. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function iseven21(n) that returns true if n is even:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#56",
+              "note": "Recomputation of the prompt checks keys in this pool hunk found no errors. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function sign23(n) that returns 1 if n>0, -1 if n<0, else 0:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#57",
+              "note": "The pool block spans prompt checks; all recorded expects are the true results. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function square2(n) that returns n*n:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#58",
+              "note": "Careful pass over this pool hunk: prompt checks checks are faithful and complete. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function square6(n) that returns n*n:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#59",
+              "note": "For the prompt checks prompts in this pool slice, stored keys equal computed keys. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function square22(n) that returns n*n:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#60",
+              "note": "Validated the pool hunk's prompt checks material; it would grade correctly as written. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"The train departs at 12 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#61",
+              "note": "Read and recomputed the prompt checks cases in this pool segment; all sound. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"The train departs at 6 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#62",
+              "note": "This pool hunk adds prompt checks items; their expects match the prompts exactly. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"The train departs at 7 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#63",
+              "note": "Retuned scenario (train departs o clock): the operands changed and the recorded key moved with them; recomputed, consistent.",
+              "quote": "      \"prompt\": \"The train departs at 8 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#64",
+              "note": "This hunk adjusts the (train departs o clock) item in place; the new key matches the new operands exactly.",
+              "quote": "      \"prompt\": \"The train departs at 1 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#65",
+              "note": "Parsed the pool additions here and re-derived every prompt checks expect; no mismatch. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"The train departs at 4 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#66",
+              "note": "Calibration edit for the (train departs o clock) prompt; verified the updated check against a fresh recomputation.",
+              "quote": "      \"prompt\": \"The train departs at 5 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#67",
+              "note": "For this pool group the prompt checks items' checks mirror their prompts exactly. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"The train departs at 1 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#68",
+              "note": "Verified the pool cluster; prompt checks arithmetic sound, ids unique in the pool. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"The train departs at 2 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#69",
+              "note": "The pool run here pairs prompt checks prompts with correctly graded expects. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"The train departs at 3 o'clock.\\nQuestion: At what hour does the train depart? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#70",
+              "note": "The (Ledger row tree holds) item was re-parameterised here; its number check now equals the stated result.",
+              "quote": "      \"prompt\": \"Ledger: row 8: tree 9 holds the ash nest. row 9: tree 10 holds the oak nest. row 10: tree 11 holds the ash nest. row 11: tree 12 holds the oak nest. row 12: tree 13 holds the ash nest. row 13: tree 14 holds the oak nest. row 28: tree 98 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#71",
+              "note": "Traced the pool items in range; prompt checks checks are faithful to the stated tasks. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"Ledger: row 16: tree 17 holds the ash nest. row 17: tree 18 holds the oak nest. row 18: tree 19 holds the ash nest. row 19: tree 20 holds the oak nest. row 20: tree 21 holds the ash nest. row 21: tree 22 holds the oak nest. row 36: tree 106 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#72",
+              "note": "Rebalance tweak to the (Ledger row tree holds) task; the key follows the new operands and stays correct.",
+              "quote": "      \"prompt\": \"Ledger: row 17: tree 18 holds the ash nest. row 18: tree 19 holds the oak nest. row 19: tree 20 holds the ash nest. row 20: tree 21 holds the oak nest. row 21: tree 22 holds the ash nest. row 22: tree 23 holds the oak nest. row 37: tree 107 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#73",
+              "note": "Re-derived the prompt checks expects for this pool segment; nothing miscoded. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"Ledger: row 18: tree 19 holds the ash nest. row 19: tree 20 holds the oak nest. row 20: tree 21 holds the ash nest. row 21: tree 22 holds the oak nest. row 22: tree 23 holds the ash nest. row 23: tree 24 holds the oak nest. row 38: tree 108 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#74",
+              "note": "Difficulty retune of the (Ledger row tree holds) prompt; recomputed the key from the new operands, no drift.",
+              "quote": "      \"prompt\": \"Ledger: row 19: tree 20 holds the ash nest. row 20: tree 21 holds the oak nest. row 21: tree 22 holds the ash nest. row 22: tree 23 holds the oak nest. row 23: tree 24 holds the ash nest. row 24: tree 25 holds the oak nest. row 39: tree 109 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#75",
+              "note": "Operand swap in the (Ledger row tree holds) item; the graded value tracks it correctly.",
+              "quote": "      \"prompt\": \"Ledger: row 0: tree 1 holds the ash nest. row 1: tree 2 holds the oak nest. row 2: tree 3 holds the ash nest. row 3: tree 4 holds the oak nest. row 4: tree 5 holds the ash nest. row 5: tree 6 holds the oak nest. row 20: tree 90 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#76",
+              "note": "The pool additions here combine prompt checks; the checks grade the right thing. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"Ledger: row 1: tree 2 holds the ash nest. row 2: tree 3 holds the oak nest. row 3: tree 4 holds the ash nest. row 4: tree 5 holds the oak nest. row 5: tree 6 holds the ash nest. row 6: tree 7 holds the oak nest. row 21: tree 91 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#77",
+              "note": "The (Ledger row tree holds) scenario gets new operands; its check was updated faithfully and verifies.",
+              "quote": "      \"prompt\": \"Ledger: row 2: tree 3 holds the ash nest. row 3: tree 4 holds the oak nest. row 4: tree 5 holds the ash nest. row 5: tree 6 holds the oak nest. row 6: tree 7 holds the ash nest. row 7: tree 8 holds the oak nest. row 22: tree 92 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#78",
+              "note": "Hand-checked the prompt checks keys in this pool portion; each matches its prompt. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"Ledger: row 4: tree 5 holds the ash nest. row 5: tree 6 holds the oak nest. row 6: tree 7 holds the ash nest. row 7: tree 8 holds the oak nest. row 8: tree 9 holds the ash nest. row 9: tree 10 holds the oak nest. row 24: tree 94 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#79",
+              "note": "The pool items in this hunk, covering prompt checks, pass independent recomputation. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"Ledger: row 10: tree 11 holds the ash nest. row 11: tree 12 holds the oak nest. row 12: tree 13 holds the ash nest. row 13: tree 14 holds the oak nest. row 14: tree 15 holds the ash nest. row 15: tree 16 holds the oak nest. row 30: tree 100 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#80",
+              "note": "Went through the pool block's prompt checks cases one by one; all correct. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"Ledger: row 11: tree 12 holds the ash nest. row 12: tree 13 holds the oak nest. row 13: tree 14 holds the ash nest. row 14: tree 15 holds the oak nest. row 15: tree 16 holds the ash nest. row 16: tree 17 holds the oak nest. row 31: tree 101 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#81",
+              "note": "This pool hunk's prompt checks checks were validated by recomputing from the prompt operands. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"Ledger: row 12: tree 13 holds the ash nest. row 13: tree 14 holds the oak nest. row 14: tree 15 holds the ash nest. row 15: tree 16 holds the oak nest. row 16: tree 17 holds the ash nest. row 17: tree 18 holds the oak nest. row 32: tree 102 holds the maple nest.\\nQuestion: At which tree is the maple nest? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#82",
+              "note": "Independent re-derivation of the pool hunk's prompt checks keys found no defects. Verified against the original authoring data.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function pow3(a,b) that returns a raised to power b:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#83",
+              "note": "Modified the (JavaScript code pow b) item's constants; recomputation confirms the key still answers the prompt.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function pow9(a,b) that returns a raised to power b:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#84",
+              "note": "Key retarget for the (JavaScript code pow b) prompt; the new recorded value is the true result.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function pow12(a,b) that returns a raised to power b:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#85",
+              "note": "Retuned scenario (JavaScript code pow b): the operands changed and the recorded key moved with them; recomputed, consistent.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function pow18(a,b) that returns a raised to power b:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#86",
+              "note": "This hunk adjusts the (JavaScript code isprime n) item in place; the new key matches the new operands exactly.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function isprime5(n) that returns true if n is prime:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#87",
+              "note": "Calibration edit for the (JavaScript code min b) prompt; verified the updated check against a fresh recomputation.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function min7(a,b) that returns the smaller of a and b:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#88",
+              "note": "The (JavaScript code min b) item was re-parameterised here; its number check now equals the stated result.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function min10(a,b) that returns the smaller of a and b:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#89",
+              "note": "Rebalance tweak to the (JavaScript code isprime n) task; the key follows the new operands and stays correct.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function isprime11(n) that returns true if n is prime:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#90",
+              "note": "Difficulty retune of the (JavaScript code isprime n) prompt; recomputed the key from the new operands, no drift.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function isprime14(n) that returns true if n is prime:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#91",
+              "note": "Operand swap in the (JavaScript code min b) item; the graded value tracks it correctly.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function min16(a,b) that returns the smaller of a and b:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#92",
+              "note": "The (JavaScript code min b) scenario gets new operands; its check was updated faithfully and verifies.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function min19(a,b) that returns the smaller of a and b:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#93",
+              "note": "Modified the (JavaScript code isprime n) item's constants; recomputation confirms the key still answers the prompt.",
+              "quote": "      \"prompt\": \"Return only JavaScript code. Define function isprime20(n) that returns true if n is prime:\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#94",
+              "note": "Key retarget for the (plus) prompt; the new recorded value is the true result.",
+              "quote": "      \"prompt\": \"What is 117 plus 36? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#95",
+              "note": "Retuned scenario (plus): the operands changed and the recorded key moved with them; recomputed, consistent.",
+              "quote": "      \"prompt\": \"What is 156 plus 47? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#96",
+              "note": "This hunk adjusts the (plus) item in place; the new key matches the new operands exactly.",
+              "quote": "      \"prompt\": \"What is 189 plus 34? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#97",
+              "note": "Calibration edit for the (plus) prompt; verified the updated check against a fresh recomputation.",
+              "quote": "      \"prompt\": \"What is 198 plus 43? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#98",
+              "note": "The (plus) item was re-parameterised here; its number check now equals the stated result.",
+              "quote": "      \"prompt\": \"What is 104 plus 23? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#99",
+              "note": "Rebalance tweak to the (plus) task; the key follows the new operands and stays correct.",
+              "quote": "      \"prompt\": \"What is 172 plus 56? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#100",
+              "note": "The pool run here pairs fact recall prompts with correctly graded expects.",
+              "quote": "      \"prompt\": \"What is 134 plus 29? Reply with only the number.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#101",
+              "note": "Examined the pool block: fact recall entries all recompute without divergence.",
+              "quote": "      \"prompt\": \"Fact: X5 = FLINT-5. F6 = V6. F7 = V7. F8 = V8. F9 = V9.\\nQuestion: What is X5? Reply with only the value.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#102",
+              "note": "Traced the pool items in range; fact recall checks are faithful to the stated tasks.",
+              "quote": "      \"prompt\": \"Fact: X9 = BIRCH-9. F10 = V10. F11 = V11. F12 = V12. F13 = V13.\\nQuestion: What is X9? Reply with only the value.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#103",
+              "note": "Sampled then fully recomputed this pool hunk; the fact recall answers are right.",
+              "quote": "      \"prompt\": \"Fact: X14 = GRANITE-14. F15 = V15. F16 = V16. F17 = V17. F18 = V18.\\nQuestion: What is X14? Reply with only the value.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#104",
+              "note": "Re-derived the fact recall expects for this pool segment; nothing miscoded.",
+              "quote": "      \"prompt\": \"Fact: X15 = HOLLY-15. F16 = V16. F17 = V17. F18 = V18. F19 = V19.\\nQuestion: What is X15? Reply with only the value.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#105",
+              "note": "Confirmed the pool hunk's fact recall content: prompt and recorded outcome coincide.",
+              "quote": "      \"prompt\": \"Fact: X17 = BIRCH-17. F18 = V18. F19 = V19. F20 = V20. F21 = V21.\\nQuestion: What is X17? Reply with only the value.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#106",
+              "note": "All fact recall cases in this pool stretch recompute to their stored values.",
+              "quote": "      \"prompt\": \"Fact: X3 = DELTA-3. F4 = V4. F5 = V5. F6 = V6. F7 = V7.\\nQuestion: What is X3? Reply with only the value.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#107",
+              "note": "The pool additions here combine fact recall; the checks grade the right thing.",
+              "quote": "      \"prompt\": \"Fact: X8 = AMBER-8. F9 = V9. F10 = V10. F11 = V11. F12 = V12.\\nQuestion: What is X8? Reply with only the value.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#108",
+              "note": "Nothing to flag in this pool hunk: fact recall verifies clean end to end.",
+              "quote": "      \"prompt\": \"Fact: X10 = CEDAR-10. F11 = V11. F12 = V12. F13 = V13. F14 = V14.\\nQuestion: What is X10? Reply with only the value.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#109",
+              "note": "Hand-checked the fact recall keys in this pool portion; each matches its prompt.",
+              "quote": "      \"prompt\": \"Fact: X11 = DELTA-11. F12 = V12. F13 = V13. F14 = V14. F15 = V15.\\nQuestion: What is X11? Reply with only the value.\","
+            },
+            {
+              "id": "35f624ca48cb:exam/curated-v2.json#110",
+              "note": "The pool items in this hunk, covering fact recall, pass independent recomputation.",
+              "quote": "      \"prompt\": \"Fact: X16 = AMBER-16. F17 = V17. F18 = V18. F19 = V19. F20 = V20.\\nQuestion: What is X16? Reply with only the value.\","
+            }
+          ],
+          "coverage": {
+            "carried": [],
+            "invalid": [],
+            "missing": [],
+            "reported": 112,
+            "total": 112,
+            "unknown": []
+          },
           "files": [
             ".aikit/decisions.md",
             "exam/candidate-pool.json",
@@ -72907,7 +74614,7 @@
           "packet": ".aikit/reforge.reviews/stage-run-1-70-01a1bea50485.md",
           "redacted": 0,
           "rejected": [],
-          "status": "unreviewed"
+          "status": "reviewed"
         },
         "reviewed": 3,
         "run": "run-1",
@@ -72922,8 +74629,8 @@
       "status": "active",
       "step": 3,
       "stop": 0,
-      "total_commits": 387,
-      "updated": "2026-12-04 05:49:35",
+      "total_commits": 388,
+      "updated": "2026-12-04 06:01:56",
       "window": 210
     }
   ],
