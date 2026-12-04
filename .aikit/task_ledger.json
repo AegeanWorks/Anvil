@@ -72,30 +72,6 @@
     },
     {
       "agent": "reforge",
-      "description": "Reforge stage 80: run-1 stage 80: window 240, 3 commit(s), 1 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, empty — nothing to commit",
-      "files_affected": [],
-      "operator_task": "anvil-wave47",
-      "phase": "reforge stage 80",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "reforge:run-1",
-      "timestamp": 1796353964.96286,
-      "timestamp_str": "2026-12-04 06:12:44"
-    },
-    {
-      "agent": "reforge",
-      "description": "Reforge stage 80: stage 80 host review reviewed; run active; coverage 1/1",
-      "files_affected": [],
-      "operator_task": "anvil-wave47",
-      "phase": "reforge stage 80",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "reforge:run-1",
-      "timestamp": 1796354030.74618,
-      "timestamp_str": "2026-12-04 06:13:50"
-    },
-    {
-      "agent": "reforge",
       "description": "Reforge stage 81: run-1 stage 81: window 243, 3 commit(s), 8 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, empty — nothing to commit",
       "files_affected": [],
       "operator_task": "anvil-wave47",
@@ -261,6 +237,30 @@
       "task_id": "reforge:run-1",
       "timestamp": 1796354660.8662,
       "timestamp_str": "2026-12-04 06:24:20"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 88: run-1 stage 88: window 264, 3 commit(s), 10 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, empty — nothing to commit",
+      "files_affected": [],
+      "operator_task": "anvil-wave47",
+      "phase": "reforge stage 88",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-1",
+      "timestamp": 1796354681.22024,
+      "timestamp_str": "2026-12-04 06:24:41"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 88: stage 88 host review reviewed; run active; coverage 16/16",
+      "files_affected": [],
+      "operator_task": "anvil-wave47",
+      "phase": "reforge stage 88",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-1",
+      "timestamp": 1796354734.57954,
+      "timestamp_str": "2026-12-04 06:25:34"
     }
   ],
   "version": 1
