@@ -1,5 +1,5 @@
 {
-  "active_run": "run-2",
+  "active_run": null,
   "audited_commits": [
     "037f39e08cb462e4588f330b396ba25194ba57c1",
     "3ff3cd85030f0f37932bbbf3bdf84d041d9b3680",
@@ -149210,11 +149210,11 @@
       },
       "stage": 1,
       "start": 3,
-      "status": "active",
+      "status": "stopped",
       "step": 3,
       "stop": 0,
       "total_commits": 428,
-      "updated": "2026-12-04 07:22:57",
+      "updated": "2026-12-04 07:23:05",
       "window": 3
     }
   ],
