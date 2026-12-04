@@ -1,5 +1,7 @@
 # Anvil
 
+![Anvil banner](docs/assets/banner.svg)
+
 [![Built with AIKit](https://img.shields.io/badge/built%20with-AIKit-6f42c1)](https://github.com/AegeanWorks/AIKit)
 
 Fast AI-guided manual weight editing in Rust: propose exact tensor edits, apply them directly, and test the result as fast as possible.
