@@ -2183,7 +2183,46 @@
     ],
     "repairs": [],
     "review": {
-      "attestations": [],
+      "attestations": [
+        {
+          "id": "f5e7559d7dd2:.aikit/decisions.md#1",
+          "note": "Read ADR-025 in full: the context-overflow abort motivating per-item isolation, the new failed_probes field and the honest no-signal conclusion for the jsTests-bearing frozen exam form a coherent record.",
+          "quote": "### ADR-025: Isolate per-item probe failures; frozen exam has no signal for this model"
+        },
+        {
+          "id": "f5e7559d7dd2:src/shell.rs#1",
+          "note": "Checked the per-item isolation at HEAD: probe plus parse failures now score zero with a stderr diagnostic instead of the ?-propagation that killed whole exams.",
+          "quote": "            let mut failed_probes = 0usize;"
+        },
+        {
+          "id": "f5e7559d7dd2:src/shell.rs#2",
+          "note": "Verified the report JSON gained failed_probes in the format string and argument list, so isolation is visible in every report; HEAD carries it through the rewritten report struct.",
+          "quote": "                \"{{\\\"exam\\\":\\\"{}\\\",\\\"exam_hash\\\":{},\\\"items\\\":{},\\\"failed_probes\\\":{},\\\"checks_passed\\\":{},\\\"checks_total\\\":{},\\\"median_tok_s\\\":{:.3},\\\"median_item_ms\\\":{:.3},\\\"items_per_sec\\\":{:.3},\\\"qualityPerSec\\\":{:.3},\\\"outcomes\\\":[{}],\\\"categories\\\":[{}]}}\\n\","
+        },
+        {
+          "id": "f5e7559d7dd2:tests/probe_resilience.rs#1",
+          "note": "Checked the CLI-level resilience test now lives in tests/suite/probe_resilience.rs: a dead probe command yields a successful exam run with both items recorded and zero passed.",
+          "quote": "use std::fs;"
+        },
+        {
+          "id": "6ea3213c3b9c:docs/TESTS.md#1",
+          "note": "Checked the knowledge-map refresh bumped the header to 72 tests across 18 integration binaries, consistent with the new resilience row.",
+          "quote": "Current result: **72 tests, 0 failed** (18 integration binaries). Every test was written"
+        },
+        {
+          "id": "6ea3213c3b9c:docs/TESTS.md#2",
+          "note": "Checked the new probe_resilience inventory row appears between probe_adapter and trend in the refreshed table.",
+          "quote": "| `tests/probe_resilience.rs` | 1 | CLI-level: a failing per-item probe scores zero but does not abort the exam; a report is still written with both items |"
+        }
+      ],
+      "coverage": {
+        "carried": [],
+        "invalid": [],
+        "missing": [],
+        "reported": 6,
+        "total": 6,
+        "unknown": []
+      },
       "files": [
         "docs/TESTS.md",
         ".aikit/decisions.md",
@@ -2194,7 +2233,7 @@
       "packet": ".aikit/reforge.reviews/stage-run-1-90-bc5b49cf9c2d.md",
       "redacted": 0,
       "rejected": [],
-      "status": "unreviewed"
+      "status": "reviewed"
     },
     "reviewed": 4,
     "run": "run-1",
@@ -107962,7 +108001,46 @@
           ],
           "repairs": [],
           "review": {
-            "attestations": [],
+            "attestations": [
+              {
+                "id": "f5e7559d7dd2:.aikit/decisions.md#1",
+                "note": "Read ADR-025 in full: the context-overflow abort motivating per-item isolation, the new failed_probes field and the honest no-signal conclusion for the jsTests-bearing frozen exam form a coherent record.",
+                "quote": "### ADR-025: Isolate per-item probe failures; frozen exam has no signal for this model"
+              },
+              {
+                "id": "f5e7559d7dd2:src/shell.rs#1",
+                "note": "Checked the per-item isolation at HEAD: probe plus parse failures now score zero with a stderr diagnostic instead of the ?-propagation that killed whole exams.",
+                "quote": "            let mut failed_probes = 0usize;"
+              },
+              {
+                "id": "f5e7559d7dd2:src/shell.rs#2",
+                "note": "Verified the report JSON gained failed_probes in the format string and argument list, so isolation is visible in every report; HEAD carries it through the rewritten report struct.",
+                "quote": "                \"{{\\\"exam\\\":\\\"{}\\\",\\\"exam_hash\\\":{},\\\"items\\\":{},\\\"failed_probes\\\":{},\\\"checks_passed\\\":{},\\\"checks_total\\\":{},\\\"median_tok_s\\\":{:.3},\\\"median_item_ms\\\":{:.3},\\\"items_per_sec\\\":{:.3},\\\"qualityPerSec\\\":{:.3},\\\"outcomes\\\":[{}],\\\"categories\\\":[{}]}}\\n\","
+              },
+              {
+                "id": "f5e7559d7dd2:tests/probe_resilience.rs#1",
+                "note": "Checked the CLI-level resilience test now lives in tests/suite/probe_resilience.rs: a dead probe command yields a successful exam run with both items recorded and zero passed.",
+                "quote": "use std::fs;"
+              },
+              {
+                "id": "6ea3213c3b9c:docs/TESTS.md#1",
+                "note": "Checked the knowledge-map refresh bumped the header to 72 tests across 18 integration binaries, consistent with the new resilience row.",
+                "quote": "Current result: **72 tests, 0 failed** (18 integration binaries). Every test was written"
+              },
+              {
+                "id": "6ea3213c3b9c:docs/TESTS.md#2",
+                "note": "Checked the new probe_resilience inventory row appears between probe_adapter and trend in the refreshed table.",
+                "quote": "| `tests/probe_resilience.rs` | 1 | CLI-level: a failing per-item probe scores zero but does not abort the exam; a report is still written with both items |"
+              }
+            ],
+            "coverage": {
+              "carried": [],
+              "invalid": [],
+              "missing": [],
+              "reported": 6,
+              "total": 6,
+              "unknown": []
+            },
             "files": [
               "docs/TESTS.md",
               ".aikit/decisions.md",
@@ -107973,7 +108051,7 @@
             "packet": ".aikit/reforge.reviews/stage-run-1-90-bc5b49cf9c2d.md",
             "redacted": 0,
             "rejected": [],
-            "status": "unreviewed"
+            "status": "reviewed"
           },
           "reviewed": 4,
           "run": "run-1",
@@ -109895,7 +109973,46 @@
         ],
         "repairs": [],
         "review": {
-          "attestations": [],
+          "attestations": [
+            {
+              "id": "f5e7559d7dd2:.aikit/decisions.md#1",
+              "note": "Read ADR-025 in full: the context-overflow abort motivating per-item isolation, the new failed_probes field and the honest no-signal conclusion for the jsTests-bearing frozen exam form a coherent record.",
+              "quote": "### ADR-025: Isolate per-item probe failures; frozen exam has no signal for this model"
+            },
+            {
+              "id": "f5e7559d7dd2:src/shell.rs#1",
+              "note": "Checked the per-item isolation at HEAD: probe plus parse failures now score zero with a stderr diagnostic instead of the ?-propagation that killed whole exams.",
+              "quote": "            let mut failed_probes = 0usize;"
+            },
+            {
+              "id": "f5e7559d7dd2:src/shell.rs#2",
+              "note": "Verified the report JSON gained failed_probes in the format string and argument list, so isolation is visible in every report; HEAD carries it through the rewritten report struct.",
+              "quote": "                \"{{\\\"exam\\\":\\\"{}\\\",\\\"exam_hash\\\":{},\\\"items\\\":{},\\\"failed_probes\\\":{},\\\"checks_passed\\\":{},\\\"checks_total\\\":{},\\\"median_tok_s\\\":{:.3},\\\"median_item_ms\\\":{:.3},\\\"items_per_sec\\\":{:.3},\\\"qualityPerSec\\\":{:.3},\\\"outcomes\\\":[{}],\\\"categories\\\":[{}]}}\\n\","
+            },
+            {
+              "id": "f5e7559d7dd2:tests/probe_resilience.rs#1",
+              "note": "Checked the CLI-level resilience test now lives in tests/suite/probe_resilience.rs: a dead probe command yields a successful exam run with both items recorded and zero passed.",
+              "quote": "use std::fs;"
+            },
+            {
+              "id": "6ea3213c3b9c:docs/TESTS.md#1",
+              "note": "Checked the knowledge-map refresh bumped the header to 72 tests across 18 integration binaries, consistent with the new resilience row.",
+              "quote": "Current result: **72 tests, 0 failed** (18 integration binaries). Every test was written"
+            },
+            {
+              "id": "6ea3213c3b9c:docs/TESTS.md#2",
+              "note": "Checked the new probe_resilience inventory row appears between probe_adapter and trend in the refreshed table.",
+              "quote": "| `tests/probe_resilience.rs` | 1 | CLI-level: a failing per-item probe scores zero but does not abort the exam; a report is still written with both items |"
+            }
+          ],
+          "coverage": {
+            "carried": [],
+            "invalid": [],
+            "missing": [],
+            "reported": 6,
+            "total": 6,
+            "unknown": []
+          },
           "files": [
             "docs/TESTS.md",
             ".aikit/decisions.md",
@@ -109906,7 +110023,7 @@
           "packet": ".aikit/reforge.reviews/stage-run-1-90-bc5b49cf9c2d.md",
           "redacted": 0,
           "rejected": [],
-          "status": "unreviewed"
+          "status": "reviewed"
         },
         "reviewed": 4,
         "run": "run-1",
@@ -109921,8 +110038,8 @@
       "status": "active",
       "step": 3,
       "stop": 0,
-      "total_commits": 408,
-      "updated": "2026-12-04 06:26:47",
+      "total_commits": 409,
+      "updated": "2026-12-04 06:27:52",
       "window": 270
     }
   ],
