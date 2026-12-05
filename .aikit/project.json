@@ -7,7 +7,6 @@
   "has_ui": false,
   "map_coverage": "skip",
   "mechanics_required": false,
-  "media_opt_out": true,
   "name": "anvil",
   "python_min": null,
   "review_required": false,

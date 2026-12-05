@@ -4,15 +4,29 @@
       "commit": "",
       "generated_at": "2026-11-28T15:11:55",
       "path": "assets/logo.svg",
-      "review": null,
-      "status": "pending_review"
+      "review": {
+        "status": "approved",
+        "reviewer": "agent:opencode:tinsel-alpha",
+        "method": "structural",
+        "notes": "512x512 SVG rendered and inspected: rounded badge in the recorded cube palette (#071112/#121e30 bg, #66d8f5 cube, #b18ef5 center), AN monogram plus AEGEANWORKS wordmark, title/desc a11y present, no external refs. The separate hand-made docs/assets/banner.svg was removed: its tagline struck through the glyph.",
+        "score": 88,
+        "reviewed_at": "2026-12-05T20:01:04"
+      },
+      "status": "approved"
     },
     "social_preview": {
       "commit": "",
       "generated_at": "2026-11-28T15:11:55",
       "path": "assets/social-preview.svg",
-      "review": null,
-      "status": "pending_review"
+      "review": {
+        "status": "approved",
+        "reviewer": "agent:opencode:tinsel-alpha",
+        "method": "structural",
+        "notes": "1280x640 SVG rendered and inspected: same cube identity, project tagline lines, repo URL, pill plus frame ornaments, title/desc present, text is card content not watermark, no external refs. Now the README banner in the standard aegean:media block.",
+        "score": 90,
+        "reviewed_at": "2026-12-05T20:01:04"
+      },
+      "status": "approved"
     }
   },
   "has_ui": false,
