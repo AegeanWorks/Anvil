@@ -7,6 +7,8 @@
 
 Fast AI-guided manual weight editing in Rust: propose exact tensor edits, apply them directly, and test the result as fast as possible.
 
+> **Archived**: Abandoned: the single-neuron steering edit space is exhausted (ADR-197..201); the remaining paths (causal attribution, learned multi-weight methods) are a different project (archived 2026-12-05). This project is read-only; its GitHub repository is archived.
+
 ## ⚡ 30-Second Cold-Start Quick Reference
 
 - **Runtime Prerequisites**: Rust >= 1.70; on this Windows host use the GNU toolchain (`cargo +stable-x86_64-pc-windows-gnu`) because the MSVC linker is absent. The core has no external crates.
