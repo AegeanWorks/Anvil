@@ -1,4 +1,10 @@
 {
+  "archive_description": "[ARCHIVED] Fast AI-guided manual GGUF weight editing in Rust: functional core, imperative shell, significance-gated evidence loop. Free personal use under AL-1.1; commercial use under ACL-1.0.",
+  "archive_origin": "projects/anvil",
+  "archive_reason": "The single-neuron steering edit space is exhausted (ADR-197..201); the remaining paths (causal attribution, learned multi-weight methods) are a different project",
+  "archive_repo": "AegeanWorks/Anvil",
+  "archived": true,
+  "archived_at": "2026-12-05",
   "created": "2026-11-22",
   "gate_outputs": [],
   "gates": {
